@@ -94,7 +94,7 @@ Measurement rows from a source such as ESS-DIVE, the planned `SourceMapping` row
 3. Build the id by hashing source fields, so any loader rebuilds it. Benefit: no state. Costs: RFC 9562 section 6.13 cautions against name-based UUIDs as primary keys because the inputs later change (https://www.rfc-editor.org/rfc/rfc9562#section-6.13), and rows that share every input field collide; at commit e431b4c of https://github.com/doe-bridge/bridge-central-schema/pull/9, `Measurement-005` and `Measurement-006` shared `source_system`, `source_record_id` and `source_field` and differed only in their values.
 4. No persistent id: the slot is optional and a row gets none when the source has none. @mslarae13 wrote that making an attribute's id optional "means we don't need fake IDs" (https://github.com/doe-bridge/bertron-schema/issues/37#issuecomment-3140659081), and @dschristianson said ESS-DIVE could assign ids at ETL with "probably no guarantee that they would be stable between versions or persistent outside of the lakehouse" (https://github.com/doe-bridge/bridge-central-schema/pull/9#discussion_r4339981188). Benefit: no invented ids. Cost: a row with no id cannot be referenced from another table or from outside BRIDGE.
 
-Nothing is chosen yet; this is https://github.com/doe-bridge/bridge-central-schema/issues/28. Until then the converter-made feature ids stay `insdc:NC_001422.1:feature-1` and so on.
+Nothing is chosen yet; this is https://github.com/doe-bridge/bridge-central-schema/issues/28. Until then the feature model's feature ids stay file-local keys with no prefix, such as `NC_001422.1_feature-1`.
 
 ### Bioregistry expansions everywhere or nmdc-schema's
 
@@ -122,6 +122,6 @@ The feature model's `contig_id`, `collection_id` and `feature_id` become `id` on
 
 1. What is the type slot called? The options are `type` everywhere, which means renaming the feature model's GFF3 `type` slot; another name everywhere; or `type` everywhere except the feature model. Tracked on https://github.com/doe-bridge/bridge-central-schema/issues/35.
 2. What does `gold:` expand to: the GOLD resolver, as Bioregistry has it, or `https://bioregistry.io/gold:`, as nmdc-schema has it? Asked of JGI on https://github.com/doe-bridge/bridge-central-schema/issues/15.
-3. How does BRIDGE make ids for rows that arrive without one, and for features? The answer settles the converter's `insdc:NC_001422.1:feature-1` ids, how BASALT's `urn:uuid:` ids fit an `id` slot of range `curie`, and when the feature model's three key slots become `id`. Tracked on https://github.com/doe-bridge/bridge-central-schema/issues/28.
+3. How does BRIDGE make ids for rows that arrive without one, and for features? The answer settles whether the feature model's file-local feature ids, such as `NC_001422.1_feature-1`, get a persistent id, how BASALT's `urn:uuid:` ids fit an `id` slot of range `curie`, and when the feature model's three key slots become `id`. Tracked on https://github.com/doe-bridge/bridge-central-schema/issues/28.
 4. Do curated terms keep readable local parts or move to opaque ones? Decided in the follow-up to https://github.com/doe-bridge/bridge-central-schema/issues/30, after the group says how often term names will change.
 5. Who maintains the w3id registration for `ids/ber-data`? Tracked on https://github.com/doe-bridge/bridge-central-schema/issues/26.
