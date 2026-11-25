@@ -20,21 +20,22 @@ URN_SCHEME = "urn"
 CURIE = re.compile(r"^([A-Za-z_][A-Za-z0-9_.-]*):(\S+)$")
 
 
-def _modules():
-    """Each schema module in the import closure, except LinkML's own."""
+def _closure():
+    """Each schema module in the import closure, including LinkML's own."""
     sv = SchemaView(str(SCHEMA))
     sv.imports_closure()
-    return {
-        name: schema
-        for name, schema in sv.schema_map.items()
-        if not name.startswith("linkml:")
-    }
+    return dict(sv.schema_map)
+
+
+def _modules():
+    """Each schema module in the import closure, except LinkML's own."""
+    return {name: schema for name, schema in _closure().items() if not name.startswith("linkml:")}
 
 
 def _declared():
-    """Every prefix declared in any module, mapped to the set of its expansions."""
+    """Every prefix declared in any module of the import closure, LinkML's included, mapped to the set of its expansions."""
     declared = {}
-    for schema in _modules().values():
+    for schema in _closure().values():
         for prefix in schema.prefixes.values():
             declared.setdefault(prefix.prefix_prefix, set()).add(prefix.prefix_reference)
     return declared
