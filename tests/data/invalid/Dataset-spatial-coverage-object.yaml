@@ -1,5 +1,5 @@
-id: https://example.org/datasets/embedded-location
+id: urn:uuid:c7ec32c9-5686-443e-a82f-4d122038ad9b
 name: Embedded location is invalid
 license: https://creativecommons.org/licenses/by/4.0/
 spatial_coverage:
-  - id: https://example.org/locations/north-field-plot
+  - id: urn:uuid:7a93b612-524d-4bb8-8e4e-63198a7a0fdd
