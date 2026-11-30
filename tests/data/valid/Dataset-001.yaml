@@ -1,13 +1,13 @@
-id: https://example.org/datasets/soil-survey-draft
+id: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
 name: Soil survey draft
 description: Unpublished observations from a soil survey.
 license: https://creativecommons.org/licenses/by/4.0/
 associated_studies:
-  - https://example.org/studies/soil-survey
+  - urn:uuid:b8400b98-57d9-4200-99b2-c169e7d437b4
 temporal_coverage_start: '2025-04'
 temporal_coverage_end: '2025-10'
 spatial_coverage:
-  - https://example.org/locations/north-field-plot
+  - urn:uuid:7a93b612-524d-4bb8-8e4e-63198a7a0fdd
 keywords:
   - soil
 variable_measured:
