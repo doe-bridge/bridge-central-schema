@@ -497,7 +497,7 @@
 
 
 <h1 id="slot-sample_of">Slot: sample_of</h1>
-<p><em>The larger thing this sample is intended to represent, such as a beach, the silt of a beach, a forest, or the red blood cells of a person.</em></p>
+<p><em>The target or population this sample is intended to represent, such as a beach, the silt of a beach, a forest, or the red blood cells of a person.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/sample_of">bridge_central_schema:sample_of</a></p>
 <!-- no inheritance hierarchy -->
@@ -513,7 +513,7 @@
 <tbody>
 <tr>
 <td><a href="../Sample/">Sample</a></td>
-<td>A material entity that is a part or member of a larger body and that was sele...</td>
+<td>A material entity that is part of a target or a member of a population, and t...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -561,11 +561,13 @@
 <li>sampled feature</li>
 <li>is sample of</li>
 <li>represents</li>
+<li>target</li>
+<li>population</li>
 </ul>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>Range is uriorcurie rather than a class because the represented thing can be of any type, and a polymorphic range would give the SQL DDL a foreign key to an empty table.</li>
-<li>Recommended rather than required because, as the SOSA definition notes, the identity and even the type of the sampled thing may not be known when observations are made.</li>
+<li>Range is uriorcurie rather than a class because the target can be of any type, and a polymorphic range would give the SQL DDL a foreign key to an empty table.</li>
+<li>Recommended rather than required because, as the SOSA definition notes, the identity and even the type of the target may not be known when observations are made.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -598,19 +600,20 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sample_of</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The larger thing this sample is intended to represent, such as a beach,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the silt of a beach, a forest, or the red blood cells of a person.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The target or population this sample is intended to represent, such as</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a beach, the silt of a beach, a forest, or the red blood cells of a person.</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Range is uriorcurie rather than a class because the represented thing can be of</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">any type, and a polymorphic range would give the SQL DDL a foreign key to an empty</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">table.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Range is uriorcurie rather than a class because the target can be of any type, and</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a polymorphic range would give the SQL DDL a foreign key to an empty table.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Recommended rather than required because, as the SOSA definition notes, the identity</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and even the type of the sampled thing may not be known when observations are made.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and even the type of the target may not be known when observations are made.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">aliases</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sampled feature</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">is sample of</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">represents</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">population</span>
 <span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sosa:isSampleOf</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

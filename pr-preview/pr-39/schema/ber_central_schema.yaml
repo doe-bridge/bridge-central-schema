@@ -854,20 +854,21 @@ slots:
   sample_of:
     name: sample_of
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/sample_of
-    description: The larger thing this sample is intended to represent, such as a
-      beach, the silt of a beach, a forest, or the red blood cells of a person.
+    description: The target or population this sample is intended to represent, such
+      as a beach, the silt of a beach, a forest, or the red blood cells of a person.
     comments:
-    - Range is uriorcurie rather than a class because the represented thing can be
-      of any type, and a polymorphic range would give the SQL DDL a foreign key to
-      an empty table.
+    - Range is uriorcurie rather than a class because the target can be of any type,
+      and a polymorphic range would give the SQL DDL a foreign key to an empty table.
     - Recommended rather than required because, as the SOSA definition notes, the
-      identity and even the type of the sampled thing may not be known when observations
+      identity and even the type of the target may not be known when observations
       are made.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/samples
     aliases:
     - sampled feature
     - is sample of
     - represents
+    - target
+    - population
     exact_mappings:
     - sosa:isSampleOf
     slot_uri: bridge_central_schema:sample_of
@@ -1179,13 +1180,13 @@ classes:
   Sample:
     name: Sample
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Sample
-    description: A material entity that is a part or member of a larger body and that
-      was selected or collected so that what is learned from it can be generalized
-      to that larger body.
+    description: A material entity that is part of a target or a member of a population,
+      and that was selected or collected so that what is learned from it can be generalized
+      to that target or population.
     comments:
-    - A part can be a portion of one continuous thing, such as a leaf from a tree
-      or a scoop of mud from a beach. A member can be one individual from a collection,
-      such as a tree in a forest or a bacterium in a colony.
+    - A part of a target can be a portion of something continuous, such as a leaf
+      from a tree or a scoop of mud from a beach. A member of a population can be
+      one individual, such as a tree in a forest or a bacterium in a colony.
     - Material means it has mass and takes up space. A transect, a plot or a subset
       of a dataset is not a Sample. A measurement on one names it in feature_of_interest.
     - Something taken from a sample that represents nothing, such as a discarded supernatant
@@ -1287,6 +1288,6 @@ classes:
     class_uri: bridge_central_schema:Attribute
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-02T14:41:53'
+source_file_date: '2026-12-02T15:15:11'
 source_file_size: 1196
 
