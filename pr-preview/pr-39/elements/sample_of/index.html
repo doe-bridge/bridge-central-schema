@@ -566,6 +566,7 @@
 </ul>
 <h2 id="comments">Comments</h2>
 <ul>
+<li>A value can be the id of a row in this database, an ontology term, or an id from another resource, such as a UniProt accession for the protein an enzyme sample represents.</li>
 <li>Range is uriorcurie rather than a class because the target can be of any type, and a polymorphic range would give the SQL DDL a foreign key to an empty table.</li>
 <li>Recommended rather than required because, as the SOSA definition notes, the identity and even the type of the target may not be known when observations are made.</li>
 </ul>
@@ -603,6 +604,8 @@
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The target or population this sample is intended to represent, such as</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a beach, the silt of a beach, a forest, or the red blood cells of a person.</span>
 <span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A value can be the id of a row in this database, an ontology term, or an id from</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">another resource, such as a UniProt accession for the protein an enzyme sample represents.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Range is uriorcurie rather than a class because the target can be of any type, and</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a polymorphic range would give the SQL DDL a foreign key to an empty table.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Recommended rather than required because, as the SOSA definition notes, the identity</span>

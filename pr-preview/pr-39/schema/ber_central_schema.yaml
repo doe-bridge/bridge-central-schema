@@ -857,6 +857,9 @@ slots:
     description: The target or population this sample is intended to represent, such
       as a beach, the silt of a beach, a forest, or the red blood cells of a person.
     comments:
+    - A value can be the id of a row in this database, an ontology term, or an id
+      from another resource, such as a UniProt accession for the protein an enzyme
+      sample represents.
     - Range is uriorcurie rather than a class because the target can be of any type,
       and a polymorphic range would give the SQL DDL a foreign key to an empty table.
     - Recommended rather than required because, as the SOSA definition notes, the
@@ -1288,6 +1291,6 @@ classes:
     class_uri: bridge_central_schema:Attribute
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-02T15:15:11'
+source_file_date: '2026-12-02T15:20:12'
 source_file_size: 1196
 
