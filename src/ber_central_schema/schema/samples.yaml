@@ -46,6 +46,11 @@ prefixes:
   RO: http://purl.obolibrary.org/obo/RO_
   odm2sft: http://vocabulary.odm2.org/samplingfeaturetype/
   odm2rel: http://vocabulary.odm2.org/relationshiptype/
+  # Source prefixes for sample ids and sample_of values, spelled and
+  # expanded as nmdc-schema does (rule 6 of docs/identifiers.md).
+  nmdc: https://w3id.org/nmdc/
+  gold: "https://bioregistry.io/gold:"
+  ENVO: http://purl.obolibrary.org/obo/ENVO_
 default_prefix: bridge_central_schema
 default_range: string
 

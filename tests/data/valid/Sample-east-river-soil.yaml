@@ -1,0 +1,6 @@
+# NMDC biosample, https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-kj72y166 .
+# sample_of is NMDC's env_local_scale for this biosample.
+id: nmdc:bsm-11-kj72y166
+name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
+description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+sample_of: ENVO:00000292  # watershed
