@@ -1,0 +1,19 @@
+# Invalid for one reason: the strand is written as the word "plus". StrandEnum takes only the
+# GFF3 symbols (+, -, ., ?). Writing '+' makes this file valid. Otherwise this is the Club Lake #6
+# gene from tests/data/valid/Dataset-005.yaml.
+contig_collections:
+- collection_id: img.taxon:3300041587
+  collection_type: metagenome
+  name: Saline water microbial communities from a lake in Antarctica - Club Lake #6
+contigs:
+- contig_id: Ga0400286_00001
+  member_of:
+  - img.taxon:3300041587
+features:
+- feature_id: Ga0400286_00001_100502_101215
+  seqid: Ga0400286_00001
+  coordinate_system: contig
+  start: 100502
+  end: 101215
+  strand: plus
+  product: branched-chain amino acid transport system ATP-binding protein
