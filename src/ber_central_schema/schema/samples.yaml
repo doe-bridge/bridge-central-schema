@@ -9,8 +9,8 @@ license: Apache-2.0
 comments:
   - >-
     Drafted at the 2026-11-11 Samples, Projects and Processes squad
-    hackathon. The definition leaves out any requirement that a sample be
-    material, as SOSA and ISO 19156 do.
+    hackathon. A Sample is material. Why, and the alternatives, are in
+    docs/decisions/sample-is-material.md.
   - >-
     Being representative is relative to a stated target. A sample records
     where it came from (derived_from) separately from what it represents
@@ -60,9 +60,9 @@ classes:
     mixins:
       - Measurable
     description: >-
-      A thing that is a part or member of a larger thing and that was
-      selected or collected so that what is learned from it can be
-      generalized to that larger thing.
+      A material entity that is a part or member of a larger body and that
+      was selected or collected so that what is learned from it can be
+      generalized to that larger body.
     comments:
       - >-
         A part can be a portion of one continuous thing, such as a leaf from
@@ -70,8 +70,9 @@ classes:
         individual from a collection, such as a tree in a forest or a
         bacterium in a colony.
       - >-
-        A sample does not have to be material. A transect laid across a plot
-        can be a sample of the plot, as a soil core can.
+        Material means it has mass and takes up space. A transect, a plot or
+        a subset of a dataset is not a Sample. A measurement on one names it
+        in feature_of_interest.
       - >-
         Something taken from a sample that represents nothing, such as a
         discarded supernatant or a colony picked because it looked unusual,
@@ -89,6 +90,8 @@ classes:
       - description
       - derived_from
       - sample_of
+    see_also:
+      - https://doe-bridge.github.io/bridge-central-schema/decisions/sample-is-material/
     close_mappings:
       - sosa:Sample
     narrow_mappings:
