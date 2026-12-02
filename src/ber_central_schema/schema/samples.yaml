@@ -4,7 +4,7 @@ name: samples
 title: BRIDGE Samples Module
 description: >-
   The Sample class and the two links every sample can carry: what it was
-  derived from, and what larger thing it represents.
+  derived from, and what target or population it represents.
 license: Apache-2.0
 comments:
   - >-
@@ -60,14 +60,14 @@ classes:
     mixins:
       - Measurable
     description: >-
-      A material entity that is a part or member of a larger body and that
-      was selected or collected so that what is learned from it can be
-      generalized to that larger body.
+      A material entity that is part of a target or a member of a
+      population, and that was selected or collected so that what is learned
+      from it can be generalized to that target or population.
     comments:
       - >-
-        A part can be a portion of one continuous thing, such as a leaf from
-        a tree or a scoop of mud from a beach. A member can be one
-        individual from a collection, such as a tree in a forest or a
+        A part of a target can be a portion of something continuous, such
+        as a leaf from a tree or a scoop of mud from a beach. A member of a
+        population can be one individual, such as a tree in a forest or a
         bacterium in a colony.
       - >-
         Material means it has mass and takes up space. A transect, a plot or
@@ -118,23 +118,25 @@ slots:
       - odm2rel:isDerivedFrom
   sample_of:
     description: >-
-      The larger thing this sample is intended to represent, such as a
-      beach, the silt of a beach, a forest, or the red blood cells of a
+      The target or population this sample is intended to represent, such
+      as a beach, the silt of a beach, a forest, or the red blood cells of a
       person.
     range: uriorcurie
     recommended: true
     comments:
       - >-
-        Range is uriorcurie rather than a class because the represented
-        thing can be of any type, and a polymorphic range would give the
-        SQL DDL a foreign key to an empty table.
+        Range is uriorcurie rather than a class because the target can be
+        of any type, and a polymorphic range would give the SQL DDL a
+        foreign key to an empty table.
       - >-
         Recommended rather than required because, as the SOSA definition
-        notes, the identity and even the type of the sampled thing may not
+        notes, the identity and even the type of the target may not
         be known when observations are made.
     aliases:
       - sampled feature
       - is sample of
       - represents
+      - target
+      - population
     exact_mappings:
       - sosa:isSampleOf
