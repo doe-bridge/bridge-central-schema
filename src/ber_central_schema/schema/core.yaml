@@ -132,7 +132,14 @@ slots:
     identifier: true
     slot_uri: schema:identifier
     range: uriorcurie
+    pattern: '^[A-Za-z][\w.-]*:\S+$'
     description: A unique identifier for a thing.
+    comments:
+      - >-
+        The pattern checks only the shape, a prefix, a colon and a local
+        part with no spaces. tests/test_prefixes.py checks that the prefix
+        is declared, so the list of prefixes lives only in the prefixes
+        blocks. See docs/identifiers.md.
     aliases:
       - identifier
       - primary key

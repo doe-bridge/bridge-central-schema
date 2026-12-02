@@ -1,0 +1,5 @@
+# An id with a trailing space, as from a copy and paste. Invalid only because of
+# the id. The record is real: GOLD biosample Gb0239762,
+# https://gold.jgi.doe.gov/biosample?id=Gb0239762
+id: 'gold:Gb0239762 '
+name: Saline water microbial communities from a lake in Antarctica - Club Lake #6
