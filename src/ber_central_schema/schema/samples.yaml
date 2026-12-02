@@ -125,6 +125,10 @@ slots:
     recommended: true
     comments:
       - >-
+        A value can be the id of a row in this database, an ontology term,
+        or an id from another resource, such as a UniProt accession for the
+        protein an enzyme sample represents.
+      - >-
         Range is uriorcurie rather than a class because the target can be
         of any type, and a polymorphic range would give the SQL DDL a
         foreign key to an empty table.
