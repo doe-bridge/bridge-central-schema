@@ -1108,6 +1108,6 @@ classes:
     class_uri: bridge_central_schema:Attribute
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-11-24T21:50:53'
+source_file_date: '2026-12-02T21:27:26'
 source_file_size: 1215
 
