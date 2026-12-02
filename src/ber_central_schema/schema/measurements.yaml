@@ -51,7 +51,7 @@ classes:
   Measurement:
     is_a: Thing
     description: >-
-      A thing that states one value of one property of one thing, as
+      A Thing that states one value of one property of one target, as
       reported by a source.
     close_mappings:
       - sosa:Observation
@@ -193,7 +193,7 @@ slots:
   feature_of_interest:
     range: uriorcurie
     description: >-
-      A reference to the thing whose property was measured: a sample, an
+      A reference to the target whose property was measured: a sample, an
       organism, a site or plot, a stream. Only a reference: classes for
       samples belong to the Samples, Projects, and Processes Modelling
       Squad, and classes for sites, plots and other landscape
@@ -310,7 +310,7 @@ slots:
 
   treatment:
     description: >-
-      The experimental treatment applied to the thing measured, such as a
+      The experimental treatment applied to the target measured, such as a
       warming or nitrogen addition plot, kept apart from measurement_method
       because downstream users filter and compare on it.
 
@@ -432,7 +432,7 @@ enums:
       not_determined:
         description: The source says the value was not determined.
       not_applicable:
-        description: The property does not apply to this thing.
+        description: The property does not apply to this target.
       not_reported:
         description: The source leaves the value empty and gives no reason.
       below_detection_limit:

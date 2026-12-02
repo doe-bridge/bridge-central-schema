@@ -93,7 +93,7 @@ classes:
     mixins:
       - Identified
     description: >-
-      A thing that has its own required, unique identifier.
+      A Thing that has its own required, unique identifier.
     comments:
       - >-
         NamedThing has no slots of its own. It takes id from the Identified
@@ -110,7 +110,7 @@ classes:
   Measurable:
     mixin: true
     description: >-
-      A mixin for classes whose instances can be the thing whose property a
+      A mixin for classes whose instances can be the Thing whose property a
       measurement reports.
     comments:
       - >-
@@ -132,7 +132,7 @@ slots:
     identifier: true
     slot_uri: schema:identifier
     range: uriorcurie
-    description: A unique identifier for a thing.
+    description: A unique identifier for a Thing.
     aliases:
       - identifier
       - primary key
@@ -140,10 +140,10 @@ slots:
       - dcterms:identifier
   name:
     slot_uri: schema:name
-    description: A human-readable name for a thing.
+    description: A human-readable name for a Thing.
     aliases:
       - label
       - title
   description:
     slot_uri: schema:description
-    description: A human-readable description of a thing.
+    description: A human-readable description of a Thing.
