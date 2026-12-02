@@ -343,6 +343,13 @@ slots:
     notes:
       - Examples are an NMDC assembly workflow execution (nmdc:wfmgas-...), an NMDC MAG bin name,
         or a JGI IMG taxon or Data Portal record. Use a CURIE when the identifier has one.
+      - "For a JGI IMG metagenome, use the IMG Taxon OID. It joins to GOLD through the AP IMG TAXON
+        ID column of GOLD's Analysis Project table, and GOLD links the analysis project to its
+        sequencing project and the sequencing project to its biosample. For example, IMG Taxon OID
+        3300041587 is GOLD analysis project Ga0400286, sequencing project Gp0452338 and biosample
+        Gb0239762 (Club Lake #6), checked 2026-12-02 in GOLD's public export
+        (https://gold.jgi.doe.gov/download?mode=site_excel). tests/data/valid/Dataset-005.yaml
+        shows this join."
   collection_type:
     slot_uri: bridge_central_schema:collection_type
     title: Collection type
@@ -456,6 +463,11 @@ slots:
         within one file.
       - feature_id is a file-local key, not a globally unique persistent identifier. GFF3 IDs are
         not stable identifiers; use stable_identifiers for those.
+      - When combining features from more than one Dataset, pair feature_id with something that
+        names where the Dataset came from, because two Datasets can reuse a feature_id. A Dataset
+        has no identifier slot in this draft, so pair it with the collection_id of the assembly
+        that the feature's contig belongs to, reached through seqid and member_of. That is the IMG
+        Taxon OID for an IMG metagenome and the assembly workflow execution for NMDC.
   stable_identifiers:
     slot_uri: bridge_central_schema:stable_identifiers
     title: Stable identifiers
@@ -468,6 +480,10 @@ slots:
         annotated gene, so it does not belong here. Checked 2026-09-25 on
         nmdc:wfmgan-11-grwgtd27.2, where both files give 2776147680 for the hit of
         nmdc:wfmgan-11-grwgtd27.2_0016_3_1208.
+      - Use stable_identifiers only when the source documents that an identifier follows the same
+        feature across releases. IMG gives metagenome genes a composite ID such as
+        Ga0400286_00001_100502_101215. That ID goes in feature_id, and goes in stable_identifiers
+        only if IMG documents that it follows the same gene across releases.
       - Use a CURIE when a prefix exists, such as an NCBI GeneID. A locus tag has no registered
         prefix and is written as it appears; list both current and legacy locus tags.
   seqid:
