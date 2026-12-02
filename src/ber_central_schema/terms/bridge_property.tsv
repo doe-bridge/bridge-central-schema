@@ -5,15 +5,18 @@ bridge_property:cell_width	cell width	Width of a cell, measured at right angles 
 bridge_property:depth	depth	Distance below a reference surface, such as the ground or the water surface, at which a sample was taken or a value measured.
 bridge_property:fire_return_interval	fire return interval	Average time between fires at a site or in an area.
 bridge_property:growth_temperature	growth temperature	Temperature at which an organism grows.
+bridge_property:mass_spec_intensity	mass spectrometry intensity	Peak intensity of an analyte measured by mass spectrometry, in arbitrary instrument units.
 bridge_property:microbial_biomass_carbon	microbial biomass carbon	Carbon held in living microbial biomass, per unit mass of soil or sediment.
 bridge_property:nitrate_concentration	nitrate concentration	Amount of nitrate per unit volume or mass of a sample.
 bridge_property:ph	pH	Acidity or alkalinity of a sample on the pH scale.
 bridge_property:pressure	pressure	Force per unit area, such as the pressure at which an organism grows or a sample was collected.
+bridge_property:product_titer	product titer	Concentration of a reaction product formed by an enzyme assay, expressed as mass per unit volume.
 bridge_property:projected_shoot_area	projected shoot area	Area of a plant shoot as seen in a two-dimensional image.
 bridge_property:salinity	salinity	Concentration of dissolved salts in water or another medium.
 bridge_property:sample_storage_temperature	sample storage temperature	Temperature at which a sample was stored before analysis.
 bridge_property:soil_organic_carbon_content	soil organic carbon content	Organic carbon per unit mass of soil.
 bridge_property:soil_phosphate_content	soil phosphate content	Phosphate per unit mass of soil.
+bridge_property:substrate_conversion	substrate conversion	Fraction of substrate converted to product in a reaction, expressed as a percentage.
 bridge_property:temperature	temperature	Temperature of the feature of interest, when the medium is not part of the property.
 bridge_property:total_carbon	total carbon	All carbon, organic and inorganic, per unit mass or volume of a sample.
 bridge_property:water_temperature	water temperature	Temperature of a body of water, or of water at a point in it.
