@@ -2,11 +2,9 @@
 # pooled three soil biosamples from the Santa Rita Experimental Range, Arizona,
 # collected 2019-08-06.
 # https://api.microbiomedata.org/nmdcschema/ids/nmdc:procsm-11-et8gxg57
-# sample_of is the env_local_scale that all three biosamples share.
 id: nmdc:procsm-11-et8gxg57
 name: SRER_002-M-20190806-COMP
 derived_from:
   - nmdc:bsm-11-ny2ak907
   - nmdc:bsm-11-s1dqva16
   - nmdc:bsm-11-w8tdk409
-sample_of: ENVO:01000869  # area of scrub
