@@ -4,7 +4,7 @@
 contig_collections:
 - collection_id: img.taxon:3300041587
   collection_type: metagenome
-  name: Saline water microbial communities from a lake in Antarctica - Club Lake #6
+  name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
 contigs:
 - contig_id: Ga0400286_00001
   member_of:
