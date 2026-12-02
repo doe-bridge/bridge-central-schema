@@ -1,0 +1,7 @@
+# GOLD biosample Gb0239762, https://gold.jgi.doe.gov/biosample?id=Gb0239762 ,
+# the sample behind the Club Lake #6 example on
+# https://github.com/doe-bridge/bridge-central-schema/pull/5#discussion_r4620631680 .
+# sample_of is GOLD's local-scale environmental context for this biosample.
+id: gold:Gb0239762
+name: Saline water microbial communities from a lake in Antarctica - Club Lake #6
+sample_of: ENVO:00000019  # saline lake
