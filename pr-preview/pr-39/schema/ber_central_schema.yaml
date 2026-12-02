@@ -407,7 +407,7 @@ enums:
         description: The source says the value was not determined.
       not_applicable:
         text: not_applicable
-        description: The property does not apply to this thing.
+        description: The property does not apply to this target.
       not_reported:
         text: not_reported
         description: The source leaves the value empty and gives no reason.
@@ -429,7 +429,7 @@ slots:
   id:
     name: id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/id
-    description: A unique identifier for a thing.
+    description: A unique identifier for a Thing.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/core
     aliases:
     - identifier
@@ -448,7 +448,7 @@ slots:
   name:
     name: name
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
-    description: A human-readable name for a thing.
+    description: A human-readable name for a Thing.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/core
     aliases:
     - label
@@ -463,7 +463,7 @@ slots:
   description:
     name: description
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/description
-    description: A human-readable description of a thing.
+    description: A human-readable description of a Thing.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/core
     mappings:
     - schema:description
@@ -526,7 +526,7 @@ slots:
   feature_of_interest:
     name: feature_of_interest
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/feature_of_interest
-    description: 'A reference to the thing whose property was measured: a sample,
+    description: 'A reference to the target whose property was measured: a sample,
       an organism, a site or plot, a stream. Only a reference: classes for samples
       belong to the Samples, Projects, and Processes Modelling Squad, and classes
       for sites, plots and other landscape features to the Landscape/Physical Features
@@ -728,7 +728,7 @@ slots:
   treatment:
     name: treatment
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/treatment
-    description: The experimental treatment applied to the thing measured, such as
+    description: The experimental treatment applied to the target measured, such as
       a warming or nitrogen addition plot, kept apart from measurement_method because
       downstream users filter and compare on it.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/measurements
@@ -861,8 +861,7 @@ slots:
       to represent, a physical feature, or an outside record such as the UniProt accession
       of the protein an enzyme sample represents. An ontology class, such as an ENVO
       term, is accepted when the target has no id of its own, but it says only what
-      kind of thing the target is, not which one. Leave sample_of out when neither
-      is known.
+      kind of target it is, not which one. Leave sample_of out when neither is known.
     - Range is uriorcurie rather than a class because the target can be of any type,
       and a polymorphic range would give the SQL DDL a foreign key to an empty table.
     - Recommended rather than required because, as the SOSA definition notes, the
@@ -1041,7 +1040,7 @@ classes:
   NamedThing:
     name: NamedThing
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/NamedThing
-    description: A thing that has its own required, unique identifier.
+    description: A Thing that has its own required, unique identifier.
     comments:
     - NamedThing has no slots of its own. It takes id from the Identified mixin.
     - Before this change NamedThing was the only class and had class_uri schema:Thing.
@@ -1062,7 +1061,7 @@ classes:
   Measurable:
     name: Measurable
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Measurable
-    description: A mixin for classes whose instances can be the thing whose property
+    description: A mixin for classes whose instances can be the Thing whose property
       a measurement reports.
     comments:
     - Measurable has no slots. It marks which classes can be the feature_of_interest
@@ -1082,7 +1081,7 @@ classes:
   Measurement:
     name: Measurement
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Measurement
-    description: A thing that states one value of one property of one thing, as reported
+    description: A Thing that states one value of one property of one target, as reported
       by a source.
     comments:
     - A measurement may carry a number with a unit, a range, a summary statistic,
@@ -1294,6 +1293,6 @@ classes:
     class_uri: bridge_central_schema:Attribute
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-02T18:14:11'
+source_file_date: '2026-12-02T18:24:41'
 source_file_size: 1196
 
