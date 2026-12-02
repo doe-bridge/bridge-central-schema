@@ -3,7 +3,7 @@
 # https://github.com/doe-bridge/bridge-central-schema/pull/5#discussion_r4620631680 .
 # The join from gene to sample:
 #   gene Ga0400286_00001_100502_101215, seqid -> contig Ga0400286_00001
-#   contig Ga0400286_00001, member_of -> contig collection 3300041587 (IMG Taxon OID)
+#   contig Ga0400286_00001, member_of -> contig collection img.taxon:3300041587 (IMG Taxon OID)
 #   IMG Taxon OID 3300041587 = AP IMG TAXON ID of GOLD analysis project Ga0400286
 #   GOLD analysis project Ga0400286, AP PROJECT GOLD IDS -> sequencing project Gp0452338
 #   GOLD sequencing project Gp0452338, BIOSAMPLE GOLD ID -> biosample Gb0239762 (Club Lake #6)
@@ -13,13 +13,13 @@
 # comment and were not checked against IMG: IMG pages are behind a bot check and the JGI Data
 # Portal files for Ga0400286 need a login.
 contig_collections:
-- collection_id: '3300041587'
+- collection_id: img.taxon:3300041587
   collection_type: metagenome
   name: Saline water microbial communities from a lake in Antarctica - Club Lake #6
 contigs:
 - contig_id: Ga0400286_00001
   member_of:
-  - '3300041587'
+  - img.taxon:3300041587
 features:
 - feature_id: Ga0400286_00001_100502_101215
   seqid: Ga0400286_00001

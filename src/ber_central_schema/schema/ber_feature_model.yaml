@@ -43,6 +43,7 @@ prefixes:
   CATH: "https://bioregistry.io/cath:"
   SUPFAM: "https://bioregistry.io/supfam:"
   img.gene: http://img.jgi.doe.gov/cgi-bin/w/main.cgi?section=GeneDetail&gene_oid=
+  img.taxon: "https://bioregistry.io/img.taxon:"
   prov: http://www.w3.org/ns/prov#
   biolink: https://w3id.org/biolink/vocab/
   # The IRI Biolink itself uses for GFF3 columns and tags (biolink-model 4.4.4).
@@ -343,11 +344,11 @@ slots:
     notes:
       - Examples are an NMDC assembly workflow execution (nmdc:wfmgas-...), an NMDC MAG bin name,
         or a JGI IMG taxon or Data Portal record. Use a CURIE when the identifier has one.
-      - "For a JGI IMG metagenome, use the IMG Taxon OID. It joins to GOLD through the AP IMG TAXON
-        ID column of GOLD's Analysis Project table, and GOLD links the analysis project to its
-        sequencing project and the sequencing project to its biosample. For example, IMG Taxon OID
-        3300041587 is GOLD analysis project Ga0400286, sequencing project Gp0452338 and biosample
-        Gb0239762 (Club Lake #6), checked 2026-12-02 in GOLD's public export
+      - "For a JGI IMG metagenome, use the IMG Taxon OID as an img.taxon CURIE. It joins to GOLD
+        through the AP IMG TAXON ID column of GOLD's Analysis Project table, and GOLD links the
+        analysis project to its sequencing project and the sequencing project to its biosample.
+        For example, img.taxon:3300041587 is GOLD analysis project Ga0400286, sequencing project
+        Gp0452338 and biosample Gb0239762 (Club Lake #6), checked 2026-12-02 in GOLD's public export
         (https://gold.jgi.doe.gov/download?mode=site_excel). tests/data/valid/Dataset-005.yaml
         shows this join."
   collection_type:
