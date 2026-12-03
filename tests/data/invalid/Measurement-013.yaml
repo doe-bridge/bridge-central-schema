@@ -1,0 +1,8 @@
+# Counter-example: a measurement must carry a value; here no raw_value, numeric_value,
+# range, coded_value or missing_value_reason is given (breaks the any_of value rule).
+observed_property: bridge_property:product_titer
+feature_of_interest: RCT:MAXA
+unit: mg/L
+source_system: ber_registry:schema-idea-schema
+source_record_id: sample_parameter:445
+source_field: titer

@@ -1,0 +1,10 @@
+# Counter-example: observed_property must match ^bridge_property:[a-z0-9_]+$;
+# here it uses uppercase and punctuation (breaks the pattern).
+observed_property: bridge_property:Mass-Spec-Intensity!
+feature_of_interest: RCT:MAXA
+raw_value: "665326.8171299197"
+numeric_value: 665326.8171299197
+unit: '{AU}'
+source_system: ber_registry:schema-idea-schema
+source_record_id: sample_parameter:1
+source_field: mass-spec intensity

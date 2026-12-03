@@ -1,0 +1,11 @@
+# IDEaS enzyme assay: mass-spectrometry peak intensity (arbitrary units) for an analyte.
+# Source: Argonne IDEaS tetrad_v1 Iceberg, sample_parameter id 1.
+observed_property: bridge_property:mass_spec_intensity
+feature_of_interest: RCT:Diad_synthesis_product_C9_diacid_and_Hexamethylenediamine_m_
+raw_value: "665326.8171299197"
+numeric_value: 665326.8171299197
+unit: '{AU}'
+value_role: measured
+source_system: ber_registry:schema-idea-schema
+source_record_id: sample_parameter:1
+source_field: mass-spec intensity
