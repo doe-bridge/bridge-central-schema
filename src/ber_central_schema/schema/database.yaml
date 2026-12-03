@@ -13,8 +13,9 @@ comments:
     from it have no Database table.
   - >-
     A Database document moves and validates a set of records together. It is
-    not itself a table. Each list slot becomes one table, and each record in a
-    list becomes one flat row whose links to other records are ids.
+    not itself a table. Each list holds the records of one class, and each
+    record becomes one flat row of that class's table, whose links to other
+    records are ids.
   - >-
     The list slots cover only the classes this schema defines that have
     records of their own: Sample and Measurement. Attribute gets no list,
@@ -39,11 +40,32 @@ classes:
   Database:
     tree_root: true
     description: >-
-      A container for a set of BRIDGE records, with one list for each class
-      whose records are rows of their own table. It exists for whole-file
-      examples, tests and loading mock data before a real database exists.
-      To remove it, delete ber_central_schema_container.yaml and
-      database.yaml, and the main schema does not change.
+      A container for a set of BRIDGE records, used for whole-file YAML and
+      JSON examples, tests and loading mock data before a real database
+      exists. Each list slot holds the records of one class. Each record is
+      flat and refers to other records by id, so every item in a list becomes
+      one row of that class's table, one line of a TSV file, or one item in a
+      YAML file. The deployed tables are named after the classes, not after
+      these slots, and the deployed schema does not include this class. To
+      remove it, delete ber_central_schema_container.yaml and database.yaml,
+      and the main schema does not change.
+    comments:
+      - >-
+        The list slots end in _rows to say that each item is one flat row, as
+        "Modelling for relational data storage" in CONTRIBUTING.md asks: data should
+        be stored in flat tables, not as nested, inlined objects. NMDC uses
+        _set for the same kind of slot.
+      - >-
+        Each list slot sets multivalued, inlined and inlined_as_list itself.
+        NMDC's Database instead has every list slot mix in one slot,
+        object_set, that carries those settings. That is not done here,
+        because with two list slots it saves little: on 2026-12-03 the
+        generated SQL and JSON Schema were the same with and without it. A
+        mixin slot also passes on only those settings, not descriptions, so
+        each list slot still needs its own. Revisit when a third list slot is
+        added.
+    see_also:
+      - https://github.com/doe-bridge/bridge-central-schema/pull/41
     aliases:
       - container
     slots:
@@ -53,14 +75,19 @@ classes:
 slots:
 
   sample_rows:
-    description: The samples in this database, one row each.
+    description: >-
+      The Sample records in this file or mock database. Each item is one flat
+      Sample record, which becomes one row of the Sample table.
     range: Sample
     multivalued: true
     inlined: true
     inlined_as_list: true
 
   measurement_rows:
-    description: The measurements in this database, one row each.
+    description: >-
+      The Measurement records in this file or mock database. Each item is one
+      flat Measurement record, which becomes one row of the Measurement
+      table.
     range: Measurement
     multivalued: true
     inlined: true
