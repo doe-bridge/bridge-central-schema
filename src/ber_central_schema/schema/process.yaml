@@ -34,6 +34,8 @@ classes:
     mixins:
       - Identified
     slots:
+      - name
+      - description
       - has_input
       - has_output
       - process_category
