@@ -27,10 +27,12 @@ classes:
 
   # from squad meeting - "Process has a list of identifiers for its inputs and outputs, and a relationship with a key value table"
   Process:
-    is_a: NamedThing
+    is_a: Thing
     abstract: true
     description: >-
       A process within the BRIDGE framework, representing a sequence of actions or steps taken to achieve a specific outcome.
+    mixins:
+      - Identified
     slots:
       - has_input
       - has_output
@@ -81,14 +83,14 @@ slots:
   has_input:
     description: >-
       The entity input to the process.
-    range: NamedThing
+    range: uriorcurie
     multivalued: true
     exact_mapping: nmdc:has_input
 
   has_output:
     description: >-
       The output produced by the process.
-    range: NamedThing
+    range: uriorcurie
     multivalued: true
     exact_mapping: nmdc:has_output
 
