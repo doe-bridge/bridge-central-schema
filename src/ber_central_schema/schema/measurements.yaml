@@ -124,10 +124,9 @@ classes:
         this single class and add an Observation class only when data shows a
         need for one.
       - >-
-        Measurement is a Thing but not a NamedThing, keeping hackathon raised
-        item R43: a measurement is a specific event, so it should not inherit
-        from NamedThing, and it has no required identifier (see
-        measurement_id).
+        Measurement is a Thing without the Identified mixin, so it has no
+        required identifier (see measurement_id). This keeps hackathon raised
+        item R43: a measurement is a specific event, not a named entity.
       - >-
         A measurement must carry at least one of raw_value, numeric_value,
         minimum_numeric_value, maximum_numeric_value, coded_value or

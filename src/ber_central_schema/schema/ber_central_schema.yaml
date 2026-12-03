@@ -9,8 +9,8 @@ description: >-
 license: Apache-2.0
 comments:
   - >-
-    Root classes and mixins (Thing, NamedThing, Identified, Measurable) are
-    in core.yaml. Standards consulted for them and for Sample, each cited
+    Root classes and mixins (Thing, Identified, Measurable) are in
+    core.yaml. Standards consulted for them and for Sample, each cited
     where it is used: entity-relationship modeling (Chen 1976), Biolink
     Model, W3C SOSA/SSN, ISO 19156 Observations, measurements and samples,
     ODM2, iSamples, the ESS-DIVE sample ID and metadata reporting format,
