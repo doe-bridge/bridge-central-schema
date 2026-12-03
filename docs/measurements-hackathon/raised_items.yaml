@@ -297,7 +297,7 @@ items:
     raised_by: ["@caufieldjh", "@turbomam"]
     source: chat
     disposition: in_schema
-    where: Measurement does not inherit from NamedThing
+    where: Measurement is a Thing without the Identified mixin, so it has no required id
   - id: R44
     point: Source lineage (source system, record ID, field, snapshot) so raw text stays traceable.
     raised_by: ["@valerie-autumn-skye"]
