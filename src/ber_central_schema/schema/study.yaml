@@ -29,9 +29,7 @@ imports:
 classes:
 
   ResearchProject:
-    is_a: NamedThing
-    mixins:
-      - Creditable
+    is_a: Thing
     description: >-
       A research initiative, proposal or project under which samples and/or data
       may be collected and processed.
@@ -45,8 +43,12 @@ classes:
       - nmdc:Study
       # BASALT Study holds an EMSL user project (project_id, proposal abstract).
       - basalt_schema:Study
+    mixins:
+      - Creditable
+      - Identified
     slots: 
-      # inherits id, name, description
+      - name
+      - description
       - websites
       - funding_sources
       - part_of
@@ -62,13 +64,17 @@ classes:
         to query grants etc. useful?
 
   AwardedFunding:
-    is_a: NamedThing
+    is_a: Thing
     description: >-
       A funding source for the study, including the name of the funder
       and the grant, award, or contract number.
     related_mappings:
       - OBI:0001942
+    mixins:
+      - Identified
     slots:
+      - name
+      - description
       - funding_organization
       - funding_identifier
 
@@ -76,7 +82,7 @@ classes:
 # Reusable Agent/Person and credit modelling
 
   Agent:
-    is_a: NamedThing
+    is_a: Thing
     abstract: true
     description: >-
       A person or organization that bears responsibility for an activity, for
@@ -84,6 +90,11 @@ classes:
       inherited from NamedThing.
     close_mappings:
       - prov:Agent
+    mixins:
+      - Identified
+    slots:
+      - name
+      - description
 
   Person:
     is_a: Agent
@@ -144,7 +155,7 @@ classes:
 # with the mixin
 
   Dataset:
-    is_a: NamedThing
+    is_a: Thing
     description: >-
       A placeholder for the Dataset class proposed in https://github.com/doe-bridge/bridge-central-schema/pull/42
     mixins:
