@@ -23,6 +23,10 @@ This is the project description.
 * [tests/](tests/) - Python tests
   * [data/](tests/data) - Example data
 
+## Main schema and mock Database container
+
+`src/ber_central_schema/schema/ber_central_schema.yaml` is the main schema, and every generated artifact for deployment comes from it. `src/ber_central_schema/schema/ber_central_schema_container.yaml` imports the main schema plus `database.yaml`, which defines a `Database` class with one list of records per table (`sample_rows` and `measurement_rows`). The container file is used only by tests, by whole-file examples in `tests/data/container/` and for loading mock data before a real database exists. To remove it, delete `ber_central_schema_container.yaml`, `database.yaml`, `tests/test_database.py` and `tests/data/container/`. The main schema does not change.
+
 ## Developer Tools
 
 There are several pre-defined command-recipes available.
