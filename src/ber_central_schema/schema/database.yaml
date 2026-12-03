@@ -1,0 +1,67 @@
+---
+id: https://w3id.org/ber-data/bridge-central-schema/database
+name: database
+title: BRIDGE Database container
+description: >-
+  The Database class, which holds one list of records for each class whose
+  records are rows of their own table.
+license: Apache-2.0
+comments:
+  - >-
+    Only ber_central_schema_container.yaml imports this module. The main
+    schema, ber_central_schema.yaml, does not, so the SQL tables generated
+    from it have no Database table.
+  - >-
+    A Database document moves and validates a set of records together. It is
+    not itself a table. Each list slot becomes one table, and each record in a
+    list becomes one flat row whose links to other records are ids.
+  - >-
+    The list slots cover only the classes this schema defines that have
+    records of their own: Sample and Measurement. Attribute gets no list,
+    because its records only appear inside another record.
+see_also:
+  - https://github.com/doe-bridge/bridge-central-schema/issues/20
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+  - samples
+  - measurements
+
+classes:
+
+  Database:
+    tree_root: true
+    description: >-
+      A container for a set of BRIDGE records, with one list for each class
+      whose records are rows of their own table. It exists for whole-file
+      examples, tests and loading mock data before a real database exists.
+      To remove it, delete ber_central_schema_container.yaml and
+      database.yaml, and the main schema does not change.
+    aliases:
+      - container
+    slots:
+      - sample_rows
+      - measurement_rows
+
+slots:
+
+  sample_rows:
+    description: The samples in this database, one row each.
+    range: Sample
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  measurement_rows:
+    description: The measurements in this database, one row each.
+    range: Measurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
