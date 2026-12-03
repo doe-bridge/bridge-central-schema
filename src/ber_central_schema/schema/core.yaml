@@ -123,7 +123,10 @@ slots:
     identifier: true
     slot_uri: schema:identifier
     range: uriorcurie
-    description: A unique identifier for a Thing.
+    description: >-
+      A unique identifier for a Thing. When the data provider does not supply
+      an id, the loader assigns one. That id need not stay the same across
+      loads, but it must be unique within a load so records can be joined.
     aliases:
       - identifier
       - primary key
