@@ -37,7 +37,7 @@ def build_tables(sqltable_args):
     return table_names(SQLTableGenerator(str(MAIN_SCHEMA), **sqltable_args).serialize())
 
 
-@pytest.mark.xfail(strict=True, reason="Tables for abstract classes are on again until a build step removes abstract classes before SQL generation. See https://github.com/linkml/linkml/issues/4166")
+@pytest.mark.xfail(strict=True, reason="Tables for abstract classes are on again until a step before SQL generation makes a copy of the schema without abstract classes and mixins. See https://github.com/linkml/linkml/issues/4166")
 def test_config_turns_off_abstract_class_tables(sqltable_args):
     assert sqltable_args.get("generate_abstract_class_ddl") is False
 
@@ -50,7 +50,7 @@ def test_every_mixin_is_abstract(main_view):
     assert [m for m in mixins if not main_view.get_class(m).abstract] == []
 
 
-@pytest.mark.xfail(strict=True, reason="Tables for abstract classes are on again until a build step removes abstract classes before SQL generation. See https://github.com/linkml/linkml/issues/4166")
+@pytest.mark.xfail(strict=True, reason="Tables for abstract classes are on again until a step before SQL generation makes a copy of the schema without abstract classes and mixins. See https://github.com/linkml/linkml/issues/4166")
 def test_no_table_for_an_abstract_class_or_mixin(main_view, build_tables):
     no_rows = [c.name for c in main_view.all_classes().values() if c.abstract or c.mixin]
     assert no_rows, "the schema has no abstract classes or mixins, so this test would pass for the wrong reason"

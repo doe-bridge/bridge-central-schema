@@ -58,10 +58,11 @@ generator_args:
   # is ignored.
   sqltable:
     mergeimports: true
-    # Tables for abstract classes stay on until a build step removes abstract
-    # classes before SQL generation. Turning them off breaks any slot whose
-    # range is an abstract class, and any multivalued slot on one, because
-    # LinkML keeps foreign keys to the tables it skips:
+    # Tables for abstract classes stay on until a step before SQL generation
+    # makes a copy of the schema without abstract classes and mixins. Turning
+    # them off breaks any slot whose range is an abstract class, and any
+    # multivalued slot on one, because LinkML's gen-sqltables keeps foreign
+    # keys to the tables it skips:
     # https://github.com/linkml/linkml/issues/4166
     generate_abstract_class_ddl: true
   typescript:
