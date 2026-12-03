@@ -83,6 +83,7 @@ classes:
 
   Identified:
     mixin: true
+    abstract: true
     description: >-
       A mixin for classes whose instances each have a required, unique
       identifier.
@@ -98,6 +99,7 @@ classes:
 
   Measurable:
     mixin: true
+    abstract: true
     description: >-
       A mixin for classes whose instances can be the Thing whose property a
       measurement reports.
