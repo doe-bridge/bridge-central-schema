@@ -1,15 +1,23 @@
 name: ber-central-schema
 description: 'The central BRIDGE schema for harmonized cross-BER data access. Defines
-  shared base elements and composes domain modules (currently: measurements.yaml and
-  attributes.yaml).'
+  shared base elements and composes domain modules (currently: core.yaml, measurements.yaml,
+  samples.yaml and attributes.yaml).'
 title: BRIDGE Central Schema
+comments:
+- 'Root classes and mixins (Thing, Identified, Measurable) are in core.yaml. Standards
+  consulted for them and for Sample, each cited where it is used: entity-relationship
+  modeling (Chen 1976), Biolink Model, W3C SOSA/SSN, ISO 19156 Observations, measurements
+  and samples, ODM2, iSamples, the ESS-DIVE sample ID and metadata reporting format,
+  the Darwin Core Data Package, PROV-O and OBI.'
 see_also:
 - https://github.com/doe-bridge/bridge-central-schema
 - https://github.com/doe-bridge/lakehouse-registry
 id: https://w3id.org/ber-data/bridge-central-schema
 imports:
 - linkml:types
+- core
 - measurements
+- samples
 - attributes
 license: Apache-2.0
 prefixes:
@@ -399,7 +407,7 @@ enums:
         description: The source says the value was not determined.
       not_applicable:
         text: not_applicable
-        description: The property does not apply to this thing.
+        description: The property does not apply to this target.
       not_reported:
         text: not_reported
         description: The source leaves the value empty and gives no reason.
@@ -421,40 +429,50 @@ slots:
   id:
     name: id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/id
-    description: A unique identifier for a thing
-    from_schema: https://w3id.org/ber-data/bridge-central-schema
+    description: A unique identifier for a Thing. When the data provider does not
+      supply an id, the loader assigns one. That id need not stay the same across
+      loads, but it must be unique within a load so records can be joined.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - identifier
+    - primary key
     mappings:
     - schema:identifier
+    close_mappings:
+    - dcterms:identifier
     slot_uri: schema:identifier
     identifier: true
-    owner: NamedThing
+    owner: Identified
     domain_of:
-    - NamedThing
+    - Identified
     range: uriorcurie
     required: true
   name:
     name: name
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
-    description: A human-readable name for a thing
-    from_schema: https://w3id.org/ber-data/bridge-central-schema
+    description: A human-readable name for a Thing.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - label
+    - title
     mappings:
     - schema:name
     slot_uri: schema:name
-    owner: NamedThing
+    owner: Sample
     domain_of:
-    - NamedThing
+    - Sample
     range: string
   description:
     name: description
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/description
-    description: A human-readable description for a thing
-    from_schema: https://w3id.org/ber-data/bridge-central-schema
+    description: A human-readable description of a Thing.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
     mappings:
     - schema:description
     slot_uri: schema:description
-    owner: NamedThing
+    owner: Sample
     domain_of:
-    - NamedThing
+    - Sample
     range: string
   measurement_id:
     name: measurement_id
@@ -510,7 +528,7 @@ slots:
   feature_of_interest:
     name: feature_of_interest
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/feature_of_interest
-    description: 'A reference to the thing whose property was measured: a sample,
+    description: 'A reference to the target whose property was measured: a sample,
       an organism, a site or plot, a stream. Only a reference: classes for samples
       belong to the Samples, Projects, and Processes Modelling Squad, and classes
       for sites, plots and other landscape features to the Landscape/Physical Features
@@ -712,7 +730,7 @@ slots:
   treatment:
     name: treatment
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/treatment
-    description: The experimental treatment applied to the thing measured, such as
+    description: The experimental treatment applied to the target measured, such as
       a warming or nitrogen addition plot, kept apart from measurement_method because
       downstream users filter and compare on it.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/measurements
@@ -815,6 +833,57 @@ slots:
     domain_of:
     - Measurement
     range: string
+  derived_from:
+    name: derived_from
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/derived_from
+    description: The samples this sample was taken or made from, such as the scoop
+      of mud a silt fraction was separated from, or the cores pooled into a composite.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/samples
+    aliases:
+    - subsample of
+    - child of
+    - parent sample
+    close_mappings:
+    - prov:wasDerivedFrom
+    - RO:0001000
+    - odm2rel:isDerivedFrom
+    slot_uri: bridge_central_schema:derived_from
+    owner: Sample
+    domain_of:
+    - Sample
+    range: Sample
+    multivalued: true
+  sample_of:
+    name: sample_of
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/sample_of
+    description: The target or population this sample is intended to represent, such
+      as a beach, the silt of a beach, a forest, or the red blood cells of a person.
+    comments:
+    - Prefer the id of a specific instance, such as the sample a subsample was taken
+      to represent, a physical feature, or an outside record such as the UniProt accession
+      of the protein an enzyme sample represents. An ontology class, such as an ENVO
+      term, is accepted when the target has no id of its own, but it says only what
+      kind of target it is, not which one. Leave sample_of out when neither is known.
+    - Range is uriorcurie rather than a class because the target can be of any type,
+      and a polymorphic range would give the SQL DDL a foreign key to an empty table.
+    - Recommended rather than required because, as the SOSA definition notes, the
+      identity and even the type of the target may not be known when observations
+      are made.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/samples
+    aliases:
+    - sampled feature
+    - is sample of
+    - represents
+    - target
+    - population
+    exact_mappings:
+    - sosa:isSampleOf
+    slot_uri: bridge_central_schema:sample_of
+    owner: Sample
+    domain_of:
+    - Sample
+    range: uriorcurie
+    recommended: true
   attribute__key:
     name: attribute__key
     description: Source-reported attribute name, unnormalized (for example a GFF tag
@@ -929,27 +998,87 @@ slots:
     range: string
     recommended: true
 classes:
-  NamedThing:
-    name: NamedThing
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/NamedThing
-    description: Generic base for any identifiable BRIDGE entity.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema
-    exact_mappings:
+  Thing:
+    name: Thing
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Thing
+    description: Anything about which the schema records facts in one whole row of
+      its own table, in a schema normalized to third normal form, other than a table
+      that only joins rows of other tables.
+    comments:
+    - The root class. It has no slots of its own, so a class that is a Thing does
+      not have to have an identifier. Measurement is a Thing but not Identified, because
+      most measurements have no identifier of their own.
+    - A table that only joins other tables is one whose primary key is made only of
+      foreign keys to other tables. Entity-relationship modeling calls these relationship
+      tables or associative entities.
+    - The definition says which things the schema keeps rows for. It does not claim
+      that the thing is a row.
+    - Before Thing was added, the schema's only class was NamedThing, with class_uri
+      schema:Thing. schema:Thing is now a related mapping on Thing.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    see_also:
+    - https://doi.org/10.1145/320434.320440
+    aliases:
+    - entity
+    - entity type
+    - record subject
+    related_mappings:
+    - biolink:Entity
     - schema:Thing
+    - BFO:0000001
+    abstract: true
+    class_uri: bridge_central_schema:Thing
+  Identified:
+    name: Identified
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Identified
+    description: A mixin for classes whose instances each have a required, unique
+      identifier.
+    comments:
+    - Sample is a Thing with this mixin, so every Sample requires an id.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - identifiable
+    - has identifier
+    - identified thing
+    abstract: true
+    mixin: true
     slots:
     - id
-    - name
-    - description
-    class_uri: schema:Thing
+    class_uri: bridge_central_schema:Identified
+  Measurable:
+    name: Measurable
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Measurable
+    description: A mixin for classes whose instances can be the Thing whose property
+      a measurement reports.
+    comments:
+    - Measurable has no slots. It marks which classes can be the feature_of_interest
+      of a Measurement.
+    - Measurement.feature_of_interest keeps range uriorcurie rather than Measurable,
+      because gen-sqlddl would turn a Measurable range into an integer foreign key
+      to an empty Measurable table.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - feature of interest
+    - measured thing
+    - observable thing
+    close_mappings:
+    - sosa:FeatureOfInterest
+    abstract: true
+    mixin: true
+    class_uri: bridge_central_schema:Measurable
   Measurement:
     name: Measurement
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Measurement
-    description: One value of one property of one thing, as reported by a source.
-      A measurement may carry a number with a unit, a range, a summary statistic,
+    description: A Thing that states one value of one property of one target, as reported
+      by a source.
+    comments:
+    - A measurement may carry a number with a unit, a range, a summary statistic,
       a categorical term, or only the source text, and it may say why no value is
       present. The 2026-09-30 hackathon chose to start with this single class and
       add an Observation class only when data shows a need for one.
-    comments:
+    - 'Measurement is a Thing without the Identified mixin, so it has no required
+      identifier (see measurement_id). This keeps hackathon raised item R43: a measurement
+      is a specific event, not a named entity.'
     - A measurement must carry at least one of raw_value, numeric_value, minimum_numeric_value,
       maximum_numeric_value, coded_value or missing_value_reason, so an empty measurement
       fails validation.
@@ -969,6 +1098,7 @@ classes:
     close_mappings:
     - sosa:Observation
     - nmdc:QuantityValue
+    is_a: Thing
     slots:
     - measurement_id
     - Measurement_observed_property
@@ -1040,6 +1170,50 @@ classes:
         property_label:
           name: property_label
           required: true
+  Sample:
+    name: Sample
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Sample
+    description: A material entity that is part of a target or a member of a population,
+      and that was selected or collected so that what is learned from it can be generalized
+      to that target or population.
+    comments:
+    - A part of a target can be a portion of something continuous, such as a leaf
+      from a tree or a scoop of mud from a beach. A member of a population can be
+      one individual, such as a tree in a forest or a bacterium in a colony.
+    - Material means it has mass and takes up space. A transect, a plot or a subset
+      of a dataset is not a Sample. A measurement on one names it in feature_of_interest.
+    - Something taken from a sample that represents nothing, such as a discarded supernatant
+      or a colony picked because it looked unusual, is an output of processing and
+      not a Sample.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/samples
+    see_also:
+    - https://doe-bridge.github.io/bridge-central-schema/decisions/sample-is-material/
+    aliases:
+    - specimen
+    - subsample
+    - aliquot
+    - material sample
+    - sampling unit
+    - portion
+    - fraction
+    close_mappings:
+    - sosa:Sample
+    narrow_mappings:
+    - OBI:0000747
+    - OBI:0100051
+    - dwc:MaterialSample
+    - odm2sft:specimen
+    is_a: Thing
+    mixins:
+    - Identified
+    - Measurable
+    slots:
+    - name
+    - description
+    - derived_from
+    - sample_of
+    - id
+    class_uri: bridge_central_schema:Sample
   Attribute:
     name: Attribute
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Attribute
@@ -1108,6 +1282,6 @@ classes:
     class_uri: bridge_central_schema:Attribute
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-02T21:27:26'
-source_file_size: 1215
+source_file_date: '2026-12-03T18:51:21'
+source_file_size: 1184
 
