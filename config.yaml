@@ -55,7 +55,7 @@ generator_args:
   shex:
     mergeimports: true
   # gen-project calls its SQL DDL generator sqltable, so a sqlddl key here
-  # is ignored. No table is made for an abstract class.
+  # is ignored.
   sqltable:
     mergeimports: true
     # Tables for abstract classes stay on until a build step removes abstract
