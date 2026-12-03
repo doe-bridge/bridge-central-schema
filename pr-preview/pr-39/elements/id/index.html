@@ -497,7 +497,7 @@
 
 
 <h1 id="slot-id">Slot: id</h1>
-<p><em>A unique identifier for a Thing.</em></p>
+<p><em>A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.</em></p>
 <div>
 <p>URI: <a href="http://schema.org/identifier">schema:identifier</a></p>
 <!-- no inheritance hierarchy -->
@@ -616,7 +616,9 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A unique identifier for a Thing.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A unique identifier for a Thing. When the data provider does not supply</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an id, the loader assigns one. That id need not stay the same across loads, but</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it must be unique within a load so records can be joined.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">aliases</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">identifier</span>

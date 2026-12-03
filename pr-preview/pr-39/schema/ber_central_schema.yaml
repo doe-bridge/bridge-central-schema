@@ -429,7 +429,9 @@ slots:
   id:
     name: id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/id
-    description: A unique identifier for a Thing.
+    description: A unique identifier for a Thing. When the data provider does not
+      supply an id, the loader assigns one. That id need not stay the same across
+      loads, but it must be unique within a load so records can be joined.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/core
     aliases:
     - identifier
@@ -1038,6 +1040,7 @@ classes:
     - identifiable
     - has identifier
     - identified thing
+    abstract: true
     mixin: true
     slots:
     - id
@@ -1060,6 +1063,7 @@ classes:
     - observable thing
     close_mappings:
     - sosa:FeatureOfInterest
+    abstract: true
     mixin: true
     class_uri: bridge_central_schema:Measurable
   Measurement:
@@ -1278,6 +1282,6 @@ classes:
     class_uri: bridge_central_schema:Attribute
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-03T15:57:06'
+source_file_date: '2026-12-03T16:53:55'
 source_file_size: 1184
 
