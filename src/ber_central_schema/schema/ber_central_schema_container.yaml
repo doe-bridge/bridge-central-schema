@@ -18,6 +18,16 @@ comments:
 prefixes:
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
   linkml: https://w3id.org/linkml/
+  # Declared here for open PRs whose enum meanings use these prefixes
+  # (MIXS and edam in the feature model PRs 5 and 6, GENO in PR 51).
+  # gen-python on this file leaves out a prefix that only an imported module
+  # declares, and the Database tests then fail with "name 'EDAM' is not
+  # defined". LinkML prefixes take no description or other metaslot, so this
+  # comment is the only place to say why. Add a prefix here whenever a module
+  # adds one that an enum meaning uses.
+  MIXS: https://w3id.org/mixs/
+  edam: http://edamontology.org/
+  GENO: http://purl.obolibrary.org/obo/GENO_
 default_prefix: bridge_central_schema
 default_range: string
 
