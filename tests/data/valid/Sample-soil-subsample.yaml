@@ -1,0 +1,8 @@
+# NMDC processed sample, the output of SubSamplingProcess
+# nmdc:subspr-11-004wpx78 (2 g of soil, taken at EMSL).
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:procsm-11-qef5nz09
+id: nmdc:procsm-11-qef5nz09
+name: nmdc:bsm-11-kj72y166_subsample
+description: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
+derived_from:
+  - nmdc:bsm-11-kj72y166
