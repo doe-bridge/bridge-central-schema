@@ -18,9 +18,9 @@ comments:
     records are ids.
   - >-
     The list slots cover only the classes this schema defines that have
-    records of their own: Sample, Measurement, ResearchProject and
-    CreditMetadata. Attribute gets no list, because its records only appear
-    inside another record.
+    records of their own: Sample, Measurement, ResearchProject,
+    CreditMetadata, Person, Organization and ContributorRoles. Attribute gets
+    no list, because its records only appear inside another record.
 see_also:
   - https://github.com/doe-bridge/bridge-central-schema/issues/20
 
