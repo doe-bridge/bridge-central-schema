@@ -60,11 +60,11 @@ classes:
         Each list slot sets multivalued, inlined and inlined_as_list itself.
         NMDC's Database instead has every list slot mix in one slot,
         object_set, that carries those settings. That is not done here,
-        because with two list slots it saves little: on 2026-12-03 the
+        because with two list slots it saved little: on 2026-12-03 the
         generated SQL and JSON Schema were the same with and without it. A
         mixin slot also passes on only those settings, not descriptions, so
-        each list slot still needs its own. Revisit when a third list slot is
-        added.
+        each list slot still needs its own. attribute_rows is the third list
+        slot, so this choice is due to be revisited.
     see_also:
       - https://github.com/doe-bridge/bridge-central-schema/pull/41
     aliases:
