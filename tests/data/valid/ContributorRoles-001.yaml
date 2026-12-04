@@ -1,0 +1,6 @@
+applies_to_agent: bridge-emsl-scientist-id
+applies_to_credit_metadata: bridge-credit-metadata-1000-soils
+applied_roles:
+  - Conceptualization
+  - Funding acquisition
+  - Principal Investigator

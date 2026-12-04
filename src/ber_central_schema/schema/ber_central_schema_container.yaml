@@ -28,6 +28,13 @@ prefixes:
   MIXS: https://w3id.org/mixs/
   edam: http://edamontology.org/
   GENO: http://purl.obolibrary.org/obo/GENO_
+  # study.yaml's CreditEnum, EventType, RelationshipType, ResourceType and
+  # DescriptionType enums use these prefixes in permissible value meanings.
+  OBI: "http://purl.obolibrary.org/obo/OBI_"
+  EFO: "http://www.ebi.ac.uk/efo/EFO_"
+  DataCite: http://purl.org/spar/datacite/
+  Crossref: https://crossref.org/
+  commonmeta: https://commonmeta.org/
 default_prefix: bridge_central_schema
 default_range: string
 

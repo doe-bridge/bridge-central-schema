@@ -1,0 +1,1541 @@
+# Draft BRIDGE Study umbrella class (draft)
+id: https://w3id.org/ber-data/bridge-central-schema/study
+name: study
+title: BRIDGE Study umbrella classes (draft)
+description: >-
+  Shared classes for research projects, researchers, and contribution credit.
+license: Apache-2.0
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  nmdc: https://w3id.org/nmdc/
+  basalt_schema: https://emsl-computing.github.io/BASALT-Schema/elements/
+  schema: http://schema.org/
+  prov: http://www.w3.org/ns/prov#
+  dcm: https://kbase.github.io/credit_engine/
+  OBI: "http://purl.obolibrary.org/obo/OBI_"
+  ror: 'https://bioregistry.io/ror:'
+  EFO: "http://www.ebi.ac.uk/efo/EFO_"
+  orcid: "https://orcid.org/"
+  DataCite: http://purl.org/spar/datacite/
+  Crossref: https://crossref.org/
+  commonmeta: https://commonmeta.org/
+  OSTI.ARTICLE: https://www.osti.gov/biblio/
+  bioportal: https://bioportal.bioontology.org/ontologies/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - ber_central_schema
+
+classes:
+
+  ResearchProject:
+    is_a: Thing
+    description: >-
+      A research initiative, proposal or project under which samples and/or data
+      may be collected and processed.
+    aliases:
+      - project
+      - initiative
+      - investigation
+      - campaign
+    close_mappings:
+      # nmdc:Study aliases include "project" and "proposal".
+      - nmdc:Study
+      # BASALT Study holds an EMSL user project (project_id, proposal abstract).
+      - basalt_schema:Study
+    mixins:
+      - Identified
+    slots:
+      - name
+      - description
+      - websites
+      - part_of
+      - associated_products
+      - has_credit_metadata
+    comments:
+      - >-
+        Previously named "Study". Renamed because this is about a funded unit
+        of research rather than capturing study design or experimental details.
+
+##########################################################
+# Agent/Person/Organization hierarchy
+
+  Agent:
+    is_a: Thing
+    abstract: true
+    description: >-
+      A person or organization that bears responsibility for an activity, for
+      the existence of an entity, or for another agent's activity. `name` is
+      inherited from NamedThing.
+    close_mappings:
+      - prov:Agent
+    mixins:
+      - Identified
+    slots:
+      - name
+
+  Person:
+    is_a: Agent
+    description: >-
+      An individual, independent of any study or role they hold on one.
+    slots:
+      - email
+      - orcid
+      - affiliations
+    slot_usage:
+      name:
+        description: The full name of the person.
+      orcid:
+        close_mappings:
+          - dcm:contributor_id
+    close_mappings:
+      - nmdc:Person
+      - basalt_schema:PersonValue
+    related_mappings:
+      - dcm:Contributor
+    todos:
+      - pros and cons of one slot for full name vs. separate slots for given and family names?
+      - Currently this inherits id from Agent. Are we minting these IDs? Could we use ORCID as primary key or would that be too limiting?
+
+  Organization:
+    is_a: Agent
+    description: A social or legal institution, such as a company or consortium.
+    slots:
+      - ror
+      - description
+    slot_usage:
+      name:
+        close_mappings:
+          - dcm:organization_name
+    exact_mappings:
+      - dcm:Organization
+    close_mappings:
+      - nmdc:Organization
+    comments:
+      - >-
+        If we populate enough Organizations we could use this in place of
+        basalt_schema:InstitutionEnum or nmdc:ProcessingInstitutionEnum
+    todos:
+      - Currently this inherits id from Agent. Are we minting these IDs? Could we use ror as primary key or would that be too limiting?
+
+##########################################################
+# Other credit-related classes adapted from https://github.com/kbase/credit_engine/tree/develop/schema/dcm
+
+  CreditMetadata:
+    description: >-
+      Credit (citation) metadata for a creditable resource, such as a
+      ResearchProject or Dataset, adapted from kbase/credit_engine's
+      CreditMetadata class. 
+    comments:
+      - >-
+        The 'identifier' field from credit_engine is supplied by the
+        Identified mixin's 'id' slot instead of a separate slot here.
+      - >-
+        credit_engine's 'Metadata' class (credit_metadata_schema_version,
+        credit_metadata_source, saved_by, timestamp) has been flattened
+        into this class rather than kept as a nested 'meta' object, per
+        request.
+      - >-
+        credit_engine's 'contributors' slot is not reused directly here:
+        CreditAssociation joins an Agent (Person or Organization) to a
+        CreditMetadata record instead, each with one or more roles from
+        CreditEnum, which replaces credit_engine's Contributor class.
+    exact_mappings:
+      - dcm:CreditMetadata
+    mixins:
+      - Identified
+    slot_usage:
+      id:
+        close_mappings:
+          - dcm:identifier
+    slots:
+      - comment
+      - content_url
+      - event_dates
+      - resource_descriptions
+      - funding
+      - language
+      - licenses
+      - publisher
+      - related_identifiers
+      - resource_type # this is redundant with the class ResearchProject or Dataset
+      - resource_url
+      - titles
+      - version
+      - credit_metadata_schema_version
+      - credit_metadata_source
+      - saved_by
+      - credit_added_timestamp
+    # any_of:
+    #   - slot_conditions:
+    #       event_dates:
+    #         required: true
+    #   - slot_conditions:
+    #       version:
+    #         required: true
+    # "EventType" values don't make much sense for projects. but either event_dates or version is required on credit metadata and version doesn't make much sense either
+
+  DataSource:
+    description: Source of any kind of data.
+    comments:
+      - >-
+        Added to support CreditMetadata.credit_metadata_source now that
+        credit_engine's Metadata class has been flattened into
+        CreditMetadata; not one of the classes explicitly stubbed above.
+    exact_mappings:
+      - dcm:DataSource
+    slots:
+      - access_timestamp
+      - source_data_updated
+      - source_name
+      - source_url
+    any_of:
+      - slot_conditions:
+          source_name:
+            required: true
+      - slot_conditions:
+          source_url:
+            required: true
+
+  ResourceDescription:
+    description: Textual information about the resource being represented.
+    comments:
+      - >-
+        Added to support CreditMetadata.descriptions; not one of the
+        classes explicitly stubbed above.
+      - >-
+        Changed the class name to avoid confusion with description slot.
+    exact_mappings:
+      - dcm:Description
+    slots:
+      - description_text
+      - description_type
+
+  EventDate:
+    description: >-
+      Represents an event in the lifecycle of a resource and the date it
+      occurred on. See DataCite's documentation on date events for more
+      information: https://support.datacite.org/docs/datacite-metadata-schema-v44-recommended-and-optional-properties#8-date
+    exact_mappings:
+      - dcm:EventDate
+    slots:
+      - date
+      - event
+      - event_information
+
+  FundingReference:
+    description: >-
+      A funding source for the study, including the name of the funder
+      and the grant, award, or contract number.
+    class_uri: schema:MonetaryGrant
+    close_mappings:
+      - dcm:FundingReference
+    related_mappings:
+      - OBI:0001942
+    mixins:
+      - Identified
+    slots:
+      - name
+      - description
+      - funder
+      - grant_id
+      - grant_title
+      - grant_url
+    any_of:
+      - slot_conditions:
+          grant_id:
+            required: true
+      - slot_conditions:
+          grant_url:
+            required: true
+      - slot_conditions:
+          funder:
+            required: true
+
+  License:
+    description: >-
+      License or rights information for the resource. One (or more) of
+      'license_id', 'license_url', or 'name' is required.
+    exact_mappings:
+      - dcm:License
+    slot_usage:
+      name:
+        close_mappings:
+          - dcm:License.name
+    slots:
+      - license_id
+      - license_url
+      - name
+    any_of:
+      - slot_conditions:
+          license_id:
+            required: true
+      - slot_conditions:
+          license_url:
+            required: true
+      - slot_conditions:
+          name:
+            required: true
+
+  PermanentID:
+    description: >-
+      Represents a persistent unique identifier for an entity and its
+      relationship to some other entity, e.g. a related dataset,
+      publication, or award referenced from a CreditMetadata record.
+    comments:
+      - >-
+        Kept as its own class, rather than a bare (multivalued) id slot,
+        because it pairs each identifier with a typed, directional
+        relationship_type (e.g. is_part_of, is_derived_from, has_version)
+        and an optional free-text description -- information a scalar id
+        list has no way to carry.
+    exact_mappings:
+      - dcm:PermanentID
+    mixins:
+      - Identified
+    slot_usage:
+      id:
+        close_mappings:
+          - dcm:PermanentID.id
+      description:
+        close_mappings:
+          - dcm:PermanentID.description
+    slots:
+      - description
+      - relationship_type
+      - relationship_type_information
+    todos:
+      - >- 
+        would like a less overloaded name for this class. IdentifierRelationship or something. It's used by the related_identifiers slot 
+
+  ResourceTitle:
+    description: >-
+      Represents the title or name of a resource, the type of that title,
+      and the language used (if appropriate).
+    exact_mappings:
+      - dcm:Title
+    slots:
+      - title
+      - title_type
+      - language
+
+  ContributorRoles:
+    aliases:
+      - credit table
+      - associated researchers
+    description: >-
+      This class supports binding an agent (a Person or an Organization)
+      to a CreditMetadata instance with a CRediT Contributor Role. 
+      An Agent can appear more than once on the same study with
+      different roles.
+    slots:
+      - applies_to_agent
+      - applies_to_credit_metadata
+      - applied_roles
+    class_uri: prov:Association
+    close_mappings:
+      - dcm:Contributor
+      - nmdc:CreditAssociation
+    related_mappings:
+      - basalt_schema:ProjectParticipant
+    see_also:
+      - https://casrai.org/credit/
+      - https://kbase.github.io/credit_engine/
+      - https://info.orcid.org/credit-for-research-contribution
+      - https://credit.niso.org/
+
+
+##########################################################
+# Stub Dataset class to show how credit could be reused
+# Delete when Dataset class is merged in
+
+  Dataset:
+    is_a: Thing
+    description: >-
+      A placeholder for the Dataset class proposed in https://github.com/doe-bridge/bridge-central-schema/pull/42
+    slots:
+      - has_credit_metadata
+
+
+slots:
+
+  applies_to_agent:
+    description: The agent (person or organization) this credit association applies to.
+    range: Agent
+    required: true
+    close_mappings:
+      - nmdc:applies_to_agent
+  applies_to_credit_metadata:
+    description: The CreditMetadata record (e.g. for a dataset or research project) this credit association applies to.
+    range: CreditMetadata
+    required: true
+  applied_roles:
+    description: The role the agent played in the research project or dataset.
+    range: CreditEnum
+    required: true
+    multivalued: true
+    close_mappings:
+      - dcm:contributor_roles
+
+  email:
+    description: A contactable email address for the person.
+    close_mappings:
+      - nmdc:email
+      - basalt_schema:email
+  orcid:
+    range: uriorcurie
+    description: The person's ORCID identifier.
+    close_mappings:
+      - nmdc:orcid
+      - basalt_schema:orcid
+  affiliations:
+    description: The affiliations of the person.
+    range: Organization
+    multivalued: true
+    exact_mappings:
+      - dcm:affiliations
+    close_mappings:
+      - nmdc:affiliations
+  ror:
+    description: The Research Organization Registry identifier of the organization.
+    range: uriorcurie
+    close_mappings:
+      - nmdc:ror
+      - dcm:organization_id
+  websites:
+    description: The websites associated with the study.
+    range: uri
+    multivalued: true
+    close_mappings:
+      - nmdc:websites
+      - basalt_schema:websites
+
+  # funding_sources:
+  #   description: The funding sources for the study.
+  #   range: AwardedFunding
+  #   multivalued: true
+  #   broad_mappings:
+  #     - basalt_schema:funding_sources
+  #     - nmdc:funding_sources
+  # funding_organization:
+  #   description: The organization providing the funding for the study.
+  #   range: Organization # or string?
+  #   required: true
+  # funding_identifier:
+  #   description: Identifier for the funding source, such as a grant, award, or contract number.
+  #   range: string
+  #   required: true
+  part_of:
+    description: The larger initiative, investigation, or campaign this research project is part of.
+    range: ResearchProject
+    multivalued: true
+    exact_mappings:
+      - nmdc:part_of
+  associated_products:
+    description: >-
+      External link(s) to products associated with the project,
+      such as publications, datasets, or software.
+    range: uriorcurie
+    multivalued: true
+    narrow_mappings:
+      - nmdc:alternative_identifiers
+      - nmdc:associated_dois
+      - basalt_schema:associated_dois
+
+  has_credit_metadata:
+    description: The credit metadata associated with the study.
+    range: CreditMetadata
+
+  ##########################################################
+  # Slots for the credit-engine-derived classes above
+
+  comment:
+    slot_uri: schema:comment
+    description: Freeform text providing extra information about this credit metadata.
+    multivalued: true
+    exact_mappings:
+      - dcm:comment
+    todos:
+      - are we going to have an "other details" or "notes" slot elsewhere in the schema that could be reused?
+      - would like to find a name less close to "comments" metaslot
+  content_url:
+    description: The URL of the content of the resource.
+    comments:
+      - One or more URLs pointing to the actual content of the resource — e.g., direct download links to the data files themselves, as opposed to a page about the resource.
+    multivalued: true
+    range: uri
+    exact_mappings:
+      - dcm:content_url
+  event_dates:
+    description: >-
+      A list of relevant lifecycle events for the resource. Note that these
+      dates apply only to the resource itself, and not to the creation or
+      update of the credit metadata record for the resource.
+    comments:
+      - Changed the name from "dates" to be more specific
+    multivalued: true
+    range: EventDate
+    inlined_as_list: true
+    exact_mappings:
+      - dcm:dates
+  resource_descriptions:
+    description: A brief description or abstract for the resource being represented.
+    multivalued: true
+    range: ResourceDescription
+    inlined_as_list: true
+    exact_mappings:
+      - dcm:descriptions
+  funding:
+    slot_uri: schema:funding
+    description: Funding sources for the resource.
+    multivalued: true
+    range: FundingReference
+    inlined_as_list: true
+    exact_mappings:
+      - dcm:funding
+  language:
+    slot_uri: schema:inLanguage
+    description: The primary language of the resource or title, using the appropriate IETF BCP-47 notation.
+    examples:
+      - value: ru-Cyrl
+      - value: en
+      - value: fr
+    exact_mappings:
+      - dcm:language
+  licenses:
+    slot_uri: schema:license
+    description: >-
+      Usage licenses or rights statements for the resource. For each
+      license, use one of the SPDX license identifiers or provide a link
+      to the license text if no SPDX ID is available. Supply more than one
+      license if different licenses apply to different versions or uses of
+      the resource, or if the resource is available under a choice of
+      licenses.
+    range: License
+    multivalued: true
+    inlined_as_list: true
+    exact_mappings:
+      - dcm:licenses
+  publisher:
+    slot_uri: schema:provider
+    description: The publisher of the resource. For a dataset, this is the repository where it is stored.
+    range: Organization
+    exact_mappings:
+      - dcm:publisher
+  related_identifiers:
+    description: Other resolvable persistent unique IDs related to the resource.
+    multivalued: true
+    range: PermanentID
+    inlined_as_list: true
+    exact_mappings:
+      - dcm:related_identifiers
+  resource_type:
+    slot_uri: schema:@type
+    description: The broad type of the resource.
+    range: ResourceType
+    required: true
+    examples:
+      - value: dataset
+      - value: software
+      - value: workflow
+    exact_mappings:
+      - dcm:resource_type
+  resource_url:
+    description: The URL of the resource. 
+    comments:
+      - e.g., a landing page for a dataset, a repository page
+    range: uri
+    close_mappings:
+      - dcm:CreditMetadata.url
+  titles:
+    description: One or more titles for the resource.
+    required: true
+    multivalued: true
+    range: ResourceTitle
+    inlined_as_list: true
+    exact_mappings:
+      - dcm:titles
+  version:
+    slot_uri: schema:version
+    description: The version of the resource. This must be an absolute version, not a relative version like 'latest'.
+    examples:
+      - value: "5"
+      - value: 1.2.1
+      - value: "20220405"
+    exact_mappings:
+      - dcm:version
+    todos:
+      - we will need a version slot elsewhere in the schema eg. when we start talking about data processing software- try and reuse this
+
+  credit_metadata_schema_version:
+    slot_uri: schema:schemaVersion
+    description: The version of the credit metadata schema used.
+    required: true
+    examples:
+      - value: 1.1.0
+    exact_mappings:
+      - dcm:credit_metadata_schema_version
+    todos:
+      - more relevant if we are importing the whole dcm schema. otherwise it should really be the version of bridge-central-schema
+  credit_metadata_source:
+    description: Information about where the credit metadata was sourced from.
+    multivalued: true
+    range: DataSource
+    inlined_as_list: true
+    exact_mappings:
+      - dcm:credit_metadata_source
+  saved_by:
+    slot_uri: schema:sdPublisher
+    description: PID for the user who added this entry.
+    required: true
+    exact_mappings:
+      - dcm:saved_by
+  credit_added_timestamp:
+    slot_uri: schema:sdDatePublished
+    description: Unix timestamp for the addition of this set of credit metadata.
+    todos:
+      - Changed the slot name to be more specific to credit metadata, since I imagine there will be other timestamps on other classes in the schema. If htat is the case we could make a generic timestamp slot and slot_usage the descriptions to more specifically reflect what they are timestamping on eache class.
+    required: true
+    range: integer
+    exact_mappings:
+      - dcm:timestamp
+
+  access_timestamp:
+    description: Unix timestamp for when the data was accessed.
+    range: integer
+    required: true
+    exact_mappings:
+      - dcm:access_timestamp
+  source_data_updated:
+    description: The date when the data source was last updated, if available.
+    range: datetime
+    exact_mappings:
+      - dcm:source_data_updated
+  source_name:
+    description: Where the data was retrieved from.
+    range: string
+    examples:
+      - value: "DataCite"
+      - value: "Crossref"
+      - value: "IMG"
+    exact_mappings:
+      - dcm:source_name
+  source_url:
+    description: URL from whence data was retrieved.
+    range: uriorcurie
+    exact_mappings:
+      - dcm:source_url
+
+  description_text:
+    description: The text content of the informational element.
+    required: true
+    examples:
+      - value: This is the most interesting dataset ever to earn a DOI.
+    exact_mappings:
+      - dcm:description_text
+  description_type:
+    description: The type of text being represented.
+    range: DescriptionType
+    examples:
+      - value: abstract
+      - value: description
+      - value: summary
+    exact_mappings:
+      - dcm:description_type
+
+  date:
+    description: >-
+      The date associated with the event. The date may be in the format
+      YYYY, YYYY-MM, YYYY-MM-DD, or an ISO 8601 date-time
+      (YYYY-MM-DDThh:mm:ssTZD). A date range may be given using the
+      RKMS-ISO8601 notation, e.g. 2020-01-01/2020-06-30. The start of the
+      range may be 'unknown'; the end may be 'unknown' or 'open'.
+    pattern: "^(\\d{4}(-\\d{2}){0,2}(T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:?\\d{2})?)?|unknown)(/(\\d{4}(-\\d{2}){0,2}(T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:?\\d{2})?)?|unknown|open))?$"
+    required: true
+    examples:
+      - value: "2001"
+      - value: "2021-05"
+      - value: "1998-02-15"
+      - value: "2022-05-03T14:21:07Z"
+      - value: "2019-04-01/2019-09-30"
+    exact_mappings:
+      - dcm:date
+    todos:
+      - rather than all this can't we just give it range datetime
+  event:
+    description: The nature of the resource-related event that occurred on that date.
+    range: EventType
+    required: true
+    examples:
+      - value: available
+      - value: updated
+    exact_mappings:
+      - dcm:event
+  event_information:
+    description: Free text information about the event or date.
+    examples:
+      - value: Embargo period ended.
+      - value: Samples collected during the 2019 field season.
+    exact_mappings:
+      - dcm:event_information
+
+  license_id:
+    description: String representing the license, from the SPDX license identifiers (https://spdx.org/licenses/).
+    range: string
+    examples:
+      - value: CC-BY-NC-ND-4.0
+      - value: Apache-2.0
+    close_mappings:
+      - dcm:License.id
+  license_url:
+    description: URL for the license.
+    range: uri
+    examples:
+      - value: https://jgi.doe.gov/user-programs/pmo-overview/policies/
+    exact_mappings:
+      - dcm:License.url
+
+  relationship_type:
+    description: >-
+      The relationship between the ID and some other entity. For example,
+      when a PermanentID is used to represent one of CreditMetadata's
+      related_identifiers, this field captures the relationship between
+      the resource being registered and this ID.
+    range: ResourceRelationshipType
+    exact_mappings:
+      - dcm:relationship_type
+  relationship_type_information:
+    description: Free text further describing the relationship, e.g. when the relationship type is 'other'.
+    examples:
+      - value: Raw reads used to generate the assembly.
+    exact_mappings:
+      - dcm:relationship_type_information
+
+  title:
+    slot_uri: schema:name
+    description: A string used as a title for a resource.
+    required: true
+    examples:
+      - value: Amaranthus hypochondriacus genome
+      - value: Геном амаранта ипохондрического
+    exact_mappings:
+      - dcm:title
+    todos:
+      - rename to avoid collision with metamodel slot
+
+  title_type:
+    description: A descriptor for the title for cases where the contents of the 'title' field is not the primary name or title.
+    range: TitleType
+    examples:
+      - value: subtitle
+      - value: alternative_title
+      - value: translated_title
+      - value: other
+    exact_mappings:
+      - dcm:title_type
+
+  funder:
+    slot_uri: schema:funder
+    description: The funder for the grant or award.
+    range: Organization
+    exact_mappings:
+      - dcm:funder
+  grant_id:
+    slot_uri: schema:identifier
+    description: Code for the grant, assigned by the funder.
+    range: string
+    exact_mappings:
+      - dcm:grant_id
+      - DataCite:attributes.funding_references.award_number
+      - Crossref:message.award
+    narrow_mappings:
+      - OSTI.ARTICLE:award_doi
+      - OSTI.ARTICLE:award_number
+    examples:
+      - value: "1296"
+      - value: CBET-0756451
+  grant_title:
+    slot_uri: schema:name
+    description: Title for the grant.
+    range: string
+    exact_mappings:
+      - dcm:grant_title
+      - DataCite:attributes.funding_references.award_title
+  grant_url:
+    slot_uri: schema:url
+    description: URL for the grant.
+    range: uriorcurie
+    pattern: "^[a-zA-Z0-9.-_]+:\\S"
+    exact_mappings:
+      - dcm:grant_url
+      - DataCite:attributes.funding_references.award_url
+    close_mappings:
+      - OSTI.ARTICLE:award_doi
+    examples:
+      - value: https://genome.jgi.doe.gov/portal/Metanaintenssite/Metanaintenssite.info.html
+
+enums:
+
+  CreditEnum:
+    permissible_values:
+      Conceptualization:
+        description: Conceptualization
+        exact_mappings:
+          - dcm:conceptualization
+      Data curation:
+        description: Data curation
+        exact_mappings:
+          - dcm:data_curation
+      Formal Analysis:
+        description: Formal Analysis
+        exact_mappings:
+          - dcm:formal_analysis
+      Funding acquisition:
+        description: Funding acquisition
+        exact_mappings:
+          - dcm:funding_acquisition
+      Investigation:
+        description: Investigation
+        exact_mappings:
+          - dcm:investigation
+      Methodology:
+        description: Methodology
+        exact_mappings:
+          - dcm:methodology
+      Project administration:
+        description: Project administration
+        exact_mappings:
+          - dcm:project_administration
+      Resources:
+        description: Resources
+        exact_mappings:
+          - dcm:resources
+      Software:
+        description: Software
+        exact_mappings:
+          - dcm:software
+      Supervision:
+        description: Supervision
+        exact_mappings:
+          - dcm:supervision
+      Validation:
+        description: Validation
+        exact_mappings:
+          - dcm:validation
+      Visualization:
+        description: Visualization
+        exact_mappings:
+          - dcm:visualization
+      Writing original draft:
+        description: "Writing original draft"
+        exact_mappings:
+          - dcm:writing_original_draft
+      Writing review and editing:
+        description: "Writing review & editing"
+        exact_mappings:
+          - dcm:writing_review_editing
+      Principal Investigator:
+        description: principal investigator role
+        meaning: OBI:0000103
+        related_mappings:
+          - dcm:project_leader
+      Submitter:
+        description: the person(s) who enter study and biosample metadata into the BRIDGE submission portal
+        meaning: EFO:0001741
+      Contact Person:
+        description: The person to contact regarding the study or dataset.
+        exact_mappings:
+          - dcm:contact_person
+    comments:
+      - CreditEnums come from https://casrai.org/credit/
+      - We could add more of the values from https://kbase.github.io/credit_engine/ContributorRole/ if that would be helpful
+    see_also:
+      - https://kbase.github.io/credit_engine/ContributorRole/
+
+  DescriptionType:
+    description: The type of text being represented.
+    exact_mappings:
+      - dcm:DescriptionType
+    permissible_values:
+      abstract:
+        meaning: DataCite:abstract
+        description: A brief description of the resource and the context in which the resource was created.
+      description:
+        meaning: DataCite:descriptions.description.descriptionType
+      summary:
+        meaning: DataCite:summary
+        exact_mappings:
+          - commonmeta:Summary
+      methods:
+        meaning: DataCite:Methods
+        description: The methodology employed for the study or research.
+        exact_mappings:
+          - commonmeta:Methods
+      series_information:
+        meaning: DataCite:SeriesInformation
+        description: Information about a repeating series, such as volume, issue, or number.
+      table_of_contents:
+        meaning: DataCite:TableOfContents
+        description: A listing of the table of contents.
+      technical_info:
+        meaning: DataCite:TechnicalInfo
+        description: Detailed information that may be associated with design, implementation, operation, use, and/or maintenance of a process, system, or instrument. For software, this may include the contents of a README file.
+        exact_mappings:
+          - commonmeta:TechnicalInfo
+        close_mappings:
+          - OSTI.ARTICLE:format_information
+      acknowledgement:
+        meaning: Crossref:acknowledgement
+        description: Acknowledgement of contributions to the resource that are not otherwise credited.
+      accessibility_statement:
+        meaning: Crossref:accessibility
+        description: Statement about the accessibility of the resource.
+      ai_use_statement:
+        meaning: Crossref:ai_use
+        description: Statement about the use of artificial intelligence tools in the creation of the resource.
+      conflict_of_interest_statement:
+        meaning: Crossref:conflict_of_interest
+        description: Statement disclosing any competing interests of the creators.
+      copyright_statement:
+        meaning: Crossref:copyright
+        description: Statement of copyright for the resource.
+      data_availability_statement:
+        meaning: Crossref:data_availability
+        description: Statement about where the data underlying the resource can be accessed, and any conditions of access.
+      ethics_statement:
+        meaning: Crossref:ethics
+        description: Statement about ethical approval or ethical considerations for the work.
+      funding_statement:
+        meaning: Crossref:funding
+        description: Free text statement of the funding received for the work. Use 'funding' for structured funding information.
+      versioning_statement:
+        meaning: Crossref:versioning
+        description: Statement describing the version of the resource and how it differs from other versions.
+      other:
+        meaning: DataCite:Other
+        description: Other description information that does not fit into an existing category.
+        exact_mappings:
+          - commonmeta:Other
+          - Crossref:other
+
+  EventType:
+    description: The type of date being represented.
+    exact_mappings:
+      - dcm:EventType
+    permissible_values:
+      accepted:
+        meaning: DataCite:accepted
+        description: |
+          The date that the publisher accepted the resource into their system. To indicate the start of an embargo period, use Submitted or Accepted, as appropriate.
+        exact_mappings:
+          - commonmeta:date.accepted
+          - Crossref:acceptance_date
+      accessed:
+        meaning: commonmeta:date.accessed
+        description: |
+          The date the resource was accessed, e.g. when the resource content was retrieved for use in another resource.
+      approved:
+        meaning: Crossref:approval_date
+        description: |
+          The date on which a dissertation was accepted by the institution awarding the degree, a report was approved, or a standard was accepted.
+        close_mappings:
+          - Crossref:posted_date
+      available:
+        meaning: DataCite:available
+        description: |
+          The date the resource is made publicly available. To indicate the end of an embargo period, use Available.
+      copyrighted:
+        meaning: DataCite:copyrighted
+        description: |
+          The specific, documented date at which the resource receives a copyrighted status, if applicable.
+      collected:
+        meaning: DataCite:collected
+        description: |
+          The date or date range in which the resource content was collected. To indicate precise or particular timeframes in which research was conducted.
+      coverage:
+        meaning: DataCite:Coverage
+        description: |
+          The date or date range that the content of the resource is about, e.g. the time period covered by a set of observations or a report.
+        close_mappings:
+          - OSTI.ARTICLE:report_period_start_date
+          - OSTI.ARTICLE:report_period_end_date
+      created:
+        meaning: DataCite:created
+        description: |
+          The date the resource itself was put together; this could refer to a timeframe in ancient history, be a date range or a single date for a final component, e.g., the finalized file with all of the data.
+        exact_mappings:
+          - commonmeta:date.created
+          - Crossref:creation_date
+      issued:
+        meaning: DataCite:issued
+        description: |
+          The date that the resource is published or distributed e.g. to a data centre
+        close_mappings:
+          - commonmeta:date.published
+          - Crossref:publication_date
+      submitted:
+        meaning: DataCite:submitted
+        description: |
+          The date the creator submits the resource to the publisher. This could be different from Accepted if the publisher then applies a selection process. To indicate the start of an embargo period, use Submitted or Accepted, as appropriate.
+      updated:
+        meaning: DataCite:updated
+        description: |
+          The date of the last update to the resource, when the resource is being added to.
+      valid:
+        meaning: DataCite:valid
+        description: |
+          The date (or date range) during which the dataset or resource is accurate.
+      withdrawn:
+        meaning: DataCite:withdrawn
+        description: |
+          The date the resource is removed.
+      other:
+        meaning: DataCite:other
+    reachable_from:
+      source_ontology: bioportal:DATACITE-VOCAB
+      source_nodes:
+        - DataCite:DateType
+      include_self: false
+      relationship_types:
+        - rdfs:subClassOf
+
+  ResourceRelationshipType:
+    description: The relationship between two entities. For example, when a PermanentID is used to represent one of CreditMetadata's related_identifiers, the 'relationship_type' field captures the relationship between the resource being registered (A) and this ID (B).
+    exact_mappings:
+      - dcm:RelationshipType
+    permissible_values:
+      based_on_data:
+        title: based on data
+        meaning: Crossref:BasedOnData
+      cites:
+        meaning: DataCite:Cites
+        description: Indicates that A includes B in a citation.
+      collects:
+        meaning: DataCite:Collects
+        description: Indicates that A is used to collect B, e.g. an instrument (A) used to collect a dataset (B).
+      compiles:
+        meaning: DataCite:Compiles
+        description: Indicates B is the result of a compile or creation event using A. May be used for software and text, as a compiler can be a computer program or a person.
+      continues:
+        meaning: DataCite:Continues
+        description: Indicates A is a continuation of the work B.
+      describes:
+        meaning: DataCite:Describes
+        description: Indicates A describes B.
+      documents:
+        meaning: DataCite:Documents
+        description: Indicates A is documentation about B; e.g. points to software documentation.
+      finances:
+        meaning: Crossref:Finances
+      has_comment:
+        title: has comment
+        meaning: Crossref:HasComment
+      has_derivation:
+        title: has derivation
+        meaning: Crossref:HasDerivation
+      has_expression:
+        title: has expression
+        meaning: Crossref:HasExpression
+      has_format:
+        title: has format
+        meaning: Crossref:HasFormat
+      has_manifestation:
+        title: has manifestation
+        meaning: Crossref:HasManifestation
+      has_manuscript:
+        title: has manuscript
+        meaning: Crossref:HasManuscript
+      has_metadata:
+        title: has metadata
+        meaning: DataCite:HasMetadata
+        description: Indicates resource A has additional metadata B.
+      has_part:
+        title: has part
+        meaning: DataCite:HasPart
+        description: Indicates A includes the part B. Primarily this relation is applied to container-contained type relationships. May be used for individual software modules; note that code repository-to-version relationships should be modeled using IsVersionOf and HasVersion.
+      has_preprint:
+        title: has preprint
+        meaning: Crossref:HasPreprint
+      has_related_material:
+        title: has related material
+        meaning: Crossref:HasRelatedMaterial
+      has_reply:
+        title: has reply
+        meaning: Crossref:HasReply
+      has_review:
+        title: has review
+        meaning: Crossref:HasReview
+      has_translation:
+        title: has translation
+        meaning: Crossref:HasTranslation
+        description: Indicates B is a translation of A.
+        exact_mappings:
+          - DataCite:HasTranslation
+      has_version:
+        title: has version
+        meaning: DataCite:HasVersion
+        description: Indicates A has a version (B). The registered resource such as a software package or code repository has a versioned instance (indicates A has the instance B) e.g. it may be used to relate an un-versioned code repository to one of its specific software versions.
+      is_based_on:
+        title: is based on
+        meaning: Crossref:IsBasedOn
+      is_basis_for:
+        title: is basis for
+        meaning: Crossref:IsBasisFor
+      is_cited_by:
+        title: is cited by
+        meaning: DataCite:IsCitedBy
+        description: Indicates that B includes A in a citation.
+      is_collected_by:
+        title: is collected by
+        meaning: DataCite:IsCollectedBy
+        description: Indicates that A is collected by B, e.g. a dataset (A) collected using an instrument (B).
+      is_comment_on:
+        title: is comment on
+        meaning: Crossref:IsCommentOn
+      is_compiled_by:
+        title: is compiled by
+        meaning: DataCite:IsCompiledBy
+        description: Indicates B is used to compile or create A. May be used for software and text, as a compiler can be a computer program or a person.
+      is_continued_by:
+        title: is continued by
+        meaning: DataCite:IsContinuedBy
+        description: Indicates A is continued by the work B.
+      is_data_basis_for:
+        title: is data basis for
+        meaning: Crossref:IsDataBasisFor
+      is_derived_from:
+        title: is derived from
+        meaning: DataCite:IsDerivedFrom
+        description: Indicates B is a source upon which A is based. IsDerivedFrom should be used for a resource that is a derivative of an original resource. For example, 'A isDerivedFrom B' could describe a dataset (A) derived from a larger dataset (B) where data values have been manipulated from their original state.
+      is_described_by:
+        title: is described by
+        meaning: DataCite:IsDescribedBy
+        description: Indicates A is described by B.
+      is_documented_by:
+        title: is documented by
+        meaning: DataCite:IsDocumentedBy
+        description: Indicates B is documentation about/explaining A; e.g. points to software documentation.
+      is_expression_of:
+        title: is expression of
+        meaning: Crossref:IsExpressionOf
+      is_financed_by:
+        title: is financed by
+        meaning: Crossref:IsFinancedBy
+      is_format_of:
+        title: is format of
+        meaning: Crossref:IsFormatOf
+      is_identical_to:
+        title: is identical to
+        meaning: DataCite:IsIdenticalTo
+        description: Indicates that A is identical to B, for use when there is a need to register two separate instances of the same resource. Should be used for a resource that is the same as the registered resource but is saved in another location, e.g. another institution.
+      is_manifestation_of:
+        title: is manifestation of
+        meaning: Crossref:IsManifestationOf
+      is_manuscript_of:
+        title: is manuscript of
+        meaning: Crossref:IsManuscriptOf
+      is_metadata_for:
+        title: is metadata for
+        meaning: DataCite:IsMetadataFor
+        description: Indicates additional metadata A for a resource B.
+      is_new_version_of:
+        title: is new version of
+        meaning: DataCite:IsNewVersionOf
+        description: Indicates A is a new edition of B, where the new edition has been modified or updated.
+      is_obsoleted_by:
+        title: is obsoleted by
+        meaning: DataCite:IsObsoletedBy
+        description: Indicates A is replaced by B.
+      is_original_form_of:
+        title: is original form of
+        meaning: DataCite:IsOriginalFormOf
+        description: Indicates A is the original form of B. May be used for different software operating systems or compiler formats, for example.
+      is_part_of:
+        title: is part of
+        meaning: DataCite:IsPartOf
+        description: Indicates A is a portion of B; may be used for elements of a series. Primarily this relation is applied to container-contained type relationships. May be used for individual software modules; note that code repository-to-version relationships should be modeled using IsVersionOf and HasVersion.
+      is_preprint_of:
+        title: is preprint of
+        meaning: Crossref:IsPreprintOf
+      is_previous_version_of:
+        title: is previous version of
+        meaning: DataCite:IsPreviousVersionOf
+        description: Indicates A is a previous edition of B.
+      is_published_in:
+        title: is published in
+        meaning: DataCite:IsPublishedIn
+        description: Indicates A is published inside B, but is independent of other things published inside of B.
+      is_referenced_by:
+        title: is referenced by
+        meaning: DataCite:IsReferencedBy
+        description: Indicates A is used as a source of information by B.
+      is_related_material:
+        title: is related material
+        meaning: Crossref:IsRelatedMaterial
+      is_replaced_by:
+        title: is replaced by
+        meaning: Crossref:IsReplacedBy
+      is_reply_to:
+        title: is reply to
+        meaning: Crossref:IsReplyTo
+      is_required_by:
+        title: is required by
+        meaning: DataCite:IsRequiredBy
+        description: Indicates A is required by B. May be used to indicate software dependencies.
+      is_review_of:
+        title: is review of
+        meaning: Crossref:IsReviewOf
+      is_reviewed_by:
+        title: is reviewed by
+        meaning: DataCite:IsReviewedBy
+        description: Indicates that A is reviewed by B.
+      is_same_as:
+        title: is same as
+        meaning: Crossref:IsSameAs
+      is_source_of:
+        title: is source of
+        meaning: DataCite:IsSourceOf
+        description: Indicates A is a source upon which B is based. IsSourceOf is the original resource from which a derivative resource was created. For example, 'A isSourceOf B' could describe a dataset (A) which acts as the source of a derived dataset (B) where the values have been manipulated.
+      is_supplement_to:
+        title: is supplement to
+        meaning: DataCite:IsSupplementTo
+        description: Indicates that A is a supplement to B.
+      is_supplemented_by:
+        title: is supplemented by
+        meaning: DataCite:IsSupplementedBy
+        description: Indicates that B is a supplement to A.
+      is_translation_of:
+        title: is translation of
+        meaning: Crossref:IsTranslationOf
+        description: Indicates A is a translation of B.
+        exact_mappings:
+          - DataCite:IsTranslationOf
+      is_variant_form_of:
+        title: is variant form of
+        meaning: DataCite:IsVariantFormOf
+        description: Indicates A is a variant or different form of B. Use for a different form of one thing. May be used for different software operating systems or compiler formats, for example.
+      is_version_of:
+        title: is version of
+        meaning: DataCite:IsVersionOf
+        description: Indicates A is a version of B. The registered resource is an instance of a target resource (indicates that A is an instance of B) e.g. it may be used to relate a specific version of a software package to its software code repository.
+      obsoletes:
+        meaning: DataCite:Obsoletes
+        description: Indicates A replaces B.
+      other:
+        meaning: DataCite:Other
+        description: Indicates A is related to B in a way not covered by the other relationship types. Describe the relationship in the 'relationship_type_information' field.
+      references:
+        meaning: DataCite:References
+        description: Indicates B is used as a source of information for A.
+      replaces:
+        meaning: Crossref:Replaces
+      requires:
+        meaning: DataCite:Requires
+        description: Indicates A requires B. May be used to indicate software dependencies.
+      reviews:
+        meaning: DataCite:Reviews
+        description: Indicates that A is a review of B.
+      unknown:
+        title: unknown
+        description: The relationship between subject and object is unknown.
+    reachable_from:
+      source_ontology: bioportal:DATACITE-VOCAB
+      source_nodes:
+        - DataCite:RelationType
+      include_self: false
+      relationship_types:
+        - rdfs:subClassOf
+
+  ResourceType:
+    description: >-
+      The type of resource being represented. Values combine the DataCite
+      resourceTypeGeneral vocabulary (v4.7) with the resource types used by
+      Commonmeta, Crossref, and OSTI. Where a resource type exists in
+      DataCite, the DataCite term is used.
+    exact_mappings:
+      - dcm:ResourceType
+    permissible_values:
+      article:
+        meaning: commonmeta:Article
+        description: An article not published in a journal or proceedings, e.g. a magazine or newspaper article.
+      audiovisual:
+        meaning: DataCite:Audiovisual
+        description: A series of visual representations imparting an impression of motion when shown in succession. May or may not include sound.
+        exact_mappings:
+          - commonmeta:Audiovisual
+      award:
+        meaning: DataCite:Award
+        description: Funding or support provided to an individual or organization to conduct research or academic work, e.g. a grant.
+        exact_mappings:
+          - commonmeta:Grant
+          - Crossref:grant
+      blog:
+        meaning: Crossref:blog
+        description: A blog; a collection of blog posts.
+      blog_post:
+        meaning: commonmeta:BlogPost
+        description: A single post in a blog.
+        exact_mappings:
+          - Crossref:blog_post
+      book:
+        meaning: DataCite:Book
+        description: A medium for recording information in the form of writing or images, typically composed of many pages bound together and protected by a cover.
+        exact_mappings:
+          - commonmeta:Book
+          - Crossref:book
+          - OSTI.ARTICLE:B
+      book_chapter:
+        meaning: DataCite:BookChapter
+        description: One of the main divisions of a book.
+        exact_mappings:
+          - commonmeta:BookChapter
+          - Crossref:book_chapter
+      book_part:
+        meaning: commonmeta:BookPart
+        description: A part of a book that is larger than a chapter.
+      book_section:
+        meaning: commonmeta:BookSection
+        description: A section of a book that is smaller than a chapter.
+      book_series:
+        meaning: commonmeta:BookSeries
+        description: A series of books.
+      book_set:
+        meaning: commonmeta:BookSet
+        description: A set of books published together, e.g. a multi-volume work.
+      collection:
+        meaning: DataCite:Collection
+        description: An aggregation of resources, which may encompass collections of one resource type as well as those of mixed types.
+        exact_mappings:
+          - commonmeta:Collection
+          - Crossref:collection
+      component:
+        meaning: commonmeta:Component
+        description: A component of another resource, e.g. a figure, table, or supplementary file.
+        close_mappings:
+          - Crossref:sa_component
+      computational_notebook:
+        meaning: DataCite:ComputationalNotebook
+        description: A virtual notebook environment used for literate programming.
+      conference_paper:
+        meaning: DataCite:ConferencePaper
+        description: Article that is written with the goal of being accepted to a conference.
+        exact_mappings:
+          - commonmeta:ProceedingsArticle
+          - Crossref:conference_paper
+        close_mappings:
+          - OSTI.ARTICLE:CO
+      conference_proceeding:
+        meaning: DataCite:ConferenceProceeding
+        description: Collection of academic papers published in the context of an academic conference.
+        exact_mappings:
+          - commonmeta:Proceedings
+          - Crossref:conference_proceedings
+      data_paper:
+        meaning: DataCite:DataPaper
+        description: A factual and objective publication with a focused intent to identify and describe specific data, sets of data, or data collections to facilitate discoverability.
+      database:
+        meaning: commonmeta:Database
+        description: A database, i.e. an organized collection of datasets or records.
+        exact_mappings:
+          - Crossref:database
+      dataset:
+        description: Data encoded in a defined structure.
+        meaning: schema:Dataset
+        exact_mappings:
+          - DataCite:Dataset
+          - commonmeta:Dataset
+          - Crossref:dataset
+          - OSTI.ARTICLE:DA
+      dissertation:
+        meaning: DataCite:Dissertation
+        description: A written essay, treatise, or thesis, especially one written by a candidate for the degree of Doctor of Philosophy.
+        exact_mappings:
+          - commonmeta:Dissertation
+          - Crossref:dissertation
+          - OSTI.ARTICLE:TD
+      document:
+        meaning: commonmeta:Document
+        description: A document that does not fit into the other text-based categories.
+        close_mappings:
+          - OSTI.ARTICLE:FS
+          - OSTI.ARTICLE:PD
+          - OSTI.ARTICLE:SM
+      entry:
+        meaning: commonmeta:Entry
+        description: An entry in a reference work, e.g. an encyclopedia or dictionary.
+        close_mappings:
+          - Crossref:reference_entry
+      event:
+        meaning: DataCite:Event
+        description: A non-persistent, time-based occurrence.
+        exact_mappings:
+          - commonmeta:Event
+      image:
+        meaning: DataCite:Image
+        description: A visual representation other than text.
+        exact_mappings:
+          - commonmeta:Image
+      instrument:
+        meaning: DataCite:Instrument
+        description: A device, tool or apparatus used to obtain, measure and/or analyze data.
+        exact_mappings:
+          - commonmeta:Instrument
+      interactive_resource:
+        meaning: DataCite:InteractiveResource
+        description: A resource requiring interaction from the user to be understood, executed, or experienced.
+        exact_mappings:
+          - commonmeta:InteractiveResource
+      journal:
+        meaning: DataCite:Journal
+        description: A scholarly publication consisting of articles that is published regularly throughout the year.
+        exact_mappings:
+          - commonmeta:Journal
+          - Crossref:journal
+      journal_article:
+        meaning: DataCite:JournalArticle
+        description: A written composition on a topic of interest, which forms a separate part of a journal.
+        exact_mappings:
+          - commonmeta:JournalArticle
+          - Crossref:journal_article
+          - OSTI.ARTICLE:JA
+      journal_issue:
+        meaning: commonmeta:JournalIssue
+        description: An issue of a journal.
+        exact_mappings:
+          - Crossref:journal_issue
+      journal_volume:
+        meaning: commonmeta:JournalVolume
+        description: A volume of a journal.
+        exact_mappings:
+          - Crossref:journal_volume
+      letter:
+        meaning: Crossref:letter
+        description: A short communication, e.g. a letter to the editor.
+      model:
+        meaning: DataCite:Model
+        description: An abstract, conceptual, graphical, mathematical or visualization model that represents empirical objects, phenomena, or physical processes.
+      output_management_plan:
+        meaning: DataCite:OutputManagementPlan
+        description: A formal document that outlines how research outputs are to be handled both during a research project and after the project is completed, e.g. a data management plan.
+      patent:
+        meaning: Crossref:patent
+        description: A patent or patent application.
+        close_mappings:
+          - OSTI.ARTICLE:P
+          - OSTI.ARTICLE:PA
+      peer_review:
+        meaning: DataCite:PeerReview
+        description: Evaluation of scientific, academic, or professional work by others working in the same field.
+        exact_mappings:
+          - commonmeta:PeerReview
+          - Crossref:peer_review
+      physical_object:
+        meaning: DataCite:PhysicalObject
+        description: An inanimate, three-dimensional object or substance, e.g. a physical sample.
+        exact_mappings:
+          - commonmeta:PhysicalObject
+      poster:
+        meaning: DataCite:Poster
+        description: A visual presentation of research, typically displayed at a conference.
+        exact_mappings:
+          - Crossref:poster
+      preprint:
+        meaning: DataCite:Preprint
+        description: A version of a scholarly or scientific paper that precedes formal peer review and publication in a peer-reviewed scholarly or scientific journal.
+        exact_mappings:
+          - Crossref:preprint
+      presentation:
+        meaning: DataCite:Presentation
+        description: A set of slides or other material used to deliver a talk.
+        exact_mappings:
+          - commonmeta:Presentation
+      proceedings_series:
+        meaning: commonmeta:ProceedingsSeries
+        description: A series of conference proceedings.
+      project:
+        meaning: DataCite:Project
+        description: A planned endeavor or activity, frequently collaborative, intended to achieve a particular aim using allocated resources such as budget, time, and expertise.
+      protocol:
+        meaning: Crossref:protocol
+        description: A detailed description of the procedures used in an experiment or study.
+      registered_report:
+        meaning: Crossref:registered_report
+        description: A study design and analysis plan that is peer reviewed before the research is conducted.
+      report:
+        meaning: DataCite:Report
+        description: A document that presents information in an organized format for a specific audience and purpose, e.g. a technical report.
+        exact_mappings:
+          - commonmeta:Report
+          - Crossref:report
+          - OSTI.ARTICLE:TR
+        close_mappings:
+          - OSTI.ARTICLE:AR
+      report_component:
+        meaning: commonmeta:ReportComponent
+        description: A component of a report, e.g. a chapter.
+      report_series:
+        meaning: commonmeta:ReportSeries
+        description: A series of reports.
+      service:
+        meaning: DataCite:Service
+        description: An organized system of apparatus, appliances, staff, etc., for supplying some function(s) required by end users.
+      software:
+        meaning: DataCite:Software
+        description: A computer program other than a computational notebook, in either source code (text) or compiled form.
+        exact_mappings:
+          - commonmeta:Software
+          - Crossref:software
+      sound:
+        meaning: DataCite:Sound
+        description: A resource primarily intended to be heard.
+      standard:
+        meaning: DataCite:Standard
+        description: Something established by authority, custom, or general consent as a model, example, or point of reference.
+        exact_mappings:
+          - commonmeta:Standard
+          - Crossref:standard
+      study_registration:
+        meaning: DataCite:StudyRegistration
+        description: A detailed, time-stamped description of a research plan, often openly shared in a registry or published in a journal before the study is conducted.
+        exact_mappings:
+          - commonmeta:StudyRegistration
+      text:
+        meaning: DataCite:Text
+        description: A resource consisting primarily of words for reading that is not covered by any other textual resource type.
+      web_page:
+        meaning: commonmeta:WebPage
+        description: A web page or web site.
+        exact_mappings:
+          - Crossref:web_resource
+      workflow:
+        meaning: DataCite:Workflow
+        description: A structured series of steps which can be executed to produce a final outcome, allowing users a means to specify and enact their work in a more reproducible manner.
+      other:
+        meaning: DataCite:Other
+        description: A resource that does not fit into any of the other categories. Describe the resource type in the 'resource_type_detail' field.
+        exact_mappings:
+          - commonmeta:Other
+          - Crossref:other
+          - OSTI.ARTICLE:OT
+        close_mappings:
+          - OSTI.ARTICLE:MI
+
+  TitleType:
+    description: The type of title being represented.
+    exact_mappings:
+      - dcm:TitleType
+    permissible_values:
+      subtitle:
+        description: Any subtitle for the resource.
+      alternative_title:
+        description: Other title(s) or names for the resource.
+      translated_title:
+        description: Translation of the title into another language.
+      other:
+        description: Anything that doesn't fit into the above categories.

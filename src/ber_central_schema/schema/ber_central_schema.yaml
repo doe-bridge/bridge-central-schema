@@ -23,6 +23,17 @@ prefixes:
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
   linkml: https://w3id.org/linkml/
   schema: http://schema.org/
+  # Declared here (not just in study.yaml) as a workaround: pythongen only
+  # scans class_uri/slot_uri/mappings for which prefixes to emit as
+  # CurieNamespace declarations, so prefixes used exclusively inside enum
+  # permissible_value `meaning:` fields (as these are) get referenced in
+  # the generated code but never declared, causing a NameError.
+  EFO: "http://www.ebi.ac.uk/efo/EFO_"
+  commonmeta: https://commonmeta.org/
+  ror: 'https://bioregistry.io/ror:'
+  orcid: "https://orcid.org/"
+  bioportal: https://bioportal.bioontology.org/ontologies/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
 default_prefix: bridge_central_schema
 default_range: string
 
@@ -32,3 +43,4 @@ imports:
   - measurements
   - samples
   - attributes
+  - study

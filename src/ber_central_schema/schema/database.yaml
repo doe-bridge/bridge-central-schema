@@ -18,8 +18,9 @@ comments:
     records are ids.
   - >-
     The list slots cover only the classes this schema defines that have
-    records of their own: Sample and Measurement. Attribute gets no list,
-    because its records only appear inside another record.
+    records of their own: Sample, Measurement, ResearchProject,
+    CreditMetadata, Person, Organization and ContributorRoles. Attribute gets
+    no list, because its records only appear inside another record.
 see_also:
   - https://github.com/doe-bridge/bridge-central-schema/issues/20
 
@@ -34,6 +35,7 @@ imports:
   - core
   - samples
   - measurements
+  - study
 
 classes:
 
@@ -71,6 +73,11 @@ classes:
     slots:
       - sample_rows
       - measurement_rows
+      - research_project_rows
+      - credit_metadata_rows
+      - person_rows
+      - organization_rows
+      - contributor_role_rows
 
 slots:
 
@@ -89,6 +96,54 @@ slots:
       flat Measurement record, which becomes one row of the Measurement
       table.
     range: Measurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  research_project_rows:
+    description: >-
+      The ResearchProject records in this file or mock database. Each item is
+      one flat ResearchProject record, which becomes one row of the
+      ResearchProject table.
+    range: ResearchProject
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  credit_metadata_rows:
+    description: >-
+      The CreditMetadata records in this file or mock database. Each item is
+      one flat CreditMetadata record, which becomes one row of the
+      CreditMetadata table.
+    range: CreditMetadata
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  
+  person_rows:
+    description: >-
+      The Person records in this file or mock database. Each item is one flat
+      Person record, which becomes one row of the Person table.
+    range: Person
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  
+  organization_rows:
+    description: >-
+      The Organization records in this file or mock database. Each item is one flat
+      Organization record, which becomes one row of the Organization table.
+    range: Organization
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  
+  contributor_role_rows:
+    description: >-
+      The ContributorRole records in this file or mock database. Each item is
+      one flat ContributorRole record, which becomes one row of the
+      ContributorRole table.
+    range: ContributorRoles
     multivalued: true
     inlined: true
     inlined_as_list: true
