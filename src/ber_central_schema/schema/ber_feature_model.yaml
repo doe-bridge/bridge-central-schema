@@ -677,8 +677,9 @@ slots:
     range: uriorcurie
     description: The accessions that justified the product call, as CURIEs, e.g. COG:COG3415.
     notes:
-      - Sources pack several accessions into one text value (COG3415/COG3335). Converters split
-        them into one CURIE per value.
+      - Sources pack several accessions into one text value (COG3415/COG3335). A converter should
+        split them into one CURIE per value. No converter does this yet, see
+        https://github.com/turbomam/feature-table-corpus/issues/215
       - IMG also writes rule names such as "Hypo-rule applied" in this column. Those are not
         accessions and have no slot yet.
       - Measured 2026-09-18, identical byte for byte to the parallel Product Names sidecar
