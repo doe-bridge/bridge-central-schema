@@ -1,0 +1,10 @@
+# NMDC processed sample, the output of Pooling nmdc:poolp-11-0182hr36, which
+# pooled three soil biosamples from the Santa Rita Experimental Range, Arizona,
+# collected 2019-08-06.
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:procsm-11-et8gxg57
+id: nmdc:procsm-11-et8gxg57
+name: SRER_002-M-20190806-COMP
+derived_from:
+  - nmdc:bsm-11-ny2ak907
+  - nmdc:bsm-11-s1dqva16
+  - nmdc:bsm-11-w8tdk409

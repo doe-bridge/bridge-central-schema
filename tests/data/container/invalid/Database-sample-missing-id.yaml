@@ -1,0 +1,5 @@
+# Invalid only because the sample has no id. The other values are from
+# tests/data/valid/Sample-club-lake-6.yaml, GOLD biosample Gb0239762,
+# https://gold.jgi.doe.gov/biosample?id=Gb0239762
+sample_rows:
+  - name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
