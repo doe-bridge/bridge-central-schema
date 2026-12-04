@@ -171,7 +171,7 @@ def test_invalid_method_fails_on_method(container_python):
     """The invalid-method counter-example fails because MethodEnum spells SUPERFAMILY as supfam, not superfamily."""
     found = container_problems(CONTAINER_DATA / "invalid" / "Database-invalid-method.yaml", container_python)
     assert found == [
-        "'superfamily' is not one of ['pfam', 'cog', 'tigrfam', 'smart', 'supfam', 'cath_funfam', 'ko_ec', 'tmhmm', 'signalp'] in /feature_rows/1/method"
+        "'superfamily' is not one of ['pfam', 'cog', 'tigrfam', 'smart', 'supfam', 'cath_funfam', 'ko_ec', 'tmhmm', 'signalp'] in /feature_rows/0/method"
     ]
 
 

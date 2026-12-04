@@ -1,22 +1,32 @@
-# Invalid for one reason: the Pfam-style hit's method is "superfamily", which is not a MethodEnum
-# value. MethodEnum spells SUPERFAMILY as supfam. Writing supfam makes this file valid.
-# The ids and values are synthetic, not from a public record.
+# Invalid for one reason: the SUPERFAMILY hit's method is "superfamily", which is not a MethodEnum
+# value. MethodEnum spells SUPERFAMILY as supfam. Writing supfam makes this file valid. Otherwise
+# this is the SUPERFAMILY hit from tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml.
 feature_rows:
-  - feature_id: example:cds_1
-    seqid: example:contig_1
-    feature_type: CDS
-    start: 1
-    end: 300
-    coordinate_system: contig
-    strand: "+"
-  - feature_id: example:cds_1|superfamily|47473
-    seqid: example:cds_1
-    feature_type: protein_hmm_match
-    method: superfamily
-    start: 5
-    end: 90
-    coordinate_system: protein
-    parent:
-      - example:cds_1
-    dbxref:
-      - SUPFAM:47473
+- feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  was_generated_by: nmdc:wfmgan-11-5xxrm214.2
+  source_files:
+  - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_supfam.gff
+  seqid: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
+  source: HMMER 3.1b2 (February 2015)
+  feature_type: protein_hmm_match
+  method: superfamily
+  start: 5
+  end: 248
+  coordinate_system: protein
+  score: 280.3
+  score_type: bit_score
+  parent:
+  - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
+  attributes:
+  - key: fake_percent_id
+    value: '97.57'
+  - key: alignment_length
+    value: '244'
+  - key: independent_domain_e-value
+    value: '6.4e-85'
+  - key: full_sequence_e-value
+    value: '5.2e-85'
+  - key: full_sequence_bitscore
+    value: '280.6'
+  dbxref:
+  - SUPFAM:51735
