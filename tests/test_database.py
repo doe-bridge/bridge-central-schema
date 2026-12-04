@@ -29,7 +29,12 @@ INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
 
 # Each Database list slot and the class whose single-record examples in
 # tests/data/valid its rows must match.
-ROWS_SLOT_CLASS = {"sample_rows": "Sample", "measurement_rows": "Measurement"}
+ROWS_SLOT_CLASS = {
+    "sample_rows": "Sample",
+    "measurement_rows": "Measurement",
+    "research_project_rows": "ResearchProject",
+    "credit_metadata_rows": "CreditMetadata",
+}
 
 
 def closed_validator(schema: Path) -> Validator:
