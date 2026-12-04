@@ -1,4 +1,6 @@
 # lineage_confidence is a fraction, so 1.5 is out of range
+# Otherwise this is contig nmdc:wfmgas-11-19jh9v28.1_scf_1_c1 from
+# tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml.
 contig_rows:
 - contig_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1
   member_of:
