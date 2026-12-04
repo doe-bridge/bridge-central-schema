@@ -1,0 +1,55 @@
+# Free-standing Attribute rows for tests/test_attribute_pivot_view.py. Every key and value is
+# copied from a record that already appears in tests/data/valid, named before each group:
+# the Sample examples give name, description and derived_from, Attribute-003.yaml gives
+# ecosystem_type, and Measurement-003.yaml gives the numeric storage temperature
+# (key = its source_field, value = its raw_value, numeric_value and the MIxS id in its comment).
+# Each value of derived_from is its own row, so the composite sample has three rows for that key.
+
+# Sample-east-river-soil.yaml
+- feature_of_interest: nmdc:bsm-11-kj72y166
+  key: name
+  value: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
+- feature_of_interest: nmdc:bsm-11-kj72y166
+  key: description
+  value: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+# Attribute-003.yaml
+- feature_of_interest: nmdc:bsm-11-kj72y166
+  key: ecosystem_type
+  value: Soil
+# Sample-soil-composite.yaml
+- feature_of_interest: nmdc:procsm-11-et8gxg57
+  key: name
+  value: SRER_002-M-20190806-COMP
+- feature_of_interest: nmdc:procsm-11-et8gxg57
+  key: derived_from
+  value: nmdc:bsm-11-ny2ak907
+- feature_of_interest: nmdc:procsm-11-et8gxg57
+  key: derived_from
+  value: nmdc:bsm-11-s1dqva16
+- feature_of_interest: nmdc:procsm-11-et8gxg57
+  key: derived_from
+  value: nmdc:bsm-11-w8tdk409
+# Sample-soil-subsample.yaml
+- feature_of_interest: nmdc:procsm-11-qef5nz09
+  key: name
+  value: nmdc:bsm-11-kj72y166_subsample
+- feature_of_interest: nmdc:procsm-11-qef5nz09
+  key: description
+  value: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
+- feature_of_interest: nmdc:procsm-11-qef5nz09
+  key: derived_from
+  value: nmdc:bsm-11-kj72y166
+# Sample-wyoming-soil.yaml
+- feature_of_interest: nmdc:bsm-11-03dy0348
+  key: name
+  value: 1000 soils - WY10_CoreB_BTM
+# Measurement-003.yaml, the same sample
+- feature_of_interest: nmdc:bsm-11-03dy0348
+  key: samp_store_temp
+  value: -80 Celcius
+  attribute_cv_id: MIXS:0000110
+  numeric_value: -80
+# Sample-club-lake-6.yaml
+- feature_of_interest: gold:Gb0239762
+  key: name
+  value: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
