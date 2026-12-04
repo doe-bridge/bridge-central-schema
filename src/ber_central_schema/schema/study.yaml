@@ -707,7 +707,7 @@ slots:
       when a PermanentID is used to represent one of CreditMetadata's
       related_identifiers, this field captures the relationship between
       the resource being registered and this ID.
-    range: RelationshipType
+    range: ResourceRelationshipType
     exact_mappings:
       - dcm:relationship_type
   relationship_type_information:
@@ -926,8 +926,6 @@ enums:
 
   EventType:
     description: The type of date being represented.
-    todos:
-
     exact_mappings:
       - dcm:EventType
     permissible_values:
@@ -1007,7 +1005,7 @@ enums:
       relationship_types:
         - rdfs:subClassOf
 
-  RelationshipType:
+  ResourceRelationshipType:
     description: The relationship between two entities. For example, when a PermanentID is used to represent one of CreditMetadata's related_identifiers, the 'relationship_type' field captures the relationship between the resource being registered (A) and this ID (B).
     exact_mappings:
       - dcm:RelationshipType
