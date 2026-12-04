@@ -182,3 +182,16 @@ def test_fetch_follows_the_cursor_to_the_last_page():
     found = pivot.fetch_nmdc_biosamples("nmdc:sty-x", per_page=2, get_json=fake_get_json)
     assert [b["id"] for b in found] == ["b1", "b2", "b3"]
     assert len(asked) == 2
+
+
+def test_names_that_look_like_numbers_stay_text():
+    biosample = {
+        "id": "nmdc:bsm-11-x",
+        "samp_name": "001",
+        "name": "002",
+        "depth": {"has_raw_value": "0.15"},
+        "temp": {"has_raw_value": "18"},
+    }
+    rows = pivot.nmdc_biosamples_to_rows([biosample], numeric_slots={"depth"})
+    numbers = {r["key"]: r.get("numeric_value") for r in rows}
+    assert numbers == {"samp_name": None, "name": None, "depth": 0.15, "temp": None}

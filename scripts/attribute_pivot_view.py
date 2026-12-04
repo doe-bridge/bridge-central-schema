@@ -27,9 +27,10 @@ Usage:
 ROWS.yaml (or .json) is a list of Attribute rows. A row without an id gets its position in the
 list, starting at 1. The second form fetches one NMDC study's biosamples, read only, from
 https://api.microbiomedata.org and writes them as Attribute rows: feature_of_interest is the
-biosample id, key is the NMDC slot name, value is the raw value as text, numeric_value comes from
-has_numeric_value or from a value that is a plain number, and attribute_cv_id is the slot's
-slot_uri when --nmdc-schema is given.
+biosample id, key is the NMDC slot name and value is the raw value as text. numeric_value comes
+from has_numeric_value, or from a plain-number value when --nmdc-schema gives the slot a numeric
+range (float, double, integer, decimal or QuantityValue). Names and identifiers such as "001"
+stay text. attribute_cv_id is the slot's slot_uri when --nmdc-schema is given.
 """
 
 from __future__ import annotations
@@ -193,18 +194,24 @@ def fetch_nmdc_biosamples(study_id: str, per_page: int = 2000, get_json=get_json
     return biosamples
 
 
-def nmdc_value_as_text(value) -> tuple[str, float | None]:
+def nmdc_value_as_text(value, numeric_key: bool = False) -> tuple[str, float | None]:
+    """Return the value as text, and a number only when the value's meaning is numeric.
+
+    A number comes from has_numeric_value, which NMDC fills only for quantities. Otherwise a value
+    that is a plain number becomes a number only when numeric_key is true, meaning the NMDC
+    schema gives the slot a numeric range. Names and identifiers such as samp_name "001" have a
+    string range, so they stay text."""
     if isinstance(value, bool):
         return str(value).lower(), None
     if isinstance(value, (int, float)):
-        return str(value), float(value)
+        return str(value), float(value) if numeric_key else None
     if isinstance(value, str):
-        return value, float(value) if PLAIN_NUMBER.match(value.strip()) else None
+        return value, float(value) if numeric_key and PLAIN_NUMBER.match(value.strip()) else None
     if isinstance(value, dict):
         number = value.get("has_numeric_value")
         if "has_raw_value" in value:
             raw = str(value["has_raw_value"])
-            if number is None and PLAIN_NUMBER.match(raw.strip()):
+            if number is None and numeric_key and PLAIN_NUMBER.match(raw.strip()):
                 number = raw
             return raw, float(number) if number is not None else None
         if isinstance(value.get("term"), dict):
@@ -218,8 +225,13 @@ def nmdc_value_as_text(value) -> tuple[str, float | None]:
     return json.dumps(value, sort_keys=True), None
 
 
-def nmdc_biosamples_to_rows(biosamples: list[dict], slot_uris: dict[str, str] | None = None) -> list[dict]:
+def nmdc_biosamples_to_rows(
+    biosamples: list[dict], slot_uris: dict[str, str] | None = None, numeric_slots: set[str] | None = None
+) -> list[dict]:
+    """Attribute rows for NMDC biosamples. slot_uris gives attribute_cv_id, and numeric_slots names
+    the slots whose plain-number values may become numeric_value (see nmdc_value_as_text)."""
     slot_uris = slot_uris or {}
+    numeric_slots = numeric_slots or set()
     rows = []
     for biosample in biosamples:
         for key, field in biosample.items():
@@ -227,7 +239,7 @@ def nmdc_biosamples_to_rows(biosamples: list[dict], slot_uris: dict[str, str] | 
                 continue
             # A list gives one row per element. One row never holds a joined list.
             for item in field if isinstance(field, list) else [field]:
-                text, number = nmdc_value_as_text(item)
+                text, number = nmdc_value_as_text(item, numeric_key=key in numeric_slots)
                 row = {"id": len(rows) + 1, "feature_of_interest": biosample["id"], "key": key, "value": text}
                 if key in slot_uris:
                     row["attribute_cv_id"] = slot_uris[key]
@@ -237,9 +249,17 @@ def nmdc_biosamples_to_rows(biosamples: list[dict], slot_uris: dict[str, str] | 
     return rows
 
 
-def nmdc_slot_uris(schema_path: Path) -> dict[str, str]:
+# Slot ranges in the NMDC schema whose values are numbers.
+NUMERIC_RANGES = {"float", "double", "integer", "decimal", "QuantityValue"}
+
+
+def nmdc_slot_info(schema_path: Path) -> tuple[dict[str, str], set[str]]:
+    """From an NMDC schema YAML (for example nmdc_materialized_patterns.yaml): each slot's
+    slot_uri, and the slots whose range is numeric."""
     slots = yaml.safe_load(schema_path.read_text()).get("slots") or {}
-    return {name: slot["slot_uri"] for name, slot in slots.items() if slot and slot.get("slot_uri")}
+    uris = {name: slot["slot_uri"] for name, slot in slots.items() if slot and slot.get("slot_uri")}
+    numeric = {name for name, slot in slots.items() if slot and slot.get("range") in NUMERIC_RANGES}
+    return uris, numeric
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -250,15 +270,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dialect", default="trino", choices=["trino", "duckdb"])
     parser.add_argument("-o", "--output", type=Path, help="write the SQL here instead of stdout")
     parser.add_argument("--nmdc-study", help="fetch this NMDC study's biosamples as Attribute rows")
-    parser.add_argument("--nmdc-schema", type=Path, help="NMDC schema YAML, for attribute_cv_id")
+    parser.add_argument("--nmdc-schema", type=Path, help="NMDC schema YAML, for attribute_cv_id and numeric slots")
     parser.add_argument("--write-rows", type=Path, help="where --nmdc-study writes its rows (YAML)")
     args = parser.parse_args(argv)
 
     if args.nmdc_study:
         if not args.write_rows:
             parser.error("--nmdc-study needs --write-rows")
-        slot_uris = nmdc_slot_uris(args.nmdc_schema) if args.nmdc_schema else None
-        rows = nmdc_biosamples_to_rows(fetch_nmdc_biosamples(args.nmdc_study), slot_uris)
+        slot_uris, numeric_slots = nmdc_slot_info(args.nmdc_schema) if args.nmdc_schema else (None, None)
+        rows = nmdc_biosamples_to_rows(fetch_nmdc_biosamples(args.nmdc_study), slot_uris, numeric_slots)
         args.write_rows.write_text(yaml.safe_dump(rows, sort_keys=False, allow_unicode=True))
         print(f"wrote {len(rows)} Attribute rows to {args.write_rows}", file=sys.stderr)
         return 0
