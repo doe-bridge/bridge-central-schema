@@ -11,7 +11,10 @@ notes:
     decision history behind each element, and the source-specific conversion tooling, stay in
     that repository and are not part of this module.
   - Derived from v0.1.0, not identical to it. The first bridge copy, 0.1.0-bridge.1, differed
-    from v0.1.0 in the following ways, all kept here. Dataset is not tree_root; the name slot is display_name with alias name, because the central schema
+    from v0.1.0 in the following ways, all kept here. This module has no Dataset class. Whole
+    files of contigs and features are Database documents, whose contig_collection_rows,
+    contig_rows and feature_rows lists are in database.yaml, which only
+    ber_central_schema_container.yaml imports. The name slot is display_name with alias name, because the central schema
     defines its own name; the Feature class is SequenceFeature
     (https://github.com/doe-bridge/bridge-central-schema/pull/5#issuecomment-6081798384); the EDAM.DATA prefix is edam, with data_ in the local part; and note, dbxref, ontology_term and
     taxonomic_lineage are ordered, with the '.' strand described as not stranded
@@ -27,11 +30,12 @@ prefixes:
   MIXS: https://w3id.org/mixs/
   edam: http://edamontology.org/
   # Data id prefixes. Where nmdc-schema declares a prefix, this module uses nmdc-schema's spelling
-  # and expansion, so CURIEs join with NMDC data (nmdc, NCBITaxon, PFAM, COG, KEGG.ORTHOLOGY, EC, CATH, SUPFAM, prov).
+  # and expansion, so CURIEs join with NMDC data (nmdc, NCBITaxon, PFAM, COG, KEGG.ORTHOLOGY, EC, CATH, SUPFAM, prov, img.taxon).
   # Otherwise it uses Bioregistry's preferred prefix and expansion (https://bioregistry.io).
-  # refseq expands to NCBI's nucleotide pages, not Bioregistry's protein pages: NC_ accessions are
-  # nucleotide records (NCBI E-utilities, 2026-11-18: NC_001422.1 is in nuccore, not protein).
-  refseq: https://www.ncbi.nlm.nih.gov/nuccore/
+  # RefSeq and GenBank nucleotide accessions (NC_001422.1) use Bioregistry's nucleotide prefix, which
+  # expands to NCBI's nucleotide pages. Bioregistry's refseq prefix expands to NCBI's protein pages,
+  # which is wrong for NC_ accessions (NCBI E-utilities, 2026-11-23: NC_001422.1 is in nuccore, not protein).
+  nucleotide: https://www.ncbi.nlm.nih.gov/nuccore/
   insdc: https://www.ebi.ac.uk/ena/data/view/
   nmdc: https://w3id.org/nmdc/
   NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
@@ -43,7 +47,12 @@ prefixes:
   rfam: https://rfam.org/family/
   CATH: "https://bioregistry.io/cath:"
   SUPFAM: "https://bioregistry.io/supfam:"
+  # img.gene and img.taxon expand differently on purpose. nmdc-schema does not declare img.gene,
+  # so img.gene uses Bioregistry's uri_format. nmdc-schema declares img.taxon as
+  # https://bioregistry.io/img.taxon: (src/schema/nmdc.yaml), so img.taxon ids are the same
+  # string as NMDC's. Both checked 2026-12-02.
   img.gene: http://img.jgi.doe.gov/cgi-bin/w/main.cgi?section=GeneDetail&gene_oid=
+  img.taxon: "https://bioregistry.io/img.taxon:"
   prov: http://www.w3.org/ns/prov#
   biolink: https://w3id.org/biolink/vocab/
   # The IRI Biolink itself uses for GFF3 columns and tags (biolink-model 4.4.4).
@@ -59,15 +68,6 @@ imports:
   - attributes
 
 classes:
-  Dataset:
-    class_uri: bridge_central_schema:Dataset
-    title: Feature dataset
-    description: A document holding every Contig and SequenceFeature harmonized from one or more workflow executions.
-    slots:
-      - contig_collections
-      - contigs
-      - features
-
   Contig:
     class_uri: bridge_central_schema:Contig
     title: Contig
@@ -301,28 +301,6 @@ slots:
     description: Exact upper endpoint or a bound before or after the reported coordinate.
     range: EndpointStatusEnum
     required: true
-  contig_collections:
-    slot_uri: bridge_central_schema:contig_collections
-    title: Contig collections
-    multivalued: true
-    inlined_as_list: true
-    range: ContigCollection
-    description: Every ContigCollection that this dataset's Contigs name in member_of.
-  contigs:
-    slot_uri: bridge_central_schema:contigs
-    title: Contigs
-    multivalued: true
-    inlined_as_list: true
-    range: Contig
-    description: Every Contig referenced by this dataset's Features.
-  features:
-    slot_uri: bridge_central_schema:features
-    title: Features
-    multivalued: true
-    inlined_as_list: true
-    range: SequenceFeature
-    description: Every SequenceFeature in this dataset.
-
   contig_id:
     slot_uri: bridge_central_schema:contig_id
     title: Contig ID
@@ -345,6 +323,13 @@ slots:
     notes:
       - Examples are an NMDC assembly workflow execution (nmdc:wfmgas-...), an NMDC MAG bin name,
         or a JGI IMG taxon or Data Portal record. Use a CURIE when the identifier has one.
+      - "For a JGI IMG metagenome, use the IMG Taxon OID as an img.taxon CURIE. It joins to GOLD
+        through the AP IMG TAXON ID column of GOLD's Analysis Project table, and GOLD links the
+        analysis project to its sequencing project and the sequencing project to its biosample.
+        For example, img.taxon:3300041587 is GOLD analysis project Ga0400286, sequencing project
+        Gp0452338 and biosample Gb0239762 (Club Lake #6), checked 2026-12-02 in GOLD's public export
+        (https://gold.jgi.doe.gov/download?mode=site_excel). tests/data/container/valid/Database-club-lake-6-img-gene.yaml
+        shows this join."
   collection_type:
     slot_uri: bridge_central_schema:collection_type
     title: Collection type
@@ -374,6 +359,7 @@ slots:
     broad_mappings:
       - biolink:xref
     title: Database cross-reference
+    range: uriorcurie
     multivalued: true
     list_elements_ordered: true
     description: >-
@@ -385,6 +371,7 @@ slots:
     exact_mappings:
       - gff3:Ontology_term
     title: Ontology term
+    range: uriorcurie
     multivalued: true
     list_elements_ordered: true
     description: GFF3 Ontology_term values, ontology term CURIEs such as GO:0003677, in source order.
@@ -450,17 +437,22 @@ slots:
     close_mappings:
       - gff3:ID
     title: SequenceFeature ID
-    description: Identifier unique within its Dataset.
+    description: Identifier unique within one file of features.
     notes:
-      - Uniqueness is a rule for the Dataset, not a property of sources; some sources repeat an ID
-        within one file.
+      - Uniqueness is a rule for one file, such as one Database document, not a property of
+        sources; some sources repeat an ID within one file.
       - feature_id is a file-local key, not a globally unique persistent identifier. GFF3 IDs are
         not stable identifiers; use stable_identifiers for those.
+      - When combining features from more than one file, pair feature_id with something that
+        names where the file came from, because two files can reuse a feature_id. A file has no
+        identifier slot in this draft, so pair it with the collection_id of the assembly
+        that the feature's contig belongs to, reached through seqid and member_of. That is the IMG
+        Taxon OID for an IMG metagenome and the assembly workflow execution for NMDC.
   stable_identifiers:
     slot_uri: bridge_central_schema:stable_identifiers
     title: Stable identifiers
     multivalued: true
-    description: Identifiers an authority assigns to this feature and keeps across releases, as opposed to feature_id, which only needs to be unique within this Dataset.
+    description: Identifiers an authority assigns to this feature and keeps across releases, as opposed to feature_id, which only needs to be unique within one file.
     notes:
       - NMDC annotation files carry no such identifier for their own genes. The IMG gene oid in
         the KO and EC files (column 2 of Annotation KEGG Orthology, subject_gene_ids in KO_EC
@@ -468,6 +460,10 @@ slots:
         annotated gene, so it does not belong here. Checked 2026-09-25 on
         nmdc:wfmgan-11-grwgtd27.2, where both files give 2776147680 for the hit of
         nmdc:wfmgan-11-grwgtd27.2_0016_3_1208.
+      - Use stable_identifiers only when the source documents that an identifier follows the same
+        feature across releases. IMG gives metagenome genes a composite ID such as
+        Ga0400286_00001_100502_101215. That ID goes in feature_id, and goes in stable_identifiers
+        only if IMG documents that it follows the same gene across releases.
       - Use a CURIE when a prefix exists, such as an NCBI GeneID. A locus tag has no registered
         prefix and is written as it appears; list both current and legacy locus tags.
   seqid:
@@ -537,7 +533,7 @@ slots:
         The IMG per-method converter forms a hit's feature_id as <source ID>|<method>|<type>, and
         when method is set on such a hit it equals that middle part, except for TMHMM and SignalP
         hits, whose feature_id carries the IMG file suffixes tmh and cleavage_sites while method
-        is tmhmm or signalp. Other data, such as tests/data/valid/Dataset-002.yaml, ends hit IDs
+        is tmhmm or signalp. Other data, such as tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml, ends hit IDs
         in source-specific suffixes such as _pfam and _cath, which are not always MethodEnum
         values (_cath is cath_funfam), so a method taken from a feature_id needs mapping.
       - Added so one table can hold every method's hits and still be filtered or partitioned by
@@ -652,6 +648,7 @@ slots:
     exact_mappings:
       - nmdc:was_generated_by
     title: Was generated by
+    range: uriorcurie
     description: The workflow execution (or tool run) that produced this ContigCollection, Contig or SequenceFeature.
     notes:
       - Confirmed 2026-09-18 against a real biosample's full sequencing, a Contig and the

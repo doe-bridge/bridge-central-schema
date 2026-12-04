@@ -1,5 +1,13 @@
-# Illustrative, not from a source record: a raw value containing a colon.
-# YAML needs the quotes here; any YAML writer adds them, so the schema needs
-# no special handling.
-property_label: soil to water extraction ratio
-raw_value: "1:5"
+# NMDC Biosample nitrogen fertilization rate written as "name: value" in one
+# cell, so the raw value contains a colon. YAML needs the quotes here; any
+# YAML writer adds them, so the schema needs no special handling.
+# Source: NMDC API, https://api.microbiomedata.org/biosamples/nmdc:bsm-11-01gd8h56,
+# field experimental_factor_other (study nmdc:sty-11-vh2hty57).
+property_label: nitrogen fertilization rate
+feature_of_interest: nmdc:bsm-11-01gd8h56
+raw_value: "N_fertilization_rate: 200 kg/ha"
+numeric_value: 200
+unit: kg/ha
+source_system: ber_registry:schema-nmdc-schema
+source_record_id: nmdc:bsm-11-01gd8h56
+source_field: experimental_factor_other

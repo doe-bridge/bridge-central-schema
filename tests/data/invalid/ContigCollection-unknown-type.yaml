@@ -1,4 +1,4 @@
-# The collection from Dataset-002 with collection_type 'assembly', not a ContigCollectionTypeEnum value.
+# The collection from tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml with collection_type 'assembly', not a ContigCollectionTypeEnum value.
 collection_id: nmdc:wfmgas-11-19jh9v28.1
 collection_type: assembly
 was_generated_by: nmdc:wfmgas-11-19jh9v28.1

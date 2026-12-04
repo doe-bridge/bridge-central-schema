@@ -1,0 +1,14 @@
+# Invalid only because two samples share the id nmdc:bsm-11-kj72y166. The
+# second row is tests/data/valid/Sample-soil-subsample.yaml with its id
+# changed to its parent's id.
+# linkml-validate accepts this file. LinkML's generated Python classes reject
+# the repeated id, and tests/test_database.py loads every file through them.
+sample_rows:
+  - id: nmdc:bsm-11-kj72y166
+    name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
+    description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+  - id: nmdc:bsm-11-kj72y166
+    name: nmdc:bsm-11-kj72y166_subsample
+    description: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
+    derived_from:
+      - nmdc:bsm-11-kj72y166

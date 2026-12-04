@@ -1,13 +1,13 @@
 # Real NMDC data: three contigs of metagenome assembly nmdc:wfmgas-11-19jh9v28.1, their
 # contig collection, and 15 features from annotation nmdc:wfmgan-11-5xxrm214.2 (CC BY 4.0), from
 # https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/model/examples/one-biosample-sequencing/harmonized.yaml
-contig_collections:
+contig_collection_rows:
 - collection_id: nmdc:wfmgas-11-19jh9v28.1
   collection_type: metagenome
   was_generated_by: nmdc:wfmgas-11-19jh9v28.1
   source_files:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgas-11-19jh9v28.1/nmdc_wfmgas-11-19jh9v28.1_contigs.fna
-contigs:
+contig_rows:
 - contig_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1
   member_of:
   - nmdc:wfmgas-11-19jh9v28.1
@@ -50,7 +50,7 @@ contigs:
   source_files:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgas-11-19jh9v28.1/nmdc_wfmgas-11-19jh9v28.1_contigs.fna
   length_bp: 369
-features:
+feature_rows:
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -85,8 +85,8 @@ features:
       claim
   - key: phylogeny_subject_gene_ids
     value: img.gene:2698062542
-  - key: phylogeny_subject_gene_ids
-    value: img.gene:2695420919
+  - key: phylogeny_subject_taxon_oid
+    value: img.taxon:2695420919
   - key: phylogeny_percent_identity
     value: '93.98'
   taxonomic_lineage:
@@ -248,6 +248,8 @@ features:
     value: 3'
   - key: phylogeny_subject_gene_ids
     value: img.gene:2841323647
+  - key: phylogeny_subject_taxon_oid
+    value: img.taxon:2841323159
   - key: phylogeny_percent_identity
     value: '79.86'
   taxonomic_lineage:
