@@ -1,11 +1,11 @@
 # Real NCBI RefSeq data: Enterobacteria phage phiX174, NC_001422.1, converted with the
 # insdc-locations/1.0.0 profile from https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb .
 # Joined locations, some crossing the origin of the circular genome.
-contigs:
+contig_rows:
 - contig_id: nucleotide:NC_001422.1
   length_bp: 5386
   topology: circular
-features:
+feature_rows:
 - feature_id: NC_001422.1_feature-1
   seqid: nucleotide:NC_001422.1
   type: source

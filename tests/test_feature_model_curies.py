@@ -15,7 +15,7 @@ from linkml_runtime.utils.schemaview import SchemaView
 
 ROOT = Path(__file__).parent.parent
 SCHEMA = ROOT / "src" / "ber_central_schema" / "schema" / "ber_central_schema.yaml"
-DATASET_EXAMPLES = sorted(glob.glob(os.path.join(Path(__file__).parent, "data", "valid", "Dataset-*.yaml")))
+DATABASE_EXAMPLES = sorted(glob.glob(os.path.join(Path(__file__).parent, "data", "container", "valid", "Database-*.yaml")))
 
 
 @pytest.fixture(scope="module")
@@ -29,10 +29,10 @@ def declared_prefixes():
 
 
 def collection_references(data):
-    """Yield every collection_id and member_of value in one Dataset example."""
-    for collection in data.get("contig_collections") or []:
+    """Yield every collection_id and member_of value in one Database example."""
+    for collection in data.get("contig_collection_rows") or []:
         yield "collection_id", collection.get("collection_id")
-    for contig in data.get("contigs") or []:
+    for contig in data.get("contig_rows") or []:
         for value in contig.get("member_of") or []:
             yield "member_of", value
 
@@ -48,7 +48,7 @@ def problems(data, declared_prefixes):
     return found
 
 
-@pytest.mark.parametrize("filepath", DATASET_EXAMPLES, ids=lambda p: Path(p).name)
+@pytest.mark.parametrize("filepath", DATABASE_EXAMPLES, ids=lambda p: Path(p).name)
 def test_collection_references_are_declared_curies(filepath, declared_prefixes):
     """Every collection_id and member_of value is a CURIE with a declared prefix."""
     with open(filepath) as handle:
@@ -62,6 +62,6 @@ def test_collection_references_are_declared_curies(filepath, declared_prefixes):
     ids=["bare IMG Taxon OID", "undeclared prefix"],
 )
 def test_bad_collection_references_are_found(value, declared_prefixes):
-    """Negative controls: a bare id, as Dataset-005.yaml first had, and an undeclared prefix."""
-    data = {"contig_collections": [{"collection_id": value}], "contigs": [{"member_of": [value]}]}
+    """Negative controls: a bare id, as Database-club-lake-6-img-gene.yaml first had, and an undeclared prefix."""
+    data = {"contig_collection_rows": [{"collection_id": value}], "contig_rows": [{"member_of": [value]}]}
     assert len(problems(data, declared_prefixes)) == 2

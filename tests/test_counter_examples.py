@@ -2,7 +2,8 @@
 
 linkml-run-examples (just test) writes counter-examples into examples/output/README.md but does
 not fail when one of them validates. CONTRIBUTING.md asks that each invalid example be invalid
-for one single reason, so each file here must give exactly one validation error.
+for one single reason, so each file here must give exactly one validation error. The whole-file
+Database counter-examples in tests/data/container/invalid get the same check in test_database.py.
 """
 
 from pathlib import Path
@@ -35,9 +36,3 @@ def test_counter_example_fails_for_one_reason(path, merged_schema):
     """Each counter-example gives exactly one validation error."""
     found = errors(path, merged_schema)
     assert len(found) == 1, [result.message for result in found]
-
-
-def test_strand_word_form_fails_on_strand(merged_schema):
-    """The Club Lake 6 counter-example fails because StrandEnum does not take the word plus."""
-    found = errors(Path(__file__).parent / "data" / "invalid" / "Dataset-strand-word-form.yaml", merged_schema)
-    assert [result.message for result in found] == ["'plus' is not one of ['+', '-', '.', '?'] in /features/0/strand"]

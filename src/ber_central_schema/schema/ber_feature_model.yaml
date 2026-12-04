@@ -10,8 +10,10 @@ notes:
     (https://github.com/turbomam/feature-table-corpus/releases/tag/v0.1.0). The evidence and
     decision history behind each element, and the source-specific conversion tooling, stay in
     that repository and are not part of this module.
-  - Derived from v0.1.0, not identical to it, hence the version 0.1.0-bridge.1. Dataset is not
-    tree_root here; the name slot is display_name with alias name, because the central schema
+  - Derived from v0.1.0, not identical to it, hence the version 0.1.0-bridge.1. This module has
+    no Dataset class. Whole files of contigs and features are Database documents, whose
+    contig_collection_rows, contig_rows and feature_rows lists are in database.yaml, which only
+    ber_central_schema_container.yaml imports. The name slot is display_name with alias name, because the central schema
     defines its own name; the Feature class is SequenceFeature
     (https://github.com/doe-bridge/bridge-central-schema/pull/5#issuecomment-6081798384); the EDAM.DATA prefix is edam, with data_ in the local part; and note, dbxref, ontology_term and
     taxonomic_lineage are ordered, with the '.' strand described as not stranded
@@ -63,15 +65,6 @@ imports:
   - attributes
 
 classes:
-  Dataset:
-    class_uri: bridge_central_schema:Dataset
-    title: Feature dataset
-    description: A document holding every Contig and SequenceFeature harmonized from one or more workflow executions.
-    slots:
-      - contig_collections
-      - contigs
-      - features
-
   Contig:
     class_uri: bridge_central_schema:Contig
     title: Contig
@@ -304,28 +297,6 @@ slots:
     description: Exact upper endpoint or a bound before or after the reported coordinate.
     range: EndpointStatusEnum
     required: true
-  contig_collections:
-    slot_uri: bridge_central_schema:contig_collections
-    title: Contig collections
-    multivalued: true
-    inlined_as_list: true
-    range: ContigCollection
-    description: Every ContigCollection that this dataset's Contigs name in member_of.
-  contigs:
-    slot_uri: bridge_central_schema:contigs
-    title: Contigs
-    multivalued: true
-    inlined_as_list: true
-    range: Contig
-    description: Every Contig referenced by this dataset's Features.
-  features:
-    slot_uri: bridge_central_schema:features
-    title: Features
-    multivalued: true
-    inlined_as_list: true
-    range: SequenceFeature
-    description: Every SequenceFeature in this dataset.
-
   contig_id:
     slot_uri: bridge_central_schema:contig_id
     title: Contig ID
@@ -353,7 +324,7 @@ slots:
         analysis project to its sequencing project and the sequencing project to its biosample.
         For example, img.taxon:3300041587 is GOLD analysis project Ga0400286, sequencing project
         Gp0452338 and biosample Gb0239762 (Club Lake #6), checked 2026-12-02 in GOLD's public export
-        (https://gold.jgi.doe.gov/download?mode=site_excel). tests/data/valid/Dataset-005.yaml
+        (https://gold.jgi.doe.gov/download?mode=site_excel). tests/data/container/valid/Database-club-lake-6-img-gene.yaml
         shows this join."
   collection_type:
     slot_uri: bridge_central_schema:collection_type
@@ -462,22 +433,22 @@ slots:
     close_mappings:
       - gff3:ID
     title: SequenceFeature ID
-    description: Identifier unique within its Dataset.
+    description: Identifier unique within one file of features.
     notes:
-      - Uniqueness is a rule for the Dataset, not a property of sources; some sources repeat an ID
-        within one file.
+      - Uniqueness is a rule for one file, such as one Database document, not a property of
+        sources; some sources repeat an ID within one file.
       - feature_id is a file-local key, not a globally unique persistent identifier. GFF3 IDs are
         not stable identifiers; use stable_identifiers for those.
-      - When combining features from more than one Dataset, pair feature_id with something that
-        names where the Dataset came from, because two Datasets can reuse a feature_id. A Dataset
-        has no identifier slot in this draft, so pair it with the collection_id of the assembly
+      - When combining features from more than one file, pair feature_id with something that
+        names where the file came from, because two files can reuse a feature_id. A file has no
+        identifier slot in this draft, so pair it with the collection_id of the assembly
         that the feature's contig belongs to, reached through seqid and member_of. That is the IMG
         Taxon OID for an IMG metagenome and the assembly workflow execution for NMDC.
   stable_identifiers:
     slot_uri: bridge_central_schema:stable_identifiers
     title: Stable identifiers
     multivalued: true
-    description: Identifiers an authority assigns to this feature and keeps across releases, as opposed to feature_id, which only needs to be unique within this Dataset.
+    description: Identifiers an authority assigns to this feature and keeps across releases, as opposed to feature_id, which only needs to be unique within one file.
     notes:
       - NMDC annotation files carry no such identifier for their own genes. The IMG gene oid in
         the KO and EC files (column 2 of Annotation KEGG Orthology, subject_gene_ids in KO_EC

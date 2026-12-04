@@ -1,12 +1,12 @@
 # Real NMDC data: one CDS from annotation nmdc:wfmgan-11-5xxrm214.2 and its three Pfam hits, from
 # https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/model/examples/multiple-pfams/harmonized.yaml (CC BY 4.0).
-contigs:
+contig_rows:
 - contig_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1
   length_bp: 1173
   was_generated_by: nmdc:wfmgas-11-19jh9v28.1
   source_files:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgas-11-19jh9v28.1/nmdc_wfmgas-11-19jh9v28.1_contigs.fna
-features:
+feature_rows:
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1
   source: Prodigal v2.6.3_patched

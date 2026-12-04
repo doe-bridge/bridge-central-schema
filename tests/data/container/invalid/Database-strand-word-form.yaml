@@ -1,15 +1,15 @@
 # Invalid for one reason: the strand is written as the word "plus". StrandEnum takes only the
 # GFF3 symbols (+, -, ., ?). Writing '+' makes this file valid. Otherwise this is the Club Lake #6
-# gene from tests/data/valid/Dataset-005.yaml.
-contig_collections:
+# gene from tests/data/container/valid/Database-club-lake-6-img-gene.yaml.
+contig_collection_rows:
 - collection_id: img.taxon:3300041587
   collection_type: metagenome
   name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
-contigs:
+contig_rows:
 - contig_id: Ga0400286_00001
   member_of:
   - img.taxon:3300041587
-features:
+feature_rows:
 - feature_id: Ga0400286_00001_100502_101215
   seqid: Ga0400286_00001
   coordinate_system: contig

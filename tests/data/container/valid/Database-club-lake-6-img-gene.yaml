@@ -12,15 +12,15 @@
 # The contig and gene values (ids, start, end, strand, product) were checked 2026-12-02 on IMG's
 # gene page: https://img.jgi.doe.gov/cgi-bin/m/main.cgi?section=MetaGeneDetail&page=metaGeneDetail&data_type=assembled&taxon_oid=3300041587&gene_oid=Ga0400286_00001_100502_101215
 # (DNA coordinates 100502..101215 (+), scaffold Ga0400286_00001, product as below).
-contig_collections:
+contig_collection_rows:
 - collection_id: img.taxon:3300041587
   collection_type: metagenome
   name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
-contigs:
+contig_rows:
 - contig_id: Ga0400286_00001
   member_of:
   - img.taxon:3300041587
-features:
+feature_rows:
 - feature_id: Ga0400286_00001_100502_101215
   seqid: Ga0400286_00001
   coordinate_system: contig

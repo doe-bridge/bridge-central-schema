@@ -1,5 +1,5 @@
 # A SequenceFeature with an undeclared slot; the feature model's classes are closed.
-features:
+feature_rows:
   - feature_id: cds-1
     seqid: nucleotide:NC_000913.3
     type: CDS
