@@ -189,18 +189,6 @@ slots:
       - nmdc:has_attribute_label
       - MIXS:0000752
 
-  feature_of_interest:
-    range: uriorcurie
-    description: >-
-      A reference to the target whose property was measured: a sample, an
-      organism, a site or plot, a stream. Only a reference: classes for
-      samples belong to the Samples, Projects, and Processes Modelling
-      Squad, and classes for sites, plots and other landscape
-      features to the Landscape/Physical Features module proposed in the
-      2026-10-07 BRIDGE DM notes.
-    exact_mappings:
-      - sosa:hasFeatureOfInterest
-
   raw_value:
     description: >-
       The value exactly as it appeared at the source, including its unit text,
