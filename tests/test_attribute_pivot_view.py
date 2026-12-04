@@ -90,7 +90,7 @@ def test_numeric_key_is_a_number_column(connection):
 def test_key_with_several_values_is_reported_not_collapsed(connection, generated):
     sql, repeated = generated
     assert repeated == ["derived_from"]
-    assert "derived_from" in sql.splitlines()[1]
+    assert "'derived_from'" in sql.splitlines()[1]
     _, records = sheet(connection)
     by_sample = {r["sample_id"]: r for r in records}
     assert by_sample["nmdc:procsm-11-et8gxg57"]["derived_from"] == (
@@ -123,3 +123,31 @@ def test_nmdc_biosample_becomes_rows_without_network():
         ("alternative_identifiers", "a:2", None, None),
         ("env_medium", "bulk soil [ENVO:00005802]", None, None),
     ]
+
+
+def run_in_duckdb(rows, sql):
+    con = duckdb.connect()
+    con.execute(
+        "CREATE TABLE attribute (id INTEGER, feature_of_interest TEXT, key TEXT, value TEXT, "
+        "attribute_cv_id TEXT, numeric_value DOUBLE)"
+    )
+    con.executemany(
+        "INSERT INTO attribute VALUES (?, ?, ?, ?, ?, ?)",
+        [(i, r["feature_of_interest"], r["key"], r["value"], None, r.get("numeric_value")) for i, r in enumerate(rows, 1)],
+    )
+    con.execute("CREATE TABLE victim (x INTEGER)")
+    con.execute(sql)
+    return con
+
+
+def test_key_with_newline_stays_inside_the_comment():
+    key = "note\nDROP TABLE victim;\n--"
+    rows = [
+        {"id": 1, "feature_of_interest": "s1", "key": key, "value": "a"},
+        {"id": 2, "feature_of_interest": "s1", "key": key, "value": "b"},
+    ]
+    sql = pivot.pivot_view_sql(rows, "v", dialect="duckdb")[0]
+    before_view = sql.split("CREATE OR REPLACE VIEW")[0].splitlines()
+    assert all(line.startswith("--") for line in before_view)
+    con = run_in_duckdb(rows, sql)
+    assert con.execute("SELECT count(*) FROM information_schema.tables WHERE table_name = 'victim'").fetchone() == (1,)
