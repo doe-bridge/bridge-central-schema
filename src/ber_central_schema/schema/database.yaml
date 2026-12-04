@@ -18,8 +18,10 @@ comments:
     records are ids.
   - >-
     The list slots cover only the classes this schema defines that have
-    records of their own: Sample and Measurement. Attribute gets no list,
-    because its records only appear inside another record.
+    records of their own: Sample, Measurement, ContigCollection, Contig and
+    SequenceFeature. Attribute, FeatureLocation, LocationPart and
+    AlignmentTarget get no list, because their records only appear inside
+    another record.
 see_also:
   - https://github.com/doe-bridge/bridge-central-schema/issues/20
 
@@ -34,6 +36,7 @@ imports:
   - core
   - samples
   - measurements
+  - ber_feature_model
 
 classes:
 
@@ -71,6 +74,9 @@ classes:
     slots:
       - sample_rows
       - measurement_rows
+      - contig_collection_rows
+      - contig_rows
+      - feature_rows
 
 slots:
 
@@ -89,6 +95,35 @@ slots:
       flat Measurement record, which becomes one row of the Measurement
       table.
     range: Measurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  contig_collection_rows:
+    description: >-
+      The ContigCollection records in this file or mock database. Each item is
+      one flat ContigCollection record, which becomes one row of the
+      ContigCollection table.
+    range: ContigCollection
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  contig_rows:
+    description: >-
+      The Contig records in this file or mock database. Each item is one flat
+      Contig record, which becomes one row of the Contig table.
+    range: Contig
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  feature_rows:
+    description: >-
+      The SequenceFeature records in this file or mock database. Each item is
+      one SequenceFeature record, which becomes one row of the SequenceFeature
+      table.
+    range: SequenceFeature
     multivalued: true
     inlined: true
     inlined_as_list: true
