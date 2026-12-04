@@ -101,6 +101,7 @@ classes:
       - dcm:Contributor
     todos:
       - pros and cons of one slot for full name vs. separate slots for given and family names?
+      - Currently this inherits id from Agent. Are we minting these IDs? Could we use ORCID as primary key or would that be too limiting?
 
   Organization:
     is_a: Agent
@@ -120,6 +121,8 @@ classes:
       - >-
         If we populate enough Organizations we could use this in place of
         basalt_schema:InstitutionEnum or nmdc:ProcessingInstitutionEnum
+    todos:
+      - Currently this inherits id from Agent. Are we minting these IDs? Could we use ror as primary key or would that be too limiting?
 
 ##########################################################
 # Other credit-related classes adapted from https://github.com/kbase/credit_engine/tree/develop/schema/dcm
@@ -169,13 +172,14 @@ classes:
       - credit_metadata_source
       - saved_by
       - credit_added_timestamp
-    any_of:
-      - slot_conditions:
-          event_dates:
-            required: true
-      - slot_conditions:
-          version:
-            required: true
+    # any_of:
+    #   - slot_conditions:
+    #       event_dates:
+    #         required: true
+    #   - slot_conditions:
+    #       version:
+    #         required: true
+    # "EventType" values don't make much sense for projects. but either event_dates or version is required on credit metadata and version doesn't make much sense either
 
   DataSource:
     description: Source of any kind of data.
@@ -321,7 +325,7 @@ classes:
       - title_type
       - language
 
-  CreditAssociation: # could rename to ContributorRole. Join table between CreditMetadata and Agent that replaces Contributor in the credit engine schema.
+  ContributorRoles:
     aliases:
       - credit table
       - associated researchers
@@ -922,6 +926,8 @@ enums:
 
   EventType:
     description: The type of date being represented.
+    todos:
+
     exact_mappings:
       - dcm:EventType
     permissible_values:

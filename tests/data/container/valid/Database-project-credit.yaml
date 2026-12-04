@@ -1,0 +1,60 @@
+# A ResearchProject and its CreditMetadata record in one Database document.
+research_project_rows:
+  - id: bridge-study-1000-soils-id
+    name: 1000 Soils Research Campaign
+    description: To more fully understand the cycling of carbon, carbon-based nutrients and key elements from the molecular to basin scale across variations in soil chemistry, the Environmental Molecular Sciences Laboratory seeks to analyze soils from watersheds across the US and form a interoperable database of standardized measurements using EMSL's mass spectrometry, tomography, and soil chemistry capabilities. EMSL is seeking collaborators to propose sites/samples to include as part of an effort to collect, curate and analyze 1000 soil water extracts in a pilot of the effort. The intent is to create an on-going sampling network generating a sustained and growing database of molecular-based watershed analyses to provide a more complete model of nutrient and contaminant cycling that watersheds play in ecosystem responses to perturbations.
+    websites:
+      - https://search.emsl.pnnl.gov/?project_id_search=60141
+    has_credit_metadata: bridge-credit-metadata-1000-soils
+
+credit_metadata_rows:
+  - id: bridge-credit-metadata-1000-soils
+    resource_type: project
+    titles:
+      - title: 1000 Soils Research Campaign
+        language: en
+    resource_descriptions:
+      - description_text: To more fully understand the cycling of carbon, carbon-based nutrients and key elements from the molecular to basin scale across variations in soil chemistry, the Environmental Molecular Sciences Laboratory seeks to analyze soils from watersheds across the US and form a interoperable database of standardized measurements using EMSL's mass spectrometry, tomography, and soil chemistry capabilities. EMSL is seeking collaborators to propose sites/samples to include as part of an effort to collect, curate and analyze 1000 soil water extracts in a pilot of the effort. The intent is to create an on-going sampling network generating a sustained and growing database of molecular-based watershed analyses to provide a more complete model of nutrient and contaminant cycling that watersheds play in ecosystem responses to perturbations.
+        description_type: abstract
+    funding:
+      - id: OSTI.ARTICLE:60000423
+        grant_id: "60141"
+        grant_title: 1000 Soils Research Campaign
+        grant_url: https://dx.doi.org/10.46936/intm.proj.2021.60141/60000423
+        funder: bridge-id-for-emsl
+    licenses:
+      - license_id: CC-BY-4.0
+    related_identifiers:
+      - id: doi:10.46936/intm.proj.2021.60141/60000423
+        relationship_type: is_financed_by
+        description: OSTI award DOI service record for the funding of this project.
+    credit_metadata_source:
+      - source_name: EMSL
+        access_timestamp: 1768435200
+    credit_metadata_schema_version: "0.0.8"
+    saved_by: bridge_central_schema:example-curator
+    credit_added_timestamp: 1768435200
+    resource_url: https://www.emsl.pnnl.gov/project/60141
+    content_url: 
+      - https://search.emsl.pnnl.gov/?project_id_search=60141
+
+agent_rows:
+  - id: bridge-emsl-scientist-id
+    name: Dr. EMSL Scientist
+    email: emsl.scientist@example.com
+    orcid: orcid:0000-1111-2222-3333
+    affiliations:
+      - bridge-id-for-emsl
+  - id: bridge-id-for-emsl
+    name: Environmental Molecular Sciences Laboratory
+    ror: ror:04rc0xn13
+    description: EMSL the very cool laboratory that's fun to pronounce
+
+contributor_role_rows:
+  - applies_to_agent: bridge-emsl-scientist-id
+    applies_to_credit_metadata: bridge-credit-metadata-1000-soils
+    applied_roles:
+      - Conceptualization
+      - Funding acquisition
+      - Principal Investigator
+

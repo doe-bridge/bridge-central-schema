@@ -75,6 +75,8 @@ classes:
       - measurement_rows
       - research_project_rows
       - credit_metadata_rows
+      - agent_rows
+      - contributor_role_rows
 
 slots:
 
@@ -113,6 +115,25 @@ slots:
       one flat CreditMetadata record, which becomes one row of the
       CreditMetadata table.
     range: CreditMetadata
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  
+  agent_rows:
+    description: >-
+      The Agent records in this file or mock database. Each item is one flat
+      Agent record, which becomes one row of the Agent table.
+    range: Agent
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  
+  contributor_role_rows:
+    description: >-
+      The ContributorRole records in this file or mock database. Each item is
+      one flat ContributorRole record, which becomes one row of the
+      ContributorRole table.
+    range: ContributorRole
     multivalued: true
     inlined: true
     inlined_as_list: true
