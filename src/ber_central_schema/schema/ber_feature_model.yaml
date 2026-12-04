@@ -123,7 +123,7 @@ classes:
       - stable_identifiers
       - seqid
       - source
-      - type
+      - feature_type
       - start
       - end
       - coordinate_system
@@ -490,28 +490,40 @@ slots:
         names the exact database versions (e.g. "TIGRFAM v15.0", "SMART 01_06_2016") even
         where the individual GFF's own source column is empty. Those versions belong with the
         workflow execution that was_generated_by names, not in each feature's source_files.
-  type:
-    slot_uri: bridge_central_schema:type
+  feature_type:
+    slot_uri: bridge_central_schema:feature_type
     exact_mappings:
       - gff3:type
-    title: Type
-    description: GFF3 column 3, nominally a Sequence Ontology term or accession.
+    close_mappings:
+      # Close, not exact: nmdc-schema names GFF3 column 3 feature_type too, but its slot is a
+      # plain string with no description yet, so it does not say the value is a Sequence
+      # Ontology term.
+      - nmdc:feature_type
+    title: Feature type
+    description: >-
+      What kind of feature the row is, GFF3 column 3, as a Sequence Ontology term name such as
+      gene, CDS or protein_hmm_match.
     notes:
-      - Range left as a plain string rather than SO-constrained. Measured 2026-09-11, 7 of 14
-        real NMDC GFF file types put a bare database accession here instead (Pfam, COG,
-        TIGRFAM, SMART, and others); an SO-constrained range would reject real production
-        data.
-      - Where the source gives a database accession, the value is written as a CURIE
-        (PFAM:PF13358, COG:COG1028), not the bare accession the GFF file has. One value only, as
-        in GFF3 column 3. A source that packs two accessions into this column
-        (KO:K00059__EC:1.1.1.100 in NMDC's ko_ec GFF) keeps the KO here and puts the EC number in
+      - Named feature_type, as in nmdc-schema, so that the slot name type stays free for the
+        class of a record (nmdc-schema's type has slot_uri rdf:type).
+      - Every row holds a Sequence Ontology term here, never a database accession. A hit against
+        an HMM such as Pfam, COG, SUPFAM or CATH is protein_hmm_match (SO:0001831). An
+        assignment from a sequence search such as a KEGG ortholog from LAST is protein_match
+        (SO:0000349). The accession the row matched goes in target_id when the row has target
+        positions, and in dbxref when it does not. An EC number goes in ontology_term.
+      - Converters move accessions out of this column because real files put them here.
+        Measured 2026-09-11, 7 of 14 real NMDC GFF file types put a bare database accession in
+        GFF3 column 3 (Pfam, COG, TIGRFAM, SMART, and others), and NMDC's ko_ec GFF packs two
+        (KO:K00059__EC:1.1.1.100). The converter writes the KO to dbxref and the EC number to
         ontology_term.
-      - Confirmed 2026-09-18, the inconsistency runs both directions. A real RFAM/INFERNAL
-        ncRNA hit used the generic term "misc_feature" here and put its actual identity (an
-        Rfam covariance model accession) in a lowercase `model`/`accession` attribute pair
-        instead, an accession where an SO term is expected in one case, a generic placeholder
-        where an accession would be more specific in another. The Rfam accession goes in dbxref
-        as a CURIE (rfam:RF02005).
+      - Range left as a plain string rather than an enum of Sequence Ontology terms, because
+        GenBank feature keys arrive here too. Where the Sequence Ontology gives a key as an
+        INSDC_feature synonym of one term, the converter writes that term (rep_origin is
+        origin_of_replication, source is sequence_source, variation is sequence_alteration).
+        misc_feature is an INSDC_feature synonym of five terms, so it stays misc_feature.
+      - Confirmed 2026-09-18, a real RFAM/INFERNAL ncRNA hit used the generic term misc_feature
+        here and put its Rfam covariance model accession in a lowercase model/accession
+        attribute pair. The Rfam accession goes in dbxref as a CURIE (rfam:RF02005).
   start:
     slot_uri: bridge_central_schema:start
     exact_mappings:
@@ -585,7 +597,7 @@ slots:
     range: integer
     minimum_value: 0
     maximum_value: 2
-    description: GFF3 column 8. One of 0, 1, 2; only meaningful when type is CDS.
+    description: GFF3 column 8. One of 0, 1, 2; only meaningful when feature_type is CDS.
     notes:
       - Measured 2026-09-11, 366 of 368 real values are 0, so a handler that mishandles 1
         and 2 will still pass almost all real-data testing.

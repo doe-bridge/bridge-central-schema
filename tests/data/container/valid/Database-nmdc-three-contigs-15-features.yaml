@@ -62,7 +62,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_genemark.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1
   source: Prodigal v2.6.3_patched
-  type: CDS
+  feature_type: CDS
   start: 104
   end: 853
   coordinate_system: contig
@@ -104,7 +104,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_ko_ec.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
   source: lastal 1456
-  type: KEGG.ORTHOLOGY:K00059
+  feature_type: KEGG.ORTHOLOGY:K00059
   start: 1
   end: 249
   coordinate_system: protein
@@ -127,7 +127,7 @@ feature_rows:
   source_files:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_cog.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  type: COG:COG1028
+  feature_type: COG:COG1028
   start: 2
   end: 248
   coordinate_system: protein
@@ -152,7 +152,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_cath_funfam.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
   source: HMMER 3.1b2 (February 2015)
-  type: CATH:3.40.50.720
+  feature_type: CATH:3.40.50.720
   start: 3
   end: 249
   coordinate_system: protein
@@ -177,7 +177,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_pfam.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
   source: HMMER 3.1b2 (February 2015)
-  type: PFAM:PF13561
+  feature_type: PFAM:PF13561
   start: 13
   end: 249
   coordinate_system: protein
@@ -200,7 +200,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_supfam.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
   source: HMMER 3.1b2 (February 2015)
-  type: SUPFAM:51735
+  feature_type: SUPFAM:51735
   start: 5
   end: 248
   coordinate_system: protein
@@ -229,7 +229,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_proteins.faa
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1
   source: Prodigal v2.6.3_patched
-  type: CDS
+  feature_type: CDS
   start: 3
   end: 866
   coordinate_system: contig
@@ -268,7 +268,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_structural_annotation.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1
   source: GeneMark.hmm-2 v1.25_lic
-  type: CDS
+  feature_type: CDS
   start: 3
   end: 740
   coordinate_system: contig
@@ -287,7 +287,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_ko_ec.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
   source: lastal 1456
-  type: KEGG.ORTHOLOGY:K00986
+  feature_type: KEGG.ORTHOLOGY:K00986
   start: 1
   end: 288
   coordinate_system: protein
@@ -318,7 +318,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_proteins.faa
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1
   source: Prodigal v2.6.3_patched
-  type: CDS
+  feature_type: CDS
   start: 3
   end: 65
   coordinate_system: contig
@@ -337,7 +337,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_rfam.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1
   source: INFERNAL 1.1.3 (Nov 2019)
-  type: misc_feature
+  feature_type: misc_feature
   start: 887
   end: 1104
   coordinate_system: contig
@@ -358,7 +358,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_crt.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1
   source: CRT 1.8.4
-  type: CRISPR
+  feature_type: CRISPR
   start: 76
   end: 183
   coordinate_system: contig
@@ -380,7 +380,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_crt.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1
   source: CRT 1.8.4
-  type: repeat_unit
+  feature_type: repeat_unit
   start: 76
   end: 95
   coordinate_system: contig
@@ -393,7 +393,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_crt.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1
   source: CRT 1.8.4
-  type: repeat_unit
+  feature_type: repeat_unit
   start: 118
   end: 137
   coordinate_system: contig
@@ -406,7 +406,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_crt.gff
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1
   source: CRT 1.8.4
-  type: repeat_unit
+  feature_type: repeat_unit
   start: 164
   end: 183
   coordinate_system: contig

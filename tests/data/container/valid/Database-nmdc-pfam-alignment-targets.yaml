@@ -6,7 +6,7 @@ contig_rows:
 feature_rows:
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1
-  type: CDS
+  feature_type: CDS
   start: 63
   end: 1091
   coordinate_system: contig
@@ -27,7 +27,7 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_proteins.faa
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
-  type: PFAM:PF13358
+  feature_type: PFAM:PF13358
   start: 168
   end: 312
   coordinate_system: protein
@@ -59,7 +59,7 @@ feature_rows:
     target_end: 135
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
-  type: PFAM:PF13592
+  feature_type: PFAM:PF13592
   start: 95
   end: 154
   coordinate_system: protein
@@ -91,7 +91,7 @@ feature_rows:
     target_end: 59
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
-  type: PFAM:PF13518
+  feature_type: PFAM:PF13518
   start: 17
   end: 70
   coordinate_system: protein

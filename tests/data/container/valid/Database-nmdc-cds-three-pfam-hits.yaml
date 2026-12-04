@@ -10,7 +10,7 @@ feature_rows:
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1
   source: Prodigal v2.6.3_patched
-  type: CDS
+  feature_type: CDS
   start: 63
   end: 1091
   coordinate_system: contig
@@ -30,7 +30,7 @@ feature_rows:
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   source: HMMER 3.1b2 (February 2015)
-  type: PFAM:PF13358
+  feature_type: PFAM:PF13358
   # `name` is the key the display_name slot reads, through alias: name.
   name: DDE_3
   start: 168
@@ -58,7 +58,7 @@ feature_rows:
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   source: HMMER 3.1b2 (February 2015)
-  type: PFAM:PF13592
+  feature_type: PFAM:PF13592
   start: 95
   end: 154
   coordinate_system: protein
@@ -84,7 +84,7 @@ feature_rows:
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   source: HMMER 3.1b2 (February 2015)
-  type: PFAM:PF13518
+  feature_type: PFAM:PF13518
   start: 17
   end: 70
   coordinate_system: protein

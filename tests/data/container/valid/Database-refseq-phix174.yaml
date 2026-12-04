@@ -8,7 +8,7 @@ contig_rows:
 feature_rows:
 - feature_id: NC_001422.1_feature-1
   seqid: refseq:NC_001422.1
-  type: source
+  feature_type: source
   coordinate_system: contig
   start: 1
   end: 5386
@@ -32,7 +32,7 @@ feature_rows:
   - NCBITaxon:2886930
 - feature_id: NC_001422.1_feature-2
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 1
   end: 5386
@@ -60,7 +60,7 @@ feature_rows:
   - NCBIGene:2546398
 - feature_id: NC_001422.1_feature-3
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 1
   end: 5386
@@ -104,7 +104,7 @@ feature_rows:
   - NCBIGene:2546398
 - feature_id: NC_001422.1_feature-4
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 1
   end: 5386
@@ -132,7 +132,7 @@ feature_rows:
   - NCBIGene:2546406
 - feature_id: NC_001422.1_feature-5
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 1
   end: 5386
@@ -174,7 +174,7 @@ feature_rows:
   - NCBIGene:2546406
 - feature_id: NC_001422.1_feature-6
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 1
   end: 5386
@@ -202,7 +202,7 @@ feature_rows:
   - NCBIGene:2546405
 - feature_id: NC_001422.1_feature-7
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 1
   end: 5386
@@ -244,7 +244,7 @@ feature_rows:
   - NCBIGene:2546405
 - feature_id: NC_001422.1_feature-8
   seqid: refseq:NC_001422.1
-  type: variation
+  feature_type: variation
   coordinate_system: contig
   start: 23
   end: 23
@@ -268,7 +268,7 @@ feature_rows:
     value: t
 - feature_id: NC_001422.1_feature-9
   seqid: refseq:NC_001422.1
-  type: variation
+  feature_type: variation
   coordinate_system: contig
   start: 25
   end: 25
@@ -292,7 +292,7 @@ feature_rows:
     value: c
 - feature_id: NC_001422.1_feature-10
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 51
   end: 221
@@ -314,7 +314,7 @@ feature_rows:
   - NCBIGene:2546403
 - feature_id: NC_001422.1_feature-11
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 51
   end: 221
@@ -348,7 +348,7 @@ feature_rows:
   - NCBIGene:2546403
 - feature_id: NC_001422.1_feature-12
   seqid: refseq:NC_001422.1
-  type: variation
+  feature_type: variation
   coordinate_system: contig
   start: 57
   end: 57
@@ -372,7 +372,7 @@ feature_rows:
     value: c
 - feature_id: NC_001422.1_feature-13
   seqid: refseq:NC_001422.1
-  type: variation
+  feature_type: variation
   coordinate_system: contig
   start: 117
   end: 117
@@ -396,7 +396,7 @@ feature_rows:
     value: a
 - feature_id: NC_001422.1_feature-14
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 133
   end: 393
@@ -418,7 +418,7 @@ feature_rows:
   - NCBIGene:2546402
 - feature_id: NC_001422.1_feature-15
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 133
   end: 393
@@ -454,7 +454,7 @@ feature_rows:
   - NCBIGene:2546402
 - feature_id: NC_001422.1_feature-16
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 358
   end: 3975
@@ -476,7 +476,7 @@ feature_rows:
   - NCBIGene:2546408
 - feature_id: NC_001422.1_feature-17
   seqid: refseq:NC_001422.1
-  type: mRNA
+  feature_type: mRNA
   coordinate_system: contig
   start: 358
   end: 3975
@@ -501,7 +501,7 @@ feature_rows:
   - NCBIGene:2546408
 - feature_id: NC_001422.1_feature-18
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 358
   end: 991
@@ -523,7 +523,7 @@ feature_rows:
   - NCBIGene:2546399
 - feature_id: NC_001422.1_feature-19
   seqid: refseq:NC_001422.1
-  type: mRNA
+  feature_type: mRNA
   coordinate_system: contig
   start: 358
   end: 991
@@ -548,7 +548,7 @@ feature_rows:
   - NCBIGene:2546399
 - feature_id: NC_001422.1_feature-20
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 390
   end: 848
@@ -584,7 +584,7 @@ feature_rows:
   - NCBIGene:2546399
 - feature_id: NC_001422.1_feature-21
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 568
   end: 843
@@ -606,7 +606,7 @@ feature_rows:
   - NCBIGene:2546400
 - feature_id: NC_001422.1_feature-22
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 568
   end: 843
@@ -642,7 +642,7 @@ feature_rows:
   - NCBIGene:2546400
 - feature_id: NC_001422.1_feature-23
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 848
   end: 964
@@ -664,7 +664,7 @@ feature_rows:
   - NCBIGene:2546404
 - feature_id: NC_001422.1_feature-24
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 848
   end: 964
@@ -700,7 +700,7 @@ feature_rows:
   - NCBIGene:2546404
 - feature_id: NC_001422.1_feature-25
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 1001
   end: 2284
@@ -736,7 +736,7 @@ feature_rows:
   - NCBIGene:2546408
 - feature_id: NC_001422.1_feature-26
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 2395
   end: 2922
@@ -758,7 +758,7 @@ feature_rows:
   - NCBIGene:2546401
 - feature_id: NC_001422.1_feature-27
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 2395
   end: 2922
@@ -792,7 +792,7 @@ feature_rows:
   - NCBIGene:2546401
 - feature_id: NC_001422.1_feature-28
   seqid: refseq:NC_001422.1
-  type: gene
+  feature_type: gene
   coordinate_system: contig
   start: 2931
   end: 3917
@@ -814,7 +814,7 @@ feature_rows:
   - NCBIGene:2546407
 - feature_id: NC_001422.1_feature-29
   seqid: refseq:NC_001422.1
-  type: CDS
+  feature_type: CDS
   coordinate_system: contig
   start: 2931
   end: 3917
@@ -852,7 +852,7 @@ feature_rows:
   - NCBIGene:2546407
 - feature_id: NC_001422.1_feature-30
   seqid: refseq:NC_001422.1
-  type: misc_feature
+  feature_type: misc_feature
   coordinate_system: contig
   start: 3962
   end: 3962
@@ -874,7 +874,7 @@ feature_rows:
     value: transcription start site
 - feature_id: NC_001422.1_feature-31
   seqid: refseq:NC_001422.1
-  type: rep_origin
+  feature_type: rep_origin
   coordinate_system: contig
   start: 4306
   end: 4306
@@ -896,7 +896,7 @@ feature_rows:
     value: origin of viral strand synthesis
 - feature_id: NC_001422.1_feature-32
   seqid: refseq:NC_001422.1
-  type: misc_feature
+  feature_type: misc_feature
   coordinate_system: contig
   start: 4899
   end: 4899
