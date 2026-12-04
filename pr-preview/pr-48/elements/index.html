@@ -564,20 +564,76 @@
 <td>One named value attached to a record by a consuming model</td>
 </tr>
 <tr>
+<td><a href="ContributorRoles/">ContributorRoles</a></td>
+<td>This class supports binding an agent (a Person or an Organization) to a Credi...</td>
+</tr>
+<tr>
+<td><a href="CreditMetadata/">CreditMetadata</a></td>
+<td>Credit (citation) metadata for a creditable resource, such as a ResearchProje...</td>
+</tr>
+<tr>
+<td><a href="DataSource/">DataSource</a></td>
+<td>Source of any kind of data</td>
+</tr>
+<tr>
+<td><a href="EventDate/">EventDate</a></td>
+<td>Represents an event in the lifecycle of a resource and the date it occurred o...</td>
+</tr>
+<tr>
+<td><a href="FundingReference/">FundingReference</a></td>
+<td>A funding source for the study, including the name of the funder and the gran...</td>
+</tr>
+<tr>
 <td><a href="Identified/">Identified</a></td>
 <td>A mixin for classes whose instances each have a required, unique identifier</td>
+</tr>
+<tr>
+<td><a href="License/">License</a></td>
+<td>License or rights information for the resource</td>
 </tr>
 <tr>
 <td><a href="Measurable/">Measurable</a></td>
 <td>A mixin for classes whose instances can be the Thing whose property a measure...</td>
 </tr>
 <tr>
+<td><a href="PermanentID/">PermanentID</a></td>
+<td>Represents a persistent unique identifier for an entity and its relationship ...</td>
+</tr>
+<tr>
+<td><a href="ResourceDescription/">ResourceDescription</a></td>
+<td>Textual information about the resource being represented</td>
+</tr>
+<tr>
+<td><a href="ResourceTitle/">ResourceTitle</a></td>
+<td>Represents the title or name of a resource, the type of that title, and the l...</td>
+</tr>
+<tr>
 <td><a href="Thing/">Thing</a></td>
 <td>Anything about which the schema records facts in one whole row of its own tab...</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Agent/">Agent</a></td>
+<td>A person or organization that bears responsibility for an activity, for the e...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Organization/">Organization</a></td>
+<td>A social or legal institution, such as a company or consortium</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Person/">Person</a></td>
+<td>An individual, independent of any study or role they hold on one</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Dataset/">Dataset</a></td>
+<td>A placeholder for the Dataset class proposed in <a href="https://github">https://github</a></td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Measurement/">Measurement</a></td>
 <td>A Thing that states one value of one property of one target, as reported by a...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ResearchProject/">ResearchProject</a></td>
+<td>A research initiative, proposal or project under which samples and/or data ma...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Sample/">Sample</a></td>
@@ -595,6 +651,30 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="access_timestamp/">access_timestamp</a></td>
+<td>Unix timestamp for when the data was accessed</td>
+</tr>
+<tr>
+<td><a href="affiliations/">affiliations</a></td>
+<td>The affiliations of the person</td>
+</tr>
+<tr>
+<td><a href="applied_roles/">applied_roles</a></td>
+<td>The role the agent played in the research project or dataset</td>
+</tr>
+<tr>
+<td><a href="applies_to_agent/">applies_to_agent</a></td>
+<td>The agent (person or organization) this credit association applies to</td>
+</tr>
+<tr>
+<td><a href="applies_to_credit_metadata/">applies_to_credit_metadata</a></td>
+<td>The CreditMetadata record (e</td>
+</tr>
+<tr>
+<td><a href="associated_products/">associated_products</a></td>
+<td>External link(s) to products associated with the project, such as publication...</td>
+</tr>
+<tr>
 <td><a href="attribute_cv_id/">attribute_cv_id</a></td>
 <td>A CURIE for what the key means, from an ontology or controlled vocabulary, fo...</td>
 </tr>
@@ -603,8 +683,32 @@
 <td>A categorical value as a code from an ontology or controlled vocabulary, pars...</td>
 </tr>
 <tr>
+<td><a href="comment/">comment</a></td>
+<td>Freeform text providing extra information about this credit metadata</td>
+</tr>
+<tr>
 <td><a href="comparator/">comparator</a></td>
 <td>How the true value relates to numeric_value, for values reported as above or ...</td>
+</tr>
+<tr>
+<td><a href="content_url/">content_url</a></td>
+<td>The URL of the content of the resource</td>
+</tr>
+<tr>
+<td><a href="credit_added_timestamp/">credit_added_timestamp</a></td>
+<td>Unix timestamp for the addition of this set of credit metadata</td>
+</tr>
+<tr>
+<td><a href="credit_metadata_schema_version/">credit_metadata_schema_version</a></td>
+<td>The version of the credit metadata schema used</td>
+</tr>
+<tr>
+<td><a href="credit_metadata_source/">credit_metadata_source</a></td>
+<td>Information about where the credit metadata was sourced from</td>
+</tr>
+<tr>
+<td><a href="date/">date</a></td>
+<td>The date associated with the event</td>
 </tr>
 <tr>
 <td><a href="derived_from/">derived_from</a></td>
@@ -615,8 +719,56 @@
 <td>A human-readable description of a Thing</td>
 </tr>
 <tr>
+<td><a href="description_text/">description_text</a></td>
+<td>The text content of the informational element</td>
+</tr>
+<tr>
+<td><a href="description_type/">description_type</a></td>
+<td>The type of text being represented</td>
+</tr>
+<tr>
+<td><a href="email/">email</a></td>
+<td>A contactable email address for the person</td>
+</tr>
+<tr>
+<td><a href="event/">event</a></td>
+<td>The nature of the resource-related event that occurred on that date</td>
+</tr>
+<tr>
+<td><a href="event_dates/">event_dates</a></td>
+<td>A list of relevant lifecycle events for the resource</td>
+</tr>
+<tr>
+<td><a href="event_information/">event_information</a></td>
+<td>Free text information about the event or date</td>
+</tr>
+<tr>
 <td><a href="feature_of_interest/">feature_of_interest</a></td>
 <td>A reference to the target whose property was measured: a sample, an organism,...</td>
+</tr>
+<tr>
+<td><a href="funder/">funder</a></td>
+<td>The funder for the grant or award</td>
+</tr>
+<tr>
+<td><a href="funding/">funding</a></td>
+<td>Funding sources for the resource</td>
+</tr>
+<tr>
+<td><a href="grant_id/">grant_id</a></td>
+<td>Code for the grant, assigned by the funder</td>
+</tr>
+<tr>
+<td><a href="grant_title/">grant_title</a></td>
+<td>Title for the grant</td>
+</tr>
+<tr>
+<td><a href="grant_url/">grant_url</a></td>
+<td>URL for the grant</td>
+</tr>
+<tr>
+<td><a href="has_credit_metadata/">has_credit_metadata</a></td>
+<td>The credit metadata associated with the study</td>
 </tr>
 <tr>
 <td><a href="id/">id</a></td>
@@ -629,6 +781,22 @@
 <tr>
 <td><a href="key/">key</a></td>
 <td>Source-reported attribute name, unnormalized (for example a GFF tag or metada...</td>
+</tr>
+<tr>
+<td><a href="language/">language</a></td>
+<td>The primary language of the resource or title, using the appropriate IETF BCP...</td>
+</tr>
+<tr>
+<td><a href="license_id/">license_id</a></td>
+<td>String representing the license, from the SPDX license identifiers (<a href="https://s">https://s</a>...</td>
+</tr>
+<tr>
+<td><a href="license_url/">license_url</a></td>
+<td>URL for the license</td>
+</tr>
+<tr>
+<td><a href="licenses/">licenses</a></td>
+<td>Usage licenses or rights statements for the resource</td>
 </tr>
 <tr>
 <td><a href="maximum_numeric_value/">maximum_numeric_value</a></td>
@@ -675,8 +843,20 @@
 <td>When the property was observed, in ISO 8601 at whatever resolution the source...</td>
 </tr>
 <tr>
+<td><a href="orcid/">orcid</a></td>
+<td>The person's ORCID identifier</td>
+</tr>
+<tr>
+<td><a href="part_of/">part_of</a></td>
+<td>The larger initiative, investigation, or campaign this research project is pa...</td>
+</tr>
+<tr>
 <td><a href="property_label/">property_label</a></td>
 <td>The name of the measured property as free text, for values whose property has...</td>
+</tr>
+<tr>
+<td><a href="publisher/">publisher</a></td>
+<td>The publisher of the resource</td>
 </tr>
 <tr>
 <td><a href="quality_flag/">quality_flag</a></td>
@@ -687,6 +867,34 @@
 <td>The value exactly as it appeared at the source, including its unit text, rang...</td>
 </tr>
 <tr>
+<td><a href="related_identifiers/">related_identifiers</a></td>
+<td>Other resolvable persistent unique IDs related to the resource</td>
+</tr>
+<tr>
+<td><a href="relationship_type/">relationship_type</a></td>
+<td>The relationship between the ID and some other entity</td>
+</tr>
+<tr>
+<td><a href="relationship_type_information/">relationship_type_information</a></td>
+<td>Free text further describing the relationship, e</td>
+</tr>
+<tr>
+<td><a href="resource_descriptions/">resource_descriptions</a></td>
+<td>A brief description or abstract for the resource being represented</td>
+</tr>
+<tr>
+<td><a href="resource_type/">resource_type</a></td>
+<td>The broad type of the resource</td>
+</tr>
+<tr>
+<td><a href="resource_url/">resource_url</a></td>
+<td>The URL of the resource</td>
+</tr>
+<tr>
+<td><a href="ror/">ror</a></td>
+<td>The Research Organization Registry identifier of the organization</td>
+</tr>
+<tr>
 <td><a href="sample_of/">sample_of</a></td>
 <td>The target or population this sample is intended to represent, such as a beac...</td>
 </tr>
@@ -695,8 +903,20 @@
 <td>How many readings, replicates or individuals a statistic summarizes</td>
 </tr>
 <tr>
+<td><a href="saved_by/">saved_by</a></td>
+<td>PID for the user who added this entry</td>
+</tr>
+<tr>
+<td><a href="source_data_updated/">source_data_updated</a></td>
+<td>The date when the data source was last updated, if available</td>
+</tr>
+<tr>
 <td><a href="source_field/">source_field</a></td>
 <td>The source field, column or slot the value came from, named as the source nam...</td>
+</tr>
+<tr>
+<td><a href="source_name/">source_name</a></td>
+<td>Where the data was retrieved from</td>
 </tr>
 <tr>
 <td><a href="source_record_id/">source_record_id</a></td>
@@ -707,12 +927,28 @@
 <td>The system the value came from</td>
 </tr>
 <tr>
+<td><a href="source_url/">source_url</a></td>
+<td>URL from whence data was retrieved</td>
+</tr>
+<tr>
 <td><a href="standard_deviation/">standard_deviation</a></td>
 <td>The standard deviation reported with a mean, in the same unit</td>
 </tr>
 <tr>
 <td><a href="statistic/">statistic</a></td>
 <td>The summary statistic that numeric_value reports, when the source value summa...</td>
+</tr>
+<tr>
+<td><a href="title/">title</a></td>
+<td>A string used as a title for a resource</td>
+</tr>
+<tr>
+<td><a href="title_type/">title_type</a></td>
+<td>A descriptor for the title for cases where the contents of the 'title' field ...</td>
+</tr>
+<tr>
+<td><a href="titles/">titles</a></td>
+<td>One or more titles for the resource</td>
 </tr>
 <tr>
 <td><a href="treatment/">treatment</a></td>
@@ -738,6 +974,14 @@
 <td><a href="value_role/">value_role</a></td>
 <td>Whether the value was measured, set as an experimental condition, or assigned...</td>
 </tr>
+<tr>
+<td><a href="version/">version</a></td>
+<td>The version of the resource</td>
+</tr>
+<tr>
+<td><a href="websites/">websites</a></td>
+<td>The websites associated with the study</td>
+</tr>
 </tbody>
 </table>
 <h2 id="enumerations">Enumerations</h2>
@@ -754,12 +998,36 @@
 <td>How a reported number relates to the true value</td>
 </tr>
 <tr>
+<td><a href="CreditEnum/">CreditEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="DescriptionType/">DescriptionType</a></td>
+<td>The type of text being represented</td>
+</tr>
+<tr>
+<td><a href="EventType/">EventType</a></td>
+<td>The type of date being represented</td>
+</tr>
+<tr>
 <td><a href="MissingValueReasonEnum/">MissingValueReasonEnum</a></td>
 <td>Reasons a measurement has no usable value</td>
 </tr>
 <tr>
+<td><a href="ResourceRelationshipType/">ResourceRelationshipType</a></td>
+<td>The relationship between two entities</td>
+</tr>
+<tr>
+<td><a href="ResourceType/">ResourceType</a></td>
+<td>The type of resource being represented</td>
+</tr>
+<tr>
 <td><a href="StatisticEnum/">StatisticEnum</a></td>
 <td>Summary statistics a measurement value can report</td>
+</tr>
+<tr>
+<td><a href="TitleType/">TitleType</a></td>
+<td>The type of title being represented</td>
 </tr>
 <tr>
 <td><a href="ValueQualifierEnum/">ValueQualifierEnum</a></td>

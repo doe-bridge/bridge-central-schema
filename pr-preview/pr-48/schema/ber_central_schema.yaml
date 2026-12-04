@@ -19,6 +19,8 @@ imports:
 - measurements
 - samples
 - attributes
+- study
+- ber_central_schema
 license: Apache-2.0
 prefixes:
   bridge_central_schema:
@@ -30,6 +32,24 @@ prefixes:
   schema:
     prefix_prefix: schema
     prefix_reference: http://schema.org/
+  EFO:
+    prefix_prefix: EFO
+    prefix_reference: http://www.ebi.ac.uk/efo/EFO_
+  commonmeta:
+    prefix_prefix: commonmeta
+    prefix_reference: https://commonmeta.org/
+  ror:
+    prefix_prefix: ror
+    prefix_reference: 'https://bioregistry.io/ror:'
+  orcid:
+    prefix_prefix: orcid
+    prefix_reference: https://orcid.org/
+  bioportal:
+    prefix_prefix: bioportal
+    prefix_reference: https://bioportal.bioontology.org/ontologies/
+  rdfs:
+    prefix_prefix: rdfs
+    prefix_reference: http://www.w3.org/2000/01/rdf-schema#
 default_prefix: bridge_central_schema
 default_range: string
 types:
@@ -425,6 +445,1068 @@ enums:
         text: out_of_range
         description: The source used a sentinel value meaning the reading was outside
           the instrument's range.
+  CreditEnum:
+    name: CreditEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/CreditEnum
+    comments:
+    - CreditEnums come from https://casrai.org/credit/
+    - We could add more of the values from https://kbase.github.io/credit_engine/ContributorRole/
+      if that would be helpful
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    see_also:
+    - https://kbase.github.io/credit_engine/ContributorRole/
+    permissible_values:
+      Conceptualization:
+        text: Conceptualization
+        description: Conceptualization
+        exact_mappings:
+        - dcm:conceptualization
+      Data curation:
+        text: Data curation
+        description: Data curation
+        exact_mappings:
+        - dcm:data_curation
+      Formal Analysis:
+        text: Formal Analysis
+        description: Formal Analysis
+        exact_mappings:
+        - dcm:formal_analysis
+      Funding acquisition:
+        text: Funding acquisition
+        description: Funding acquisition
+        exact_mappings:
+        - dcm:funding_acquisition
+      Investigation:
+        text: Investigation
+        description: Investigation
+        exact_mappings:
+        - dcm:investigation
+      Methodology:
+        text: Methodology
+        description: Methodology
+        exact_mappings:
+        - dcm:methodology
+      Project administration:
+        text: Project administration
+        description: Project administration
+        exact_mappings:
+        - dcm:project_administration
+      Resources:
+        text: Resources
+        description: Resources
+        exact_mappings:
+        - dcm:resources
+      Software:
+        text: Software
+        description: Software
+        exact_mappings:
+        - dcm:software
+      Supervision:
+        text: Supervision
+        description: Supervision
+        exact_mappings:
+        - dcm:supervision
+      Validation:
+        text: Validation
+        description: Validation
+        exact_mappings:
+        - dcm:validation
+      Visualization:
+        text: Visualization
+        description: Visualization
+        exact_mappings:
+        - dcm:visualization
+      Writing original draft:
+        text: Writing original draft
+        description: Writing original draft
+        exact_mappings:
+        - dcm:writing_original_draft
+      Writing review and editing:
+        text: Writing review and editing
+        description: Writing review & editing
+        exact_mappings:
+        - dcm:writing_review_editing
+      Principal Investigator:
+        text: Principal Investigator
+        description: principal investigator role
+        meaning: OBI:0000103
+        related_mappings:
+        - dcm:project_leader
+      Submitter:
+        text: Submitter
+        description: the person(s) who enter study and biosample metadata into the
+          BRIDGE submission portal
+        meaning: EFO:0001741
+      Contact Person:
+        text: Contact Person
+        description: The person to contact regarding the study or dataset.
+        exact_mappings:
+        - dcm:contact_person
+  DescriptionType:
+    name: DescriptionType
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/DescriptionType
+    description: The type of text being represented.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:DescriptionType
+    permissible_values:
+      abstract:
+        text: abstract
+        description: A brief description of the resource and the context in which
+          the resource was created.
+        meaning: DataCite:abstract
+      description:
+        text: description
+        meaning: DataCite:descriptions.description.descriptionType
+      summary:
+        text: summary
+        meaning: DataCite:summary
+        exact_mappings:
+        - commonmeta:Summary
+      methods:
+        text: methods
+        description: The methodology employed for the study or research.
+        meaning: DataCite:Methods
+        exact_mappings:
+        - commonmeta:Methods
+      series_information:
+        text: series_information
+        description: Information about a repeating series, such as volume, issue,
+          or number.
+        meaning: DataCite:SeriesInformation
+      table_of_contents:
+        text: table_of_contents
+        description: A listing of the table of contents.
+        meaning: DataCite:TableOfContents
+      technical_info:
+        text: technical_info
+        description: Detailed information that may be associated with design, implementation,
+          operation, use, and/or maintenance of a process, system, or instrument.
+          For software, this may include the contents of a README file.
+        meaning: DataCite:TechnicalInfo
+        exact_mappings:
+        - commonmeta:TechnicalInfo
+        close_mappings:
+        - OSTI.ARTICLE:format_information
+      acknowledgement:
+        text: acknowledgement
+        description: Acknowledgement of contributions to the resource that are not
+          otherwise credited.
+        meaning: Crossref:acknowledgement
+      accessibility_statement:
+        text: accessibility_statement
+        description: Statement about the accessibility of the resource.
+        meaning: Crossref:accessibility
+      ai_use_statement:
+        text: ai_use_statement
+        description: Statement about the use of artificial intelligence tools in the
+          creation of the resource.
+        meaning: Crossref:ai_use
+      conflict_of_interest_statement:
+        text: conflict_of_interest_statement
+        description: Statement disclosing any competing interests of the creators.
+        meaning: Crossref:conflict_of_interest
+      copyright_statement:
+        text: copyright_statement
+        description: Statement of copyright for the resource.
+        meaning: Crossref:copyright
+      data_availability_statement:
+        text: data_availability_statement
+        description: Statement about where the data underlying the resource can be
+          accessed, and any conditions of access.
+        meaning: Crossref:data_availability
+      ethics_statement:
+        text: ethics_statement
+        description: Statement about ethical approval or ethical considerations for
+          the work.
+        meaning: Crossref:ethics
+      funding_statement:
+        text: funding_statement
+        description: Free text statement of the funding received for the work. Use
+          'funding' for structured funding information.
+        meaning: Crossref:funding
+      versioning_statement:
+        text: versioning_statement
+        description: Statement describing the version of the resource and how it differs
+          from other versions.
+        meaning: Crossref:versioning
+      other:
+        text: other
+        description: Other description information that does not fit into an existing
+          category.
+        meaning: DataCite:Other
+        exact_mappings:
+        - commonmeta:Other
+        - Crossref:other
+  EventType:
+    name: EventType
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/EventType
+    description: The type of date being represented.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:EventType
+    permissible_values:
+      accepted:
+        text: accepted
+        description: 'The date that the publisher accepted the resource into their
+          system. To indicate the start of an embargo period, use Submitted or Accepted,
+          as appropriate.
+
+          '
+        meaning: DataCite:accepted
+        exact_mappings:
+        - commonmeta:date.accepted
+        - Crossref:acceptance_date
+      accessed:
+        text: accessed
+        description: 'The date the resource was accessed, e.g. when the resource content
+          was retrieved for use in another resource.
+
+          '
+        meaning: commonmeta:date.accessed
+      approved:
+        text: approved
+        description: 'The date on which a dissertation was accepted by the institution
+          awarding the degree, a report was approved, or a standard was accepted.
+
+          '
+        meaning: Crossref:approval_date
+        close_mappings:
+        - Crossref:posted_date
+      available:
+        text: available
+        description: 'The date the resource is made publicly available. To indicate
+          the end of an embargo period, use Available.
+
+          '
+        meaning: DataCite:available
+      copyrighted:
+        text: copyrighted
+        description: 'The specific, documented date at which the resource receives
+          a copyrighted status, if applicable.
+
+          '
+        meaning: DataCite:copyrighted
+      collected:
+        text: collected
+        description: 'The date or date range in which the resource content was collected.
+          To indicate precise or particular timeframes in which research was conducted.
+
+          '
+        meaning: DataCite:collected
+      coverage:
+        text: coverage
+        description: 'The date or date range that the content of the resource is about,
+          e.g. the time period covered by a set of observations or a report.
+
+          '
+        meaning: DataCite:Coverage
+        close_mappings:
+        - OSTI.ARTICLE:report_period_start_date
+        - OSTI.ARTICLE:report_period_end_date
+      created:
+        text: created
+        description: 'The date the resource itself was put together; this could refer
+          to a timeframe in ancient history, be a date range or a single date for
+          a final component, e.g., the finalized file with all of the data.
+
+          '
+        meaning: DataCite:created
+        exact_mappings:
+        - commonmeta:date.created
+        - Crossref:creation_date
+      issued:
+        text: issued
+        description: 'The date that the resource is published or distributed e.g.
+          to a data centre
+
+          '
+        meaning: DataCite:issued
+        close_mappings:
+        - commonmeta:date.published
+        - Crossref:publication_date
+      submitted:
+        text: submitted
+        description: 'The date the creator submits the resource to the publisher.
+          This could be different from Accepted if the publisher then applies a selection
+          process. To indicate the start of an embargo period, use Submitted or Accepted,
+          as appropriate.
+
+          '
+        meaning: DataCite:submitted
+      updated:
+        text: updated
+        description: 'The date of the last update to the resource, when the resource
+          is being added to.
+
+          '
+        meaning: DataCite:updated
+      valid:
+        text: valid
+        description: 'The date (or date range) during which the dataset or resource
+          is accurate.
+
+          '
+        meaning: DataCite:valid
+      withdrawn:
+        text: withdrawn
+        description: 'The date the resource is removed.
+
+          '
+        meaning: DataCite:withdrawn
+      other:
+        text: other
+        meaning: DataCite:other
+    reachable_from:
+      source_ontology: bioportal:DATACITE-VOCAB
+      source_nodes:
+      - DataCite:DateType
+      relationship_types:
+      - rdfs:subClassOf
+      include_self: false
+  ResourceRelationshipType:
+    name: ResourceRelationshipType
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ResourceRelationshipType
+    description: The relationship between two entities. For example, when a PermanentID
+      is used to represent one of CreditMetadata's related_identifiers, the 'relationship_type'
+      field captures the relationship between the resource being registered (A) and
+      this ID (B).
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:RelationshipType
+    permissible_values:
+      based_on_data:
+        text: based_on_data
+        meaning: Crossref:BasedOnData
+        title: based on data
+      cites:
+        text: cites
+        description: Indicates that A includes B in a citation.
+        meaning: DataCite:Cites
+      collects:
+        text: collects
+        description: Indicates that A is used to collect B, e.g. an instrument (A)
+          used to collect a dataset (B).
+        meaning: DataCite:Collects
+      compiles:
+        text: compiles
+        description: Indicates B is the result of a compile or creation event using
+          A. May be used for software and text, as a compiler can be a computer program
+          or a person.
+        meaning: DataCite:Compiles
+      continues:
+        text: continues
+        description: Indicates A is a continuation of the work B.
+        meaning: DataCite:Continues
+      describes:
+        text: describes
+        description: Indicates A describes B.
+        meaning: DataCite:Describes
+      documents:
+        text: documents
+        description: Indicates A is documentation about B; e.g. points to software
+          documentation.
+        meaning: DataCite:Documents
+      finances:
+        text: finances
+        meaning: Crossref:Finances
+      has_comment:
+        text: has_comment
+        meaning: Crossref:HasComment
+        title: has comment
+      has_derivation:
+        text: has_derivation
+        meaning: Crossref:HasDerivation
+        title: has derivation
+      has_expression:
+        text: has_expression
+        meaning: Crossref:HasExpression
+        title: has expression
+      has_format:
+        text: has_format
+        meaning: Crossref:HasFormat
+        title: has format
+      has_manifestation:
+        text: has_manifestation
+        meaning: Crossref:HasManifestation
+        title: has manifestation
+      has_manuscript:
+        text: has_manuscript
+        meaning: Crossref:HasManuscript
+        title: has manuscript
+      has_metadata:
+        text: has_metadata
+        description: Indicates resource A has additional metadata B.
+        meaning: DataCite:HasMetadata
+        title: has metadata
+      has_part:
+        text: has_part
+        description: Indicates A includes the part B. Primarily this relation is applied
+          to container-contained type relationships. May be used for individual software
+          modules; note that code repository-to-version relationships should be modeled
+          using IsVersionOf and HasVersion.
+        meaning: DataCite:HasPart
+        title: has part
+      has_preprint:
+        text: has_preprint
+        meaning: Crossref:HasPreprint
+        title: has preprint
+      has_related_material:
+        text: has_related_material
+        meaning: Crossref:HasRelatedMaterial
+        title: has related material
+      has_reply:
+        text: has_reply
+        meaning: Crossref:HasReply
+        title: has reply
+      has_review:
+        text: has_review
+        meaning: Crossref:HasReview
+        title: has review
+      has_translation:
+        text: has_translation
+        description: Indicates B is a translation of A.
+        meaning: Crossref:HasTranslation
+        title: has translation
+        exact_mappings:
+        - DataCite:HasTranslation
+      has_version:
+        text: has_version
+        description: Indicates A has a version (B). The registered resource such as
+          a software package or code repository has a versioned instance (indicates
+          A has the instance B) e.g. it may be used to relate an un-versioned code
+          repository to one of its specific software versions.
+        meaning: DataCite:HasVersion
+        title: has version
+      is_based_on:
+        text: is_based_on
+        meaning: Crossref:IsBasedOn
+        title: is based on
+      is_basis_for:
+        text: is_basis_for
+        meaning: Crossref:IsBasisFor
+        title: is basis for
+      is_cited_by:
+        text: is_cited_by
+        description: Indicates that B includes A in a citation.
+        meaning: DataCite:IsCitedBy
+        title: is cited by
+      is_collected_by:
+        text: is_collected_by
+        description: Indicates that A is collected by B, e.g. a dataset (A) collected
+          using an instrument (B).
+        meaning: DataCite:IsCollectedBy
+        title: is collected by
+      is_comment_on:
+        text: is_comment_on
+        meaning: Crossref:IsCommentOn
+        title: is comment on
+      is_compiled_by:
+        text: is_compiled_by
+        description: Indicates B is used to compile or create A. May be used for software
+          and text, as a compiler can be a computer program or a person.
+        meaning: DataCite:IsCompiledBy
+        title: is compiled by
+      is_continued_by:
+        text: is_continued_by
+        description: Indicates A is continued by the work B.
+        meaning: DataCite:IsContinuedBy
+        title: is continued by
+      is_data_basis_for:
+        text: is_data_basis_for
+        meaning: Crossref:IsDataBasisFor
+        title: is data basis for
+      is_derived_from:
+        text: is_derived_from
+        description: Indicates B is a source upon which A is based. IsDerivedFrom
+          should be used for a resource that is a derivative of an original resource.
+          For example, 'A isDerivedFrom B' could describe a dataset (A) derived from
+          a larger dataset (B) where data values have been manipulated from their
+          original state.
+        meaning: DataCite:IsDerivedFrom
+        title: is derived from
+      is_described_by:
+        text: is_described_by
+        description: Indicates A is described by B.
+        meaning: DataCite:IsDescribedBy
+        title: is described by
+      is_documented_by:
+        text: is_documented_by
+        description: Indicates B is documentation about/explaining A; e.g. points
+          to software documentation.
+        meaning: DataCite:IsDocumentedBy
+        title: is documented by
+      is_expression_of:
+        text: is_expression_of
+        meaning: Crossref:IsExpressionOf
+        title: is expression of
+      is_financed_by:
+        text: is_financed_by
+        meaning: Crossref:IsFinancedBy
+        title: is financed by
+      is_format_of:
+        text: is_format_of
+        meaning: Crossref:IsFormatOf
+        title: is format of
+      is_identical_to:
+        text: is_identical_to
+        description: Indicates that A is identical to B, for use when there is a need
+          to register two separate instances of the same resource. Should be used
+          for a resource that is the same as the registered resource but is saved
+          in another location, e.g. another institution.
+        meaning: DataCite:IsIdenticalTo
+        title: is identical to
+      is_manifestation_of:
+        text: is_manifestation_of
+        meaning: Crossref:IsManifestationOf
+        title: is manifestation of
+      is_manuscript_of:
+        text: is_manuscript_of
+        meaning: Crossref:IsManuscriptOf
+        title: is manuscript of
+      is_metadata_for:
+        text: is_metadata_for
+        description: Indicates additional metadata A for a resource B.
+        meaning: DataCite:IsMetadataFor
+        title: is metadata for
+      is_new_version_of:
+        text: is_new_version_of
+        description: Indicates A is a new edition of B, where the new edition has
+          been modified or updated.
+        meaning: DataCite:IsNewVersionOf
+        title: is new version of
+      is_obsoleted_by:
+        text: is_obsoleted_by
+        description: Indicates A is replaced by B.
+        meaning: DataCite:IsObsoletedBy
+        title: is obsoleted by
+      is_original_form_of:
+        text: is_original_form_of
+        description: Indicates A is the original form of B. May be used for different
+          software operating systems or compiler formats, for example.
+        meaning: DataCite:IsOriginalFormOf
+        title: is original form of
+      is_part_of:
+        text: is_part_of
+        description: Indicates A is a portion of B; may be used for elements of a
+          series. Primarily this relation is applied to container-contained type relationships.
+          May be used for individual software modules; note that code repository-to-version
+          relationships should be modeled using IsVersionOf and HasVersion.
+        meaning: DataCite:IsPartOf
+        title: is part of
+      is_preprint_of:
+        text: is_preprint_of
+        meaning: Crossref:IsPreprintOf
+        title: is preprint of
+      is_previous_version_of:
+        text: is_previous_version_of
+        description: Indicates A is a previous edition of B.
+        meaning: DataCite:IsPreviousVersionOf
+        title: is previous version of
+      is_published_in:
+        text: is_published_in
+        description: Indicates A is published inside B, but is independent of other
+          things published inside of B.
+        meaning: DataCite:IsPublishedIn
+        title: is published in
+      is_referenced_by:
+        text: is_referenced_by
+        description: Indicates A is used as a source of information by B.
+        meaning: DataCite:IsReferencedBy
+        title: is referenced by
+      is_related_material:
+        text: is_related_material
+        meaning: Crossref:IsRelatedMaterial
+        title: is related material
+      is_replaced_by:
+        text: is_replaced_by
+        meaning: Crossref:IsReplacedBy
+        title: is replaced by
+      is_reply_to:
+        text: is_reply_to
+        meaning: Crossref:IsReplyTo
+        title: is reply to
+      is_required_by:
+        text: is_required_by
+        description: Indicates A is required by B. May be used to indicate software
+          dependencies.
+        meaning: DataCite:IsRequiredBy
+        title: is required by
+      is_review_of:
+        text: is_review_of
+        meaning: Crossref:IsReviewOf
+        title: is review of
+      is_reviewed_by:
+        text: is_reviewed_by
+        description: Indicates that A is reviewed by B.
+        meaning: DataCite:IsReviewedBy
+        title: is reviewed by
+      is_same_as:
+        text: is_same_as
+        meaning: Crossref:IsSameAs
+        title: is same as
+      is_source_of:
+        text: is_source_of
+        description: Indicates A is a source upon which B is based. IsSourceOf is
+          the original resource from which a derivative resource was created. For
+          example, 'A isSourceOf B' could describe a dataset (A) which acts as the
+          source of a derived dataset (B) where the values have been manipulated.
+        meaning: DataCite:IsSourceOf
+        title: is source of
+      is_supplement_to:
+        text: is_supplement_to
+        description: Indicates that A is a supplement to B.
+        meaning: DataCite:IsSupplementTo
+        title: is supplement to
+      is_supplemented_by:
+        text: is_supplemented_by
+        description: Indicates that B is a supplement to A.
+        meaning: DataCite:IsSupplementedBy
+        title: is supplemented by
+      is_translation_of:
+        text: is_translation_of
+        description: Indicates A is a translation of B.
+        meaning: Crossref:IsTranslationOf
+        title: is translation of
+        exact_mappings:
+        - DataCite:IsTranslationOf
+      is_variant_form_of:
+        text: is_variant_form_of
+        description: Indicates A is a variant or different form of B. Use for a different
+          form of one thing. May be used for different software operating systems
+          or compiler formats, for example.
+        meaning: DataCite:IsVariantFormOf
+        title: is variant form of
+      is_version_of:
+        text: is_version_of
+        description: Indicates A is a version of B. The registered resource is an
+          instance of a target resource (indicates that A is an instance of B) e.g.
+          it may be used to relate a specific version of a software package to its
+          software code repository.
+        meaning: DataCite:IsVersionOf
+        title: is version of
+      obsoletes:
+        text: obsoletes
+        description: Indicates A replaces B.
+        meaning: DataCite:Obsoletes
+      other:
+        text: other
+        description: Indicates A is related to B in a way not covered by the other
+          relationship types. Describe the relationship in the 'relationship_type_information'
+          field.
+        meaning: DataCite:Other
+      references:
+        text: references
+        description: Indicates B is used as a source of information for A.
+        meaning: DataCite:References
+      replaces:
+        text: replaces
+        meaning: Crossref:Replaces
+      requires:
+        text: requires
+        description: Indicates A requires B. May be used to indicate software dependencies.
+        meaning: DataCite:Requires
+      reviews:
+        text: reviews
+        description: Indicates that A is a review of B.
+        meaning: DataCite:Reviews
+      unknown:
+        text: unknown
+        description: The relationship between subject and object is unknown.
+        title: unknown
+    reachable_from:
+      source_ontology: bioportal:DATACITE-VOCAB
+      source_nodes:
+      - DataCite:RelationType
+      relationship_types:
+      - rdfs:subClassOf
+      include_self: false
+  ResourceType:
+    name: ResourceType
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ResourceType
+    description: The type of resource being represented. Values combine the DataCite
+      resourceTypeGeneral vocabulary (v4.7) with the resource types used by Commonmeta,
+      Crossref, and OSTI. Where a resource type exists in DataCite, the DataCite term
+      is used.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:ResourceType
+    permissible_values:
+      article:
+        text: article
+        description: An article not published in a journal or proceedings, e.g. a
+          magazine or newspaper article.
+        meaning: commonmeta:Article
+      audiovisual:
+        text: audiovisual
+        description: A series of visual representations imparting an impression of
+          motion when shown in succession. May or may not include sound.
+        meaning: DataCite:Audiovisual
+        exact_mappings:
+        - commonmeta:Audiovisual
+      award:
+        text: award
+        description: Funding or support provided to an individual or organization
+          to conduct research or academic work, e.g. a grant.
+        meaning: DataCite:Award
+        exact_mappings:
+        - commonmeta:Grant
+        - Crossref:grant
+      blog:
+        text: blog
+        description: A blog; a collection of blog posts.
+        meaning: Crossref:blog
+      blog_post:
+        text: blog_post
+        description: A single post in a blog.
+        meaning: commonmeta:BlogPost
+        exact_mappings:
+        - Crossref:blog_post
+      book:
+        text: book
+        description: A medium for recording information in the form of writing or
+          images, typically composed of many pages bound together and protected by
+          a cover.
+        meaning: DataCite:Book
+        exact_mappings:
+        - commonmeta:Book
+        - Crossref:book
+        - OSTI.ARTICLE:B
+      book_chapter:
+        text: book_chapter
+        description: One of the main divisions of a book.
+        meaning: DataCite:BookChapter
+        exact_mappings:
+        - commonmeta:BookChapter
+        - Crossref:book_chapter
+      book_part:
+        text: book_part
+        description: A part of a book that is larger than a chapter.
+        meaning: commonmeta:BookPart
+      book_section:
+        text: book_section
+        description: A section of a book that is smaller than a chapter.
+        meaning: commonmeta:BookSection
+      book_series:
+        text: book_series
+        description: A series of books.
+        meaning: commonmeta:BookSeries
+      book_set:
+        text: book_set
+        description: A set of books published together, e.g. a multi-volume work.
+        meaning: commonmeta:BookSet
+      collection:
+        text: collection
+        description: An aggregation of resources, which may encompass collections
+          of one resource type as well as those of mixed types.
+        meaning: DataCite:Collection
+        exact_mappings:
+        - commonmeta:Collection
+        - Crossref:collection
+      component:
+        text: component
+        description: A component of another resource, e.g. a figure, table, or supplementary
+          file.
+        meaning: commonmeta:Component
+        close_mappings:
+        - Crossref:sa_component
+      computational_notebook:
+        text: computational_notebook
+        description: A virtual notebook environment used for literate programming.
+        meaning: DataCite:ComputationalNotebook
+      conference_paper:
+        text: conference_paper
+        description: Article that is written with the goal of being accepted to a
+          conference.
+        meaning: DataCite:ConferencePaper
+        exact_mappings:
+        - commonmeta:ProceedingsArticle
+        - Crossref:conference_paper
+        close_mappings:
+        - OSTI.ARTICLE:CO
+      conference_proceeding:
+        text: conference_proceeding
+        description: Collection of academic papers published in the context of an
+          academic conference.
+        meaning: DataCite:ConferenceProceeding
+        exact_mappings:
+        - commonmeta:Proceedings
+        - Crossref:conference_proceedings
+      data_paper:
+        text: data_paper
+        description: A factual and objective publication with a focused intent to
+          identify and describe specific data, sets of data, or data collections to
+          facilitate discoverability.
+        meaning: DataCite:DataPaper
+      database:
+        text: database
+        description: A database, i.e. an organized collection of datasets or records.
+        meaning: commonmeta:Database
+        exact_mappings:
+        - Crossref:database
+      dataset:
+        text: dataset
+        description: Data encoded in a defined structure.
+        meaning: schema:Dataset
+        exact_mappings:
+        - DataCite:Dataset
+        - commonmeta:Dataset
+        - Crossref:dataset
+        - OSTI.ARTICLE:DA
+      dissertation:
+        text: dissertation
+        description: A written essay, treatise, or thesis, especially one written
+          by a candidate for the degree of Doctor of Philosophy.
+        meaning: DataCite:Dissertation
+        exact_mappings:
+        - commonmeta:Dissertation
+        - Crossref:dissertation
+        - OSTI.ARTICLE:TD
+      document:
+        text: document
+        description: A document that does not fit into the other text-based categories.
+        meaning: commonmeta:Document
+        close_mappings:
+        - OSTI.ARTICLE:FS
+        - OSTI.ARTICLE:PD
+        - OSTI.ARTICLE:SM
+      entry:
+        text: entry
+        description: An entry in a reference work, e.g. an encyclopedia or dictionary.
+        meaning: commonmeta:Entry
+        close_mappings:
+        - Crossref:reference_entry
+      event:
+        text: event
+        description: A non-persistent, time-based occurrence.
+        meaning: DataCite:Event
+        exact_mappings:
+        - commonmeta:Event
+      image:
+        text: image
+        description: A visual representation other than text.
+        meaning: DataCite:Image
+        exact_mappings:
+        - commonmeta:Image
+      instrument:
+        text: instrument
+        description: A device, tool or apparatus used to obtain, measure and/or analyze
+          data.
+        meaning: DataCite:Instrument
+        exact_mappings:
+        - commonmeta:Instrument
+      interactive_resource:
+        text: interactive_resource
+        description: A resource requiring interaction from the user to be understood,
+          executed, or experienced.
+        meaning: DataCite:InteractiveResource
+        exact_mappings:
+        - commonmeta:InteractiveResource
+      journal:
+        text: journal
+        description: A scholarly publication consisting of articles that is published
+          regularly throughout the year.
+        meaning: DataCite:Journal
+        exact_mappings:
+        - commonmeta:Journal
+        - Crossref:journal
+      journal_article:
+        text: journal_article
+        description: A written composition on a topic of interest, which forms a separate
+          part of a journal.
+        meaning: DataCite:JournalArticle
+        exact_mappings:
+        - commonmeta:JournalArticle
+        - Crossref:journal_article
+        - OSTI.ARTICLE:JA
+      journal_issue:
+        text: journal_issue
+        description: An issue of a journal.
+        meaning: commonmeta:JournalIssue
+        exact_mappings:
+        - Crossref:journal_issue
+      journal_volume:
+        text: journal_volume
+        description: A volume of a journal.
+        meaning: commonmeta:JournalVolume
+        exact_mappings:
+        - Crossref:journal_volume
+      letter:
+        text: letter
+        description: A short communication, e.g. a letter to the editor.
+        meaning: Crossref:letter
+      model:
+        text: model
+        description: An abstract, conceptual, graphical, mathematical or visualization
+          model that represents empirical objects, phenomena, or physical processes.
+        meaning: DataCite:Model
+      output_management_plan:
+        text: output_management_plan
+        description: A formal document that outlines how research outputs are to be
+          handled both during a research project and after the project is completed,
+          e.g. a data management plan.
+        meaning: DataCite:OutputManagementPlan
+      patent:
+        text: patent
+        description: A patent or patent application.
+        meaning: Crossref:patent
+        close_mappings:
+        - OSTI.ARTICLE:P
+        - OSTI.ARTICLE:PA
+      peer_review:
+        text: peer_review
+        description: Evaluation of scientific, academic, or professional work by others
+          working in the same field.
+        meaning: DataCite:PeerReview
+        exact_mappings:
+        - commonmeta:PeerReview
+        - Crossref:peer_review
+      physical_object:
+        text: physical_object
+        description: An inanimate, three-dimensional object or substance, e.g. a physical
+          sample.
+        meaning: DataCite:PhysicalObject
+        exact_mappings:
+        - commonmeta:PhysicalObject
+      poster:
+        text: poster
+        description: A visual presentation of research, typically displayed at a conference.
+        meaning: DataCite:Poster
+        exact_mappings:
+        - Crossref:poster
+      preprint:
+        text: preprint
+        description: A version of a scholarly or scientific paper that precedes formal
+          peer review and publication in a peer-reviewed scholarly or scientific journal.
+        meaning: DataCite:Preprint
+        exact_mappings:
+        - Crossref:preprint
+      presentation:
+        text: presentation
+        description: A set of slides or other material used to deliver a talk.
+        meaning: DataCite:Presentation
+        exact_mappings:
+        - commonmeta:Presentation
+      proceedings_series:
+        text: proceedings_series
+        description: A series of conference proceedings.
+        meaning: commonmeta:ProceedingsSeries
+      project:
+        text: project
+        description: A planned endeavor or activity, frequently collaborative, intended
+          to achieve a particular aim using allocated resources such as budget, time,
+          and expertise.
+        meaning: DataCite:Project
+      protocol:
+        text: protocol
+        description: A detailed description of the procedures used in an experiment
+          or study.
+        meaning: Crossref:protocol
+      registered_report:
+        text: registered_report
+        description: A study design and analysis plan that is peer reviewed before
+          the research is conducted.
+        meaning: Crossref:registered_report
+      report:
+        text: report
+        description: A document that presents information in an organized format for
+          a specific audience and purpose, e.g. a technical report.
+        meaning: DataCite:Report
+        exact_mappings:
+        - commonmeta:Report
+        - Crossref:report
+        - OSTI.ARTICLE:TR
+        close_mappings:
+        - OSTI.ARTICLE:AR
+      report_component:
+        text: report_component
+        description: A component of a report, e.g. a chapter.
+        meaning: commonmeta:ReportComponent
+      report_series:
+        text: report_series
+        description: A series of reports.
+        meaning: commonmeta:ReportSeries
+      service:
+        text: service
+        description: An organized system of apparatus, appliances, staff, etc., for
+          supplying some function(s) required by end users.
+        meaning: DataCite:Service
+      software:
+        text: software
+        description: A computer program other than a computational notebook, in either
+          source code (text) or compiled form.
+        meaning: DataCite:Software
+        exact_mappings:
+        - commonmeta:Software
+        - Crossref:software
+      sound:
+        text: sound
+        description: A resource primarily intended to be heard.
+        meaning: DataCite:Sound
+      standard:
+        text: standard
+        description: Something established by authority, custom, or general consent
+          as a model, example, or point of reference.
+        meaning: DataCite:Standard
+        exact_mappings:
+        - commonmeta:Standard
+        - Crossref:standard
+      study_registration:
+        text: study_registration
+        description: A detailed, time-stamped description of a research plan, often
+          openly shared in a registry or published in a journal before the study is
+          conducted.
+        meaning: DataCite:StudyRegistration
+        exact_mappings:
+        - commonmeta:StudyRegistration
+      text:
+        text: text
+        description: A resource consisting primarily of words for reading that is
+          not covered by any other textual resource type.
+        meaning: DataCite:Text
+      web_page:
+        text: web_page
+        description: A web page or web site.
+        meaning: commonmeta:WebPage
+        exact_mappings:
+        - Crossref:web_resource
+      workflow:
+        text: workflow
+        description: A structured series of steps which can be executed to produce
+          a final outcome, allowing users a means to specify and enact their work
+          in a more reproducible manner.
+        meaning: DataCite:Workflow
+      other:
+        text: other
+        description: A resource that does not fit into any of the other categories.
+          Describe the resource type in the 'resource_type_detail' field.
+        meaning: DataCite:Other
+        exact_mappings:
+        - commonmeta:Other
+        - Crossref:other
+        - OSTI.ARTICLE:OT
+        close_mappings:
+        - OSTI.ARTICLE:MI
+  TitleType:
+    name: TitleType
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/TitleType
+    description: The type of title being represented.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:TitleType
+    permissible_values:
+      subtitle:
+        text: subtitle
+        description: Any subtitle for the resource.
+      alternative_title:
+        text: alternative_title
+        description: Other title(s) or names for the resource.
+      translated_title:
+        text: translated_title
+        description: Translation of the title into another language.
+      other:
+        text: other
+        description: Anything that doesn't fit into the above categories.
 slots:
   id:
     name: id
@@ -458,9 +1540,13 @@ slots:
     mappings:
     - schema:name
     slot_uri: schema:name
-    owner: Sample
+    owner: License
     domain_of:
     - Sample
+    - ResearchProject
+    - Agent
+    - FundingReference
+    - License
     range: string
   description:
     name: description
@@ -470,9 +1556,13 @@ slots:
     mappings:
     - schema:description
     slot_uri: schema:description
-    owner: Sample
+    owner: PermanentID
     domain_of:
     - Sample
+    - ResearchProject
+    - Organization
+    - FundingReference
+    - PermanentID
     range: string
   measurement_id:
     name: measurement_id
@@ -884,6 +1974,765 @@ slots:
     - Sample
     range: uriorcurie
     recommended: true
+  applies_to_agent:
+    name: applies_to_agent
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/applies_to_agent
+    description: The agent (person or organization) this credit association applies
+      to.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - nmdc:applies_to_agent
+    slot_uri: bridge_central_schema:applies_to_agent
+    owner: ContributorRoles
+    domain_of:
+    - ContributorRoles
+    range: Agent
+    required: true
+  applies_to_credit_metadata:
+    name: applies_to_credit_metadata
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/applies_to_credit_metadata
+    description: The CreditMetadata record (e.g. for a dataset or research project)
+      this credit association applies to.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    slot_uri: bridge_central_schema:applies_to_credit_metadata
+    owner: ContributorRoles
+    domain_of:
+    - ContributorRoles
+    range: CreditMetadata
+    required: true
+  applied_roles:
+    name: applied_roles
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/applied_roles
+    description: The role the agent played in the research project or dataset.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - dcm:contributor_roles
+    slot_uri: bridge_central_schema:applied_roles
+    owner: ContributorRoles
+    domain_of:
+    - ContributorRoles
+    range: CreditEnum
+    required: true
+    multivalued: true
+  email:
+    name: email
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/email
+    description: A contactable email address for the person.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - nmdc:email
+    - basalt_schema:email
+    slot_uri: bridge_central_schema:email
+    owner: Person
+    domain_of:
+    - Person
+    range: string
+  orcid:
+    name: orcid
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/orcid
+    description: The person's ORCID identifier.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - nmdc:orcid
+    - basalt_schema:orcid
+    slot_uri: bridge_central_schema:orcid
+    owner: Person
+    domain_of:
+    - Person
+    range: uriorcurie
+  affiliations:
+    name: affiliations
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/affiliations
+    description: The affiliations of the person.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:affiliations
+    close_mappings:
+    - nmdc:affiliations
+    slot_uri: bridge_central_schema:affiliations
+    owner: Person
+    domain_of:
+    - Person
+    range: Organization
+    multivalued: true
+  ror:
+    name: ror
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ror
+    description: The Research Organization Registry identifier of the organization.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - nmdc:ror
+    - dcm:organization_id
+    slot_uri: bridge_central_schema:ror
+    owner: Organization
+    domain_of:
+    - Organization
+    range: uriorcurie
+  websites:
+    name: websites
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/websites
+    description: The websites associated with the study.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - nmdc:websites
+    - basalt_schema:websites
+    slot_uri: bridge_central_schema:websites
+    owner: ResearchProject
+    domain_of:
+    - ResearchProject
+    range: uri
+    multivalued: true
+  part_of:
+    name: part_of
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/part_of
+    description: The larger initiative, investigation, or campaign this research project
+      is part of.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - nmdc:part_of
+    slot_uri: bridge_central_schema:part_of
+    owner: ResearchProject
+    domain_of:
+    - ResearchProject
+    range: ResearchProject
+    multivalued: true
+  associated_products:
+    name: associated_products
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/associated_products
+    description: External link(s) to products associated with the project, such as
+      publications, datasets, or software.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    narrow_mappings:
+    - nmdc:alternative_identifiers
+    - nmdc:associated_dois
+    - basalt_schema:associated_dois
+    slot_uri: bridge_central_schema:associated_products
+    owner: ResearchProject
+    domain_of:
+    - ResearchProject
+    range: uriorcurie
+    multivalued: true
+  has_credit_metadata:
+    name: has_credit_metadata
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/has_credit_metadata
+    description: The credit metadata associated with the study.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    slot_uri: bridge_central_schema:has_credit_metadata
+    owner: Dataset
+    domain_of:
+    - ResearchProject
+    - Dataset
+    range: CreditMetadata
+  comment:
+    name: comment
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/comment
+    description: Freeform text providing extra information about this credit metadata.
+    todos:
+    - are we going to have an "other details" or "notes" slot elsewhere in the schema
+      that could be reused?
+    - would like to find a name less close to "comments" metaslot
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:comment
+    exact_mappings:
+    - dcm:comment
+    slot_uri: schema:comment
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: string
+    multivalued: true
+  content_url:
+    name: content_url
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/content_url
+    description: The URL of the content of the resource.
+    comments:
+    - "One or more URLs pointing to the actual content of the resource \u2014 e.g.,\
+      \ direct download links to the data files themselves, as opposed to a page about\
+      \ the resource."
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:content_url
+    slot_uri: bridge_central_schema:content_url
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: uri
+    multivalued: true
+  event_dates:
+    name: event_dates
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/event_dates
+    description: A list of relevant lifecycle events for the resource. Note that these
+      dates apply only to the resource itself, and not to the creation or update of
+      the credit metadata record for the resource.
+    comments:
+    - Changed the name from "dates" to be more specific
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:dates
+    slot_uri: bridge_central_schema:event_dates
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: EventDate
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  resource_descriptions:
+    name: resource_descriptions
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/resource_descriptions
+    description: A brief description or abstract for the resource being represented.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:descriptions
+    slot_uri: bridge_central_schema:resource_descriptions
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: ResourceDescription
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  funding:
+    name: funding
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/funding
+    description: Funding sources for the resource.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:funding
+    exact_mappings:
+    - dcm:funding
+    slot_uri: schema:funding
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: FundingReference
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  language:
+    name: language
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/language
+    description: The primary language of the resource or title, using the appropriate
+      IETF BCP-47 notation.
+    examples:
+    - value: ru-Cyrl
+    - value: en
+    - value: fr
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:inLanguage
+    exact_mappings:
+    - dcm:language
+    slot_uri: schema:inLanguage
+    owner: ResourceTitle
+    domain_of:
+    - CreditMetadata
+    - ResourceTitle
+    range: string
+  licenses:
+    name: licenses
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/licenses
+    description: Usage licenses or rights statements for the resource. For each license,
+      use one of the SPDX license identifiers or provide a link to the license text
+      if no SPDX ID is available. Supply more than one license if different licenses
+      apply to different versions or uses of the resource, or if the resource is available
+      under a choice of licenses.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:license
+    exact_mappings:
+    - dcm:licenses
+    slot_uri: schema:license
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: License
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  publisher:
+    name: publisher
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/publisher
+    description: The publisher of the resource. For a dataset, this is the repository
+      where it is stored.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:provider
+    exact_mappings:
+    - dcm:publisher
+    slot_uri: schema:provider
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: Organization
+  related_identifiers:
+    name: related_identifiers
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/related_identifiers
+    description: Other resolvable persistent unique IDs related to the resource.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:related_identifiers
+    slot_uri: bridge_central_schema:related_identifiers
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: PermanentID
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  resource_type:
+    name: resource_type
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/resource_type
+    description: The broad type of the resource.
+    examples:
+    - value: dataset
+    - value: software
+    - value: workflow
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:@type
+    exact_mappings:
+    - dcm:resource_type
+    slot_uri: schema:@type
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: ResourceType
+    required: true
+  resource_url:
+    name: resource_url
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/resource_url
+    description: The URL of the resource.
+    comments:
+    - e.g., a landing page for a dataset, a repository page
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - dcm:CreditMetadata.url
+    slot_uri: bridge_central_schema:resource_url
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: uri
+  titles:
+    name: titles
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/titles
+    description: One or more titles for the resource.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:titles
+    slot_uri: bridge_central_schema:titles
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: ResourceTitle
+    required: true
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  version:
+    name: version
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/version
+    description: The version of the resource. This must be an absolute version, not
+      a relative version like 'latest'.
+    todos:
+    - we will need a version slot elsewhere in the schema eg. when we start talking
+      about data processing software- try and reuse this
+    examples:
+    - value: '5'
+    - value: 1.2.1
+    - value: '20220405'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:version
+    exact_mappings:
+    - dcm:version
+    slot_uri: schema:version
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: string
+  credit_metadata_schema_version:
+    name: credit_metadata_schema_version
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/credit_metadata_schema_version
+    description: The version of the credit metadata schema used.
+    todos:
+    - more relevant if we are importing the whole dcm schema. otherwise it should
+      really be the version of bridge-central-schema
+    examples:
+    - value: 1.1.0
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:schemaVersion
+    exact_mappings:
+    - dcm:credit_metadata_schema_version
+    slot_uri: schema:schemaVersion
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: string
+    required: true
+  credit_metadata_source:
+    name: credit_metadata_source
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/credit_metadata_source
+    description: Information about where the credit metadata was sourced from.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:credit_metadata_source
+    slot_uri: bridge_central_schema:credit_metadata_source
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: DataSource
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  saved_by:
+    name: saved_by
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/saved_by
+    description: PID for the user who added this entry.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:sdPublisher
+    exact_mappings:
+    - dcm:saved_by
+    slot_uri: schema:sdPublisher
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: string
+    required: true
+  credit_added_timestamp:
+    name: credit_added_timestamp
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/credit_added_timestamp
+    description: Unix timestamp for the addition of this set of credit metadata.
+    todos:
+    - Changed the slot name to be more specific to credit metadata, since I imagine
+      there will be other timestamps on other classes in the schema. If htat is the
+      case we could make a generic timestamp slot and slot_usage the descriptions
+      to more specifically reflect what they are timestamping on eache class.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:sdDatePublished
+    exact_mappings:
+    - dcm:timestamp
+    slot_uri: schema:sdDatePublished
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    range: integer
+    required: true
+  access_timestamp:
+    name: access_timestamp
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/access_timestamp
+    description: Unix timestamp for when the data was accessed.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:access_timestamp
+    slot_uri: bridge_central_schema:access_timestamp
+    owner: DataSource
+    domain_of:
+    - DataSource
+    range: integer
+    required: true
+  source_data_updated:
+    name: source_data_updated
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/source_data_updated
+    description: The date when the data source was last updated, if available.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:source_data_updated
+    slot_uri: bridge_central_schema:source_data_updated
+    owner: DataSource
+    domain_of:
+    - DataSource
+    range: datetime
+  source_name:
+    name: source_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/source_name
+    description: Where the data was retrieved from.
+    examples:
+    - value: DataCite
+    - value: Crossref
+    - value: IMG
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:source_name
+    slot_uri: bridge_central_schema:source_name
+    owner: DataSource
+    domain_of:
+    - DataSource
+    range: string
+  source_url:
+    name: source_url
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/source_url
+    description: URL from whence data was retrieved.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:source_url
+    slot_uri: bridge_central_schema:source_url
+    owner: DataSource
+    domain_of:
+    - DataSource
+    range: uriorcurie
+  description_text:
+    name: description_text
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/description_text
+    description: The text content of the informational element.
+    examples:
+    - value: This is the most interesting dataset ever to earn a DOI.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:description_text
+    slot_uri: bridge_central_schema:description_text
+    owner: ResourceDescription
+    domain_of:
+    - ResourceDescription
+    range: string
+    required: true
+  description_type:
+    name: description_type
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/description_type
+    description: The type of text being represented.
+    examples:
+    - value: abstract
+    - value: description
+    - value: summary
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:description_type
+    slot_uri: bridge_central_schema:description_type
+    owner: ResourceDescription
+    domain_of:
+    - ResourceDescription
+    range: DescriptionType
+  date:
+    name: date
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/date
+    description: The date associated with the event. The date may be in the format
+      YYYY, YYYY-MM, YYYY-MM-DD, or an ISO 8601 date-time (YYYY-MM-DDThh:mm:ssTZD).
+      A date range may be given using the RKMS-ISO8601 notation, e.g. 2020-01-01/2020-06-30.
+      The start of the range may be 'unknown'; the end may be 'unknown' or 'open'.
+    todos:
+    - rather than all this can't we just give it range datetime
+    examples:
+    - value: '2001'
+    - value: 2021-05
+    - value: '1998-02-15'
+    - value: '2022-05-03T14:21:07Z'
+    - value: 2019-04-01/2019-09-30
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:date
+    slot_uri: bridge_central_schema:date
+    owner: EventDate
+    domain_of:
+    - EventDate
+    range: string
+    required: true
+    pattern: ^(\d{4}(-\d{2}){0,2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?|unknown)(/(\d{4}(-\d{2}){0,2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?|unknown|open))?$
+  event:
+    name: event
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/event
+    description: The nature of the resource-related event that occurred on that date.
+    examples:
+    - value: available
+    - value: updated
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:event
+    slot_uri: bridge_central_schema:event
+    owner: EventDate
+    domain_of:
+    - EventDate
+    range: EventType
+    required: true
+  event_information:
+    name: event_information
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/event_information
+    description: Free text information about the event or date.
+    examples:
+    - value: Embargo period ended.
+    - value: Samples collected during the 2019 field season.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:event_information
+    slot_uri: bridge_central_schema:event_information
+    owner: EventDate
+    domain_of:
+    - EventDate
+    range: string
+  license_id:
+    name: license_id
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/license_id
+    description: String representing the license, from the SPDX license identifiers
+      (https://spdx.org/licenses/).
+    examples:
+    - value: CC-BY-NC-ND-4.0
+    - value: Apache-2.0
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - dcm:License.id
+    slot_uri: bridge_central_schema:license_id
+    owner: License
+    domain_of:
+    - License
+    range: string
+  license_url:
+    name: license_url
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/license_url
+    description: URL for the license.
+    examples:
+    - value: https://jgi.doe.gov/user-programs/pmo-overview/policies/
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:License.url
+    slot_uri: bridge_central_schema:license_url
+    owner: License
+    domain_of:
+    - License
+    range: uri
+  relationship_type:
+    name: relationship_type
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/relationship_type
+    description: The relationship between the ID and some other entity. For example,
+      when a PermanentID is used to represent one of CreditMetadata's related_identifiers,
+      this field captures the relationship between the resource being registered and
+      this ID.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:relationship_type
+    slot_uri: bridge_central_schema:relationship_type
+    owner: PermanentID
+    domain_of:
+    - PermanentID
+    range: ResourceRelationshipType
+  relationship_type_information:
+    name: relationship_type_information
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/relationship_type_information
+    description: Free text further describing the relationship, e.g. when the relationship
+      type is 'other'.
+    examples:
+    - value: Raw reads used to generate the assembly.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:relationship_type_information
+    slot_uri: bridge_central_schema:relationship_type_information
+    owner: PermanentID
+    domain_of:
+    - PermanentID
+    range: string
+  title:
+    name: title
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/title
+    description: A string used as a title for a resource.
+    todos:
+    - rename to avoid collision with metamodel slot
+    examples:
+    - value: Amaranthus hypochondriacus genome
+    - value: "\u0413\u0435\u043D\u043E\u043C \u0430\u043C\u0430\u0440\u0430\u043D\u0442\
+        \u0430 \u0438\u043F\u043E\u0445\u043E\u043D\u0434\u0440\u0438\u0447\u0435\u0441\
+        \u043A\u043E\u0433\u043E"
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:name
+    exact_mappings:
+    - dcm:title
+    slot_uri: schema:name
+    owner: ResourceTitle
+    domain_of:
+    - ResourceTitle
+    range: string
+    required: true
+  title_type:
+    name: title_type
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/title_type
+    description: A descriptor for the title for cases where the contents of the 'title'
+      field is not the primary name or title.
+    examples:
+    - value: subtitle
+    - value: alternative_title
+    - value: translated_title
+    - value: other
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:title_type
+    slot_uri: bridge_central_schema:title_type
+    owner: ResourceTitle
+    domain_of:
+    - ResourceTitle
+    range: TitleType
+  funder:
+    name: funder
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/funder
+    description: The funder for the grant or award.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:funder
+    exact_mappings:
+    - dcm:funder
+    slot_uri: schema:funder
+    owner: FundingReference
+    domain_of:
+    - FundingReference
+    range: Organization
+  grant_id:
+    name: grant_id
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/grant_id
+    description: Code for the grant, assigned by the funder.
+    examples:
+    - value: '1296'
+    - value: CBET-0756451
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:identifier
+    exact_mappings:
+    - dcm:grant_id
+    - DataCite:attributes.funding_references.award_number
+    - Crossref:message.award
+    narrow_mappings:
+    - OSTI.ARTICLE:award_doi
+    - OSTI.ARTICLE:award_number
+    slot_uri: schema:identifier
+    owner: FundingReference
+    domain_of:
+    - FundingReference
+    range: string
+  grant_title:
+    name: grant_title
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/grant_title
+    description: Title for the grant.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:name
+    exact_mappings:
+    - dcm:grant_title
+    - DataCite:attributes.funding_references.award_title
+    slot_uri: schema:name
+    owner: FundingReference
+    domain_of:
+    - FundingReference
+    range: string
+  grant_url:
+    name: grant_url
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/grant_url
+    description: URL for the grant.
+    examples:
+    - value: https://genome.jgi.doe.gov/portal/Metanaintenssite/Metanaintenssite.info.html
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    mappings:
+    - schema:url
+    exact_mappings:
+    - dcm:grant_url
+    - DataCite:attributes.funding_references.award_url
+    close_mappings:
+    - OSTI.ARTICLE:award_doi
+    slot_uri: schema:url
+    owner: FundingReference
+    domain_of:
+    - FundingReference
+    range: uriorcurie
+    pattern: ^[a-zA-Z0-9.-_]+:\S
   attribute__key:
     name: attribute__key
     description: Source-reported attribute name, unnormalized (for example a GFF tag
@@ -997,6 +2846,158 @@ slots:
     usage_slot_name: raw_value
     range: string
     recommended: true
+  Person_name:
+    name: Person_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
+    description: The full name of the person.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - label
+    - title
+    mappings:
+    - schema:name
+    is_a: name
+    domain: Person
+    slot_uri: schema:name
+    alias: name
+    owner: Person
+    domain_of:
+    - Person
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+  Person_orcid:
+    name: Person_orcid
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/orcid
+    description: The person's ORCID identifier.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - dcm:contributor_id
+    is_a: orcid
+    domain: Person
+    slot_uri: bridge_central_schema:orcid
+    alias: orcid
+    owner: Person
+    domain_of:
+    - Person
+    is_usage_slot: true
+    usage_slot_name: orcid
+    range: uriorcurie
+  Organization_name:
+    name: Organization_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
+    description: A human-readable name for a Thing.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - label
+    - title
+    mappings:
+    - schema:name
+    close_mappings:
+    - dcm:organization_name
+    is_a: name
+    domain: Organization
+    slot_uri: schema:name
+    alias: name
+    owner: Organization
+    domain_of:
+    - Organization
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+  CreditMetadata_id:
+    name: CreditMetadata_id
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/id
+    description: A unique identifier for a Thing. When the data provider does not
+      supply an id, the loader assigns one. That id need not stay the same across
+      loads, but it must be unique within a load so records can be joined.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - identifier
+    - primary key
+    mappings:
+    - schema:identifier
+    close_mappings:
+    - dcm:identifier
+    is_a: id
+    domain: CreditMetadata
+    slot_uri: schema:identifier
+    identifier: true
+    alias: id
+    owner: CreditMetadata
+    domain_of:
+    - CreditMetadata
+    is_usage_slot: true
+    usage_slot_name: id
+    range: uriorcurie
+    required: true
+  License_name:
+    name: License_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
+    description: A human-readable name for a Thing.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - label
+    - title
+    mappings:
+    - schema:name
+    close_mappings:
+    - dcm:License.name
+    is_a: name
+    domain: License
+    slot_uri: schema:name
+    alias: name
+    owner: License
+    domain_of:
+    - License
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+  PermanentID_id:
+    name: PermanentID_id
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/id
+    description: A unique identifier for a Thing. When the data provider does not
+      supply an id, the loader assigns one. That id need not stay the same across
+      loads, but it must be unique within a load so records can be joined.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - identifier
+    - primary key
+    mappings:
+    - schema:identifier
+    close_mappings:
+    - dcm:PermanentID.id
+    is_a: id
+    domain: PermanentID
+    slot_uri: schema:identifier
+    identifier: true
+    alias: id
+    owner: PermanentID
+    domain_of:
+    - PermanentID
+    is_usage_slot: true
+    usage_slot_name: id
+    range: uriorcurie
+    required: true
+  PermanentID_description:
+    name: PermanentID_description
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/description
+    description: A human-readable description of a Thing.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    mappings:
+    - schema:description
+    close_mappings:
+    - dcm:PermanentID.description
+    is_a: description
+    domain: PermanentID
+    slot_uri: schema:description
+    alias: description
+    owner: PermanentID
+    domain_of:
+    - PermanentID
+    is_usage_slot: true
+    usage_slot_name: description
+    range: string
 classes:
   Thing:
     name: Thing
@@ -1280,8 +3281,363 @@ classes:
         slot_uri: bridge_central_schema:numeric_value
         range: double
     class_uri: bridge_central_schema:Attribute
+  ResearchProject:
+    name: ResearchProject
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ResearchProject
+    description: A research initiative, proposal or project under which samples and/or
+      data may be collected and processed.
+    comments:
+    - Previously named "Study". Renamed because this is about a funded unit of research
+      rather than capturing study design or experimental details.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    aliases:
+    - project
+    - initiative
+    - investigation
+    - campaign
+    close_mappings:
+    - nmdc:Study
+    - basalt_schema:Study
+    is_a: Thing
+    mixins:
+    - Identified
+    slots:
+    - name
+    - description
+    - websites
+    - part_of
+    - associated_products
+    - has_credit_metadata
+    - id
+    class_uri: bridge_central_schema:ResearchProject
+  Agent:
+    name: Agent
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Agent
+    description: A person or organization that bears responsibility for an activity,
+      for the existence of an entity, or for another agent's activity. `name` is inherited
+      from NamedThing.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - prov:Agent
+    is_a: Thing
+    abstract: true
+    mixins:
+    - Identified
+    slots:
+    - name
+    - id
+    class_uri: bridge_central_schema:Agent
+  Person:
+    name: Person
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Person
+    description: An individual, independent of any study or role they hold on one.
+    todos:
+    - pros and cons of one slot for full name vs. separate slots for given and family
+      names?
+    - Currently this inherits id from Agent. Are we minting these IDs? Could we use
+      ORCID as primary key or would that be too limiting?
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    close_mappings:
+    - nmdc:Person
+    - basalt_schema:PersonValue
+    related_mappings:
+    - dcm:Contributor
+    is_a: Agent
+    slots:
+    - id
+    - email
+    - Person_orcid
+    - affiliations
+    - Person_name
+    slot_usage:
+      name:
+        name: name
+        description: The full name of the person.
+      orcid:
+        name: orcid
+        close_mappings:
+        - dcm:contributor_id
+    class_uri: bridge_central_schema:Person
+  Organization:
+    name: Organization
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Organization
+    description: A social or legal institution, such as a company or consortium.
+    todos:
+    - Currently this inherits id from Agent. Are we minting these IDs? Could we use
+      ror as primary key or would that be too limiting?
+    comments:
+    - If we populate enough Organizations we could use this in place of basalt_schema:InstitutionEnum
+      or nmdc:ProcessingInstitutionEnum
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:Organization
+    close_mappings:
+    - nmdc:Organization
+    is_a: Agent
+    slots:
+    - id
+    - ror
+    - description
+    - Organization_name
+    slot_usage:
+      name:
+        name: name
+        close_mappings:
+        - dcm:organization_name
+    class_uri: bridge_central_schema:Organization
+  CreditMetadata:
+    name: CreditMetadata
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/CreditMetadata
+    description: 'Credit (citation) metadata for a creditable resource, such as a
+      ResearchProject or Dataset, adapted from kbase/credit_engine''s CreditMetadata
+      class. '
+    comments:
+    - The 'identifier' field from credit_engine is supplied by the Identified mixin's
+      'id' slot instead of a separate slot here.
+    - credit_engine's 'Metadata' class (credit_metadata_schema_version, credit_metadata_source,
+      saved_by, timestamp) has been flattened into this class rather than kept as
+      a nested 'meta' object, per request.
+    - 'credit_engine''s ''contributors'' slot is not reused directly here: CreditAssociation
+      joins an Agent (Person or Organization) to a CreditMetadata record instead,
+      each with one or more roles from CreditEnum, which replaces credit_engine''s
+      Contributor class.'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:CreditMetadata
+    mixins:
+    - Identified
+    slots:
+    - comment
+    - content_url
+    - event_dates
+    - resource_descriptions
+    - funding
+    - language
+    - licenses
+    - publisher
+    - related_identifiers
+    - resource_type
+    - resource_url
+    - titles
+    - version
+    - credit_metadata_schema_version
+    - credit_metadata_source
+    - saved_by
+    - credit_added_timestamp
+    - CreditMetadata_id
+    slot_usage:
+      id:
+        name: id
+        close_mappings:
+        - dcm:identifier
+    class_uri: bridge_central_schema:CreditMetadata
+  DataSource:
+    name: DataSource
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/DataSource
+    description: Source of any kind of data.
+    comments:
+    - Added to support CreditMetadata.credit_metadata_source now that credit_engine's
+      Metadata class has been flattened into CreditMetadata; not one of the classes
+      explicitly stubbed above.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:DataSource
+    slots:
+    - access_timestamp
+    - source_data_updated
+    - source_name
+    - source_url
+    class_uri: bridge_central_schema:DataSource
+    any_of:
+    - slot_conditions:
+        source_name:
+          name: source_name
+          required: true
+    - slot_conditions:
+        source_url:
+          name: source_url
+          required: true
+  ResourceDescription:
+    name: ResourceDescription
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ResourceDescription
+    description: Textual information about the resource being represented.
+    comments:
+    - Added to support CreditMetadata.descriptions; not one of the classes explicitly
+      stubbed above.
+    - Changed the class name to avoid confusion with description slot.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:Description
+    slots:
+    - description_text
+    - description_type
+    class_uri: bridge_central_schema:ResourceDescription
+  EventDate:
+    name: EventDate
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/EventDate
+    description: 'Represents an event in the lifecycle of a resource and the date
+      it occurred on. See DataCite''s documentation on date events for more information:
+      https://support.datacite.org/docs/datacite-metadata-schema-v44-recommended-and-optional-properties#8-date'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:EventDate
+    slots:
+    - date
+    - event
+    - event_information
+    class_uri: bridge_central_schema:EventDate
+  FundingReference:
+    name: FundingReference
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/FundingReference
+    description: A funding source for the study, including the name of the funder
+      and the grant, award, or contract number.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - schema:MonetaryGrant
+    close_mappings:
+    - dcm:FundingReference
+    related_mappings:
+    - OBI:0001942
+    mixins:
+    - Identified
+    slots:
+    - name
+    - description
+    - funder
+    - grant_id
+    - grant_title
+    - grant_url
+    - id
+    class_uri: schema:MonetaryGrant
+    any_of:
+    - slot_conditions:
+        grant_id:
+          name: grant_id
+          required: true
+    - slot_conditions:
+        grant_url:
+          name: grant_url
+          required: true
+    - slot_conditions:
+        funder:
+          name: funder
+          required: true
+  License:
+    name: License
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/License
+    description: License or rights information for the resource. One (or more) of
+      'license_id', 'license_url', or 'name' is required.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:License
+    slots:
+    - license_id
+    - license_url
+    - License_name
+    slot_usage:
+      name:
+        name: name
+        close_mappings:
+        - dcm:License.name
+    class_uri: bridge_central_schema:License
+    any_of:
+    - slot_conditions:
+        license_id:
+          name: license_id
+          required: true
+    - slot_conditions:
+        license_url:
+          name: license_url
+          required: true
+    - slot_conditions:
+        name:
+          name: name
+          required: true
+  PermanentID:
+    name: PermanentID
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/PermanentID
+    description: Represents a persistent unique identifier for an entity and its relationship
+      to some other entity, e.g. a related dataset, publication, or award referenced
+      from a CreditMetadata record.
+    todos:
+    - 'would like a less overloaded name for this class. IdentifierRelationship or
+      something. It''s used by the related_identifiers slot '
+    comments:
+    - Kept as its own class, rather than a bare (multivalued) id slot, because it
+      pairs each identifier with a typed, directional relationship_type (e.g. is_part_of,
+      is_derived_from, has_version) and an optional free-text description -- information
+      a scalar id list has no way to carry.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:PermanentID
+    mixins:
+    - Identified
+    slots:
+    - PermanentID_description
+    - relationship_type
+    - relationship_type_information
+    - PermanentID_id
+    slot_usage:
+      id:
+        name: id
+        close_mappings:
+        - dcm:PermanentID.id
+      description:
+        name: description
+        close_mappings:
+        - dcm:PermanentID.description
+    class_uri: bridge_central_schema:PermanentID
+  ResourceTitle:
+    name: ResourceTitle
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ResourceTitle
+    description: Represents the title or name of a resource, the type of that title,
+      and the language used (if appropriate).
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    exact_mappings:
+    - dcm:Title
+    slots:
+    - title
+    - title_type
+    - language
+    class_uri: bridge_central_schema:ResourceTitle
+  ContributorRoles:
+    name: ContributorRoles
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ContributorRoles
+    description: This class supports binding an agent (a Person or an Organization)
+      to a CreditMetadata instance with a CRediT Contributor Role.  An Agent can appear
+      more than once on the same study with different roles.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    see_also:
+    - https://casrai.org/credit/
+    - https://kbase.github.io/credit_engine/
+    - https://info.orcid.org/credit-for-research-contribution
+    - https://credit.niso.org/
+    aliases:
+    - credit table
+    - associated researchers
+    exact_mappings:
+    - prov:Association
+    close_mappings:
+    - dcm:Contributor
+    - nmdc:CreditAssociation
+    related_mappings:
+    - basalt_schema:ProjectParticipant
+    slots:
+    - applies_to_agent
+    - applies_to_credit_metadata
+    - applied_roles
+    class_uri: prov:Association
+  Dataset:
+    name: Dataset
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Dataset
+    description: A placeholder for the Dataset class proposed in https://github.com/doe-bridge/bridge-central-schema/pull/42
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/study
+    is_a: Thing
+    slots:
+    - has_credit_metadata
+    class_uri: bridge_central_schema:Dataset
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-04T17:45:57'
-source_file_size: 1184
+source_file_date: '2026-12-04T18:03:21'
+source_file_size: 1797
 

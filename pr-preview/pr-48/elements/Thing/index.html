@@ -317,6 +317,12 @@
         click Measurement href "../Measurement/"
       Thing &lt;|-- Sample
         click Sample href "../Sample/"
+      Thing &lt;|-- ResearchProject
+        click ResearchProject href "../ResearchProject/"
+      Thing &lt;|-- Agent
+        click Agent href "../Agent/"
+      Thing &lt;|-- Dataset
+        click Dataset href "../Dataset/"
 
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
@@ -324,6 +330,9 @@
 <li><strong>Thing</strong><ul>
 <li><a href="../Measurement/">Measurement</a></li>
 <li><a href="../Sample/">Sample</a> [ <a href="../Identified/">Identified</a> <a href="../Measurable/">Measurable</a>]</li>
+<li><a href="../ResearchProject/">ResearchProject</a> [ <a href="../Identified/">Identified</a>]</li>
+<li><a href="../Agent/">Agent</a> [ <a href="../Identified/">Identified</a>]</li>
+<li><a href="../Dataset/">Dataset</a></li>
 </ul>
 </li>
 </ul>
