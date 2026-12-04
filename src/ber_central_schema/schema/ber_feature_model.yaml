@@ -33,7 +33,6 @@ prefixes:
   # expands to NCBI's nucleotide pages. Bioregistry's refseq prefix expands to NCBI's protein pages,
   # which is wrong for NC_ accessions (NCBI E-utilities, 2026-11-23: NC_001422.1 is in nuccore, not protein).
   nucleotide: https://www.ncbi.nlm.nih.gov/nuccore/
-  insdc: https://www.ebi.ac.uk/ena/data/view/
   nmdc: https://w3id.org/nmdc/
   NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
   NCBIGene: https://www.ncbi.nlm.nih.gov/gene/
