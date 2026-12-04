@@ -1,5 +1,6 @@
 # Invalid for one reason: the Pfam-style hit's method is "superfamily", which is not a MethodEnum
 # value. MethodEnum spells SUPERFAMILY as supfam. Writing supfam makes this file valid.
+# The ids and values are synthetic, not from a public record.
 feature_rows:
   - feature_id: example:cds_1
     seqid: example:contig_1
