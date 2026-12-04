@@ -105,13 +105,37 @@ def repeated_values_expression(key: str, dialect: str) -> str:
     raise ValueError(f"unknown dialect {dialect!r}, expected trino or duckdb")
 
 
-def pivot_view_sql(rows: list[dict], view: str, table: str = "attribute", dialect: str = "trino") -> tuple[str, list[str]]:
-    """Return the CREATE VIEW statement and the keys that have more than one value on a sample."""
+def column_names(keys: list[str]) -> tuple[dict[str, str], list[tuple[str, str]]]:
+    """Give every key a column name that no other column shares.
+
+    The column name is the key itself, quoted. Trino compares column names without regard to
+    case, even quoted ones, so two names clash when they are equal in lower case. sample_id is
+    taken first, for the record the row describes. A key whose name clashes with a column named
+    before it, in order of first appearance in the rows, gets the first free suffix _2, _3 and so on.
+    Returns the name for each key, and the (key, column name) pairs that were renamed."""
+    taken = {"sample_id"}
+    names, renamed = {}, []
+    for key in keys:
+        name, n = key, 1
+        while name.lower() in taken:
+            n += 1
+            name = f"{key}_{n}"
+        taken.add(name.lower())
+        names[key] = name
+        if name != key:
+            renamed.append((key, name))
+    return names, renamed
+
+
+def pivot_view_sql(rows: list[dict], view: str, table: str = "attribute", dialect: str = "trino") -> tuple[str, list[str], list[tuple[str, str]]]:
+    """Return the CREATE VIEW statement, the keys that have more than one value on a sample,
+    and the keys whose column was renamed to keep column names distinct."""
     profiles = profile_keys(rows)
     repeated = [p.key for p in profiles if p.max_values_per_sample > 1]
+    names, renamed = column_names([p.key for p in profiles])
     columns = []
     for p in profiles:
-        name = quote_identifier(p.key)
+        name = quote_identifier(names[p.key])
         if p.max_values_per_sample > 1:
             columns.append(f"  {repeated_values_expression(p.key, dialect)} AS {name}")
         elif p.numeric_column:
@@ -126,6 +150,11 @@ def pivot_view_sql(rows: list[dict], view: str, table: str = "attribute", dialec
             f"-- Keys with more than one value on some sample, joined with {REPEAT_SEPARATOR!r}: "
             + ", ".join(repr(key) for key in repeated)
         )
+    if renamed:
+        header.append(
+            "-- Keys renamed so that column names stay distinct: "
+            + ", ".join(f"{key!r} -> {repr(name)[1:-1]}" for key, name in renamed)
+        )
     sql = "\n".join(
         header
         + [f"CREATE OR REPLACE VIEW {view} AS", "SELECT a.feature_of_interest AS sample_id,", ",\n".join(columns)]
@@ -135,7 +164,7 @@ def pivot_view_sql(rows: list[dict], view: str, table: str = "attribute", dialec
             "GROUP BY a.feature_of_interest",
         ]
     )
-    return sql, repeated
+    return sql, repeated, renamed
 
 
 # ---------- optional: one NMDC study's biosamples as Attribute rows ----------
@@ -220,9 +249,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.rows or not args.view:
         parser.error("give a rows file and --view, or --nmdc-study")
-    sql, repeated = pivot_view_sql(read_rows(args.rows), args.view, args.table, args.dialect)
+    sql, repeated, renamed = pivot_view_sql(read_rows(args.rows), args.view, args.table, args.dialect)
     if repeated:
-        print(f"keys with more than one value on some sample: {', '.join(repeated)}", file=sys.stderr)
+        print(f"keys with more than one value on some sample: {', '.join(map(repr, repeated))}", file=sys.stderr)
+    for key, name in renamed:
+        print(f"key {key!r} is column {name!r}, so that column names stay distinct", file=sys.stderr)
     if args.output:
         args.output.write_text(sql + "\n")
     else:

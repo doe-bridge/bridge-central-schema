@@ -88,7 +88,7 @@ def test_numeric_key_is_a_number_column(connection):
 
 
 def test_key_with_several_values_is_reported_not_collapsed(connection, generated):
-    sql, repeated = generated
+    sql, repeated, _ = generated
     assert repeated == ["derived_from"]
     assert "'derived_from'" in sql.splitlines()[1]
     _, records = sheet(connection)
@@ -100,7 +100,7 @@ def test_key_with_several_values_is_reported_not_collapsed(connection, generated
 
 
 def test_trino_sql_differs_only_in_how_repeated_values_are_joined(rows, generated):
-    trino_sql, _ = pivot.pivot_view_sql(rows, "sample_sheet", table="attribute", dialect="trino")
+    trino_sql = pivot.pivot_view_sql(rows, "sample_sheet", table="attribute", dialect="trino")[0]
     differing = [
         (d, t) for d, t in zip(generated[0].splitlines(), trino_sql.splitlines()) if d != t
     ]
@@ -151,3 +151,17 @@ def test_key_with_newline_stays_inside_the_comment():
     assert all(line.startswith("--") for line in before_view)
     con = run_in_duckdb(rows, sql)
     assert con.execute("SELECT count(*) FROM information_schema.tables WHERE table_name = 'victim'").fetchone() == (1,)
+
+
+def test_column_names_never_collide():
+    rows = [
+        {"id": 1, "feature_of_interest": "s1", "key": "sample_id", "value": "abc"},
+        {"id": 2, "feature_of_interest": "s1", "key": "Depth", "value": "1 m"},
+        {"id": 3, "feature_of_interest": "s1", "key": "depth", "value": "2 m"},
+    ]
+    sql = pivot.pivot_view_sql(rows, "v", dialect="duckdb")[0]
+    result = run_in_duckdb(rows, sql).execute("SELECT * FROM v")
+    columns = [d[0] for d in result.description]
+    assert columns == ["sample_id", "sample_id_2", "Depth", "depth_2"]
+    assert result.fetchall() == [("s1", "abc", "1 m", "2 m")]
+    assert "'depth' -> depth_2" in sql
