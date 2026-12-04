@@ -133,7 +133,7 @@ slots:
       The ContributorRole records in this file or mock database. Each item is
       one flat ContributorRole record, which becomes one row of the
       ContributorRole table.
-    range: ContributorRole
+    range: ContributorRoles
     multivalued: true
     inlined: true
     inlined_as_list: true
