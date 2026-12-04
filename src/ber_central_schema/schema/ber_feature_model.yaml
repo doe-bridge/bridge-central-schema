@@ -647,7 +647,8 @@ slots:
     title: Source files
     range: uri
     multivalued: true
-    description: Source artifact URLs supporting this record, including any annotation sidecars used.
+    description: Files this record's values were read from. Workflow-level files with no per-record
+      values, such as an annotation info file, are not source files.
     notes:
       - A source file may come from a different workflow than was_generated_by, for example the
         annotation lineage files on an assembled Contig, whose run lineage_was_generated_by names.
