@@ -1,4 +1,6 @@
 # lineage_gene_count counts genes with a hit, so it is at least 1
+# Otherwise this is contig nmdc:wfmgas-11-19jh9v28.1_scf_1_c1 from
+# tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml.
 contig_rows:
 - contig_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1
   member_of:

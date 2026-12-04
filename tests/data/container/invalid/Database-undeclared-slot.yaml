@@ -1,4 +1,4 @@
-# A SequenceFeature with an undeclared slot; the feature model's classes are closed.
+# Synthetic: a SequenceFeature with an undeclared slot. The feature model's classes are closed.
 feature_rows:
   - feature_id: cds-1
     seqid: refseq:NC_000913.3
