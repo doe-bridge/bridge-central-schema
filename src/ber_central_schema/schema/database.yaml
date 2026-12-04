@@ -75,7 +75,8 @@ classes:
       - measurement_rows
       - research_project_rows
       - credit_metadata_rows
-      - agent_rows
+      - person_rows
+      - organization_rows
       - contributor_role_rows
 
 slots:
@@ -119,11 +120,20 @@ slots:
     inlined: true
     inlined_as_list: true
   
-  agent_rows:
+  person_rows:
     description: >-
-      The Agent records in this file or mock database. Each item is one flat
-      Agent record, which becomes one row of the Agent table.
-    range: Agent
+      The Person records in this file or mock database. Each item is one flat
+      Person record, which becomes one row of the Person table.
+    range: Person
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  
+  organization_rows:
+    description: >-
+      The Organization records in this file or mock database. Each item is one flat
+      Organization record, which becomes one row of the Organization table.
+    range: Organization
     multivalued: true
     inlined: true
     inlined_as_list: true

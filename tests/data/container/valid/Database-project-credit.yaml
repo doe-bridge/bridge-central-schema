@@ -38,13 +38,15 @@ credit_metadata_rows:
     content_url: 
       - https://search.emsl.pnnl.gov/?project_id_search=60141
 
-agent_rows:
+person_rows:
   - id: bridge-emsl-scientist-id
     name: Dr. EMSL Scientist
     email: emsl.scientist@example.com
     orcid: orcid:0000-1111-2222-3333
     affiliations:
       - bridge-id-for-emsl
+
+organization_rows:
   - id: bridge-id-for-emsl
     name: Environmental Molecular Sciences Laboratory
     ror: ror:04rc0xn13
