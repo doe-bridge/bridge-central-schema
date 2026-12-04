@@ -446,6 +446,10 @@ slots:
         identifier slot in this draft, so pair it with the collection_id of the assembly
         that the feature's contig belongs to, reached through seqid and member_of. That is the IMG
         Taxon OID for an IMG metagenome and the assembly workflow execution for NMDC.
+      - When a converter builds a feature_id from parts, it joins them with underscores, as NMDC's
+        ids do (nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_ko_ec, NC_001422.1_feature-1), and not
+        with colons, which would read as a second prefix. An ID the source wrote itself is kept
+        as written.
   stable_identifiers:
     slot_uri: bridge_central_schema:stable_identifiers
     title: Stable identifiers
@@ -673,7 +677,8 @@ slots:
     title: Source files
     range: uri
     multivalued: true
-    description: Source artifact URLs supporting this record, including any annotation sidecars used.
+    description: Files this record's values were read from. Workflow-level files with no per-record
+      values, such as an annotation info file, are not source files.
     notes:
       - A source file may come from a different workflow than was_generated_by, for example the
         annotation lineage files on an assembled Contig, whose run lineage_was_generated_by names.
