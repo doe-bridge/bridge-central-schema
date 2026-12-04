@@ -8,7 +8,7 @@ contig_rows:
 feature_rows:
 - feature_id: NC_001422.1_feature-1
   seqid: refseq:NC_001422.1
-  feature_type: source
+  feature_type: sequence_source
   coordinate_system: contig
   start: 1
   end: 5386
@@ -244,7 +244,7 @@ feature_rows:
   - NCBIGene:2546405
 - feature_id: NC_001422.1_feature-8
   seqid: refseq:NC_001422.1
-  feature_type: variation
+  feature_type: sequence_alteration
   coordinate_system: contig
   start: 23
   end: 23
@@ -268,7 +268,7 @@ feature_rows:
     value: t
 - feature_id: NC_001422.1_feature-9
   seqid: refseq:NC_001422.1
-  feature_type: variation
+  feature_type: sequence_alteration
   coordinate_system: contig
   start: 25
   end: 25
@@ -348,7 +348,7 @@ feature_rows:
   - NCBIGene:2546403
 - feature_id: NC_001422.1_feature-12
   seqid: refseq:NC_001422.1
-  feature_type: variation
+  feature_type: sequence_alteration
   coordinate_system: contig
   start: 57
   end: 57
@@ -372,7 +372,7 @@ feature_rows:
     value: c
 - feature_id: NC_001422.1_feature-13
   seqid: refseq:NC_001422.1
-  feature_type: variation
+  feature_type: sequence_alteration
   coordinate_system: contig
   start: 117
   end: 117
@@ -874,7 +874,7 @@ feature_rows:
     value: transcription start site
 - feature_id: NC_001422.1_feature-31
   seqid: refseq:NC_001422.1
-  feature_type: rep_origin
+  feature_type: origin_of_replication
   coordinate_system: contig
   start: 4306
   end: 4306
