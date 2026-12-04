@@ -170,11 +170,27 @@ def pivot_view_sql(rows: list[dict], view: str, table: str = "attribute", dialec
 # ---------- optional: one NMDC study's biosamples as Attribute rows ----------
 
 
-def fetch_nmdc_biosamples(study_id: str) -> list[dict]:
-    query = urllib.parse.urlencode({"filter": f"associated_studies:{study_id}", "per_page": 2000})
-    request = urllib.request.Request(f"{NMDC_API}/biosamples?{query}", headers=USER_AGENT)
+def get_json(url: str) -> dict:
+    request = urllib.request.Request(url, headers=USER_AGENT)
     with urllib.request.urlopen(request, timeout=120) as response:
-        return json.load(response)["results"]
+        return json.load(response)
+
+
+def fetch_nmdc_biosamples(study_id: str, per_page: int = 2000, get_json=get_json) -> list[dict]:
+    """Every biosample of one study, following the API's cursor paging.
+
+    The /biosamples endpoint allows at most 2000 per page. Cursor paging starts with cursor=*
+    and each response's meta.next_cursor names the next page, until it is null
+    (https://api.microbiomedata.org/docs , parameters of GET /biosamples)."""
+    biosamples, cursor = [], "*"
+    while cursor:
+        query = urllib.parse.urlencode(
+            {"filter": f"associated_studies:{study_id}", "per_page": per_page, "cursor": cursor}
+        )
+        page = get_json(f"{NMDC_API}/biosamples?{query}")
+        biosamples.extend(page["results"])
+        cursor = page["meta"].get("next_cursor")
+    return biosamples
 
 
 def nmdc_value_as_text(value) -> tuple[str, float | None]:

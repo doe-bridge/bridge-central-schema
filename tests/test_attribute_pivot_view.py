@@ -165,3 +165,20 @@ def test_column_names_never_collide():
     assert columns == ["sample_id", "sample_id_2", "Depth", "depth_2"]
     assert result.fetchall() == [("s1", "abc", "1 m", "2 m")]
     assert "'depth' -> depth_2" in sql
+
+
+def test_fetch_follows_the_cursor_to_the_last_page():
+    pages = {
+        "*": {"meta": {"next_cursor": "c2"}, "results": [{"id": "b1"}, {"id": "b2"}]},
+        "c2": {"meta": {"next_cursor": None}, "results": [{"id": "b3"}]},
+    }
+    asked = []
+
+    def fake_get_json(url):
+        cursor = dict(p.split("=", 1) for p in url.split("?", 1)[1].split("&"))["cursor"]
+        asked.append(cursor)
+        return pages[cursor.replace("%2A", "*")]
+
+    found = pivot.fetch_nmdc_biosamples("nmdc:sty-x", per_page=2, get_json=fake_get_json)
+    assert [b["id"] for b in found] == ["b1", "b2", "b3"]
+    assert len(asked) == 2
