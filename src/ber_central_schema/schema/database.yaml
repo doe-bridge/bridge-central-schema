@@ -17,9 +17,9 @@ comments:
     record becomes one flat row of that class's table, whose links to other
     records are ids.
   - >-
-    The list slots cover only the classes this schema defines that have
-    records of their own: Sample and Measurement. Attribute gets no list,
-    because its records only appear inside another record.
+    The list slots cover the classes this schema defines whose records can
+    be rows of their own: Sample, Measurement and Attribute. An Attribute row
+    in attribute_rows names the record it describes in feature_of_interest.
 see_also:
   - https://github.com/doe-bridge/bridge-central-schema/issues/20
 
@@ -34,6 +34,7 @@ imports:
   - core
   - samples
   - measurements
+  - attributes
 
 classes:
 
@@ -71,6 +72,7 @@ classes:
     slots:
       - sample_rows
       - measurement_rows
+      - attribute_rows
 
 slots:
 
@@ -89,6 +91,17 @@ slots:
       flat Measurement record, which becomes one row of the Measurement
       table.
     range: Measurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  attribute_rows:
+    description: >-
+      The free-standing Attribute records in this file or mock database. Each
+      item is one flat Attribute record, which becomes one row of the
+      Attribute table, and fills feature_of_interest to say which record it
+      describes.
+    range: Attribute
     multivalued: true
     inlined: true
     inlined_as_list: true
