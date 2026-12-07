@@ -36,6 +36,7 @@ Examples:
 - GO:0008152
 - BIOSAMPLE:SAMEA2397676
 - DOI:10.1038/nbt1156
+- igsn:IEWDR015U
 
 These prefixed identifiers are also known as CURIEs (Compact URIs). There is
 a [W3C specification](https://www.w3.org/TR/curie) for these.
@@ -80,9 +81,6 @@ The list of ID spaces can be found on: http://obofoundry.org, and use a special 
 For example the ID/CURIE `ENVO:00002007` represents the class `sediment` and is expanded to a URI
 of http://purl.obolibrary.org/obo/ENVO_00002007
 
-#### KEGG
 
-KEGG is actually a set of databases, each with its own prefix, usually of form `KEGG.$database`, e.g.
-
-* [KEGG.ORTHOLOGY](https://registry.identifiers.org/registry/kegg.orthology) (aka KO), e.g. KEGG.ORTHOLOGY:K00001
-* [KEGG.COMPOUND](https://registry.identifiers.org/registry/kegg.compound), e.g. KEGG.COMPOUND:C12345
+#### International Generic Sample Numbers (IGSN) Organization
+[IGSN e.V.](https://ev.igsn.org/home) is an organization which supports the creation of persistent sample identifiers. IGSN identifiers are a good example of acceptable sample identifiers for BRIDGE.
