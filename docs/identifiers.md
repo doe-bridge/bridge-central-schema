@@ -12,7 +12,7 @@ Examples of entities that require identifiers:
     * functional orthologs, e.g. KEGG.orthology (KO) terms
     * pathways, e.g. KEGG.pathway, MetaCyc, GO
     * reactions/activities: KEGG, MetaCyc
-    * chemical entities: CHEBI, CHEMBL, INCHI, ...
+    * chemical entities: CHEBI, CHEMBL
     * sequence feature types: SO, Rfam
 
 Identifiers should be:
