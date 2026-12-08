@@ -442,6 +442,9 @@ slots:
         identifier slot in this draft, so pair it with the collection_id of the assembly
         that the feature's contig belongs to, reached through seqid and member_of. That is the IMG
         Taxon OID for an IMG metagenome and the assembly workflow execution for NMDC.
+        collection_id and feature_id together are not always enough, because separate annotation
+        runs or files for the same assembly can reuse a feature_id. In that case also keep the
+        feature's was_generated_by (the annotation run) or its source_files.
       - When a converter builds a feature_id from parts, it joins them with underscores, as NMDC's
         ids do (nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_ko_ec, NC_001422.1_feature-1), and not
         with colons, which would read as a second prefix. An ID the source wrote itself is kept
