@@ -22,13 +22,16 @@ imports:
 classes:
 
   Agent:
-    is_a: NamedThing
+    is_a: Thing
+    mixins:
+      - Identified
     abstract: true
     description: >-
       A person or organization that bears responsibility for an activity,
       resource, or another agent's activity.
     slots:
       - name
+      - description
     close_mappings:
       - prov:Agent
 

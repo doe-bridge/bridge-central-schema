@@ -29,7 +29,9 @@ imports:
 classes:
 
   Dataset:
-    is_a: NamedThing
+    is_a: Thing
+    mixins:
+      - Identified
     class_uri: schema:Dataset
     description: >-
       An identifiable collection of related data and metadata that can be
@@ -37,6 +39,8 @@ classes:
     close_mappings:
       - essdive:Dataset
     slots:
+      - name
+      - description
       - persistent_identifier
       - landing_page
       - access_url

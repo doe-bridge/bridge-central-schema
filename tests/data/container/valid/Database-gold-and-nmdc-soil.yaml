@@ -1,0 +1,35 @@
+# Public GOLD and NMDC records in one Database document. Each record has the
+# same values as a file in tests/data/valid, which gives its source URL:
+# tests/data/valid/Sample-club-lake-6.yaml, tests/data/valid/Sample-east-river-soil.yaml,
+# tests/data/valid/Sample-soil-subsample.yaml, tests/data/valid/Sample-wyoming-soil.yaml
+# and tests/data/valid/Measurement-003.yaml.
+sample_rows:
+  # Sample-club-lake-6.yaml, GOLD biosample Gb0239762.
+  - id: gold:Gb0239762
+    name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
+  # Sample-east-river-soil.yaml, NMDC biosample nmdc:bsm-11-kj72y166.
+  - id: nmdc:bsm-11-kj72y166
+    name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
+    description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+  # Sample-soil-subsample.yaml, an NMDC processed sample taken from the row
+  # above.
+  - id: nmdc:procsm-11-qef5nz09
+    name: nmdc:bsm-11-kj72y166_subsample
+    description: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
+    derived_from:
+      - nmdc:bsm-11-kj72y166
+  # Sample-wyoming-soil.yaml, NMDC biosample nmdc:bsm-11-03dy0348.
+  - id: nmdc:bsm-11-03dy0348
+    name: 1000 soils - WY10_CoreB_BTM
+measurement_rows:
+  # Measurement-003.yaml. Its target is the Wyoming soil sample above. The
+  # source misspells Celsius, and raw_value keeps it.
+  - observed_property: bridge_property:sample_storage_temperature
+    feature_of_interest: nmdc:bsm-11-03dy0348
+    raw_value: -80 Celcius
+    numeric_value: -80
+    unit: Cel
+    value_role: setting
+    source_system: ber_registry:schema-nmdc-schema
+    source_record_id: nmdc:bsm-11-03dy0348
+    source_field: samp_store_temp

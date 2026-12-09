@@ -1,0 +1,5 @@
+# NMDC biosample from the 1000 Soils project, collected 2022-08-09 at site
+# 22WY010 in Wyoming. Measurement-003.yaml in this folder reports a value on it.
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-03dy0348
+id: nmdc:bsm-11-03dy0348
+name: 1000 soils - WY10_CoreB_BTM
