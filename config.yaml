@@ -54,8 +54,11 @@ generator_args:
     mergeimports: true
   shex:
     mergeimports: true
-  sqlddl:
+  # gen-project calls its SQL DDL generator sqltable, so a sqlddl key here
+  # is ignored. No table is made for an abstract class.
+  sqltable:
     mergeimports: true
+    generate_abstract_class_ddl: false
   typescript:
     mergeimports: true
     metadata: true
