@@ -42,6 +42,13 @@ NO_PUBLIC_SOURCE = {
     "Measurement-023.yaml": "illustrative, not from a source record",
     "Measurement-025.yaml": "illustrative, not from a source record",
     "Measurement-026.yaml": "illustrative, not from a source record",
+    "PhysicalFeature-context-without-coordinates.yaml": "illustrative, no source specified",
+    "PhysicalFeature-curve-coordinates.yaml": "illustrative, no source specified",
+    "PhysicalFeature-local-child.yaml": "illustrative, no source specified",
+    "PhysicalFeature-minimal.yaml": "illustrative, no source specified",
+    "PhysicalFeature-single-vertical-position.yaml": "illustrative, no source specified",
+    "PhysicalFeature-wgs84.yaml": "illustrative, no source specified",
+    "PhysicalFeature-zero-coordinates.yaml": "illustrative, no source specified",
 }
 
 
