@@ -2,7 +2,7 @@ id: urn:uuid:bb6cdc98-1168-5c7a-b43f-5bbc1bdd89ef
 name: Plot 1
 description: A five by five meter grassland plot.
 source_location_id: AC-400
-feature_type: plot
+physical_feature_type: plot
 feature_shape: surface
 latitude: 37.8749
 longitude: -122.2528

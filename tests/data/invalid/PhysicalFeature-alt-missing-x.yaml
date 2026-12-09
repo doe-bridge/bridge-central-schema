@@ -1,4 +1,7 @@
+# Synthetic counterexample.
 id: urn:uuid:91fcb6bf-6e16-589d-9002-504c85abd5d4
-name: Alternate reference only
+name: Alternate position missing x
 description: A feature with an incomplete alternate position.
+alt_coordinate_y: 0
 alt_coordinate_reference_system: local
+alt_coordinate_unit: meter

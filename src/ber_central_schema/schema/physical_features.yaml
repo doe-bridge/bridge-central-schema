@@ -38,7 +38,7 @@ classes:
       - name
       - description
       - source_location_id
-      - feature_type
+      - physical_feature_type
       - feature_shape
       - parent_feature
       - latitude
@@ -108,7 +108,7 @@ classes:
           slot_conditions:
             latitude:
               required: true
-      - description: Alternate x requires the complete alternate coordinate group.
+      - description: Alternate x requires alternate y.
         preconditions:
           slot_conditions:
             alt_coordinate_x:
@@ -117,37 +117,25 @@ classes:
           slot_conditions:
             alt_coordinate_y:
               required: true
-            alt_coordinate_reference_system:
-              required: true
-            alt_coordinate_unit:
-              required: true
-      - description: Alternate y requires the complete alternate coordinate group.
+      - description: Alternate y requires the alternate reference system.
         preconditions:
           slot_conditions:
             alt_coordinate_y:
               required: true
         postconditions:
           slot_conditions:
-            alt_coordinate_x:
-              required: true
             alt_coordinate_reference_system:
               required: true
-            alt_coordinate_unit:
-              required: true
-      - description: Alternate reference system requires the complete alternate coordinate group.
+      - description: The alternate reference system requires the alternate unit.
         preconditions:
           slot_conditions:
             alt_coordinate_reference_system:
               required: true
         postconditions:
           slot_conditions:
-            alt_coordinate_x:
-              required: true
-            alt_coordinate_y:
-              required: true
             alt_coordinate_unit:
               required: true
-      - description: Alternate unit requires the complete alternate coordinate group.
+      - description: The alternate unit requires alternate x.
         preconditions:
           slot_conditions:
             alt_coordinate_unit:
@@ -155,10 +143,6 @@ classes:
         postconditions:
           slot_conditions:
             alt_coordinate_x:
-              required: true
-            alt_coordinate_y:
-              required: true
-            alt_coordinate_reference_system:
               required: true
       - description: Elevation requires its datum.
         preconditions:
@@ -233,7 +217,7 @@ slots:
     close_mappings:
       - essdive_location_v2:location_id
 
-  feature_type:
+  physical_feature_type:
     description: >-
       The kind of feature, such as plot, site, point, transect, or stream reach.
       This describes the feature independently of its geometric shape.
