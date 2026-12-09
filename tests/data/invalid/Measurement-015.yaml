@@ -1,0 +1,11 @@
+# Counter-example: unit must be a printable-ASCII UCUM code; here it uses a
+# non-ASCII character (µg/L instead of ug/L). The source spelling belongs in raw_value.
+# Synthetic: derived from valid/Measurement-028.yaml by using a non-ASCII unit.
+observed_property: bridge_property:product_titer
+feature_of_interest: RCT:MAXA
+raw_value: "283.0565683573157"
+numeric_value: 283.0565683573157
+unit: µg/L
+source_system: ber_registry:schema-idea-schema
+source_record_id: sample_parameter:445
+source_field: titer

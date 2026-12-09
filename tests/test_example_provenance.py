@@ -42,6 +42,9 @@ NO_PUBLIC_SOURCE = {
     "Measurement-023.yaml": "illustrative, not from a source record",
     "Measurement-025.yaml": "illustrative, not from a source record",
     "Measurement-026.yaml": "illustrative, not from a source record",
+    "Measurement-028.yaml": "Argonne IDEaS tetrad_v1 Iceberg warehouse, not yet published",
+    "Measurement-029.yaml": "Argonne IDEaS tetrad_v1 Iceberg warehouse, not yet published",
+    "Measurement-030.yaml": "Argonne IDEaS tetrad_v1 Iceberg warehouse, not yet published",
 }
 
 
