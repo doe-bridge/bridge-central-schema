@@ -1,5 +1,6 @@
 # Counter-example: a measurement must carry a value; here no raw_value, numeric_value,
 # range, coded_value or missing_value_reason is given (breaks the any_of value rule).
+# Synthetic: derived from valid/Measurement-028.yaml by removing the value.
 observed_property: bridge_property:product_titer
 feature_of_interest: RCT:MAXA
 unit: mg/L

@@ -1,5 +1,6 @@
 # Counter-example: a measurement names its property with exactly one of observed_property
 # or property_label; here both are given (breaks the exactly_one_of rule).
+# Synthetic: derived from valid/Measurement-029.yaml by adding a property_label.
 observed_property: bridge_property:substrate_conversion
 property_label: conversion
 feature_of_interest: RCT:MAXA
