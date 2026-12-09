@@ -547,7 +547,7 @@
 
 
 <h1 id="bridge-central-schema">BRIDGE Central Schema</h1>
-<p>The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and composes domain modules (currently: core.yaml, measurements.yaml, samples.yaml and attributes.yaml).</p>
+<p>The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and composes domain modules (currently: core.yaml, measurements.yaml, samples.yaml, attributes.yaml and ber_feature_model.yaml).</p>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema">https://w3id.org/ber-data/bridge-central-schema</a></p>
 <p>Name: ber-central-schema</p>
 <h2 id="classes">Classes</h2>
@@ -560,16 +560,40 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="AlignmentTarget/">AlignmentTarget</a></td>
+<td>Where a hit aligns on the thing it matched, such as a Pfam model or a referen...</td>
+</tr>
+<tr>
 <td><a href="Attribute/">Attribute</a></td>
 <td>One named value attached to a record by a consuming model</td>
+</tr>
+<tr>
+<td><a href="Contig/">Contig</a></td>
+<td>A reference sequence, chromosome, scaffold, or contig that features are locat...</td>
+</tr>
+<tr>
+<td><a href="ContigCollection/">ContigCollection</a></td>
+<td>A set of contigs that belong together, such as one isolate genome, one metage...</td>
+</tr>
+<tr>
+<td><a href="FeatureLocation/">FeatureLocation</a></td>
+<td>Ordered component intervals; authoritative when present, with scalar feature ...</td>
 </tr>
 <tr>
 <td><a href="Identified/">Identified</a></td>
 <td>A mixin for classes whose instances each have a required, unique identifier</td>
 </tr>
 <tr>
+<td><a href="LocationPart/">LocationPart</a></td>
+<td>One oriented, reference-qualified interval with explicit endpoint status</td>
+</tr>
+<tr>
 <td><a href="Measurable/">Measurable</a></td>
 <td>A mixin for classes whose instances can be the Thing whose property a measure...</td>
+</tr>
+<tr>
+<td><a href="SequenceFeature/">SequenceFeature</a></td>
+<td>An annotated sequence interval</td>
 </tr>
 <tr>
 <td><a href="Thing/">Thing</a></td>
@@ -599,12 +623,40 @@
 <td>A CURIE for what the key means, from an ontology or controlled vocabulary, fo...</td>
 </tr>
 <tr>
+<td><a href="attributes/">attributes</a></td>
+<td>Additional source annotations, metadata, and evidence, including GFF tags not...</td>
+</tr>
+<tr>
 <td><a href="coded_value/">coded_value</a></td>
 <td>A categorical value as a code from an ontology or controlled vocabulary, pars...</td>
 </tr>
 <tr>
+<td><a href="collection_id/">collection_id</a></td>
+<td>Identifier of the genome, bin or assembly, from the system that defined it</td>
+</tr>
+<tr>
+<td><a href="collection_type/">collection_type</a></td>
+<td>What kind of contig collection this is</td>
+</tr>
+<tr>
 <td><a href="comparator/">comparator</a></td>
 <td>How the true value relates to numeric_value, for values reported as above or ...</td>
+</tr>
+<tr>
+<td><a href="contig_id/">contig_id</a></td>
+<td>Native NMDC or source-system identifier for the contig or scaffold</td>
+</tr>
+<tr>
+<td><a href="coordinate_system/">coordinate_system</a></td>
+<td>Which coordinate space <code>start</code>/<code>end</code> are measured in</td>
+</tr>
+<tr>
+<td><a href="crosses_origin/">crosses_origin</a></td>
+<td>True only when traversal crosses the origin of a known-length circular refere...</td>
+</tr>
+<tr>
+<td><a href="dbxref/">dbxref</a></td>
+<td>GFF3 Dbxref values, db:id references to records in other databases, in source...</td>
 </tr>
 <tr>
 <td><a href="derived_from/">derived_from</a></td>
@@ -615,8 +667,32 @@
 <td>A human-readable description of a Thing</td>
 </tr>
 <tr>
+<td><a href="display_name/">display_name</a></td>
+<td>Human-readable name, not an identifier and not unique: for a contig collectio...</td>
+</tr>
+<tr>
+<td><a href="end/">end</a></td>
+<td>1-based inclusive end, always &gt;= start; when location is present this is only...</td>
+</tr>
+<tr>
+<td><a href="end_status/">end_status</a></td>
+<td>Exact upper endpoint or a bound before or after the reported coordinate</td>
+</tr>
+<tr>
+<td><a href="feature_id/">feature_id</a></td>
+<td>Identifier unique within one file of features</td>
+</tr>
+<tr>
 <td><a href="feature_of_interest/">feature_of_interest</a></td>
 <td>A reference to the target whose property was measured: a sample, an organism,...</td>
+</tr>
+<tr>
+<td><a href="feature_type/">feature_type</a></td>
+<td>What kind of feature the row is, GFF3 column 3, as a Sequence Ontology term n...</td>
+</tr>
+<tr>
+<td><a href="gap/">gap</a></td>
+<td>The alignment in GFF3 Gap form, a CIGAR-like string of operations and lengths</td>
 </tr>
 <tr>
 <td><a href="id/">id</a></td>
@@ -627,8 +703,40 @@
 <td>The instrument or sensor that produced the value</td>
 </tr>
 <tr>
+<td><a href="is_representative/">is_representative</a></td>
+<td>Whether the source names this transcript as its gene's representative isoform...</td>
+</tr>
+<tr>
+<td><a href="is_selected/">is_selected</a></td>
+<td>Whether the annotation pipeline chose this call as canonical for its locus</td>
+</tr>
+<tr>
 <td><a href="key/">key</a></td>
 <td>Source-reported attribute name, unnormalized (for example a GFF tag or metada...</td>
+</tr>
+<tr>
+<td><a href="length_bp/">length_bp</a></td>
+<td>Contig length in base pairs</td>
+</tr>
+<tr>
+<td><a href="lineage_confidence/">lineage_confidence</a></td>
+<td>Fraction of the contig's genes with a taxonomic hit whose lineage agrees with...</td>
+</tr>
+<tr>
+<td><a href="lineage_gene_count/">lineage_gene_count</a></td>
+<td>Number of the contig's genes with a taxonomic hit that lineage_confidence is ...</td>
+</tr>
+<tr>
+<td><a href="lineage_was_generated_by/">lineage_was_generated_by</a></td>
+<td>The workflow execution that computed this contig's taxonomic_lineage, lineage...</td>
+</tr>
+<tr>
+<td><a href="location/">location</a></td>
+<td>Explicit location parts; parent links and BED drawing blocks are separate con...</td>
+</tr>
+<tr>
+<td><a href="location_operator/">location_operator</a></td>
+<td>Whether the parts describe one interval, a joined sequence, or ordered interv...</td>
 </tr>
 <tr>
 <td><a href="maximum_numeric_value/">maximum_numeric_value</a></td>
@@ -643,6 +751,10 @@
 <td>How the value was obtained: a protocol name, a method reference, or the sourc...</td>
 </tr>
 <tr>
+<td><a href="member_of/">member_of</a></td>
+<td>Contig collections this contig belongs to, for example its isolate genome, or...</td>
+</tr>
+<tr>
 <td><a href="minimum_numeric_value/">minimum_numeric_value</a></td>
 <td>The lower end of a range, or the lower bound of a one-sided value</td>
 </tr>
@@ -653,6 +765,10 @@
 <tr>
 <td><a href="name/">name</a></td>
 <td>A human-readable name for a Thing</td>
+</tr>
+<tr>
+<td><a href="note/">note</a></td>
+<td>GFF3 Note values, free-text remarks about the feature, in source order</td>
 </tr>
 <tr>
 <td><a href="numeric_value/">numeric_value</a></td>
@@ -675,6 +791,30 @@
 <td>When the property was observed, in ISO 8601 at whatever resolution the source...</td>
 </tr>
 <tr>
+<td><a href="ontology_term/">ontology_term</a></td>
+<td>GFF3 Ontology_term values, ontology term CURIEs such as GO:0003677, in source...</td>
+</tr>
+<tr>
+<td><a href="parent/">parent</a></td>
+<td>GFF3 column-9 Parent tag(s)</td>
+</tr>
+<tr>
+<td><a href="parts/">parts</a></td>
+<td>Parts in biological traversal order, including strand orientation</td>
+</tr>
+<tr>
+<td><a href="phase/">phase</a></td>
+<td>GFF3 column 8</td>
+</tr>
+<tr>
+<td><a href="product/">product</a></td>
+<td>Human-readable functional product name for a gene, e</td>
+</tr>
+<tr>
+<td><a href="product_sources/">product_sources</a></td>
+<td>The accessions that justified the product call, as CURIEs, e</td>
+</tr>
+<tr>
 <td><a href="property_label/">property_label</a></td>
 <td>The name of the measured property as free text, for values whose property has...</td>
 </tr>
@@ -695,8 +835,28 @@
 <td>How many readings, replicates or individuals a statistic summarizes</td>
 </tr>
 <tr>
+<td><a href="score/">score</a></td>
+<td>GFF3 column 6</td>
+</tr>
+<tr>
+<td><a href="score_type/">score_type</a></td>
+<td>What kind of number score is</td>
+</tr>
+<tr>
+<td><a href="seqid/">seqid</a></td>
+<td>The reference sequence that start and end are measured along, such as GFF3 co...</td>
+</tr>
+<tr>
+<td><a href="source/">source</a></td>
+<td>GFF3 column 2, the producing tool and version, e</td>
+</tr>
+<tr>
 <td><a href="source_field/">source_field</a></td>
 <td>The source field, column or slot the value came from, named as the source nam...</td>
+</tr>
+<tr>
+<td><a href="source_files/">source_files</a></td>
+<td>Files this record's values were read from</td>
 </tr>
 <tr>
 <td><a href="source_record_id/">source_record_id</a></td>
@@ -707,12 +867,64 @@
 <td>The system the value came from</td>
 </tr>
 <tr>
+<td><a href="stable_identifiers/">stable_identifiers</a></td>
+<td>Identifiers an authority assigns to this feature and keeps across releases, a...</td>
+</tr>
+<tr>
 <td><a href="standard_deviation/">standard_deviation</a></td>
 <td>The standard deviation reported with a mean, in the same unit</td>
 </tr>
 <tr>
+<td><a href="start/">start</a></td>
+<td>1-based inclusive start; when location is present this is only the minimum re...</td>
+</tr>
+<tr>
+<td><a href="start_status/">start_status</a></td>
+<td>Exact lower endpoint or a bound before or after the reported coordinate</td>
+</tr>
+<tr>
 <td><a href="statistic/">statistic</a></td>
 <td>The summary statistic that numeric_value reports, when the source value summa...</td>
+</tr>
+<tr>
+<td><a href="strand/">strand</a></td>
+<td>GFF3 column 7</td>
+</tr>
+<tr>
+<td><a href="target/">target</a></td>
+<td>Where this hit aligns on the thing it matched; absent for features that are n...</td>
+</tr>
+<tr>
+<td><a href="target_end/">target_end</a></td>
+<td>Last aligned position on the target, one-based and inclusive</td>
+</tr>
+<tr>
+<td><a href="target_id/">target_id</a></td>
+<td>What the hit aligned to, such as a Pfam accession or a reference gene ID, as ...</td>
+</tr>
+<tr>
+<td><a href="target_start/">target_start</a></td>
+<td>First aligned position on the target, one-based and inclusive</td>
+</tr>
+<tr>
+<td><a href="target_strand/">target_strand</a></td>
+<td>Strand of the alignment on the target, when the target is a nucleotide sequen...</td>
+</tr>
+<tr>
+<td><a href="taxonomic_lineage/">taxonomic_lineage</a></td>
+<td>Ranked lineage path, domain to strain, one string per rank</td>
+</tr>
+<tr>
+<td><a href="topology/">topology</a></td>
+<td>Declared reference topology; circular locations also require length_bp</td>
+</tr>
+<tr>
+<td><a href="translated_sequence/">translated_sequence</a></td>
+<td>Amino-acid translation of a CDS feature, from the workflow's protein FASTA ou...</td>
+</tr>
+<tr>
+<td><a href="translation_table/">translation_table</a></td>
+<td>NCBI genetic code used to translate coding features on this contig, such as 1...</td>
 </tr>
 <tr>
 <td><a href="treatment/">treatment</a></td>
@@ -738,6 +950,10 @@
 <td><a href="value_role/">value_role</a></td>
 <td>Whether the value was measured, set as an experimental condition, or assigned...</td>
 </tr>
+<tr>
+<td><a href="was_generated_by/">was_generated_by</a></td>
+<td>The workflow execution (or tool run) that produced this ContigCollection, Con...</td>
+</tr>
 </tbody>
 </table>
 <h2 id="enumerations">Enumerations</h2>
@@ -754,12 +970,40 @@
 <td>How a reported number relates to the true value</td>
 </tr>
 <tr>
+<td><a href="ContigCollectionTypeEnum/">ContigCollectionTypeEnum</a></td>
+<td>Kind of contig collection, using the values and descriptions of KBase CDM Con...</td>
+</tr>
+<tr>
+<td><a href="CoordinateSystemEnum/">CoordinateSystemEnum</a></td>
+<td>Which coordinate space a SequenceFeature's start/end are measured in</td>
+</tr>
+<tr>
+<td><a href="EndpointStatusEnum/">EndpointStatusEnum</a></td>
+<td>Relationship of the true endpoint to the reported position</td>
+</tr>
+<tr>
+<td><a href="LocationOperatorEnum/">LocationOperatorEnum</a></td>
+<td>Relationship between ordered location parts</td>
+</tr>
+<tr>
 <td><a href="MissingValueReasonEnum/">MissingValueReasonEnum</a></td>
 <td>Reasons a measurement has no usable value</td>
 </tr>
 <tr>
+<td><a href="ScoreTypeEnum/">ScoreTypeEnum</a></td>
+<td>Kind of number in a feature's score column</td>
+</tr>
+<tr>
 <td><a href="StatisticEnum/">StatisticEnum</a></td>
 <td>Summary statistics a measurement value can report</td>
+</tr>
+<tr>
+<td><a href="StrandEnum/">StrandEnum</a></td>
+<td>GFF3 column-7 strand values</td>
+</tr>
+<tr>
+<td><a href="TopologyEnum/">TopologyEnum</a></td>
+<td>Reference topology used by location validation and distance queries</td>
 </tr>
 <tr>
 <td><a href="ValueQualifierEnum/">ValueQualifierEnum</a></td>

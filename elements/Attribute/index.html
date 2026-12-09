@@ -208,6 +208,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#usages">
+<span class="md-ellipsis">
+      
+        Usages
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#notes">
 <span class="md-ellipsis">
       
@@ -354,9 +363,28 @@
 </tr>
 </tbody>
 </table>
+<h2 id="usages">Usages</h2>
+<table>
+<thead>
+<tr>
+<th>used by</th>
+<th>used in</th>
+<th>type</th>
+<th>used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../SequenceFeature/">SequenceFeature</a></td>
+<td><a href="../attributes/">attributes</a></td>
+<td>range</td>
+<td><a href="./">Attribute</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="notes">Notes</h2>
 <ul>
-<li>GFF column 9 is a minimal use case, alongside tabular annotations and metadata. This module has no dependency on GFF, Feature, Contig, or a genomic coordinate system.</li>
+<li>GFF column 9 is a minimal use case, alongside tabular annotations and metadata. This module has no dependency on GFF, SequenceFeature, Contig, or a genomic coordinate system.</li>
 <li>A key is not an identifier; repeated keys can remain separate entries in an ordered list. Consuming models choose attachment and cardinality. Keys are source names, not a controlled vocabulary.</li>
 <li>Each value of a multivalued source attribute is its own Attribute entry, with the same key, in source order; one entry never holds a joined list.</li>
 <li>attribute_cv_id and numeric_value follow the NMDC AttributeValue pattern that BERtron and the KBase CDM use (an optional attribute CURIE plus the raw string, with a typed value), which this pair can be projected onto later. key and value keep the source's text.</li>
@@ -394,7 +422,8 @@
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Attribute</span>
 <span class="nt">notes</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GFF column 9 is a minimal use case, alongside tabular annotations and metadata.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">This module has no dependency on GFF, Feature, Contig, or a genomic coordinate system.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">This module has no dependency on GFF, SequenceFeature, Contig, or a genomic coordinate</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">system.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A key is not an identifier; repeated keys can remain separate entries in an ordered</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">list. Consuming models choose attachment and cardinality. Keys are source names,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not a controlled vocabulary.</span>
@@ -470,7 +499,8 @@
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Attribute</span>
 <span class="nt">notes</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GFF column 9 is a minimal use case, alongside tabular annotations and metadata.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">This module has no dependency on GFF, Feature, Contig, or a genomic coordinate system.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">This module has no dependency on GFF, SequenceFeature, Contig, or a genomic coordinate</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">system.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A key is not an identifier; repeated keys can remain separate entries in an ordered</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">list. Consuming models choose attachment and cardinality. Keys are source names,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not a controlled vocabulary.</span>
