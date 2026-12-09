@@ -1,0 +1,221 @@
+"""Checks on the mock Database container, its examples, and the main schema.
+
+The Database class holds one list of records per table. It exists only for
+whole-file examples, tests and mock loading, so it lives in database.yaml,
+which only ber_central_schema_container.yaml imports. The main schema,
+ber_central_schema.yaml, must stay free of it, so that gen-sqlddl on the main
+schema makes no Database table.
+"""
+
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+from linkml.generators.pythongen import PythonGenerator
+from linkml.generators.sqltablegen import SQLTableGenerator
+from linkml.validator import Validator
+from linkml.validator.plugins import JsonschemaValidationPlugin
+from linkml_runtime import SchemaView
+from linkml_runtime.loaders import yaml_loader
+
+SCHEMA_DIR = Path(__file__).resolve().parent.parent / "src" / "ber_central_schema" / "schema"
+MAIN_SCHEMA = SCHEMA_DIR / "ber_central_schema.yaml"
+CONTAINER_SCHEMA = SCHEMA_DIR / "ber_central_schema_container.yaml"
+DATA = Path(__file__).resolve().parent / "data"
+CONTAINER_DATA = DATA / "container"
+VALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "valid").glob("*.yaml"))
+INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
+
+# Each Database list slot and the class of its rows.
+ROWS_SLOT_CLASS = {
+    "sample_rows": "Sample",
+    "measurement_rows": "Measurement",
+    "contig_collection_rows": "ContigCollection",
+    "contig_rows": "Contig",
+    "feature_rows": "SequenceFeature",
+}
+# The list slots whose rows must each equal a single-record example in
+# tests/data/valid. The feature model examples are whole files that cite their
+# sources in their own comments, so their rows are not repeated there.
+ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {"sample_rows": "Sample", "measurement_rows": "Measurement"}
+
+
+def closed_validator(schema: Path) -> Validator:
+    """A validator that also rejects slots the class does not have."""
+    return Validator(str(schema), validation_plugins=[JsonschemaValidationPlugin(closed=True)])
+
+
+MAIN_VALIDATOR = closed_validator(MAIN_SCHEMA)
+CONTAINER_VALIDATOR = closed_validator(CONTAINER_SCHEMA)
+
+
+def table_names(ddl: str) -> list[str]:
+    return re.findall(r'CREATE TABLE "?(\w+)"?', ddl)
+
+
+@pytest.fixture(scope="module")
+def main_view():
+    return SchemaView(str(MAIN_SCHEMA))
+
+
+@pytest.fixture(scope="module")
+def container_view():
+    return SchemaView(str(CONTAINER_SCHEMA))
+
+
+@pytest.fixture(scope="module")
+def main_ddl():
+    return SQLTableGenerator(str(MAIN_SCHEMA)).serialize()
+
+
+@pytest.fixture(scope="module")
+def container_ddl():
+    return SQLTableGenerator(str(CONTAINER_SCHEMA)).serialize()
+
+
+# (a) The SQL generated from the main schema has no container and no NamedThing.
+
+
+def test_main_schema_sql_has_no_database_table(main_ddl):
+    tables = table_names(main_ddl)
+    assert tables, "gen-sqlddl made no tables, so this test would pass for the wrong reason"
+    assert "Database" not in tables
+    assert "Database_id" not in main_ddl
+
+
+def test_main_schema_sql_has_no_namedthing_table(main_ddl):
+    assert "NamedThing" not in table_names(main_ddl)
+
+
+def test_container_schema_sql_has_the_database_table(container_ddl):
+    """Shows that the main schema checks would catch a Database table."""
+    assert "Database" in table_names(container_ddl)
+    assert "Database_id" in container_ddl
+
+
+# (b) The main schema has no tree_root class and does not import database.yaml.
+
+
+def test_main_schema_has_no_tree_root(main_view):
+    assert [c.name for c in main_view.all_classes().values() if c.tree_root] == []
+
+
+def test_main_schema_does_not_import_database(main_view):
+    assert "database" not in main_view.imports_closure()
+    assert "Database" not in main_view.all_classes()
+
+
+def test_database_is_the_only_tree_root_in_the_container(container_view):
+    assert [c.name for c in container_view.all_classes().values() if c.tree_root] == ["Database"]
+
+
+def test_database_rows_slots(container_view):
+    slots = container_view.class_slots("Database")
+    assert sorted(slots) == sorted(ROWS_SLOT_CLASS)
+    for name in slots:
+        slot = container_view.induced_slot(name, "Database")
+        assert slot.range == ROWS_SLOT_CLASS[name], name
+        assert slot.multivalued and slot.inlined and slot.inlined_as_list, name
+
+
+# (c) The container schema accepts the valid Database examples and rejects the invalid ones.
+
+
+@pytest.fixture(scope="module")
+def container_python():
+    return PythonGenerator(str(CONTAINER_SCHEMA)).compile_module()
+
+
+def container_problems(path: Path, container_python) -> list[str]:
+    """Validate a Database document against the container schema, then load it
+    with the generated Python classes, which also reject a repeated id."""
+    instance = yaml.safe_load(path.read_text())
+    problems = [r.message for r in CONTAINER_VALIDATOR.validate(instance, "Database").results]
+    if not problems:
+        try:
+            yaml_loader.load(str(path), target_class=container_python.Database)
+        except Exception as error:  # the loader raises ValueError and others
+            problems.append(f"{type(error).__name__}: {error}")
+    return problems
+
+
+def test_container_examples_exist():
+    assert VALID_CONTAINER_FILES and INVALID_CONTAINER_FILES
+
+
+@pytest.mark.parametrize("path", VALID_CONTAINER_FILES, ids=lambda p: p.name)
+def test_valid_container_example(path, container_python):
+    assert container_problems(path, container_python) == []
+
+
+@pytest.mark.parametrize("path", INVALID_CONTAINER_FILES, ids=lambda p: p.name)
+def test_invalid_container_example(path, container_python):
+    assert container_problems(path, container_python) != []
+
+
+@pytest.mark.parametrize("path", INVALID_CONTAINER_FILES, ids=lambda p: p.name)
+def test_invalid_container_example_fails_for_one_reason(path, container_python):
+    """CONTRIBUTING.md asks that each invalid example be invalid for one single reason."""
+    found = container_problems(path, container_python)
+    assert len(found) == 1, found
+
+
+def test_strand_word_form_fails_on_strand(container_python):
+    """The Club Lake 6 counter-example fails because StrandEnum does not take the word plus."""
+    found = container_problems(CONTAINER_DATA / "invalid" / "Database-strand-word-form.yaml", container_python)
+    assert found == ["'plus' is not one of ['+', '-', '.', '?'] in /feature_rows/0/strand"]
+
+
+def test_main_schema_sql_has_no_dataset_table(main_ddl):
+    """The feature model once had its own container class, Dataset. The Database
+    container replaced it, so no container table of either name reaches the SQL."""
+    assert "Dataset" not in table_names(main_ddl)
+    assert "Dataset_id" not in main_ddl
+
+
+@pytest.mark.parametrize("path", VALID_CONTAINER_FILES, ids=lambda p: p.name)
+def test_valid_container_rows_are_existing_examples(path):
+    """Every row must equal a single-record example in tests/data/valid, so a
+    Database example holds only records whose sources are already cited."""
+    document = yaml.safe_load(path.read_text())
+    for slot, class_name in ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES.items():
+        known = [yaml.safe_load(p.read_text()) for p in sorted((DATA / "valid").glob(f"{class_name}-*.yaml"))]
+        for row in document.get(slot) or []:
+            assert row in known, f"{slot} row is not in tests/data/valid: {row}"
+
+
+def test_valid_container_measurement_targets_a_sample_in_the_file():
+    for path in VALID_CONTAINER_FILES:
+        document = yaml.safe_load(path.read_text())
+        sample_ids = {s["id"] for s in document.get("sample_rows") or []}
+        targets = {m.get("feature_of_interest") for m in document.get("measurement_rows") or []}
+        if sample_ids & targets:
+            return
+    pytest.fail("No valid Database example has a measurement whose target is one of its samples")
+
+
+# (d) Identifiers: Sample requires id through Identified, and Measurement has none.
+
+SAMPLE_EXAMPLE = DATA / "valid" / "Sample-wyoming-soil.yaml"
+MEASUREMENT_EXAMPLE = DATA / "valid" / "Measurement-003.yaml"
+
+
+def test_sample_takes_a_required_id_from_identified(main_view):
+    assert "Identified" in main_view.get_class("Sample").mixins
+    id_slot = main_view.induced_slot("id", "Sample")
+    assert id_slot.identifier and id_slot.required
+
+
+def test_sample_without_id_is_rejected():
+    sample = yaml.safe_load(SAMPLE_EXAMPLE.read_text())
+    assert MAIN_VALIDATOR.validate(sample, "Sample").results == []
+    del sample["id"]
+    assert MAIN_VALIDATOR.validate(sample, "Sample").results != []
+
+
+def test_measurement_with_id_is_rejected():
+    measurement = yaml.safe_load(MEASUREMENT_EXAMPLE.read_text())
+    assert MAIN_VALIDATOR.validate(measurement, "Measurement").results == []
+    measurement["id"] = measurement["feature_of_interest"]
+    assert MAIN_VALIDATOR.validate(measurement, "Measurement").results != []

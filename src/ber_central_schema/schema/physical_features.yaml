@@ -15,10 +15,13 @@ default_range: string
 
 imports:
   - linkml:types
+  - core
 
 classes:
   PhysicalFeature:
-    is_a: NamedThing
+    is_a: Thing
+    mixins:
+      - Identified
     description: >-
       An identifiable place or environmental feature where a property may be
       observed or measured, or which organizes smaller physical features.
