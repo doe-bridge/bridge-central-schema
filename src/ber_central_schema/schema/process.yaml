@@ -50,6 +50,8 @@ classes:
     is_a: Process
     description: >-
       A process that transforms physical entities into other physical entities.
+    slots:
+      - protocol_link
     slot_usage:
       process_category:
         range: MaterialProcessingEnum
@@ -82,6 +84,11 @@ classes:
       - basalt_schema:DataProcessingActivity
 
 slots:
+  protocol_link:
+    description: >-
+      A link to a document describing the protocol used in the process.
+    range: uriorcurie
+
   has_input:
     description: >-
       The entity input to the process.
