@@ -675,6 +675,34 @@ slots:
     domain_of:
     - Sample
     range: string
+  feature_of_interest:
+    name: feature_of_interest
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/feature_of_interest
+    description: 'A reference to the thing a record describes. For an Attribute, it
+      is the record that the key and value are about. For a Measurement, it is the
+      target whose property was measured: a sample, an organism, a site or plot, a
+      stream. Only a reference: classes for samples belong to the Samples, Projects,
+      and Processes Modelling Squad, and classes for sites, plots and other landscape
+      features to the Landscape/Physical Features module proposed in the 2026-10-07
+      BRIDGE DM notes.'
+    comments:
+    - Defined here rather than in measurements.yaml so that Attribute and Measurement
+      share one definition, and attributes.yaml needs only core, not the Measurement
+      module.
+    - sosa:hasFeatureOfInterest links an observation, actuation or sampling to the
+      thing it is about. That fits Measurement exactly, which is the slot's first
+      use. It fits Attribute only loosely, because an Attribute is not an observation.
+    - The range stays uriorcurie until https://github.com/doe-bridge/bridge-central-schema/issues/71
+      decides it.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    exact_mappings:
+    - sosa:hasFeatureOfInterest
+    slot_uri: bridge_central_schema:feature_of_interest
+    owner: Attribute
+    domain_of:
+    - Measurement
+    - Attribute
+    range: uriorcurie
   measurement_id:
     name: measurement_id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/measurement_id
@@ -726,22 +754,6 @@ slots:
     domain_of:
     - Measurement
     range: string
-  feature_of_interest:
-    name: feature_of_interest
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/feature_of_interest
-    description: 'A reference to the target whose property was measured: a sample,
-      an organism, a site or plot, a stream. Only a reference: classes for samples
-      belong to the Samples, Projects, and Processes Modelling Squad, and classes
-      for sites, plots and other landscape features to the Landscape/Physical Features
-      module proposed in the 2026-10-07 BRIDGE DM notes.'
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/measurements
-    exact_mappings:
-    - sosa:hasFeatureOfInterest
-    slot_uri: bridge_central_schema:feature_of_interest
-    owner: Measurement
-    domain_of:
-    - Measurement
-    range: uriorcurie
   raw_value:
     name: raw_value
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/raw_value
@@ -2564,10 +2576,18 @@ classes:
       BERtron and the KBase CDM use (an optional attribute CURIE plus the raw string,
       with a typed value), which this pair can be projected onto later. key and value
       keep the source's text.
+    - feature_of_interest says which record an Attribute describes. It is optional,
+      so an Attribute listed inside another record does not repeat that record's id.
+      A free-standing Attribute row, such as a row of the Attribute table loaded on
+      its own, must fill feature_of_interest, or nothing says which record the row
+      describes.
+    - This module imports core only for the feature_of_interest slot, so it still
+      has no dependency on the Measurement module.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
     exact_mappings:
     - bridge_central_schema:Attribute
     slots:
+    - feature_of_interest
     - attribute__key
     - attribute__value
     - attribute__attribute_cv_id
@@ -2789,6 +2809,6 @@ classes:
     class_uri: bridge_central_schema:LocationPart
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-10T18:02:06'
+source_file_date: '2026-12-10T18:03:25'
 source_file_size: 1501
 
