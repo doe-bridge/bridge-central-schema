@@ -42,6 +42,16 @@ NO_PUBLIC_SOURCE = {
     "Measurement-023.yaml": "illustrative, not from a source record",
     "Measurement-025.yaml": "illustrative, not from a source record",
     "Measurement-026.yaml": "illustrative, not from a source record",
+    # PR #43: illustrative ESS-DIVE-shaped rows with fake identifiers, from
+    # the CSVs in examples/; no public source record.
+    "Measurement-ESSDIVE-sample-flagged.yaml": "examples/essdive_sample_measurements.csv, illustrative (PR #43)",
+    "Measurement-ESSDIVE-sample-missing.yaml": "examples/essdive_sample_measurements.csv, illustrative (PR #43)",
+    "Measurement-ESSDIVE-sample-numeric.yaml": "examples/essdive_sample_measurements.csv, illustrative (PR #43)",
+    "Measurement-ESSDIVE-sample-repeat.yaml": "examples/essdive_sample_measurements.csv, illustrative (PR #43)",
+    "Measurement-ESSDIVE-sensor-flagged.yaml": "examples/essdive_sensor_measurements.csv, illustrative (PR #43)",
+    "Measurement-ESSDIVE-sensor-missing.yaml": "examples/essdive_sensor_measurements.csv, illustrative (PR #43)",
+    "Measurement-ESSDIVE-sensor-streamflow.yaml": "examples/essdive_sensor_measurements.csv, illustrative (PR #43)",
+    "Measurement-ESSDIVE-sensor-temperature.yaml": "examples/essdive_sensor_measurements.csv, illustrative (PR #43)",
 }
 
 
