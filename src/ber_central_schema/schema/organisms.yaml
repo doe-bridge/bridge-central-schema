@@ -3,42 +3,37 @@ id: https://w3id.org/ber-data/bridge-central-schema/organisms
 name: organisms
 title: BRIDGE Organisms Module
 description: >-
-  Organism identity split into the three things that change on different
-  clocks: OrganismTaxon, the classification shared by every individual of a
-  taxon; Strain, a named genetic line within one taxon; and Genotype,
-  information about a line's genetic makeup, whose per-locus detail is a
-  set of GenotypeVariant rows associating it with Variant records (one VCF
-  site and alternate allele each). The material individual is a Sample
-  (samples.yaml), which points at the line or taxon it represents through
-  sample_of.
+  Organism identity: OrganismTaxon, the classification shared by every
+  individual of a taxon; Strain, a named genetic line within one taxon;
+  Genotype, information about a line's genetic makeup; Variant, one VCF
+  site and alternate allele; GenotypeVariant, a genotype's call of one
+  variant; and VariantMeasurement, a measured fact about a variant. The
+  material individual is a Sample (samples.yaml), which points at the
+  strain or taxon it represents through sample_of.
 license: Apache-2.0
 comments:
   - >-
-    Names follow what external vocabularies settled on. For the
-    classification, Darwin Core, schema.org and NCIT all use "Taxon" and
-    Biolink uses "OrganismTaxon"; "organism" is avoided because OBO
-    ontologies define an organism as the material individual (COB:0000022,
-    which replaced the obsoleted OBI:0100026), and this schema models the
-    material individual as a Sample. For the line, GENO:0000112 "strain or
-    breed" is the kingdom-neutral umbrella covering microbial strains and
-    isolates, plant germplasm accessions and cultivars, and animal breeds.
+    Names follow external vocabularies. For the classification, Darwin
+    Core, schema.org and NCIT use "Taxon" and Biolink uses
+    "OrganismTaxon"; "organism" is not used, because OBO ontologies define
+    an organism as the material individual (COB:0000022, which replaced
+    the obsoleted OBI:0100026), modeled here as Sample. For the line,
+    GENO:0000112 "strain or breed" covers microbial strains and isolates,
+    plant germplasm accessions and cultivars, and animal breeds. For the
+    genetic description, GENO:0000536 defines a genotype as information
+    about genetic state, and SO:0001060 names a sequence variant.
   - >-
-    The split keeps mutable and immutable identity apart. Breeding,
-    mutagenesis, engineering or isolation creates a new Strain, whose
-    derived_from_strain points at its parents; the OrganismTaxon rows stay
-    unchanged. nmdc-schema's Organism class, which lumps the two ("Organism
-    instances represent the biological identity of what is in a sample, not
-    the sample itself"), maps onto OrganismTaxon plus the strain_name and
-    isolate_name parts of Strain; its genome facts (estimated_size,
-    gc_content) become Measurements whose feature_of_interest is the taxon
-    or the strain, which is why both classes are Measurable.
+    Breeding, mutagenesis, engineering or isolation creates a new Strain,
+    whose derived_from_strain points at its parents; the OrganismTaxon
+    rows do not change. nmdc-schema's Organism class maps onto
+    OrganismTaxon plus the strain_name and isolate_name parts of Strain;
+    its estimated_size and gc_content become Measurements whose
+    feature_of_interest is the taxon or the strain.
   - >-
-    GENO:0000536 genotype is the third class, Genotype, and it is
-    information, not material: GENO defines a genotype as a description of
-    genetic state, so Genotype rows describe a Strain through genotype_of,
-    and a Sample's sample_of never points at a Genotype. A report of "a
-    sample of genotype G" that names no line is recorded as a minimal
-    Strain carrying only its taxon, described by that Genotype.
+    A Genotype is information, not material: it describes a Strain
+    through genotype_of, and a Sample's sample_of never points at a
+    Genotype. A genotype reported with no named line is recorded as a
+    minimal Strain carrying only its taxon, described by that Genotype.
 see_also:
   - https://dwc.tdwg.org/terms/#taxon
   - https://schema.org/Taxon
@@ -95,10 +90,11 @@ classes:
         sources without minting. NCBI Taxonomy is the default authority;
         ids from another authority go in alternative_taxonomy_ids.
       - >-
-        Measurable so that taxon-level reference facts, such as an expected
-        genome size, can be stated as Measurements with a unit, method and
-        source instead of as dedicated columns (what nmdc:Organism hardcodes
-        as estimated_size and gc_content).
+        Taxon-level facts, such as an expected genome size or a tolerated
+        pressure range, are Measurements targeting the taxon, not
+        dedicated columns: nmdc:Organism's estimated_size and gc_content,
+        and GOLD's per-organism measurements (Measurement-005), are stated
+        this way.
     aliases:
       - taxon
       - organism taxon
@@ -146,21 +142,20 @@ classes:
       - >-
         GENO:0000112 defines a strain or breed as organisms "bred or
         experimentally manipulated with the goal of being genetically
-        identical". Here the weaker reading applies: maintained and named
-        as a unit of genetic identity. A heterogeneous landrace accession
-        is a Strain even though its members are not isogenic.
+        identical". This class also takes lines maintained and named
+        without being isogenic: a heterogeneous landrace accession is a
+        Strain.
       - >-
         An isolate (the lineage from one isolation event, possibly not yet
         designated) and a strain (the named, propagated identity) share
         this class; an isolate's name goes in name or alternative_names,
-        where nmdc-schema uses the separate isolate_name slot.
+        where nmdc-schema uses a separate isolate_name slot.
       - >-
         The material individuals and portions of a line are Samples whose
-        sample_of points at the Strain; a Sample whose line is unknown can
-        point sample_of at the OrganismTaxon instead. The act that creates
-        a line can be recorded as a Process (PR #49) whose has_input is the
-        parent Strain or source Sample and whose has_output is the new
-        Strain.
+        sample_of points at the Strain; a Sample whose line is unknown
+        points sample_of at the OrganismTaxon. The act that creates a line
+        can be recorded as a Process whose has_input is the parent Strain
+        or source Sample and whose has_output is the new Strain.
     aliases:
       - germplasm
       - accession
@@ -198,36 +193,24 @@ classes:
       sample_of at the Strain or taxon, never at a Genotype.
     comments:
       - >-
-        Identity is the content: revising the known variants makes a new
-        Genotype record, while a Strain's identity survives revision and
-        genetic drift. That difference is why the two are separate
-        classes, and the relation is many-to-many: independently derived
-        lines can carry the same genotype, and one heterogeneous or
-        re-characterized line can have several Genotype records.
+        Revising the known variants makes a new Genotype record; the
+        Strain it describes stays the same record. Strain and Genotype
+        are many-to-many: independently derived lines can carry the same
+        genotype, and one line can have several Genotype records.
       - >-
-        A Strain with no Genotype rows is simply an uncharacterized line,
-        which is most germplasm. The converse, a genotype reported with no
-        named line, is recorded as a minimal Strain (its taxon and nothing
-        more) that the Genotype describes: the material still came from
-        some lineage, and the genotype is the best available description
-        of it.
+        A Strain with no Genotype rows is an uncharacterized line. A
+        genotype reported with no named line is recorded as a minimal
+        Strain (its taxon and nothing more) that the Genotype describes.
       - >-
-        Not Measurable, unlike the other classes here: what one might
-        measure "about a genotype" is really about something else, and
-        targets it. An inbreeding coefficient or heterozygosity describes
-        the line, so its Measurement targets the Strain; an allele
-        frequency describes the site, so it targets the Variant; call
-        rate and imputation quality describe the characterization
-        dataset, which reference_publication points at. Add the mixin
-        back the day a fact genuinely about the information object shows
-        up.
+        Measurements target the thing they describe: an inbreeding
+        coefficient or heterozygosity targets the Strain, an allele
+        frequency targets the Variant as a VariantMeasurement, and
+        call-set quality stays with the dataset reference_publication
+        points at.
       - >-
-        Per-locus detail is structured, not a column here: GenotypeVariant
-        rows associate the genotype with Variant records and a zygosity,
-        so its variation complement is the set of those rows. A genotype
-        whose complement is a whole dataset, such as resequencing variant
-        calls, points reference_publication at the dataset instead of
-        enumerating rows.
+        Per-locus detail is GenotypeVariant rows. A genotype whose
+        variation complement is a whole dataset, such as resequencing
+        variant calls, points reference_publication at the dataset.
     aliases:
       - genetic makeup
       - allelic composition
@@ -261,15 +244,12 @@ classes:
       - >-
         Only the site columns of VCF are modeled: CHROM, POS, ID, REF and
         ALT. QUAL, FILTER and INFO describe one call set's evidence about
-        the site, not the variant itself, so each becomes a
-        VariantMeasurement row targeting the site, or stays in the source
-        file. The id plays VCF's ID column: a dbSNP or EVA rs id when one
-        exists, a minted id otherwise.
+        the site and go in VariantMeasurement rows. The id plays VCF's ID
+        column: a dbSNP or EVA rs id when one exists, a minted id
+        otherwise.
       - >-
-        chromosome and reference_assembly stay free text for now; linking
-        them to the feature model's Contig and ContigCollection records
-        is a follow-on for when variant calls and assemblies land in the
-        lakehouse together.
+        chromosome and reference_assembly are free text, not references
+        to the feature model's Contig and ContigCollection records.
     aliases:
       - sequence variant
       - SNP
@@ -300,9 +280,9 @@ classes:
       GenotypeVariant rows is its variation complement.
     comments:
       - >-
-        A pure association row, so it has no id, like Measurement: one
-        row per (genotype, variant) pair. zygosity stands in for VCF's GT
-        field; with biallelic Variant records, 0/1 is heterozygous, 1/1
+        An association row with no id, like Measurement: one row per
+        (genotype, variant) pair. zygosity carries VCF's GT field; with
+        biallelic Variant records, 0/1 is heterozygous, 1/1
         homozygous_alternate and 0/0 homozygous_reference.
     aliases:
       - variant call
@@ -322,15 +302,9 @@ classes:
       usual Measurement slots for value, unit, method, time and source.
     comments:
       - >-
-        This is where the per-site VCF columns that Variant leaves out
-        land: QUAL becomes a row whose observed_property is a site
-        quality term, FILTER a coded_value row, and each INFO field its
-        own row, so one site can carry evidence from many call sets
-        without the Variant record changing.
-      - >-
-        feature_of_interest narrows from a free uriorcurie reference to a
-        Variant and becomes required, so every row targets a Variant
-        record and the generated table carries a real foreign key.
+        VCF's per-site evidence columns go here: QUAL as a site-quality
+        row, FILTER as a coded_value row, and each INFO field as its own
+        row. One site can carry rows from many call sets.
     slot_usage:
       feature_of_interest:
         range: Variant
@@ -341,7 +315,7 @@ slots:
 
   genus:
     description: >-
-      The genus the taxon belongs to, as free text beside the grounded id.
+      The genus the taxon belongs to, as text.
     exact_mappings:
       - dwc:genus
     close_mappings:
@@ -365,9 +339,7 @@ slots:
 
   taxon_rank:
     description: >-
-      The rank of the taxon: species, genus, subspecies, variety. Free text
-      until examples settle a vocabulary; the TDWG TaxonRank terms are the
-      candidate.
+      The rank of the taxon: species, genus, subspecies, variety.
     exact_mappings:
       - dwc:taxonRank
     close_mappings:
@@ -383,8 +355,8 @@ slots:
 
   parent_taxon:
     description: >-
-      The taxon one rank up that this taxon belongs to, for walking the
-      hierarchy: Populus trichocarpa's parent_taxon is the genus Populus.
+      The taxon one rank up that this taxon belongs to: Populus
+      trichocarpa's parent_taxon is the genus Populus.
     range: OrganismTaxon
     exact_mappings:
       - schema:parentTaxon
@@ -394,9 +366,7 @@ slots:
   alternative_taxonomy_ids:
     description: >-
       Identifiers for this taxon in taxonomic authorities other than the
-      one the id uses, such as GTDB, LPSN or SeqCode. The id stays the one
-      authority records join on; nmdc-schema instead anticipates other
-      authorities as separate NcbiTaxon-like classes.
+      one the id uses, such as GTDB, LPSN or SeqCode.
     range: uriorcurie
     multivalued: true
 
@@ -411,9 +381,8 @@ slots:
       - biolink:in_taxon
     comments:
       - >-
-        Single-valued where nmdc:classified_as is multivalued: one
-        authority's id is the join key, and other authorities' ids live in
-        the taxon's alternative_taxonomy_ids.
+        Single-valued: other authorities' ids live in the taxon's
+        alternative_taxonomy_ids. nmdc:classified_as is multivalued.
 
   derived_from_strain:
     description: >-
@@ -439,9 +408,7 @@ slots:
   source_accessions:
     description: >-
       Identifiers for this line in germplasm repositories or culture
-      collections, such as atcc:BAA-1088 or a GRIN accession URL. A richer
-      per-repository record (institute codes, accession names, the MCPD
-      material-source block MIAPPE carries) is left to a follow-on module.
+      collections, such as atcc:BAA-1088 or a GRIN accession URL.
     range: uriorcurie
     multivalued: true
 
@@ -508,8 +475,8 @@ slots:
     description: >-
       The genome assembly the chromosome name and position refer to, as
       an accession or release name: what the VCF header's ##reference
-      line names. The assembled line itself can appear as a Strain, such
-      as Nisqually-1, through the genotype's genomic_background.
+      line names. The assembled line itself is a Strain, reached through
+      the genotype's genomic_background.
     examples:
       - value: GCA_000002775.3
       - value: Ptrichocarpa_v4_1
