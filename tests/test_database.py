@@ -27,9 +27,23 @@ CONTAINER_DATA = DATA / "container"
 VALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "valid").glob("*.yaml"))
 INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
 
-# Each Database list slot and the class whose single-record examples in
-# tests/data/valid its rows must match.
-ROWS_SLOT_CLASS = {"sample_rows": "Sample", "measurement_rows": "Measurement", "attribute_rows": "Attribute"}
+# Each Database list slot and the class of its rows.
+ROWS_SLOT_CLASS = {
+    "sample_rows": "Sample",
+    "measurement_rows": "Measurement",
+    "attribute_rows": "Attribute",
+    "contig_collection_rows": "ContigCollection",
+    "contig_rows": "Contig",
+    "feature_rows": "SequenceFeature",
+}
+# The list slots whose rows must each equal a single-record example in
+# tests/data/valid. The feature model examples are whole files that cite their
+# sources in their own comments, so their rows are not repeated there.
+ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
+    "sample_rows": "Sample",
+    "measurement_rows": "Measurement",
+    "attribute_rows": "Attribute",
+}
 
 
 def closed_validator(schema: Path) -> Validator:
@@ -145,12 +159,32 @@ def test_invalid_container_example(path, container_python):
     assert container_problems(path, container_python) != []
 
 
+@pytest.mark.parametrize("path", INVALID_CONTAINER_FILES, ids=lambda p: p.name)
+def test_invalid_container_example_fails_for_one_reason(path, container_python):
+    """CONTRIBUTING.md asks that each invalid example be invalid for one single reason."""
+    found = container_problems(path, container_python)
+    assert len(found) == 1, found
+
+
+def test_strand_word_form_fails_on_strand(container_python):
+    """The Club Lake 6 counter-example fails because StrandEnum does not take the word plus."""
+    found = container_problems(CONTAINER_DATA / "invalid" / "Database-strand-word-form.yaml", container_python)
+    assert found == ["'plus' is not one of ['+', '-', '.', '?'] in /feature_rows/0/strand"]
+
+
+def test_main_schema_sql_has_no_dataset_table(main_ddl):
+    """The feature model once had its own container class, Dataset. The Database
+    container replaced it, so no container table of either name reaches the SQL."""
+    assert "Dataset" not in table_names(main_ddl)
+    assert "Dataset_id" not in main_ddl
+
+
 @pytest.mark.parametrize("path", VALID_CONTAINER_FILES, ids=lambda p: p.name)
 def test_valid_container_rows_are_existing_examples(path):
     """Every row must equal a single-record example in tests/data/valid, so a
     Database example holds only records whose sources are already cited."""
     document = yaml.safe_load(path.read_text())
-    for slot, class_name in ROWS_SLOT_CLASS.items():
+    for slot, class_name in ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES.items():
         known = [yaml.safe_load(p.read_text()) for p in sorted((DATA / "valid").glob(f"{class_name}-*.yaml"))]
         for row in document.get(slot) or []:
             assert row in known, f"{slot} row is not in tests/data/valid: {row}"

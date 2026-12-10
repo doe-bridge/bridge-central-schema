@@ -18,8 +18,11 @@ comments:
     records are ids.
   - >-
     The list slots cover the classes this schema defines whose records can
-    be rows of their own: Sample, Measurement and Attribute. An Attribute row
-    in attribute_rows names the record it describes in feature_of_interest.
+    be rows of their own: Sample, Measurement, Attribute, ContigCollection,
+    Contig and SequenceFeature. An Attribute row in attribute_rows names the
+    record it describes in feature_of_interest. FeatureLocation, LocationPart
+    and AlignmentTarget get no list, because their records only appear inside
+    another record.
 see_also:
   - https://github.com/doe-bridge/bridge-central-schema/issues/20
 
@@ -35,6 +38,7 @@ imports:
   - samples
   - measurements
   - attributes
+  - ber_feature_model
 
 classes:
 
@@ -63,8 +67,8 @@ classes:
         because with two list slots it saved little: on 2026-12-03 the
         generated SQL and JSON Schema were the same with and without it. A
         mixin slot also passes on only those settings, not descriptions, so
-        each list slot still needs its own. attribute_rows is the third list
-        slot, so this choice is due to be revisited.
+        each list slot still needs its own. There are now six list slots, so
+        this choice is due to be revisited.
     see_also:
       - https://github.com/doe-bridge/bridge-central-schema/pull/41
     aliases:
@@ -73,6 +77,9 @@ classes:
       - sample_rows
       - measurement_rows
       - attribute_rows
+      - contig_collection_rows
+      - contig_rows
+      - feature_rows
 
 slots:
 
@@ -102,6 +109,35 @@ slots:
       Attribute table, and fills feature_of_interest to say which record it
       describes.
     range: Attribute
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  contig_collection_rows:
+    description: >-
+      The ContigCollection records in this file or mock database. Each item is
+      one flat ContigCollection record, which becomes one row of the
+      ContigCollection table.
+    range: ContigCollection
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  contig_rows:
+    description: >-
+      The Contig records in this file or mock database. Each item is one flat
+      Contig record, which becomes one row of the Contig table.
+    range: Contig
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  feature_rows:
+    description: >-
+      The SequenceFeature records in this file or mock database. Each item is
+      one SequenceFeature record, which becomes one row of the SequenceFeature
+      table.
+    range: SequenceFeature
     multivalued: true
     inlined: true
     inlined_as_list: true
