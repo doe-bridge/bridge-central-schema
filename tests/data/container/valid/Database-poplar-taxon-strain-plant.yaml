@@ -1,9 +1,10 @@
-# The three-table organism spine in one Database document: a taxon
-# (classification, never changes), a strain (named genetic line; a new line
-# would be a new row with derived_from_strain), and the material plant and
-# leaf as Samples. The taxon and strain records match
-# tests/data/valid/OrganismTaxon-populus-trichocarpa.yaml and
-# tests/data/valid/Strain-poplar-besc-97.yaml.
+# The organism spine in one Database document: a taxon (classification,
+# never changes), strains (named genetic lines; a new line would be a new
+# row with derived_from_strain), a genotype (information describing a line
+# through genotype_of), and the material plant and leaf as Samples. The
+# records match tests/data/valid/OrganismTaxon-populus-trichocarpa.yaml,
+# Strain-poplar-besc-97.yaml, Strain-poplar-nisqually-1.yaml and
+# Genotype-besc-97-resequencing.yaml.
 organism_taxon_rows:
   - id: NCBITaxon:3689
     name: Populus
@@ -21,6 +22,23 @@ strain_rows:
     name: BESC-97
     description: A Populus trichocarpa genotype from the BESC association mapping population.
     classified_as: NCBITaxon:3694
+  - id: example:strain-nisqually-1
+    name: Nisqually-1
+    description: The clonally propagated Populus trichocarpa individual sequenced for the species reference genome.
+    classified_as: NCBITaxon:3694
+    reference_publication:
+      - https://doi.org/10.1126/science.1128691
+genotype_rows:
+  # The genotype hangs off the strain, not the samples: the plant and leaf
+  # reach it through sample_of -> strain <- genotype_of.
+  - id: example:genotype-besc-97
+    name: BESC-97 resequencing genotype
+    description: The genome-wide variant complement of the BESC-97 accession, called against the Nisqually-1 reference.
+    genotype_of:
+      - example:strain-besc-97
+    genomic_background: example:strain-nisqually-1
+    reference_publication:
+      - https://www.osti.gov/dataexplorer/biblio/dataset/1411410
 sample_rows:
   # An individual plant grown from the BESC-97 accession. It represents the
   # genotype, so sample_of points at the Strain; taxon is reached through

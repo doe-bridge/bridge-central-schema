@@ -3,11 +3,12 @@ id: https://w3id.org/ber-data/bridge-central-schema/organisms
 name: organisms
 title: BRIDGE Organisms Module
 description: >-
-  Organism identity split into the two things that change on different
+  Organism identity split into the three things that change on different
   clocks: OrganismTaxon, the classification shared by every individual of a
-  taxon, and Strain, a named genetic line within one taxon. The material
-  individual is a Sample (samples.yaml), which points at the line or taxon
-  it represents through sample_of.
+  taxon; Strain, a named genetic line within one taxon; and Genotype,
+  information about a line's genetic makeup. The material individual is a
+  Sample (samples.yaml), which points at the line or taxon it represents
+  through sample_of.
 license: Apache-2.0
 comments:
   - >-
@@ -30,15 +31,19 @@ comments:
     gc_content) become Measurements whose feature_of_interest is the taxon
     or the strain, which is why both classes are Measurable.
   - >-
-    GENO:0000536 genotype is deliberately not a class here: GENO defines a
-    genotype as information about genetic state, not a collection of
-    organisms. Allele- and locus-level detail can attach to Strain in a
-    follow-on module.
+    GENO:0000536 genotype is the third class, Genotype, and it is
+    information, not material: GENO defines a genotype as a description of
+    genetic state, so Genotype rows describe a Strain through genotype_of,
+    and a Sample's sample_of never points at a Genotype. A report of "a
+    sample of genotype G" that names no line is recorded as a minimal
+    Strain carrying only its taxon, described by that Genotype.
 see_also:
   - https://dwc.tdwg.org/terms/#taxon
   - https://schema.org/Taxon
   - https://biolink.github.io/biolink-model/OrganismTaxon/
+  - https://biolink.github.io/biolink-model/Genotype/
   - http://purl.obolibrary.org/obo/GENO_0000112
+  - http://purl.obolibrary.org/obo/GENO_0000536
 
 prefixes:
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
@@ -175,6 +180,60 @@ classes:
       - EFO:0007059
       - nmdc:Organism
 
+  Genotype:
+    is_a: Thing
+    mixins:
+      - Identified
+      - Measurable
+    description: >-
+      Information about the genetic makeup of a line: a genomic background
+      plus the variations known relative to it. A Genotype is a
+      description, not material. The line it describes is a Strain, named
+      by genotype_of; the material individuals are Samples, which point
+      sample_of at the Strain or taxon, never at a Genotype.
+    comments:
+      - >-
+        Identity is the content: revising the known variants makes a new
+        Genotype record, while a Strain's identity survives revision and
+        genetic drift. That difference is why the two are separate
+        classes, and the relation is many-to-many: independently derived
+        lines can carry the same genotype, and one heterogeneous or
+        re-characterized line can have several Genotype records.
+      - >-
+        A Strain with no Genotype rows is simply an uncharacterized line,
+        which is most germplasm. The converse, a genotype reported with no
+        named line, is recorded as a minimal Strain (its taxon and nothing
+        more) that the Genotype describes: the material still came from
+        some lineage, and the genotype is the best available description
+        of it.
+      - >-
+        Measurable so that genotype-level facts, such as a heterozygosity
+        estimate or a variant-call quality score, can be stated as
+        Measurements.
+      - >-
+        variant_descriptions keeps per-locus detail as compact text; a
+        structured allele-association class (locus, allele, zygosity) is
+        the follow-on once examples demand its columns.
+    aliases:
+      - genetic makeup
+      - allelic composition
+    slots:
+      - name
+      - description
+      - genotype_of
+      - genomic_background
+      - variant_descriptions
+      - reference_publication
+    slot_usage:
+      name:
+        description: >-
+          The genotype label as reported, such as pif4-101/pif4-101; Col-0
+          for a mutant line or BESC-97 resequencing genotype for a
+          resequenced accession.
+    exact_mappings:
+      - GENO:0000536
+      - biolink:Genotype
+
 slots:
 
   genus:
@@ -283,11 +342,41 @@ slots:
     range: uriorcurie
     multivalued: true
 
+  genotype_of:
+    description: >-
+      The strains whose genetic makeup this genotype describes. More than
+      one when independently derived lines carry the same genotype; empty
+      for a designed genotype that no line carries yet.
+    range: Strain
+    multivalued: true
+
+  genomic_background:
+    description: >-
+      The line relative to which the variations are expressed: the
+      background strain of a constructed line, such as Col-0 for an
+      Arabidopsis T-DNA insertion line, or the reference line variants
+      were called against for a resequenced accession, such as Nisqually-1
+      for Populus trichocarpa.
+    range: Strain
+    aliases:
+      - background strain
+      - reference line
+
+  variant_descriptions:
+    description: >-
+      The known variations relative to the genomic background, one compact
+      free-text entry per locus. Left empty when the complement is a whole
+      dataset, such as resequencing variant calls, which
+      reference_publication then points at.
+    multivalued: true
+    examples:
+      - value: pif4-101/pif4-101, homozygous T-DNA insertion in PIF4
+
   reference_publication:
     description: >-
-      A publication, genome report or database record describing this line
-      or taxon, as a DOI, PMID or URL, following the MIxS ref_biomaterial
-      pattern.
+      A publication, genome report or database record describing this
+      line, taxon or genotype, as a DOI, PMID or URL, following the MIxS
+      ref_biomaterial pattern.
     range: uriorcurie
     multivalued: true
     close_mappings:

@@ -18,10 +18,10 @@ comments:
     records are ids.
   - >-
     The list slots cover only the classes this schema defines that have
-    records of their own: Sample, Measurement, ContigCollection, Contig and
-    SequenceFeature. Attribute, FeatureLocation, LocationPart and
-    AlignmentTarget get no list, because their records only appear inside
-    another record.
+    records of their own: Sample, Measurement, OrganismTaxon, Strain,
+    Genotype, ContigCollection, Contig and SequenceFeature. Attribute,
+    FeatureLocation, LocationPart and AlignmentTarget get no list, because
+    their records only appear inside another record.
 see_also:
   - https://github.com/doe-bridge/bridge-central-schema/issues/20
 
@@ -76,6 +76,7 @@ classes:
       - measurement_rows
       - organism_taxon_rows
       - strain_rows
+      - genotype_rows
       - contig_collection_rows
       - contig_rows
       - feature_rows
@@ -145,6 +146,15 @@ slots:
       The Strain records in this file or mock database. Each item is one flat
       Strain record, which becomes one row of the Strain table.
     range: Strain
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  genotype_rows:
+    description: >-
+      The Genotype records in this file or mock database. Each item is one
+      flat Genotype record, which becomes one row of the Genotype table.
+    range: Genotype
     multivalued: true
     inlined: true
     inlined_as_list: true

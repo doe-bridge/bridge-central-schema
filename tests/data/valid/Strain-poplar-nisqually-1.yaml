@@ -1,0 +1,12 @@
+# Nisqually-1, the female Populus trichocarpa individual whose genome is the
+# species reference assembly (Tuskan et al. 2006, Science 313:1596,
+# https://doi.org/10.1126/science.1128691; assembly at
+# https://phytozome-next.jgi.doe.gov/info/Ptrichocarpa_v4_1). Clonally
+# propagated, so the line and the original tree share the name. It is the
+# genomic_background of Genotype-besc-97-resequencing.yaml.
+id: example:strain-nisqually-1
+name: Nisqually-1
+description: The clonally propagated Populus trichocarpa individual sequenced for the species reference genome.
+classified_as: NCBITaxon:3694
+reference_publication:
+  - https://doi.org/10.1126/science.1128691

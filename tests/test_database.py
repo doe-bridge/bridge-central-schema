@@ -33,6 +33,7 @@ ROWS_SLOT_CLASS = {
     "measurement_rows": "Measurement",
     "organism_taxon_rows": "OrganismTaxon",
     "strain_rows": "Strain",
+    "genotype_rows": "Genotype",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
@@ -45,6 +46,7 @@ ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "measurement_rows": "Measurement",
     "organism_taxon_rows": "OrganismTaxon",
     "strain_rows": "Strain",
+    "genotype_rows": "Genotype",
 }
 
 
