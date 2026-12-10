@@ -604,6 +604,10 @@
 <td>Information about the genetic makeup of a line: a genomic background plus the...</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GenotypeVariant/">GenotypeVariant</a></td>
+<td>The association between a Genotype and one Variant: the genotype carries the ...</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Measurement/">Measurement</a></td>
 <td>A Thing that states one value of one property of one target, as reported by a...</td>
 </tr>
@@ -619,6 +623,10 @@
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Strain/">Strain</a></td>
 <td>A named genetic line of organisms within one taxon, maintained and propagated...</td>
 </tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Variant/">Variant</a></td>
+<td>One sequence variant as a VCF data line describes it: a chromosome, a 1-based...</td>
+</tr>
 </tbody>
 </table>
 <h2 id="slots">Slots</h2>
@@ -630,6 +638,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="alternate_allele/">alternate_allele</a></td>
+<td>The one alternate allele this record describes: the VCF ALT field, after deco...</td>
+</tr>
 <tr>
 <td><a href="alternative_names/">alternative_names</a></td>
 <td>Other designations the line is known by, such as another collection's strain ...</td>
@@ -645,6 +657,10 @@
 <tr>
 <td><a href="attributes/">attributes</a></td>
 <td>Additional source annotations, metadata, and evidence, including GFF tags not...</td>
+</tr>
+<tr>
+<td><a href="chromosome/">chromosome</a></td>
+<td>The chromosome, scaffold or contig the variant is on, as the reference assemb...</td>
 </tr>
 <tr>
 <td><a href="classified_as/">classified_as</a></td>
@@ -729,6 +745,10 @@
 <tr>
 <td><a href="genomic_background/">genomic_background</a></td>
 <td>The line relative to which the variations are expressed: the background strai...</td>
+</tr>
+<tr>
+<td><a href="genotype/">genotype</a></td>
+<td>The Genotype this call belongs to</td>
 </tr>
 <tr>
 <td><a href="genotype_of/">genotype_of</a></td>
@@ -855,6 +875,10 @@
 <td>GFF3 column 8</td>
 </tr>
 <tr>
+<td><a href="position/">position</a></td>
+<td>The 1-based position of the first base of reference_allele on the chromosome:...</td>
+</tr>
+<tr>
 <td><a href="product/">product</a></td>
 <td>Human-readable functional product name for a gene, e</td>
 </tr>
@@ -873,6 +897,14 @@
 <tr>
 <td><a href="raw_value/">raw_value</a></td>
 <td>The value exactly as it appeared at the source, including its unit text, rang...</td>
+</tr>
+<tr>
+<td><a href="reference_allele/">reference_allele</a></td>
+<td>The allele the reference assembly carries at the position: the VCF REF field</td>
+</tr>
+<tr>
+<td><a href="reference_assembly/">reference_assembly</a></td>
+<td>The genome assembly the chromosome name and position refer to, as an accessio...</td>
 </tr>
 <tr>
 <td><a href="reference_publication/">reference_publication</a></td>
@@ -1015,12 +1047,16 @@
 <td>Whether the value was measured, set as an experimental condition, or assigned...</td>
 </tr>
 <tr>
-<td><a href="variant_descriptions/">variant_descriptions</a></td>
-<td>The known variations relative to the genomic background, one compact free-tex...</td>
+<td><a href="variant/">variant</a></td>
+<td>The Variant being called</td>
 </tr>
 <tr>
 <td><a href="was_generated_by/">was_generated_by</a></td>
 <td>The workflow execution (or tool run) that produced this ContigCollection, Con...</td>
+</tr>
+<tr>
+<td><a href="zygosity/">zygosity</a></td>
+<td>How many copies of the alternate allele the genotype carries, as VCF GT state...</td>
 </tr>
 </tbody>
 </table>
@@ -1080,6 +1116,10 @@
 <tr>
 <td><a href="ValueRoleEnum/">ValueRoleEnum</a></td>
 <td>How a value came to be recorded</td>
+</tr>
+<tr>
+<td><a href="ZygosityEnum/">ZygosityEnum</a></td>
+<td>The zygosity of one variant call: VCF's GT field reduced to a term, reading 0...</td>
 </tr>
 </tbody>
 </table>

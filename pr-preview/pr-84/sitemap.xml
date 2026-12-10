@@ -97,6 +97,10 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/GenotypeVariant/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/Identified/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -213,6 +217,18 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/Variant/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/ZygosityEnum/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/alternate_allele/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/alternative_names/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -230,6 +246,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/ber-central-schema/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/chromosome/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -314,6 +334,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/genomic_background/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/genotype/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -441,6 +465,10 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/position/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/product/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -458,6 +486,14 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/raw_value/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/reference_allele/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/reference_assembly/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -601,11 +637,15 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/variant_descriptions/</loc>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/variant/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/was_generated_by/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/zygosity/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>

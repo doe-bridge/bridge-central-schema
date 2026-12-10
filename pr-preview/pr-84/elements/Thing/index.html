@@ -323,6 +323,10 @@
         click Strain href "../Strain/"
       Thing &lt;|-- Genotype
         click Genotype href "../Genotype/"
+      Thing &lt;|-- Variant
+        click Variant href "../Variant/"
+      Thing &lt;|-- GenotypeVariant
+        click GenotypeVariant href "../GenotypeVariant/"
 
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
@@ -332,7 +336,9 @@
 <li><a href="../Sample/">Sample</a> [ <a href="../Identified/">Identified</a> <a href="../Measurable/">Measurable</a>]</li>
 <li><a href="../OrganismTaxon/">OrganismTaxon</a> [ <a href="../Identified/">Identified</a> <a href="../Measurable/">Measurable</a>]</li>
 <li><a href="../Strain/">Strain</a> [ <a href="../Identified/">Identified</a> <a href="../Measurable/">Measurable</a>]</li>
-<li><a href="../Genotype/">Genotype</a> [ <a href="../Identified/">Identified</a> <a href="../Measurable/">Measurable</a>]</li>
+<li><a href="../Genotype/">Genotype</a> [ <a href="../Identified/">Identified</a>]</li>
+<li><a href="../Variant/">Variant</a> [ <a href="../Identified/">Identified</a> <a href="../Measurable/">Measurable</a>]</li>
+<li><a href="../GenotypeVariant/">GenotypeVariant</a></li>
 </ul>
 </li>
 </ul>

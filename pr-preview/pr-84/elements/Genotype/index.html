@@ -208,6 +208,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#usages">
+<span class="md-ellipsis">
+      
+        Usages
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#aliases">
 <span class="md-ellipsis">
       
@@ -303,8 +312,6 @@
     click Genotype href "../Genotype/"
       Identified &lt;|-- Genotype
         click Identified href "../Identified/"
-      Measurable &lt;|-- Genotype
-        click Measurable href "../Measurable/"
       Thing &lt;|-- Genotype
         click Thing href "../Thing/"
 
@@ -338,13 +345,11 @@
 
       Genotype : reference_publication
 
-      Genotype : variant_descriptions
-
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
 <ul>
 <li><a href="../Thing/">Thing</a><ul>
-<li><strong>Genotype</strong> [ <a href="../Identified/">Identified</a> <a href="../Measurable/">Measurable</a>]</li>
+<li><strong>Genotype</strong> [ <a href="../Identified/">Identified</a>]</li>
 </ul>
 </li>
 </ul>
@@ -384,12 +389,6 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../variant_descriptions/">variant_descriptions</a></td>
-<td>* <br/> <a href="../String/">String</a></td>
-<td>The known variations relative to the genomic background, one compact free-tex...</td>
-<td>direct</td>
-</tr>
-<tr>
 <td><a href="../reference_publication/">reference_publication</a></td>
 <td>* <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
 <td>A publication, genome report or database record describing this line, taxon o...</td>
@@ -403,6 +402,25 @@
 </tr>
 </tbody>
 </table>
+<h2 id="usages">Usages</h2>
+<table>
+<thead>
+<tr>
+<th>used by</th>
+<th>used in</th>
+<th>type</th>
+<th>used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../GenotypeVariant/">GenotypeVariant</a></td>
+<td><a href="../genotype/">genotype</a></td>
+<td>range</td>
+<td><a href="./">Genotype</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="aliases">Aliases</h2>
 <ul>
 <li>genetic makeup</li>
@@ -412,8 +430,8 @@
 <ul>
 <li>Identity is the content: revising the known variants makes a new Genotype record, while a Strain's identity survives revision and genetic drift. That difference is why the two are separate classes, and the relation is many-to-many: independently derived lines can carry the same genotype, and one heterogeneous or re-characterized line can have several Genotype records.</li>
 <li>A Strain with no Genotype rows is simply an uncharacterized line, which is most germplasm. The converse, a genotype reported with no named line, is recorded as a minimal Strain (its taxon and nothing more) that the Genotype describes: the material still came from some lineage, and the genotype is the best available description of it.</li>
-<li>Measurable so that genotype-level facts, such as a heterozygosity estimate or a variant-call quality score, can be stated as Measurements.</li>
-<li>variant_descriptions keeps per-locus detail as compact text; a structured allele-association class (locus, allele, zygosity) is the follow-on once examples demand its columns.</li>
+<li>Not Measurable, unlike the other classes here: what one might measure "about a genotype" is really about something else, and targets it. An inbreeding coefficient or heterozygosity describes the line, so its Measurement targets the Strain; an allele frequency describes the site, so it targets the Variant; call rate and imputation quality describe the characterization dataset, which reference_publication points at. Add the mixin back the day a fact genuinely about the information object shows up.</li>
+<li>Per-locus detail is structured, not a column here: GenotypeVariant rows associate the genotype with Variant records and a zygosity, so its variation complement is the set of those rows. A genotype whose complement is a whole dataset, such as resequencing variant calls, points reference_publication at the dataset instead of enumerating rows.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -463,10 +481,18 @@
 <span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">minimal</span><span class="nv"> </span><span class="s">Strain</span><span class="nv"> </span><span class="s">(its</span><span class="nv"> </span><span class="s">taxon</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">nothing</span><span class="nv"> </span><span class="s">more)</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Genotype</span><span class="nv"> </span><span class="s">describes:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">material</span>
 <span class="w">  </span><span class="s">still</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">some</span><span class="nv"> </span><span class="s">lineage,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">genotype</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">best</span><span class="nv"> </span><span class="s">available</span><span class="nv"> </span><span class="s">description</span>
 <span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">it.'</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurable so that genotype-level facts, such as a heterozygosity estimate or a</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">variant-call quality score, can be stated as Measurements.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant_descriptions keeps per-locus detail as compact text; a structured allele-association</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">class (locus, allele, zygosity) is the follow-on once examples demand its columns.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Not</span><span class="nv"> </span><span class="s">Measurable,</span><span class="nv"> </span><span class="s">unlike</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">classes</span><span class="nv"> </span><span class="s">here:</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">might</span><span class="nv"> </span><span class="s">measure</span><span class="nv"> </span><span class="s">"about</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">  </span><span class="s">genotype"</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">really</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">something</span><span class="nv"> </span><span class="s">else,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">targets</span><span class="nv"> </span><span class="s">it.</span><span class="nv"> </span><span class="s">An</span><span class="nv"> </span><span class="s">inbreeding</span><span class="nv"> </span><span class="s">coefficient</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">heterozygosity</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">line,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">Measurement</span><span class="nv"> </span><span class="s">targets</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Strain;</span><span class="nv"> </span><span class="s">an</span>
+<span class="w">  </span><span class="s">allele</span><span class="nv"> </span><span class="s">frequency</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">site,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">targets</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Variant;</span><span class="nv"> </span><span class="s">call</span><span class="nv"> </span><span class="s">rate</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">imputation</span>
+<span class="w">  </span><span class="s">quality</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">characterization</span><span class="nv"> </span><span class="s">dataset,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">reference_publication</span><span class="nv"> </span><span class="s">points</span>
+<span class="w">  </span><span class="s">at.</span><span class="nv"> </span><span class="s">Add</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">mixin</span><span class="nv"> </span><span class="s">back</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">day</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">fact</span><span class="nv"> </span><span class="s">genuinely</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">information</span><span class="nv"> </span><span class="s">object</span><span class="nv"> </span><span class="s">shows</span>
+<span class="w">  </span><span class="s">up.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Per-locus</span><span class="nv"> </span><span class="s">detail</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">structured,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">column</span><span class="nv"> </span><span class="s">here:</span><span class="nv"> </span><span class="s">GenotypeVariant</span><span class="nv"> </span><span class="s">rows</span><span class="nv"> </span><span class="s">associate</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">genotype</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">Variant</span><span class="nv"> </span><span class="s">records</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">zygosity,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">variation</span><span class="nv"> </span><span class="s">complement</span><span class="nv"> </span><span class="s">is</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">those</span><span class="nv"> </span><span class="s">rows.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">genotype</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">complement</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">whole</span><span class="nv"> </span><span class="s">dataset,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">resequencing</span>
+<span class="w">  </span><span class="s">variant</span><span class="nv"> </span><span class="s">calls,</span><span class="nv"> </span><span class="s">points</span><span class="nv"> </span><span class="s">reference_publication</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">instead</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">enumerating</span>
+<span class="w">  </span><span class="s">rows.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">aliases</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genetic makeup</span>
@@ -477,13 +503,11 @@
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">mixins</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurable</span>
 <span class="nt">slots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype_of</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genomic_background</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant_descriptions</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publication</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span>
@@ -510,10 +534,18 @@
 <span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">minimal</span><span class="nv"> </span><span class="s">Strain</span><span class="nv"> </span><span class="s">(its</span><span class="nv"> </span><span class="s">taxon</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">nothing</span><span class="nv"> </span><span class="s">more)</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Genotype</span><span class="nv"> </span><span class="s">describes:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">material</span>
 <span class="w">  </span><span class="s">still</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">some</span><span class="nv"> </span><span class="s">lineage,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">genotype</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">best</span><span class="nv"> </span><span class="s">available</span><span class="nv"> </span><span class="s">description</span>
 <span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">it.'</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurable so that genotype-level facts, such as a heterozygosity estimate or a</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">variant-call quality score, can be stated as Measurements.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant_descriptions keeps per-locus detail as compact text; a structured allele-association</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">class (locus, allele, zygosity) is the follow-on once examples demand its columns.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Not</span><span class="nv"> </span><span class="s">Measurable,</span><span class="nv"> </span><span class="s">unlike</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">classes</span><span class="nv"> </span><span class="s">here:</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">might</span><span class="nv"> </span><span class="s">measure</span><span class="nv"> </span><span class="s">"about</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">  </span><span class="s">genotype"</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">really</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">something</span><span class="nv"> </span><span class="s">else,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">targets</span><span class="nv"> </span><span class="s">it.</span><span class="nv"> </span><span class="s">An</span><span class="nv"> </span><span class="s">inbreeding</span><span class="nv"> </span><span class="s">coefficient</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">heterozygosity</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">line,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">Measurement</span><span class="nv"> </span><span class="s">targets</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Strain;</span><span class="nv"> </span><span class="s">an</span>
+<span class="w">  </span><span class="s">allele</span><span class="nv"> </span><span class="s">frequency</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">site,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">targets</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Variant;</span><span class="nv"> </span><span class="s">call</span><span class="nv"> </span><span class="s">rate</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">imputation</span>
+<span class="w">  </span><span class="s">quality</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">characterization</span><span class="nv"> </span><span class="s">dataset,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">reference_publication</span><span class="nv"> </span><span class="s">points</span>
+<span class="w">  </span><span class="s">at.</span><span class="nv"> </span><span class="s">Add</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">mixin</span><span class="nv"> </span><span class="s">back</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">day</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">fact</span><span class="nv"> </span><span class="s">genuinely</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">information</span><span class="nv"> </span><span class="s">object</span><span class="nv"> </span><span class="s">shows</span>
+<span class="w">  </span><span class="s">up.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Per-locus</span><span class="nv"> </span><span class="s">detail</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">structured,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">column</span><span class="nv"> </span><span class="s">here:</span><span class="nv"> </span><span class="s">GenotypeVariant</span><span class="nv"> </span><span class="s">rows</span><span class="nv"> </span><span class="s">associate</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">genotype</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">Variant</span><span class="nv"> </span><span class="s">records</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">zygosity,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">variation</span><span class="nv"> </span><span class="s">complement</span><span class="nv"> </span><span class="s">is</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">those</span><span class="nv"> </span><span class="s">rows.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">genotype</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">complement</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">whole</span><span class="nv"> </span><span class="s">dataset,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">resequencing</span>
+<span class="w">  </span><span class="s">variant</span><span class="nv"> </span><span class="s">calls,</span><span class="nv"> </span><span class="s">points</span><span class="nv"> </span><span class="s">reference_publication</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">instead</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">enumerating</span>
+<span class="w">  </span><span class="s">rows.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">aliases</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genetic makeup</span>
@@ -524,7 +556,6 @@
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">mixins</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurable</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
@@ -547,6 +578,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OrganismTaxon</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strain</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Variant</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description</span>
@@ -560,6 +592,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OrganismTaxon</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strain</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Variant</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">genotype_of</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype_of</span>
@@ -588,21 +621,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strain</span>
-<span class="w">  </span><span class="nt">variant_descriptions</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant_descriptions</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The known variations relative to the genomic background, one compact</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">free-text entry per locus. Left empty when the complement is a whole dataset,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">such as resequencing variant calls, which reference_publication then points</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">at.</span>
-<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pif4-101/pif4-101, homozygous T-DNA insertion in PIF4</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">reference_publication</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publication</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A publication, genome report or database record describing this line,</span>

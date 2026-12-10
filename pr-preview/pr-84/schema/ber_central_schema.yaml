@@ -433,6 +433,38 @@ enums:
         text: out_of_range
         description: The source used a sentinel value meaning the reading was outside
           the instrument's range.
+  ZygosityEnum:
+    name: ZygosityEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ZygosityEnum
+    description: 'The zygosity of one variant call: VCF''s GT field reduced to a term,
+      reading 0 as the reference allele and 1 as the record''s alternate allele.'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    see_also:
+    - http://purl.obolibrary.org/obo/GENO_0000133
+    permissible_values:
+      heterozygous:
+        text: heterozygous
+        description: One copy of the alternate allele (GT 0/1).
+        meaning: GENO:0000135
+      homozygous_alternate:
+        text: homozygous_alternate
+        description: Two copies of the alternate allele (GT 1/1).
+        meaning: GENO:0000136
+      homozygous_reference:
+        text: homozygous_reference
+        description: No copy of the alternate allele (GT 0/0), when a call set states
+          reference calls explicitly.
+        meaning: GENO:0000136
+      hemizygous:
+        text: hemizygous
+        description: One allele present where only one can be (GT 1), as at a haploid
+          or sex-chromosome locus; the usual case for bacteria and archaea.
+        meaning: GENO:0000134
+      unspecified:
+        text: unspecified
+        description: The variant is carried but the copy number is not stated (GT
+          ./1 or unknown).
+        meaning: GENO:0000137
   ContigCollectionTypeEnum:
     name: ContigCollectionTypeEnum
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/ContigCollectionTypeEnum
@@ -624,12 +656,13 @@ slots:
     mappings:
     - schema:name
     slot_uri: schema:name
-    owner: Genotype
+    owner: Variant
     domain_of:
     - Sample
     - OrganismTaxon
     - Strain
     - Genotype
+    - Variant
     range: string
   description:
     name: description
@@ -639,12 +672,13 @@ slots:
     mappings:
     - schema:description
     slot_uri: schema:description
-    owner: Genotype
+    owner: Variant
     domain_of:
     - Sample
     - OrganismTaxon
     - Strain
     - Genotype
+    - Variant
     range: string
   measurement_id:
     name: measurement_id
@@ -1245,22 +1279,118 @@ slots:
     domain_of:
     - Genotype
     range: Strain
-  variant_descriptions:
-    name: variant_descriptions
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variant_descriptions
-    description: The known variations relative to the genomic background, one compact
-      free-text entry per locus. Left empty when the complement is a whole dataset,
-      such as resequencing variant calls, which reference_publication then points
-      at.
+  chromosome:
+    name: chromosome
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/chromosome
+    description: 'The chromosome, scaffold or contig the variant is on, as the reference
+      assembly names it: the VCF CHROM field.'
     examples:
-    - value: pif4-101/pif4-101, homozygous T-DNA insertion in PIF4
+    - value: Chr14
     from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
-    slot_uri: bridge_central_schema:variant_descriptions
-    owner: Genotype
+    aliases:
+    - CHROM
+    - contig name
+    slot_uri: bridge_central_schema:chromosome
+    owner: Variant
     domain_of:
-    - Genotype
+    - Variant
     range: string
-    multivalued: true
+  position:
+    name: position
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/position
+    description: 'The 1-based position of the first base of reference_allele on the
+      chromosome: the VCF POS field.'
+    examples:
+    - value: '6906754'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    aliases:
+    - POS
+    slot_uri: bridge_central_schema:position
+    owner: Variant
+    domain_of:
+    - Variant
+    range: integer
+  reference_allele:
+    name: reference_allele
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/reference_allele
+    description: 'The allele the reference assembly carries at the position: the VCF
+      REF field.'
+    examples:
+    - value: G
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    aliases:
+    - REF
+    slot_uri: bridge_central_schema:reference_allele
+    owner: Variant
+    domain_of:
+    - Variant
+    range: string
+  alternate_allele:
+    name: alternate_allele
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/alternate_allele
+    description: 'The one alternate allele this record describes: the VCF ALT field,
+      after decomposing any multi-allelic line into one record per alternate.'
+    examples:
+    - value: A
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    aliases:
+    - ALT
+    slot_uri: bridge_central_schema:alternate_allele
+    owner: Variant
+    domain_of:
+    - Variant
+    range: string
+  reference_assembly:
+    name: reference_assembly
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/reference_assembly
+    description: 'The genome assembly the chromosome name and position refer to, as
+      an accession or release name: what the VCF header''s ##reference line names.
+      The assembled line itself can appear as a Strain, such as Nisqually-1, through
+      the genotype''s genomic_background.'
+    examples:
+    - value: GCA_000002775.3
+    - value: Ptrichocarpa_v4_1
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    slot_uri: bridge_central_schema:reference_assembly
+    owner: Variant
+    domain_of:
+    - Variant
+    range: string
+  genotype:
+    name: genotype
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/genotype
+    description: The Genotype this call belongs to.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    slot_uri: bridge_central_schema:genotype
+    owner: GenotypeVariant
+    domain_of:
+    - GenotypeVariant
+    range: Genotype
+    required: true
+  variant:
+    name: variant
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variant
+    description: The Variant being called.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    slot_uri: bridge_central_schema:variant
+    owner: GenotypeVariant
+    domain_of:
+    - GenotypeVariant
+    range: Variant
+    required: true
+  zygosity:
+    name: zygosity
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/zygosity
+    description: How many copies of the alternate allele the genotype carries, as
+      VCF GT states it, reduced to a term for biallelic records.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    close_mappings:
+    - GENO:0000608
+    slot_uri: bridge_central_schema:zygosity
+    owner: GenotypeVariant
+    domain_of:
+    - GenotypeVariant
+    range: ZygosityEnum
   reference_publication:
     name: reference_publication
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/reference_publication
@@ -2407,6 +2537,26 @@ slots:
     is_usage_slot: true
     usage_slot_name: name
     range: string
+  Variant_name:
+    name: Variant_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
+    description: A human-readable label for the variant, such as Chr14:6906754 G>A.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - label
+    - title
+    mappings:
+    - schema:name
+    is_a: name
+    domain: Variant
+    slot_uri: schema:name
+    alias: name
+    owner: Variant
+    domain_of:
+    - Variant
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
   ContigCollection_collection_id:
     name: ContigCollection_collection_id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/collection_id
@@ -2893,10 +3043,18 @@ classes:
       as a minimal Strain (its taxon and nothing more) that the Genotype describes:
       the material still came from some lineage, and the genotype is the best available
       description of it.'
-    - Measurable so that genotype-level facts, such as a heterozygosity estimate or
-      a variant-call quality score, can be stated as Measurements.
-    - variant_descriptions keeps per-locus detail as compact text; a structured allele-association
-      class (locus, allele, zygosity) is the follow-on once examples demand its columns.
+    - 'Not Measurable, unlike the other classes here: what one might measure "about
+      a genotype" is really about something else, and targets it. An inbreeding coefficient
+      or heterozygosity describes the line, so its Measurement targets the Strain;
+      an allele frequency describes the site, so it targets the Variant; call rate
+      and imputation quality describe the characterization dataset, which reference_publication
+      points at. Add the mixin back the day a fact genuinely about the information
+      object shows up.'
+    - 'Per-locus detail is structured, not a column here: GenotypeVariant rows associate
+      the genotype with Variant records and a zygosity, so its variation complement
+      is the set of those rows. A genotype whose complement is a whole dataset, such
+      as resequencing variant calls, points reference_publication at the dataset instead
+      of enumerating rows.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
     aliases:
     - genetic makeup
@@ -2907,13 +3065,11 @@ classes:
     is_a: Thing
     mixins:
     - Identified
-    - Measurable
     slots:
     - Genotype_name
     - description
     - genotype_of
     - genomic_background
-    - variant_descriptions
     - reference_publication
     - id
     slot_usage:
@@ -2922,6 +3078,71 @@ classes:
         description: The genotype label as reported, such as pif4-101/pif4-101; Col-0
           for a mutant line or BESC-97 resequencing genotype for a resequenced accession.
     class_uri: bridge_central_schema:Genotype
+  Variant:
+    name: Variant
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Variant
+    description: 'One sequence variant as a VCF data line describes it: a chromosome,
+      a 1-based position, a reference allele and one alternate allele, relative to
+      a named reference assembly. A multi-allelic VCF line decomposes into one Variant
+      record per alternate allele.'
+    comments:
+    - 'Only the site columns of VCF are modeled: CHROM, POS, ID, REF and ALT. QUAL,
+      FILTER and INFO describe one call set''s evidence about the site, not the variant
+      itself, so they belong in Measurements (the class is Measurable) or stay in
+      the source file. The id plays VCF''s ID column: a dbSNP or EVA rs id when one
+      exists, a minted id otherwise.'
+    - chromosome and reference_assembly stay free text for now; linking them to the
+      feature model's Contig and ContigCollection records is a follow-on for when
+      variant calls and assemblies land in the lakehouse together.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    aliases:
+    - sequence variant
+    - SNP
+    - VCF record
+    exact_mappings:
+    - SO:0001060
+    - biolink:SequenceVariant
+    is_a: Thing
+    mixins:
+    - Identified
+    - Measurable
+    slots:
+    - Variant_name
+    - description
+    - chromosome
+    - position
+    - reference_allele
+    - alternate_allele
+    - reference_assembly
+    - id
+    slot_usage:
+      name:
+        name: name
+        description: A human-readable label for the variant, such as Chr14:6906754
+          G>A.
+    class_uri: bridge_central_schema:Variant
+  GenotypeVariant:
+    name: GenotypeVariant
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/GenotypeVariant
+    description: 'The association between a Genotype and one Variant: the genotype
+      carries the variant''s alternate allele with the stated zygosity, which is what
+      one VCF GT call records. A genotype''s set of GenotypeVariant rows is its variation
+      complement.'
+    comments:
+    - 'A pure association row, so it has no id, like Measurement: one row per (genotype,
+      variant) pair. zygosity stands in for VCF''s GT field; with biallelic Variant
+      records, 0/1 is heterozygous, 1/1 homozygous_alternate and 0/0 homozygous_reference.'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    aliases:
+    - variant call
+    - allele association
+    - GT
+    is_a: Thing
+    slots:
+    - genotype
+    - variant
+    - zygosity
+    class_uri: bridge_central_schema:GenotypeVariant
   Attribute:
     name: Attribute
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Attribute
@@ -3164,6 +3385,6 @@ classes:
     class_uri: bridge_central_schema:LocationPart
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-10T14:57:40'
+source_file_date: '2026-12-10T15:05:45'
 source_file_size: 1531
 

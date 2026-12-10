@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/variant_descriptions/">
+        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/ZygosityEnum/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: variant_descriptions - ber-central-schema</title>
+        <title>Enum: ZygosityEnum - ber-central-schema</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-variant_descriptions" class="md-skip">
+        <a href="#enum-zygosityenum" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: variant_descriptions
+              Enum: ZygosityEnum
             
           </span>
         </div>
@@ -365,10 +365,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#applicable-classes" class="md-nav__link">
+  <a href="#permissible-values" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Applicable Classes
+        Permissible Values
       
     </span>
   </a>
@@ -376,38 +376,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#properties" class="md-nav__link">
+  <a href="#slots" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Properties
+        Slots
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Properties">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#type-and-range" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type and Range
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#examples" class="md-nav__link">
+  <a href="#see-also" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Examples
+        See Also
       
     </span>
   </a>
@@ -443,17 +426,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mappings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Mappings
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#linkml-source" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -485,117 +457,104 @@
   
 
 
-<h1 id="slot-variant_descriptions">Slot: variant_descriptions</h1>
-<p><em>The known variations relative to the genomic background, one compact free-text entry per locus. Left empty when the complement is a whole dataset, such as resequencing variant calls, which reference_publication then points at.</em></p>
+<h1 id="enum-zygosityenum">Enum: ZygosityEnum</h1>
+<p><em>The zygosity of one variant call: VCF's GT field reduced to a term, reading 0 as the reference allele and 1 as the record's alternate allele.</em></p>
 <div>
-<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/variant_descriptions">bridge_central_schema:variant_descriptions</a></p>
-<!-- no inheritance hierarchy -->
-<h2 id="applicable-classes">Applicable Classes</h2>
+<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/ZygosityEnum">bridge_central_schema:ZygosityEnum</a></p>
+<h2 id="permissible-values">Permissible Values</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>heterozygous</td>
+<td>GENO:0000135</td>
+<td>One copy of the alternate allele (GT 0/1)</td>
+</tr>
+<tr>
+<td>homozygous_alternate</td>
+<td>GENO:0000136</td>
+<td>Two copies of the alternate allele (GT 1/1)</td>
+</tr>
+<tr>
+<td>homozygous_reference</td>
+<td>GENO:0000136</td>
+<td>No copy of the alternate allele (GT 0/0), when a call set states reference ca...</td>
+</tr>
+<tr>
+<td>hemizygous</td>
+<td>GENO:0000134</td>
+<td>One allele present where only one can be (GT 1), as at a haploid or sex-chrom...</td>
+</tr>
+<tr>
+<td>unspecified</td>
+<td>GENO:0000137</td>
+<td>The variant is carried but the copy number is not stated (GT</td>
+</tr>
+</tbody>
+</table>
+<h2 id="slots">Slots</h2>
 <table>
 <thead>
 <tr>
 <th>Name</th>
 <th>Description</th>
-<th>Modifies Slot</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="../Genotype/">Genotype</a></td>
-<td>Information about the genetic makeup of a line: a genomic background plus the...</td>
-<td>no</td>
+<td><a href="../zygosity/">zygosity</a></td>
+<td>How many copies of the alternate allele the genotype carries, as VCF GT state...</td>
 </tr>
 </tbody>
 </table>
-<h2 id="properties">Properties</h2>
-<h3 id="type-and-range">Type and Range</h3>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Range</td>
-<td><a href="../String/">String</a></td>
-</tr>
-<tr>
-<td>Domain Of</td>
-<td><a href="../Genotype/">Genotype</a></td>
-</tr>
-<tr>
-<td>### Cardinality and Requirements</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Multivalued</td>
-<td>Yes</td>
-</tr>
-</tbody>
-</table>
-<h2 id="examples">Examples</h2>
-<table>
-<thead>
-<tr>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>pif4-101/pif4-101, homozygous T-DNA insertion in PIF4</td>
-</tr>
-</tbody>
-</table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="http://purl.obolibrary.org/obo/GENO_0000133">http://purl.obolibrary.org/obo/GENO_0000133</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
 <li>from schema: <a href="https://w3id.org/ber-data/bridge-central-schema">https://w3id.org/ber-data/bridge-central-schema</a></li>
 </ul>
-<h2 id="mappings">Mappings</h2>
-<table>
-<thead>
-<tr>
-<th>Mapping Type</th>
-<th>Mapped Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>self</td>
-<td>bridge_central_schema:variant_descriptions</td>
-</tr>
-<tr>
-<td>native</td>
-<td>bridge_central_schema:variant_descriptions</td>
-</tr>
-</tbody>
-</table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant_descriptions</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The known variations relative to the genomic background, one compact</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">free-text entry per locus. Left empty when the complement is a whole dataset, such</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">as resequencing variant calls, which reference_publication then points at.</span>
-<span class="nt">examples</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pif4-101/pif4-101, homozygous T-DNA insertion in PIF4</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ZygosityEnum</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">zygosity</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">call:</span><span class="nv"> </span><span class="s">VCF</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">GT</span><span class="nv"> </span><span class="s">field</span><span class="nv"> </span><span class="s">reduced</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">term,</span>
+<span class="w">  </span><span class="s">reading</span><span class="nv"> </span><span class="s">0</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">reference</span><span class="nv"> </span><span class="s">allele</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">1</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">record</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">alternate</span><span class="nv"> </span><span class="s">allele.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
+<span class="nt">see_also</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://purl.obolibrary.org/obo/GENO_0000133</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">permissible_values</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">heterozygous</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heterozygous</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One copy of the alternate allele (GT 0/1).</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GENO:0000135</span>
+<span class="w">  </span><span class="nt">homozygous_alternate</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">homozygous_alternate</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Two copies of the alternate allele (GT 1/1).</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GENO:0000136</span>
+<span class="w">  </span><span class="nt">homozygous_reference</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">homozygous_reference</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">No copy of the alternate allele (GT 0/0), when a call set states</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">reference calls explicitly.</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GENO:0000136</span>
+<span class="w">  </span><span class="nt">hemizygous</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hemizygous</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One allele present where only one can be (GT 1), as at a haploid</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or sex-chromosome locus; the usual case for bacteria and archaea.</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GENO:0000134</span>
+<span class="w">  </span><span class="nt">unspecified</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unspecified</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The variant is carried but the copy number is not stated (GT ./1</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or unknown).</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GENO:0000137</span>
 </code></pre></div>
 </details>
 </div>
