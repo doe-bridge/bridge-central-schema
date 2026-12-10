@@ -624,11 +624,12 @@ slots:
     mappings:
     - schema:name
     slot_uri: schema:name
-    owner: Strain
+    owner: Genotype
     domain_of:
     - Sample
     - OrganismTaxon
     - Strain
+    - Genotype
     range: string
   description:
     name: description
@@ -638,11 +639,12 @@ slots:
     mappings:
     - schema:description
     slot_uri: schema:description
-    owner: Strain
+    owner: Genotype
     domain_of:
     - Sample
     - OrganismTaxon
     - Strain
+    - Genotype
     range: string
   measurement_id:
     name: measurement_id
@@ -1214,19 +1216,66 @@ slots:
     - Strain
     range: uriorcurie
     multivalued: true
+  genotype_of:
+    name: genotype_of
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/genotype_of
+    description: The strains whose genetic makeup this genotype describes. More than
+      one when independently derived lines carry the same genotype; empty for a designed
+      genotype that no line carries yet.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    slot_uri: bridge_central_schema:genotype_of
+    owner: Genotype
+    domain_of:
+    - Genotype
+    range: Strain
+    multivalued: true
+  genomic_background:
+    name: genomic_background
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/genomic_background
+    description: 'The line relative to which the variations are expressed: the background
+      strain of a constructed line, such as Col-0 for an Arabidopsis T-DNA insertion
+      line, or the reference line variants were called against for a resequenced accession,
+      such as Nisqually-1 for Populus trichocarpa.'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    aliases:
+    - background strain
+    - reference line
+    slot_uri: bridge_central_schema:genomic_background
+    owner: Genotype
+    domain_of:
+    - Genotype
+    range: Strain
+  variant_descriptions:
+    name: variant_descriptions
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variant_descriptions
+    description: The known variations relative to the genomic background, one compact
+      free-text entry per locus. Left empty when the complement is a whole dataset,
+      such as resequencing variant calls, which reference_publication then points
+      at.
+    examples:
+    - value: pif4-101/pif4-101, homozygous T-DNA insertion in PIF4
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    slot_uri: bridge_central_schema:variant_descriptions
+    owner: Genotype
+    domain_of:
+    - Genotype
+    range: string
+    multivalued: true
   reference_publication:
     name: reference_publication
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/reference_publication
-    description: A publication, genome report or database record describing this line
-      or taxon, as a DOI, PMID or URL, following the MIxS ref_biomaterial pattern.
+    description: A publication, genome report or database record describing this line,
+      taxon or genotype, as a DOI, PMID or URL, following the MIxS ref_biomaterial
+      pattern.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
     close_mappings:
     - nmdc:ref_biomaterial
     - MIXS:0000025
     slot_uri: bridge_central_schema:reference_publication
-    owner: Strain
+    owner: Genotype
     domain_of:
     - Strain
+    - Genotype
     range: uriorcurie
     multivalued: true
   topology:
@@ -2337,6 +2386,27 @@ slots:
     is_usage_slot: true
     usage_slot_name: name
     range: string
+  Genotype_name:
+    name: Genotype_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
+    description: The genotype label as reported, such as pif4-101/pif4-101; Col-0
+      for a mutant line or BESC-97 resequencing genotype for a resequenced accession.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - label
+    - title
+    mappings:
+    - schema:name
+    is_a: name
+    domain: Genotype
+    slot_uri: schema:name
+    alias: name
+    owner: Genotype
+    domain_of:
+    - Genotype
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
   ContigCollection_collection_id:
     name: ContigCollection_collection_id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/collection_id
@@ -2805,6 +2875,53 @@ classes:
         name: name
         description: The line's designation, such as PV-4, DSM 17748 or BESC-97.
     class_uri: bridge_central_schema:Strain
+  Genotype:
+    name: Genotype
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Genotype
+    description: 'Information about the genetic makeup of a line: a genomic background
+      plus the variations known relative to it. A Genotype is a description, not material.
+      The line it describes is a Strain, named by genotype_of; the material individuals
+      are Samples, which point sample_of at the Strain or taxon, never at a Genotype.'
+    comments:
+    - 'Identity is the content: revising the known variants makes a new Genotype record,
+      while a Strain''s identity survives revision and genetic drift. That difference
+      is why the two are separate classes, and the relation is many-to-many: independently
+      derived lines can carry the same genotype, and one heterogeneous or re-characterized
+      line can have several Genotype records.'
+    - 'A Strain with no Genotype rows is simply an uncharacterized line, which is
+      most germplasm. The converse, a genotype reported with no named line, is recorded
+      as a minimal Strain (its taxon and nothing more) that the Genotype describes:
+      the material still came from some lineage, and the genotype is the best available
+      description of it.'
+    - Measurable so that genotype-level facts, such as a heterozygosity estimate or
+      a variant-call quality score, can be stated as Measurements.
+    - variant_descriptions keeps per-locus detail as compact text; a structured allele-association
+      class (locus, allele, zygosity) is the follow-on once examples demand its columns.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/organisms
+    aliases:
+    - genetic makeup
+    - allelic composition
+    exact_mappings:
+    - GENO:0000536
+    - biolink:Genotype
+    is_a: Thing
+    mixins:
+    - Identified
+    - Measurable
+    slots:
+    - Genotype_name
+    - description
+    - genotype_of
+    - genomic_background
+    - variant_descriptions
+    - reference_publication
+    - id
+    slot_usage:
+      name:
+        name: name
+        description: The genotype label as reported, such as pif4-101/pif4-101; Col-0
+          for a mutant line or BESC-97 resequencing genotype for a resequenced accession.
+    class_uri: bridge_central_schema:Genotype
   Attribute:
     name: Attribute
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Attribute
@@ -3047,6 +3164,6 @@ classes:
     class_uri: bridge_central_schema:LocationPart
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-10T05:09:00'
+source_file_date: '2026-12-10T14:57:40'
 source_file_size: 1531
 

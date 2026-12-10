@@ -475,7 +475,7 @@
 
 
 <h1 id="slot-reference_publication">Slot: reference_publication</h1>
-<p><em>A publication, genome report or database record describing this line or taxon, as a DOI, PMID or URL, following the MIxS ref_biomaterial pattern.</em></p>
+<p><em>A publication, genome report or database record describing this line, taxon or genotype, as a DOI, PMID or URL, following the MIxS ref_biomaterial pattern.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/reference_publication">bridge_central_schema:reference_publication</a></p>
 <!-- no inheritance hierarchy -->
@@ -492,6 +492,11 @@
 <tr>
 <td><a href="../Strain/">Strain</a></td>
 <td>A named genetic line of organisms within one taxon, maintained and propagated...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Genotype/">Genotype</a></td>
+<td>Information about the genetic makeup of a line: a genomic background plus the...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -512,7 +517,7 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Strain/">Strain</a></td>
+<td><a href="../Strain/">Strain</a>, <a href="../Genotype/">Genotype</a></td>
 </tr>
 <tr>
 <td>### Cardinality and Requirements</td>
@@ -565,8 +570,8 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publication</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A publication, genome report or database record describing this line</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or taxon, as a DOI, PMID or URL, following the MIxS ref_biomaterial pattern.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A publication, genome report or database record describing this line,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">taxon or genotype, as a DOI, PMID or URL, following the MIxS ref_biomaterial pattern.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">close_mappings</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmdc:ref_biomaterial</span>
@@ -574,6 +579,7 @@
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strain</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
