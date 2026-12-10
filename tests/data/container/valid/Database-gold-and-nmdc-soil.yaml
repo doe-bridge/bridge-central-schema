@@ -33,3 +33,8 @@ measurement_rows:
     source_system: ber_registry:schema-nmdc-schema
     source_record_id: nmdc:bsm-11-03dy0348
     source_field: samp_store_temp
+attribute_rows:
+  # Attribute-003.yaml. It describes the East River soil sample above.
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: ecosystem_type
+    value: Soil
