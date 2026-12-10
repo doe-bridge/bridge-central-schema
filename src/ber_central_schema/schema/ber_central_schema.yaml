@@ -5,7 +5,8 @@ title: BRIDGE Central Schema
 description: >-
   The central BRIDGE schema for harmonized cross-BER data access. Defines
   shared base elements and composes domain modules (currently:
-  core.yaml, measurements.yaml, samples.yaml and attributes.yaml).
+  core.yaml, measurements.yaml, samples.yaml, attributes.yaml and
+  ber_feature_model.yaml).
 license: Apache-2.0
 comments:
   - >-
@@ -22,6 +23,11 @@ see_also:
 prefixes:
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
   linkml: https://w3id.org/linkml/
+  # Also declared here: the generated Python leaves out prefixes that only an imported module
+  # declares when enum meanings use them (the feature model's ContigCollectionTypeEnum and
+  # ScoreTypeEnum).
+  MIXS: https://w3id.org/mixs/
+  edam: http://edamontology.org/
   schema: http://schema.org/
 default_prefix: bridge_central_schema
 default_range: string
@@ -32,3 +38,4 @@ imports:
   - measurements
   - samples
   - attributes
+  - ber_feature_model

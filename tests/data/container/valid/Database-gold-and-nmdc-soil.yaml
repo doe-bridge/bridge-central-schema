@@ -1,5 +1,8 @@
 # Public GOLD and NMDC records in one Database document. Each record has the
-# same values as a file in tests/data/valid, which gives its source URL.
+# same values as a file in tests/data/valid, which gives its source URL:
+# tests/data/valid/Sample-club-lake-6.yaml, tests/data/valid/Sample-east-river-soil.yaml,
+# tests/data/valid/Sample-soil-subsample.yaml, tests/data/valid/Sample-wyoming-soil.yaml
+# and tests/data/valid/Measurement-003.yaml.
 sample_rows:
   # Sample-club-lake-6.yaml, GOLD biosample Gb0239762.
   - id: gold:Gb0239762

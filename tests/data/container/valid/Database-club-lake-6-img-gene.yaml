@@ -1,0 +1,30 @@
+# Real JGI IMG and GOLD data: one gene from the Club Lake #6 metagenome, IMG Taxon OID 3300041587,
+# from @valerie-autumn-skye's review comment
+# https://github.com/doe-bridge/bridge-central-schema/pull/5#discussion_r4620631680 .
+# The join from gene to sample:
+#   gene Ga0400286_00001_100502_101215, seqid -> contig Ga0400286_00001
+#   contig Ga0400286_00001, member_of -> contig collection img.taxon:3300041587 (IMG Taxon OID)
+#   IMG Taxon OID 3300041587 = AP IMG TAXON ID of GOLD analysis project Ga0400286
+#   GOLD analysis project Ga0400286, AP PROJECT GOLD IDS -> sequencing project Gp0452338
+#   GOLD sequencing project Gp0452338, BIOSAMPLE GOLD ID -> biosample Gb0239762 (Club Lake #6)
+# The GOLD links and the collection name were checked 2026-12-02 in GOLD's public export
+# (https://gold.jgi.doe.gov/download?mode=site_excel).
+# The contig and gene values (ids, start, end, strand, product) were checked 2026-12-02 on IMG's
+# gene page: https://img.jgi.doe.gov/cgi-bin/m/main.cgi?section=MetaGeneDetail&page=metaGeneDetail&data_type=assembled&taxon_oid=3300041587&gene_oid=Ga0400286_00001_100502_101215
+# (DNA coordinates 100502..101215 (+), scaffold Ga0400286_00001, product as below).
+contig_collection_rows:
+- collection_id: img.taxon:3300041587
+  collection_type: metagenome
+  name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
+contig_rows:
+- contig_id: Ga0400286_00001
+  member_of:
+  - img.taxon:3300041587
+feature_rows:
+- feature_id: Ga0400286_00001_100502_101215
+  seqid: Ga0400286_00001
+  coordinate_system: contig
+  start: 100502
+  end: 101215
+  strand: '+'
+  product: branched-chain amino acid transport system ATP-binding protein
