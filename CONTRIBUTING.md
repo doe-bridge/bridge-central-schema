@@ -102,8 +102,11 @@ Core developers should read the material on the [LinkML site](https://linkml.io/
 - Include examples and counter-examples (intentionally invalid examples)
     - Rationale: these serve as documentation and unit tests
     - These will be used by the automated test suite
-    - All elements of the schema must be illustrated with valid and invalid data examples in src/data. New schema elements will not be merged into the main branch until examples are provided
+    - All elements of the schema must be illustrated with valid and invalid data examples in tests/data. New schema elements will not be merged into the main branch until examples are provided
     - Invalid example data files should be invalid for one single reason, which should be reflected in the filename. It should be possible to render the invalid example files valid by addressing that single fault.
+    - Start each example file with a YAML `#` comment that says where its values came from: a public source and its URL, an unpublished source named by system and file (for example "NMDC hackathon export nmdc_quantity_values_2026-09-30.tsv"), the example file it was derived from, by path, or that the values are made up. tests/data/valid/Measurement-001.yaml is a model. Counter-examples follow the same rule and may say they are synthetic.
+    - This repository is public. Use values from an unpublished source only when the person responsible for that data, usually the PI or data manager, has agreed, and say in the pull request who agreed.
+    - YAML `#` comments are dropped when a file is parsed, so they do not reach converted data or a database. When a class has slots that record where a value came from, fill them for values taken from a source, and leave them empty for made-up values. On `Measurement` these slots are `source_system`, `source_record_id` and `source_field`. On `ContigCollection`, `Contig` and `SequenceFeature` they are `source_files` and `was_generated_by`.
 - Use enums for categorical values
     - Rationale: Open-ended string ranges encourage multiple values to represent the same entity, like “water”, “H2O” and “HOH”
     - Any slot whose values could be constrained to a finite set should use an Enum
