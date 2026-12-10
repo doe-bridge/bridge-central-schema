@@ -31,6 +31,8 @@ INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
 ROWS_SLOT_CLASS = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
+    "organism_taxon_rows": "OrganismTaxon",
+    "strain_rows": "Strain",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
@@ -38,7 +40,12 @@ ROWS_SLOT_CLASS = {
 # The list slots whose rows must each equal a single-record example in
 # tests/data/valid. The feature model examples are whole files that cite their
 # sources in their own comments, so their rows are not repeated there.
-ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {"sample_rows": "Sample", "measurement_rows": "Measurement"}
+ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
+    "sample_rows": "Sample",
+    "measurement_rows": "Measurement",
+    "organism_taxon_rows": "OrganismTaxon",
+    "strain_rows": "Strain",
+}
 
 
 def closed_validator(schema: Path) -> Validator:

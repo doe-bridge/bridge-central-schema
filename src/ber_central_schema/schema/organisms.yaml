@@ -1,0 +1,295 @@
+---
+id: https://w3id.org/ber-data/bridge-central-schema/organisms
+name: organisms
+title: BRIDGE Organisms Module
+description: >-
+  Organism identity split into the two things that change on different
+  clocks: OrganismTaxon, the classification shared by every individual of a
+  taxon, and Strain, a named genetic line within one taxon. The material
+  individual is a Sample (samples.yaml), which points at the line or taxon
+  it represents through sample_of.
+license: Apache-2.0
+comments:
+  - >-
+    Names follow what external vocabularies settled on. For the
+    classification, Darwin Core, schema.org and NCIT all use "Taxon" and
+    Biolink uses "OrganismTaxon"; "organism" is avoided because OBO
+    ontologies define an organism as the material individual (COB:0000022,
+    which replaced the obsoleted OBI:0100026), and this schema models the
+    material individual as a Sample. For the line, GENO:0000112 "strain or
+    breed" is the kingdom-neutral umbrella covering microbial strains and
+    isolates, plant germplasm accessions and cultivars, and animal breeds.
+  - >-
+    The split keeps mutable and immutable identity apart. Breeding,
+    mutagenesis, engineering or isolation creates a new Strain, whose
+    derived_from_strain points at its parents; the OrganismTaxon rows stay
+    unchanged. nmdc-schema's Organism class, which lumps the two ("Organism
+    instances represent the biological identity of what is in a sample, not
+    the sample itself"), maps onto OrganismTaxon plus the strain_name and
+    isolate_name parts of Strain; its genome facts (estimated_size,
+    gc_content) become Measurements whose feature_of_interest is the taxon
+    or the strain, which is why both classes are Measurable.
+  - >-
+    GENO:0000536 genotype is deliberately not a class here: GENO defines a
+    genotype as information about genetic state, not a collection of
+    organisms. Allele- and locus-level detail can attach to Strain in a
+    follow-on module.
+see_also:
+  - https://dwc.tdwg.org/terms/#taxon
+  - https://schema.org/Taxon
+  - https://biolink.github.io/biolink-model/OrganismTaxon/
+  - http://purl.obolibrary.org/obo/GENO_0000112
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  dwc: http://rs.tdwg.org/dwc/terms/
+  schema: http://schema.org/
+  biolink: https://w3id.org/biolink/vocab/
+  GENO: http://purl.obolibrary.org/obo/GENO_
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  COB: http://purl.obolibrary.org/obo/COB_
+  EFO: http://www.ebi.ac.uk/efo/EFO_
+  edam: http://edamontology.org/
+  nmdc: https://w3id.org/nmdc/
+  MIXS: https://w3id.org/mixs/
+  prov: http://www.w3.org/ns/prov#
+  # Default id authority for OrganismTaxon, spelled and expanded as
+  # nmdc-schema does (rule 6 of docs/identifiers.md).
+  NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+
+classes:
+
+  OrganismTaxon:
+    is_a: Thing
+    mixins:
+      - Identified
+      - Measurable
+    description: >-
+      A classification of organisms: the reference identity shared by every
+      individual of a taxon, such as its scientific name, genus and
+      specific epithet. It records what does not change when an individual
+      is mutated, bred or modified. Line-level identity is a Strain, and
+      the material individual is a Sample.
+    comments:
+      - >-
+        The id should be the taxon's own CURIE when one exists, such as
+        NCBITaxon:3694 for Populus trichocarpa, so records join across
+        sources without minting. NCBI Taxonomy is the default authority;
+        ids from another authority go in alternative_taxonomy_ids.
+      - >-
+        Measurable so that taxon-level reference facts, such as an expected
+        genome size, can be stated as Measurements with a unit, method and
+        source instead of as dedicated columns (what nmdc:Organism hardcodes
+        as estimated_size and gc_content).
+    aliases:
+      - taxon
+      - organism taxon
+      - taxonomic classification
+    slots:
+      - name
+      - description
+      - genus
+      - specific_epithet
+      - taxon_rank
+      - common_name
+      - parent_taxon
+      - alternative_taxonomy_ids
+    slot_usage:
+      name:
+        description: The scientific name of the taxon, such as Populus trichocarpa.
+        close_mappings:
+          - dwc:scientificName
+    exact_mappings:
+      - dwc:Taxon
+      - schema:Taxon
+      - biolink:OrganismTaxon
+    close_mappings:
+      - NCIT:C40098
+      - edam:data_1868
+    related_mappings:
+      # nmdc:Organism lumps the classification with line identity and the
+      # nominal individual; see this module's header comments.
+      - nmdc:Organism
+      - COB:0000022
+
+  Strain:
+    is_a: Thing
+    mixins:
+      - Identified
+      - Measurable
+    description: >-
+      A named genetic line of organisms within one taxon, maintained and
+      propagated as a unit of genetic identity: a microbial strain or
+      isolate, a plant germplasm accession or cultivar, or an animal breed
+      or stock. Deriving a line by breeding, mutagenesis, engineering or
+      isolation creates a new Strain; the taxon it is classified_as stays
+      the same.
+    comments:
+      - >-
+        GENO:0000112 defines a strain or breed as organisms "bred or
+        experimentally manipulated with the goal of being genetically
+        identical". Here the weaker reading applies: maintained and named
+        as a unit of genetic identity. A heterogeneous landrace accession
+        is a Strain even though its members are not isogenic.
+      - >-
+        An isolate (the lineage from one isolation event, possibly not yet
+        designated) and a strain (the named, propagated identity) share
+        this class; an isolate's name goes in name or alternative_names,
+        where nmdc-schema uses the separate isolate_name slot.
+      - >-
+        The material individuals and portions of a line are Samples whose
+        sample_of points at the Strain; a Sample whose line is unknown can
+        point sample_of at the OrganismTaxon instead. The act that creates
+        a line can be recorded as a Process (PR #49) whose has_input is the
+        parent Strain or source Sample and whose has_output is the new
+        Strain.
+    aliases:
+      - germplasm
+      - accession
+      - cultivar
+      - breed
+      - line
+      - isolate
+      - stock
+    slots:
+      - name
+      - description
+      - classified_as
+      - derived_from_strain
+      - alternative_names
+      - source_accessions
+      - reference_publication
+    slot_usage:
+      name:
+        description: The line's designation, such as PV-4, DSM 17748 or BESC-97.
+    close_mappings:
+      - GENO:0000112
+    related_mappings:
+      - EFO:0007059
+      - nmdc:Organism
+
+slots:
+
+  genus:
+    description: >-
+      The genus the taxon belongs to, as free text beside the grounded id.
+    exact_mappings:
+      - dwc:genus
+    close_mappings:
+      - nmdc:organism_genus
+    examples:
+      - value: Populus
+      - value: Shewanella
+
+  specific_epithet:
+    description: >-
+      The species epithet of the scientific name: trichocarpa in Populus
+      trichocarpa. Use sp. when the taxon has no assigned species name.
+    exact_mappings:
+      - dwc:specificEpithet
+    close_mappings:
+      - nmdc:organism_species
+    examples:
+      - value: trichocarpa
+      - value: loihica
+      - value: sp.
+
+  taxon_rank:
+    description: >-
+      The rank of the taxon: species, genus, subspecies, variety. Free text
+      until examples settle a vocabulary; the TDWG TaxonRank terms are the
+      candidate.
+    exact_mappings:
+      - dwc:taxonRank
+    close_mappings:
+      - schema:taxonRank
+    examples:
+      - value: species
+      - value: genus
+
+  common_name:
+    description: A common (vernacular) name of the taxon, such as black cottonwood.
+    exact_mappings:
+      - dwc:vernacularName
+
+  parent_taxon:
+    description: >-
+      The taxon one rank up that this taxon belongs to, for walking the
+      hierarchy: Populus trichocarpa's parent_taxon is the genus Populus.
+    range: OrganismTaxon
+    exact_mappings:
+      - schema:parentTaxon
+    close_mappings:
+      - dwc:parentNameUsageID
+
+  alternative_taxonomy_ids:
+    description: >-
+      Identifiers for this taxon in taxonomic authorities other than the
+      one the id uses, such as GTDB, LPSN or SeqCode. The id stays the one
+      authority records join on; nmdc-schema instead anticipates other
+      authorities as separate NcbiTaxon-like classes.
+    range: uriorcurie
+    multivalued: true
+
+  classified_as:
+    description: >-
+      The taxon this strain belongs to: the classification that does not
+      change when the line is bred, mutated or engineered.
+    range: OrganismTaxon
+    required: true
+    close_mappings:
+      - nmdc:classified_as
+      - biolink:in_taxon
+    comments:
+      - >-
+        Single-valued where nmdc:classified_as is multivalued: one
+        authority's id is the join key, and other authorities' ids live in
+        the taxon's alternative_taxonomy_ids.
+
+  derived_from_strain:
+    description: >-
+      The strains this strain was derived from: the pedigree parents of a
+      cross, the background line of an engineered mutant, or the strain an
+      isolate was subcultured from. Named apart from Sample's derived_from,
+      which records material lineage.
+    range: Strain
+    multivalued: true
+    aliases:
+      - parent line
+      - background
+      - pedigree parent
+    close_mappings:
+      - prov:wasDerivedFrom
+
+  alternative_names:
+    description: >-
+      Other designations the line is known by, such as another collection's
+      strain number or a synonymous cultivar name.
+    multivalued: true
+
+  source_accessions:
+    description: >-
+      Identifiers for this line in germplasm repositories or culture
+      collections, such as atcc:BAA-1088 or a GRIN accession URL. A richer
+      per-repository record (institute codes, accession names, the MCPD
+      material-source block MIAPPE carries) is left to a follow-on module.
+    range: uriorcurie
+    multivalued: true
+
+  reference_publication:
+    description: >-
+      A publication, genome report or database record describing this line
+      or taxon, as a DOI, PMID or URL, following the MIxS ref_biomaterial
+      pattern.
+    range: uriorcurie
+    multivalued: true
+    close_mappings:
+      - nmdc:ref_biomaterial
+      - MIXS:0000025

@@ -1,0 +1,39 @@
+# The three-table organism spine in one Database document: a taxon
+# (classification, never changes), a strain (named genetic line; a new line
+# would be a new row with derived_from_strain), and the material plant and
+# leaf as Samples. The taxon and strain records match
+# tests/data/valid/OrganismTaxon-populus-trichocarpa.yaml and
+# tests/data/valid/Strain-poplar-besc-97.yaml.
+organism_taxon_rows:
+  - id: NCBITaxon:3689
+    name: Populus
+    genus: Populus
+    taxon_rank: genus
+  - id: NCBITaxon:3694
+    name: Populus trichocarpa
+    genus: Populus
+    specific_epithet: trichocarpa
+    taxon_rank: species
+    common_name: black cottonwood
+    parent_taxon: NCBITaxon:3689
+strain_rows:
+  - id: example:strain-besc-97
+    name: BESC-97
+    description: A Populus trichocarpa genotype from the BESC association mapping population.
+    classified_as: NCBITaxon:3694
+sample_rows:
+  # An individual plant grown from the BESC-97 accession. It represents the
+  # genotype, so sample_of points at the Strain; taxon is reached through
+  # the strain's classified_as.
+  - id: example:plant-1061
+    name: plant 1061
+    description: One greenhouse-grown Populus trichocarpa plant of genotype BESC-97.
+    sample_of: example:strain-besc-97
+  # A leaf clipped from that plant: material lineage in derived_from,
+  # representation in sample_of.
+  - id: example:leaf-1061-a
+    name: leaf 1061-A
+    description: A leaf harvested from plant 1061 for phenotyping.
+    derived_from:
+      - example:plant-1061
+    sample_of: example:plant-1061

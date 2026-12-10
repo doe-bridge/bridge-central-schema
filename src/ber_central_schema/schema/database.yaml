@@ -74,6 +74,8 @@ classes:
     slots:
       - sample_rows
       - measurement_rows
+      - organism_taxon_rows
+      - strain_rows
       - contig_collection_rows
       - contig_rows
       - feature_rows
@@ -124,6 +126,25 @@ slots:
       one SequenceFeature record, which becomes one row of the SequenceFeature
       table.
     range: SequenceFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  organism_taxon_rows:
+    description: >-
+      The OrganismTaxon records in this file or mock database. Each item is
+      one flat OrganismTaxon record, which becomes one row of the
+      OrganismTaxon table.
+    range: OrganismTaxon
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  strain_rows:
+    description: >-
+      The Strain records in this file or mock database. Each item is one flat
+      Strain record, which becomes one row of the Strain table.
+    range: Strain
     multivalued: true
     inlined: true
     inlined_as_list: true

@@ -1,0 +1,9 @@
+# A Populus trichocarpa genotype (germplasm accession) from the BESC GWAS
+# population of 882 resequenced genotypes
+# (https://www.osti.gov/dataexplorer/biblio/dataset/1411410): the plant
+# reading of Strain, where MIAPPE says BiologicalMaterial. Individual plants
+# grown from it are Samples whose sample_of points at this record.
+id: example:strain-besc-97
+name: BESC-97
+description: A Populus trichocarpa genotype from the BESC association mapping population.
+classified_as: NCBITaxon:3694
