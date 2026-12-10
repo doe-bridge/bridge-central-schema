@@ -1,3 +1,8 @@
+# ESS-DIVE streamflow averaged over two sensors and over time.
+# Constructed data based on real ESS-DIVE datasets, as @dschristianson described in
+# https://github.com/doe-bridge/bridge-central-schema/pull/43#issuecomment-6957938307 .
+# The identifiers are placeholders: feature_of_interest is not a real record, source_system is
+# not in the lakehouse registry, and the DOI and file_pid in source_record_id do not resolve.
 measurement_id: urn:uuid:c6efd50e-b9c7-43a8-b101-db67e9a5f856
 observed_property: bridge_property:streamflow
 feature_of_interest: urn:uuid:ec0b9723-ba01-4cb5-8845-cb4ded59b74c
