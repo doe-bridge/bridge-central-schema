@@ -6,9 +6,11 @@ description: >-
   Organism identity split into the three things that change on different
   clocks: OrganismTaxon, the classification shared by every individual of a
   taxon; Strain, a named genetic line within one taxon; and Genotype,
-  information about a line's genetic makeup. The material individual is a
-  Sample (samples.yaml), which points at the line or taxon it represents
-  through sample_of.
+  information about a line's genetic makeup, whose per-locus detail is a
+  set of GenotypeVariant rows associating it with Variant records (one VCF
+  site and alternate allele each). The material individual is a Sample
+  (samples.yaml), which points at the line or taxon it represents through
+  sample_of.
 license: Apache-2.0
 comments:
   - >-
@@ -44,6 +46,8 @@ see_also:
   - https://biolink.github.io/biolink-model/Genotype/
   - http://purl.obolibrary.org/obo/GENO_0000112
   - http://purl.obolibrary.org/obo/GENO_0000536
+  - http://purl.obolibrary.org/obo/SO_0001060
+  - https://samtools.github.io/hts-specs/VCFv4.5.pdf
 
 prefixes:
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
@@ -52,6 +56,7 @@ prefixes:
   schema: http://schema.org/
   biolink: https://w3id.org/biolink/vocab/
   GENO: http://purl.obolibrary.org/obo/GENO_
+  SO: http://purl.obolibrary.org/obo/SO_
   NCIT: http://purl.obolibrary.org/obo/NCIT_
   COB: http://purl.obolibrary.org/obo/COB_
   EFO: http://www.ebi.ac.uk/efo/EFO_
@@ -184,7 +189,6 @@ classes:
     is_a: Thing
     mixins:
       - Identified
-      - Measurable
     description: >-
       Information about the genetic makeup of a line: a genomic background
       plus the variations known relative to it. A Genotype is a
@@ -207,13 +211,22 @@ classes:
         some lineage, and the genotype is the best available description
         of it.
       - >-
-        Measurable so that genotype-level facts, such as a heterozygosity
-        estimate or a variant-call quality score, can be stated as
-        Measurements.
+        Not Measurable, unlike the other classes here: what one might
+        measure "about a genotype" is really about something else, and
+        targets it. An inbreeding coefficient or heterozygosity describes
+        the line, so its Measurement targets the Strain; an allele
+        frequency describes the site, so it targets the Variant; call
+        rate and imputation quality describe the characterization
+        dataset, which reference_publication points at. Add the mixin
+        back the day a fact genuinely about the information object shows
+        up.
       - >-
-        variant_descriptions keeps per-locus detail as compact text; a
-        structured allele-association class (locus, allele, zygosity) is
-        the follow-on once examples demand its columns.
+        Per-locus detail is structured, not a column here: GenotypeVariant
+        rows associate the genotype with Variant records and a zygosity,
+        so its variation complement is the set of those rows. A genotype
+        whose complement is a whole dataset, such as resequencing variant
+        calls, points reference_publication at the dataset instead of
+        enumerating rows.
     aliases:
       - genetic makeup
       - allelic composition
@@ -222,7 +235,6 @@ classes:
       - description
       - genotype_of
       - genomic_background
-      - variant_descriptions
       - reference_publication
     slot_usage:
       name:
@@ -233,6 +245,72 @@ classes:
     exact_mappings:
       - GENO:0000536
       - biolink:Genotype
+
+  Variant:
+    is_a: Thing
+    mixins:
+      - Identified
+      - Measurable
+    description: >-
+      One sequence variant as a VCF data line describes it: a chromosome,
+      a 1-based position, a reference allele and one alternate allele,
+      relative to a named reference assembly. A multi-allelic VCF line
+      decomposes into one Variant record per alternate allele.
+    comments:
+      - >-
+        Only the site columns of VCF are modeled: CHROM, POS, ID, REF and
+        ALT. QUAL, FILTER and INFO describe one call set's evidence about
+        the site, not the variant itself, so they belong in Measurements
+        (the class is Measurable) or stay in the source file. The id
+        plays VCF's ID column: a dbSNP or EVA rs id when one exists, a
+        minted id otherwise.
+      - >-
+        chromosome and reference_assembly stay free text for now; linking
+        them to the feature model's Contig and ContigCollection records
+        is a follow-on for when variant calls and assemblies land in the
+        lakehouse together.
+    aliases:
+      - sequence variant
+      - SNP
+      - VCF record
+    slots:
+      - name
+      - description
+      - chromosome
+      - position
+      - reference_allele
+      - alternate_allele
+      - reference_assembly
+    slot_usage:
+      name:
+        description: >-
+          A human-readable label for the variant, such as Chr14:6906754
+          G>A.
+    exact_mappings:
+      - SO:0001060
+      - biolink:SequenceVariant
+
+  GenotypeVariant:
+    is_a: Thing
+    description: >-
+      The association between a Genotype and one Variant: the genotype
+      carries the variant's alternate allele with the stated zygosity,
+      which is what one VCF GT call records. A genotype's set of
+      GenotypeVariant rows is its variation complement.
+    comments:
+      - >-
+        A pure association row, so it has no id, like Measurement: one
+        row per (genotype, variant) pair. zygosity stands in for VCF's GT
+        field; with biallelic Variant records, 0/1 is heterozygous, 1/1
+        homozygous_alternate and 0/0 homozygous_reference.
+    aliases:
+      - variant call
+      - allele association
+      - GT
+    slots:
+      - genotype
+      - variant
+      - zygosity
 
 slots:
 
@@ -362,15 +440,72 @@ slots:
       - background strain
       - reference line
 
-  variant_descriptions:
+  chromosome:
     description: >-
-      The known variations relative to the genomic background, one compact
-      free-text entry per locus. Left empty when the complement is a whole
-      dataset, such as resequencing variant calls, which
-      reference_publication then points at.
-    multivalued: true
+      The chromosome, scaffold or contig the variant is on, as the
+      reference assembly names it: the VCF CHROM field.
+    aliases:
+      - CHROM
+      - contig name
     examples:
-      - value: pif4-101/pif4-101, homozygous T-DNA insertion in PIF4
+      - value: Chr14
+
+  position:
+    description: >-
+      The 1-based position of the first base of reference_allele on the
+      chromosome: the VCF POS field.
+    range: integer
+    aliases:
+      - POS
+    examples:
+      - value: "6906754"
+
+  reference_allele:
+    description: >-
+      The allele the reference assembly carries at the position: the VCF
+      REF field.
+    aliases:
+      - REF
+    examples:
+      - value: G
+
+  alternate_allele:
+    description: >-
+      The one alternate allele this record describes: the VCF ALT field,
+      after decomposing any multi-allelic line into one record per
+      alternate.
+    aliases:
+      - ALT
+    examples:
+      - value: A
+
+  reference_assembly:
+    description: >-
+      The genome assembly the chromosome name and position refer to, as
+      an accession or release name: what the VCF header's ##reference
+      line names. The assembled line itself can appear as a Strain, such
+      as Nisqually-1, through the genotype's genomic_background.
+    examples:
+      - value: GCA_000002775.3
+      - value: Ptrichocarpa_v4_1
+
+  genotype:
+    description: The Genotype this call belongs to.
+    range: Genotype
+    required: true
+
+  variant:
+    description: The Variant being called.
+    range: Variant
+    required: true
+
+  zygosity:
+    description: >-
+      How many copies of the alternate allele the genotype carries, as
+      VCF GT states it, reduced to a term for biallelic records.
+    range: ZygosityEnum
+    close_mappings:
+      - GENO:0000608
 
   reference_publication:
     description: >-
@@ -382,3 +517,35 @@ slots:
     close_mappings:
       - nmdc:ref_biomaterial
       - MIXS:0000025
+
+enums:
+
+  ZygosityEnum:
+    description: >-
+      The zygosity of one variant call: VCF's GT field reduced to a term,
+      reading 0 as the reference allele and 1 as the record's alternate
+      allele.
+    see_also:
+      - http://purl.obolibrary.org/obo/GENO_0000133
+    permissible_values:
+      heterozygous:
+        description: One copy of the alternate allele (GT 0/1).
+        meaning: GENO:0000135
+      homozygous_alternate:
+        description: Two copies of the alternate allele (GT 1/1).
+        meaning: GENO:0000136
+      homozygous_reference:
+        description: >-
+          No copy of the alternate allele (GT 0/0), when a call set states
+          reference calls explicitly.
+        meaning: GENO:0000136
+      hemizygous:
+        description: >-
+          One allele present where only one can be (GT 1), as at a haploid
+          or sex-chromosome locus; the usual case for bacteria and archaea.
+        meaning: GENO:0000134
+      unspecified:
+        description: >-
+          The variant is carried but the copy number is not stated (GT ./1
+          or unknown).
+        meaning: GENO:0000137

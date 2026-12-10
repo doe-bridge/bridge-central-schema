@@ -1,10 +1,12 @@
 # The organism spine in one Database document: a taxon (classification,
 # never changes), strains (named genetic lines; a new line would be a new
 # row with derived_from_strain), a genotype (information describing a line
-# through genotype_of), and the material plant and leaf as Samples. The
-# records match tests/data/valid/OrganismTaxon-populus-trichocarpa.yaml,
-# Strain-poplar-besc-97.yaml, Strain-poplar-nisqually-1.yaml and
-# Genotype-besc-97-resequencing.yaml.
+# through genotype_of) with one variant call, and the material plant and
+# leaf as Samples. The records match
+# tests/data/valid/OrganismTaxon-populus-trichocarpa.yaml,
+# Strain-poplar-besc-97.yaml, Strain-poplar-nisqually-1.yaml,
+# Genotype-besc-97-resequencing.yaml, Variant-poplar-chr14-snp.yaml and
+# GenotypeVariant-besc-97-chr14-snp.yaml.
 organism_taxon_rows:
   - id: NCBITaxon:3689
     name: Populus
@@ -39,6 +41,20 @@ genotype_rows:
     genomic_background: example:strain-nisqually-1
     reference_publication:
       - https://www.osti.gov/dataexplorer/biblio/dataset/1411410
+variant_rows:
+  - id: example:variant-chr14-6906754-g-a
+    name: Chr14:6906754 G>A
+    chromosome: Chr14
+    position: 6906754
+    reference_allele: G
+    alternate_allele: A
+    reference_assembly: Ptrichocarpa_v4_1
+genotype_variant_rows:
+  # One VCF GT field as an association row: the genotype carries the
+  # variant's alternate allele with the stated zygosity.
+  - genotype: example:genotype-besc-97
+    variant: example:variant-chr14-6906754-g-a
+    zygosity: heterozygous
 sample_rows:
   # An individual plant grown from the BESC-97 accession. It represents the
   # genotype, so sample_of points at the Strain; taxon is reached through
