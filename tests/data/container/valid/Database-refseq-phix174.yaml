@@ -3,14 +3,10 @@
 # Joined locations, some crossing the origin of the circular genome.
 contig_rows:
 - contig_id: refseq:NC_001422.1
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   length_bp: 5386
   topology: circular
 feature_rows:
 - feature_id: NC_001422.1_feature-1
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: sequence_source
   coordinate_system: contig
@@ -35,8 +31,6 @@ feature_rows:
   dbxref:
   - NCBITaxon:2886930
 - feature_id: NC_001422.1_feature-2
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -65,8 +59,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546398
 - feature_id: NC_001422.1_feature-3
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -111,8 +103,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546398
 - feature_id: NC_001422.1_feature-4
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -141,8 +131,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546406
 - feature_id: NC_001422.1_feature-5
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -185,8 +173,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546406
 - feature_id: NC_001422.1_feature-6
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -215,8 +201,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546405
 - feature_id: NC_001422.1_feature-7
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -259,8 +243,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546405
 - feature_id: NC_001422.1_feature-8
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: sequence_alteration
   coordinate_system: contig
@@ -285,8 +267,6 @@ feature_rows:
   - key: replace
     value: t
 - feature_id: NC_001422.1_feature-9
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: sequence_alteration
   coordinate_system: contig
@@ -311,8 +291,6 @@ feature_rows:
   - key: replace
     value: c
 - feature_id: NC_001422.1_feature-10
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -335,8 +313,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546403
 - feature_id: NC_001422.1_feature-11
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -371,8 +347,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546403
 - feature_id: NC_001422.1_feature-12
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: sequence_alteration
   coordinate_system: contig
@@ -397,8 +371,6 @@ feature_rows:
   - key: replace
     value: c
 - feature_id: NC_001422.1_feature-13
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: sequence_alteration
   coordinate_system: contig
@@ -423,8 +395,6 @@ feature_rows:
   - key: replace
     value: a
 - feature_id: NC_001422.1_feature-14
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -447,8 +417,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546402
 - feature_id: NC_001422.1_feature-15
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -485,8 +453,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546402
 - feature_id: NC_001422.1_feature-16
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -509,8 +475,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546408
 - feature_id: NC_001422.1_feature-17
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: mRNA
   coordinate_system: contig
@@ -536,8 +500,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546408
 - feature_id: NC_001422.1_feature-18
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -560,8 +522,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546399
 - feature_id: NC_001422.1_feature-19
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: mRNA
   coordinate_system: contig
@@ -587,8 +547,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546399
 - feature_id: NC_001422.1_feature-20
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -625,8 +583,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546399
 - feature_id: NC_001422.1_feature-21
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -649,8 +605,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546400
 - feature_id: NC_001422.1_feature-22
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -687,8 +641,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546400
 - feature_id: NC_001422.1_feature-23
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -711,8 +663,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546404
 - feature_id: NC_001422.1_feature-24
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -749,8 +699,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546404
 - feature_id: NC_001422.1_feature-25
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -787,8 +735,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546408
 - feature_id: NC_001422.1_feature-26
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -811,8 +757,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546401
 - feature_id: NC_001422.1_feature-27
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -847,8 +791,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546401
 - feature_id: NC_001422.1_feature-28
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: gene
   coordinate_system: contig
@@ -871,8 +813,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546407
 - feature_id: NC_001422.1_feature-29
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: CDS
   coordinate_system: contig
@@ -911,8 +851,6 @@ feature_rows:
   dbxref:
   - NCBIGene:2546407
 - feature_id: NC_001422.1_feature-30
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: misc_feature
   coordinate_system: contig
@@ -935,8 +873,6 @@ feature_rows:
   - key: note
     value: transcription start site
 - feature_id: NC_001422.1_feature-31
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: origin_of_replication
   coordinate_system: contig
@@ -959,8 +895,6 @@ feature_rows:
   - key: note
     value: origin of viral strand synthesis
 - feature_id: NC_001422.1_feature-32
-  source_files:
-  - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
   seqid: refseq:NC_001422.1
   feature_type: misc_feature
   coordinate_system: contig

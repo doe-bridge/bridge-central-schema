@@ -14,8 +14,6 @@
 # (DNA coordinates 100502..101215 (+), scaffold Ga0400286_00001, product as below).
 contig_collection_rows:
 - collection_id: img.taxon:3300041587
-  source_files:
-  - https://gold.jgi.doe.gov/download?mode=site_excel
   collection_type: metagenome
   name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
 contig_rows:
