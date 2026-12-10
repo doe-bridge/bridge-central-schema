@@ -2720,6 +2720,6 @@ classes:
     class_uri: bridge_central_schema:LocationPart
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-09T21:55:29'
+source_file_date: '2026-12-10T17:57:14'
 source_file_size: 1501
 
