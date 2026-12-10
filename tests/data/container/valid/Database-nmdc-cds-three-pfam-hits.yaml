@@ -36,6 +36,7 @@ feature_rows:
   start: 168
   end: 312
   coordinate_system: protein
+  method: pfam
   score: 94.0
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
@@ -66,6 +67,7 @@ feature_rows:
   start: 95
   end: 154
   coordinate_system: protein
+  method: pfam
   score: 64.0
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
@@ -96,6 +98,7 @@ feature_rows:
   start: 17
   end: 70
   coordinate_system: protein
+  method: pfam
   score: 42.5
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
