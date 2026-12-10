@@ -378,7 +378,7 @@
 <tr>
 <td><a href="../genus/">genus</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>The genus the taxon belongs to, as free text beside the grounded id</td>
+<td>The genus the taxon belongs to, as text</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -402,7 +402,7 @@
 <tr>
 <td><a href="../parent_taxon/">parent_taxon</a></td>
 <td>0..1 <br/> <a href="./">OrganismTaxon</a></td>
-<td>The taxon one rank up that this taxon belongs to, for walking the hierarchy: ...</td>
+<td>The taxon one rank up that this taxon belongs to: Populus trichocarpa's paren...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -453,7 +453,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>The id should be the taxon's own CURIE when one exists, such as NCBITaxon:3694 for Populus trichocarpa, so records join across sources without minting. NCBI Taxonomy is the default authority; ids from another authority go in alternative_taxonomy_ids.</li>
-<li>Measurable so that taxon-level reference facts, such as an expected genome size, can be stated as Measurements with a unit, method and source instead of as dedicated columns (what nmdc:Organism hardcodes as estimated_size and gc_content).</li>
+<li>Taxon-level facts, such as an expected genome size or a tolerated pressure range, are Measurements targeting the taxon, not dedicated columns: nmdc:Organism's estimated_size and gc_content, and GOLD's per-organism measurements (Measurement-005), are stated this way.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -504,9 +504,10 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The id should be the taxon's own CURIE when one exists, such as NCBITaxon:3694 for</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Populus trichocarpa, so records join across sources without minting. NCBI Taxonomy</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is the default authority; ids from another authority go in alternative_taxonomy_ids.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurable so that taxon-level reference facts, such as an expected genome size,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">can be stated as Measurements with a unit, method and source instead of as dedicated</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">columns (what nmdc:Organism hardcodes as estimated_size and gc_content).</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Taxon-level</span><span class="nv"> </span><span class="s">facts,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">expected</span><span class="nv"> </span><span class="s">genome</span><span class="nv"> </span><span class="s">size</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">tolerated</span><span class="nv"> </span><span class="s">pressure</span><span class="nv"> </span><span class="s">range,</span>
+<span class="w">  </span><span class="s">are</span><span class="nv"> </span><span class="s">Measurements</span><span class="nv"> </span><span class="s">targeting</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">taxon,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">dedicated</span><span class="nv"> </span><span class="s">columns:</span><span class="nv"> </span><span class="s">nmdc:Organism</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">estimated_size</span>
+<span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">gc_content,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">GOLD</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">per-organism</span><span class="nv"> </span><span class="s">measurements</span><span class="nv"> </span><span class="s">(Measurement-005),</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">stated</span>
+<span class="w">  </span><span class="s">this</span><span class="nv"> </span><span class="s">way.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">aliases</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxon</span>
@@ -554,9 +555,10 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The id should be the taxon's own CURIE when one exists, such as NCBITaxon:3694 for</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Populus trichocarpa, so records join across sources without minting. NCBI Taxonomy</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is the default authority; ids from another authority go in alternative_taxonomy_ids.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurable so that taxon-level reference facts, such as an expected genome size,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">can be stated as Measurements with a unit, method and source instead of as dedicated</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">columns (what nmdc:Organism hardcodes as estimated_size and gc_content).</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Taxon-level</span><span class="nv"> </span><span class="s">facts,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">expected</span><span class="nv"> </span><span class="s">genome</span><span class="nv"> </span><span class="s">size</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">tolerated</span><span class="nv"> </span><span class="s">pressure</span><span class="nv"> </span><span class="s">range,</span>
+<span class="w">  </span><span class="s">are</span><span class="nv"> </span><span class="s">Measurements</span><span class="nv"> </span><span class="s">targeting</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">taxon,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">dedicated</span><span class="nv"> </span><span class="s">columns:</span><span class="nv"> </span><span class="s">nmdc:Organism</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">estimated_size</span>
+<span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">gc_content,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">GOLD</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">per-organism</span><span class="nv"> </span><span class="s">measurements</span><span class="nv"> </span><span class="s">(Measurement-005),</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">stated</span>
+<span class="w">  </span><span class="s">this</span><span class="nv"> </span><span class="s">way.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">aliases</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxon</span>
@@ -618,8 +620,7 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">genus</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genus</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The genus the taxon belongs to, as free text beside the grounded</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">id.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The genus the taxon belongs to, as text.</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Populus</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shewanella</span>
@@ -653,8 +654,7 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">taxon_rank</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxon_rank</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">rank</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">taxon:</span><span class="nv"> </span><span class="s">species,</span><span class="nv"> </span><span class="s">genus,</span><span class="nv"> </span><span class="s">subspecies,</span><span class="nv"> </span><span class="s">variety.</span><span class="nv"> </span><span class="s">Free</span>
-<span class="w">      </span><span class="s">text</span><span class="nv"> </span><span class="s">until</span><span class="nv"> </span><span class="s">examples</span><span class="nv"> </span><span class="s">settle</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">vocabulary;</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">TDWG</span><span class="nv"> </span><span class="s">TaxonRank</span><span class="nv"> </span><span class="s">terms</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">candidate.'</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">rank</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">taxon:</span><span class="nv"> </span><span class="s">species,</span><span class="nv"> </span><span class="s">genus,</span><span class="nv"> </span><span class="s">subspecies,</span><span class="nv"> </span><span class="s">variety.'</span>
 <span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">species</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genus</span>
@@ -681,8 +681,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">parent_taxon</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parent_taxon</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">taxon</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">rank</span><span class="nv"> </span><span class="s">up</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">taxon</span><span class="nv"> </span><span class="s">belongs</span><span class="nv"> </span><span class="s">to,</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">walking</span><span class="nv"> </span><span class="s">the</span>
-<span class="w">      </span><span class="s">hierarchy:</span><span class="nv"> </span><span class="s">Populus</span><span class="nv"> </span><span class="s">trichocarpa</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">parent_taxon</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">genus</span><span class="nv"> </span><span class="s">Populus.'</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">taxon</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">rank</span><span class="nv"> </span><span class="s">up</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">taxon</span><span class="nv"> </span><span class="s">belongs</span><span class="nv"> </span><span class="s">to:</span><span class="nv"> </span><span class="s">Populus</span><span class="nv"> </span><span class="s">trichocarpa</span><span class="se">''</span><span class="s">s</span>
+<span class="w">      </span><span class="s">parent_taxon</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">genus</span><span class="nv"> </span><span class="s">Populus.'</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema:parentTaxon</span>
@@ -696,9 +696,7 @@
 <span class="w">  </span><span class="nt">alternative_taxonomy_ids</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alternative_taxonomy_ids</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identifiers for this taxon in taxonomic authorities other than the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">one the id uses, such as GTDB, LPSN or SeqCode. The id stays the one authority</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">records join on; nmdc-schema instead anticipates other authorities as separate</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">NcbiTaxon-like classes.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">one the id uses, such as GTDB, LPSN or SeqCode.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OrganismTaxon</span>
