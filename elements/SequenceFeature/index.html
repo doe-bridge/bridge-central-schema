@@ -367,6 +367,17 @@
 
 
 
+      SequenceFeature : method
+
+
+
+
+
+        SequenceFeature --&gt; "0..1" MethodEnum : method
+        click MethodEnum href "../MethodEnum/"
+
+
+
       SequenceFeature : note
 
       SequenceFeature : ontology_term
@@ -495,6 +506,12 @@
 <td><a href="../feature_type/">feature_type</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>What kind of feature the row is, GFF3 column 3, as a Sequence Ontology term n...</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../method/">method</a></td>
+<td>0..1 <br/> <a href="../MethodEnum/">MethodEnum</a></td>
+<td>The annotation method or reference database whose search produced this featur...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -740,6 +757,7 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">seqid</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">feature_type</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">method</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">start</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">end</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">coordinate_system</span>
@@ -955,6 +973,36 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">  </span><span class="nt">method</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">method</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The annotation method or reference database whose search produced</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">this feature, such as Pfam or KEGG Orthology.</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method</span>
+<span class="w">    </span><span class="nt">notes</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Distinct from feature_type, which says what kind of feature the row is (protein_hmm_match</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for a Pfam hit), from source, which is the tool and version (GFF3 column 2),</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and from generated_by, which is the run. Set it on evidence hits; leave it unset</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">on gene and RNA calls, where source already names the caller.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">feature_id has no required format, which is why method is a separate slot to</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">filter on. The IMG per-method converter in feature-table-corpus forms a hit's</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">feature_id as &lt;source ID&gt;|&lt;method&gt;|&lt;accession&gt; today, and should join the parts</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">with underscores instead, per the feature_id notes. In either form, when method</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is set on such a hit it equals that middle part, except for TMHMM and SignalP</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">hits, whose feature_id carries the IMG file suffixes tmh and cleavage_sites</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">while method is tmhmm or signalp. Other data, such as tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ends hit IDs in source-specific suffixes such as _pfam and _cath, which are</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not always MethodEnum values (_cath is cath_funfam), so a method taken from</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a feature_id needs mapping.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Added so one table can hold every method's hits and still be filtered or partitioned</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by method. Before it, the method was only inside feature_id, and two converters</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">spelled SUPERFAMILY hits differently (supfam and superfamily).</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:method</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MethodEnum</span>
 <span class="w">  </span><span class="nt">start</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">start</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1-based inclusive start; when location is present this is only the</span>

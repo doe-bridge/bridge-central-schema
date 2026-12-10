@@ -125,6 +125,10 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/MethodEnum/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/MissingValueReasonEnum/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -338,6 +342,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/member_of/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/method/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>

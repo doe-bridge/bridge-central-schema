@@ -499,6 +499,42 @@ enums:
         text: score
         description: A tool-specific score of no more specific kind.
         meaning: edam:data_1772
+  MethodEnum:
+    name: MethodEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/MethodEnum
+    description: Annotation method or reference database that produced an evidence
+      hit.
+    title: Method
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/feature-model
+    permissible_values:
+      pfam:
+        text: pfam
+        description: Pfam protein families, https://www.ebi.ac.uk/interpro/entry/pfam/
+      cog:
+        text: cog
+        description: Clusters of Orthologous Genes, https://www.ncbi.nlm.nih.gov/research/cog/
+      tigrfam:
+        text: tigrfam
+        description: TIGRFAMs protein families, https://www.ncbi.nlm.nih.gov/genome/annotation_prok/tigrfams/
+      smart:
+        text: smart
+        description: SMART protein domains, https://smart.embl.de/
+      supfam:
+        text: supfam
+        description: SUPERFAMILY structural domain assignments, https://supfam.org/
+      cath_funfam:
+        text: cath_funfam
+        description: CATH functional families (FunFams), https://www.cathdb.info/
+      ko_ec:
+        text: ko_ec
+        description: KEGG Orthology assignments and the EC numbers that come with
+          them, https://www.genome.jp/kegg/ko.html
+      tmhmm:
+        text: tmhmm
+        description: TMHMM transmembrane helix predictions.
+      signalp:
+        text: signalp
+        description: SignalP signal peptide predictions.
   TopologyEnum:
     name: TopologyEnum
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/TopologyEnum
@@ -1671,6 +1707,38 @@ slots:
     domain_of:
     - SequenceFeature
     range: string
+  method:
+    name: method
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/method
+    description: The annotation method or reference database whose search produced
+      this feature, such as Pfam or KEGG Orthology.
+    title: Method
+    notes:
+    - Distinct from feature_type, which says what kind of feature the row is (protein_hmm_match
+      for a Pfam hit), from source, which is the tool and version (GFF3 column 2),
+      and from generated_by, which is the run. Set it on evidence hits; leave it unset
+      on gene and RNA calls, where source already names the caller.
+    - feature_id has no required format, which is why method is a separate slot to
+      filter on. The IMG per-method converter in feature-table-corpus forms a hit's
+      feature_id as <source ID>|<method>|<accession> today, and should join the parts
+      with underscores instead, per the feature_id notes. In either form, when method
+      is set on such a hit it equals that middle part, except for TMHMM and SignalP
+      hits, whose feature_id carries the IMG file suffixes tmh and cleavage_sites
+      while method is tmhmm or signalp. Other data, such as tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml,
+      ends hit IDs in source-specific suffixes such as _pfam and _cath, which are
+      not always MethodEnum values (_cath is cath_funfam), so a method taken from
+      a feature_id needs mapping.
+    - Added so one table can hold every method's hits and still be filtered or partitioned
+      by method. Before it, the method was only inside feature_id, and two converters
+      spelled SUPERFAMILY hits differently (supfam and superfamily).
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/feature-model
+    mappings:
+    - bridge_central_schema:method
+    slot_uri: bridge_central_schema:method
+    owner: SequenceFeature
+    domain_of:
+    - SequenceFeature
+    range: MethodEnum
   start:
     name: start
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/start
@@ -2617,6 +2685,7 @@ classes:
     - seqid
     - source
     - feature_type
+    - method
     - start
     - end
     - coordinate_system
@@ -2720,6 +2789,6 @@ classes:
     class_uri: bridge_central_schema:LocationPart
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-10T18:00:54'
+source_file_date: '2026-12-10T18:02:06'
 source_file_size: 1501
 
