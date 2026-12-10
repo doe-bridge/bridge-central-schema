@@ -5,8 +5,9 @@
 # leaf as Samples. The records match
 # tests/data/valid/OrganismTaxon-populus-trichocarpa.yaml,
 # Strain-poplar-besc-97.yaml, Strain-poplar-nisqually-1.yaml,
-# Genotype-besc-97-resequencing.yaml, Variant-poplar-chr14-snp.yaml and
-# GenotypeVariant-besc-97-chr14-snp.yaml.
+# Genotype-besc-97-resequencing.yaml, Variant-poplar-chr14-snp.yaml,
+# GenotypeVariant-besc-97-chr14-snp.yaml and
+# VariantMeasurement-chr14-snp-allele-frequency.yaml.
 organism_taxon_rows:
   - id: NCBITaxon:3689
     name: Populus
@@ -55,6 +56,14 @@ genotype_variant_rows:
   - genotype: example:genotype-besc-97
     variant: example:variant-chr14-6906754-g-a
     zygosity: heterozygous
+variant_measurement_rows:
+  # What a call set states about the site itself (here VCF's INFO/AF)
+  # targets the Variant, not the genotype or the samples.
+  - observed_property: bridge_property:allele_frequency
+    feature_of_interest: example:variant-chr14-6906754-g-a
+    raw_value: "AF=0.41"
+    numeric_value: 0.41
+    source_field: INFO/AF
 sample_rows:
   # An individual plant grown from the BESC-97 accession. It represents the
   # genotype, so sample_of points at the Strain; taxon is reached through

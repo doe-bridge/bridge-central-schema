@@ -36,6 +36,7 @@ ROWS_SLOT_CLASS = {
     "genotype_rows": "Genotype",
     "variant_rows": "Variant",
     "genotype_variant_rows": "GenotypeVariant",
+    "variant_measurement_rows": "VariantMeasurement",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
@@ -51,6 +52,7 @@ ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "genotype_rows": "Genotype",
     "variant_rows": "Variant",
     "genotype_variant_rows": "GenotypeVariant",
+    "variant_measurement_rows": "VariantMeasurement",
 }
 
 

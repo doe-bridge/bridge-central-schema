@@ -1,0 +1,9 @@
+# The alternate-allele frequency of the Chr14 SNP
+# (Variant-poplar-chr14-snp.yaml) in the population it was called in, as a
+# Measurement targeting the Variant record: VCF's INFO/AF field as one row.
+# The value is illustrative, like the variant's coordinates.
+observed_property: bridge_property:allele_frequency
+feature_of_interest: example:variant-chr14-6906754-g-a
+raw_value: "AF=0.41"
+numeric_value: 0.41
+source_field: INFO/AF

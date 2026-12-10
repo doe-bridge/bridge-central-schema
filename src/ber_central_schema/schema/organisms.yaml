@@ -73,6 +73,7 @@ default_range: string
 imports:
   - linkml:types
   - core
+  - measurements
 
 classes:
 
@@ -260,10 +261,10 @@ classes:
       - >-
         Only the site columns of VCF are modeled: CHROM, POS, ID, REF and
         ALT. QUAL, FILTER and INFO describe one call set's evidence about
-        the site, not the variant itself, so they belong in Measurements
-        (the class is Measurable) or stay in the source file. The id
-        plays VCF's ID column: a dbSNP or EVA rs id when one exists, a
-        minted id otherwise.
+        the site, not the variant itself, so each becomes a
+        VariantMeasurement row targeting the site, or stays in the source
+        file. The id plays VCF's ID column: a dbSNP or EVA rs id when one
+        exists, a minted id otherwise.
       - >-
         chromosome and reference_assembly stay free text for now; linking
         them to the feature model's Contig and ContigCollection records
@@ -311,6 +312,30 @@ classes:
       - genotype
       - variant
       - zygosity
+
+  VariantMeasurement:
+    is_a: Measurement
+    description: >-
+      A Measurement whose target is a Variant: one fact a call set,
+      population study or annotation source states about the site, such
+      as an allele frequency, a site quality or a filter status, with the
+      usual Measurement slots for value, unit, method, time and source.
+    comments:
+      - >-
+        This is where the per-site VCF columns that Variant leaves out
+        land: QUAL becomes a row whose observed_property is a site
+        quality term, FILTER a coded_value row, and each INFO field its
+        own row, so one site can carry evidence from many call sets
+        without the Variant record changing.
+      - >-
+        feature_of_interest narrows from a free uriorcurie reference to a
+        Variant and becomes required, so every row targets a Variant
+        record and the generated table carries a real foreign key.
+    slot_usage:
+      feature_of_interest:
+        range: Variant
+        required: true
+        description: The Variant the stated fact is about.
 
 slots:
 

@@ -1,0 +1,7 @@
+# Derived from VariantMeasurement-chr14-snp-allele-frequency.yaml with the
+# required feature_of_interest removed, so validation fails for exactly one
+# reason.
+observed_property: bridge_property:allele_frequency
+raw_value: "AF=0.41"
+numeric_value: 0.41
+source_field: INFO/AF

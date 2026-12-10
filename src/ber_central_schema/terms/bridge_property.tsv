@@ -1,5 +1,6 @@
 id	label	definition
 bridge_property:air_temperature	air temperature	Temperature of the air around the feature of interest, at the height where it was measured.
+bridge_property:allele_frequency	allele frequency	Frequency of a variant's alternate allele among the allele copies of a population or call set.
 bridge_property:cell_length	cell length	Length of a cell along its longest axis.
 bridge_property:cell_width	cell width	Width of a cell, measured at right angles to its length.
 bridge_property:cesium_dissolved	dissolved cesium concentration	Concentration of dissolved cesium in a sample.
