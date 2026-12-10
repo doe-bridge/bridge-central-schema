@@ -36,6 +36,8 @@ imports:
   - linkml:types
   - core
   - measurements
+  - agents
+  - dataset
   - samples
   - attributes
   - ber_feature_model

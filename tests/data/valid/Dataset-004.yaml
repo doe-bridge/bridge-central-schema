@@ -1,0 +1,5 @@
+id: urn:uuid:bef73a96-522a-4726-a79d-040807d6b772
+name: Dataset with an unmapped variable
+license: https://creativecommons.org/licenses/by/4.0/
+variable_measured_label:
+  - soil moisture

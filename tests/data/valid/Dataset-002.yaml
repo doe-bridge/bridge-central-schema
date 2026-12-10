@@ -1,0 +1,22 @@
+id: urn:uuid:f1fa4dfe-343a-4e69-9171-63be5879f141
+name: Watershed measurements
+license: https://creativecommons.org/licenses/by/4.0/
+persistent_identifier: https://doi.org/10.1234/watershed-data
+landing_page: urn:uuid:f656a3b7-b89b-49de-b396-cec0a5ab32cb
+access_url: urn:uuid:3b68bef8-0324-4793-a2fc-3a5e9e74046f
+publication_date: '2026-11-01'
+spatial_coverage:
+  - urn:uuid:3c79f5e7-c3e9-4913-85a6-0db1c5d48545
+  - urn:uuid:1f966109-6e43-4cfe-aa33-858ab9ec60c4
+methods:
+  - Continuous sensor monitoring.
+related_works:
+  - 'Example et al. (2026), watershed methods.'
+creators:
+  - https://ror.org/01bj3aw27
+contributors:
+  - https://orcid.org/0000-0002-1825-0097
+  - https://ror.org/01bj3aw27
+funders:
+  - https://ror.org/01bj3aw27
+contact: https://orcid.org/0000-0002-1825-0097

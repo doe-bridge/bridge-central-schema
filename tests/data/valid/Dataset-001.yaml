@@ -1,0 +1,22 @@
+id: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+name: Soil survey draft
+description: Unpublished observations from a soil survey.
+license: https://creativecommons.org/licenses/by/4.0/
+associated_studies:
+  - urn:uuid:b8400b98-57d9-4200-99b2-c169e7d437b4
+temporal_coverage_start: '2025-04'
+temporal_coverage_end: '2025-10'
+spatial_coverage:
+  - urn:uuid:7a93b612-524d-4bb8-8e4e-63198a7a0fdd
+keywords:
+  - soil
+variable_measured:
+  - bridge_property:soil_organic_carbon_content
+variable_measured_label:
+  - soil moisture
+creators:
+  - https://orcid.org/0000-0002-1825-0097
+  - https://ror.org/01bj3aw27
+contributors:
+  - https://orcid.org/0000-0002-1825-0097
+contact: https://ror.org/01bj3aw27
