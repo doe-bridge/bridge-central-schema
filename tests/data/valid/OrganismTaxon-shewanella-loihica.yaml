@@ -1,0 +1,9 @@
+# Shewanella loihica, the taxon of GOLD organism Go0000189 (strain PV-4),
+# the record the measurements module's JGI isolate examples draw on.
+# NCBI Taxonomy record http://purl.obolibrary.org/obo/NCBITaxon_359303
+# (checked via OLS, 2026-12-09).
+id: NCBITaxon:359303
+name: Shewanella loihica
+genus: Shewanella
+specific_epithet: loihica
+taxon_rank: species

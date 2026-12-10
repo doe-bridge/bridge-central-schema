@@ -1,0 +1,4 @@
+# Derived from Strain-shewanella-pv-4.yaml. Invalid only because
+# classified_as is missing: a strain must name the taxon it belongs to.
+id: example:strain-shewanella-pv-4
+name: PV-4

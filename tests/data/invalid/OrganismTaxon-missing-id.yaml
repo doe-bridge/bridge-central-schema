@@ -1,0 +1,6 @@
+# Derived from OrganismTaxon-populus-trichocarpa.yaml. Invalid only because
+# it has no id, which the Identified mixin requires.
+name: Populus trichocarpa
+genus: Populus
+specific_epithet: trichocarpa
+taxon_rank: species

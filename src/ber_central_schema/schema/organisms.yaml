@@ -1,0 +1,543 @@
+---
+id: https://w3id.org/ber-data/bridge-central-schema/organisms
+name: organisms
+title: BRIDGE Organisms Module
+description: >-
+  Organism identity: OrganismTaxon, the classification shared by every
+  individual of a taxon; Strain, a named genetic line within one taxon;
+  Genotype, information about a line's genetic makeup; Variant, one VCF
+  site and alternate allele; GenotypeVariant, a genotype's call of one
+  variant; and VariantMeasurement, a measured fact about a variant. The
+  material individual is a Sample (samples.yaml), which points at the
+  strain or taxon it represents through sample_of.
+license: Apache-2.0
+comments:
+  - >-
+    Names follow external vocabularies. For the classification, Darwin
+    Core, schema.org and NCIT use "Taxon" and Biolink uses
+    "OrganismTaxon"; "organism" is not used, because OBO ontologies define
+    an organism as the material individual (COB:0000022, which replaced
+    the obsoleted OBI:0100026), modeled here as Sample. For the line,
+    GENO:0000112 "strain or breed" covers microbial strains and isolates,
+    plant germplasm accessions and cultivars, and animal breeds. For the
+    genetic description, GENO:0000536 defines a genotype as information
+    about genetic state, and SO:0001060 names a sequence variant.
+  - >-
+    Breeding, mutagenesis, engineering or isolation creates a new Strain,
+    whose derived_from_strain points at its parents; the OrganismTaxon
+    rows do not change. nmdc-schema's Organism class maps onto
+    OrganismTaxon plus the strain_name and isolate_name parts of Strain;
+    its estimated_size and gc_content become Measurements whose
+    feature_of_interest is the taxon or the strain.
+  - >-
+    A Genotype is information, not material: it describes a Strain
+    through genotype_of, and a Sample's sample_of never points at a
+    Genotype. A genotype reported with no named line is recorded as a
+    minimal Strain carrying only its taxon, described by that Genotype.
+see_also:
+  - https://dwc.tdwg.org/terms/#taxon
+  - https://schema.org/Taxon
+  - https://biolink.github.io/biolink-model/OrganismTaxon/
+  - https://biolink.github.io/biolink-model/Genotype/
+  - http://purl.obolibrary.org/obo/GENO_0000112
+  - http://purl.obolibrary.org/obo/GENO_0000536
+  - http://purl.obolibrary.org/obo/SO_0001060
+  - https://samtools.github.io/hts-specs/VCFv4.5.pdf
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  dwc: http://rs.tdwg.org/dwc/terms/
+  schema: http://schema.org/
+  biolink: https://w3id.org/biolink/vocab/
+  GENO: http://purl.obolibrary.org/obo/GENO_
+  SO: http://purl.obolibrary.org/obo/SO_
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  COB: http://purl.obolibrary.org/obo/COB_
+  EFO: http://www.ebi.ac.uk/efo/EFO_
+  edam: http://edamontology.org/
+  nmdc: https://w3id.org/nmdc/
+  MIXS: https://w3id.org/mixs/
+  prov: http://www.w3.org/ns/prov#
+  # Default id authority for OrganismTaxon, spelled and expanded as
+  # nmdc-schema does (rule 6 of docs/identifiers.md).
+  NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+  - measurements
+
+classes:
+
+  OrganismTaxon:
+    is_a: Thing
+    mixins:
+      - Identified
+      - Measurable
+    description: >-
+      A classification of organisms: the reference identity shared by every
+      individual of a taxon, such as its scientific name, genus and
+      specific epithet. It records what does not change when an individual
+      is mutated, bred or modified. Line-level identity is a Strain, and
+      the material individual is a Sample.
+    comments:
+      - >-
+        The id should be the taxon's own CURIE when one exists, such as
+        NCBITaxon:3694 for Populus trichocarpa, so records join across
+        sources without minting. NCBI Taxonomy is the default authority;
+        ids from another authority go in alternative_taxonomy_ids.
+      - >-
+        Taxon-level facts, such as an expected genome size or a tolerated
+        pressure range, are Measurements targeting the taxon, not
+        dedicated columns: nmdc:Organism's estimated_size and gc_content,
+        and GOLD's per-organism measurements (Measurement-005), are stated
+        this way.
+    aliases:
+      - taxon
+      - organism taxon
+      - taxonomic classification
+    slots:
+      - name
+      - description
+      - genus
+      - specific_epithet
+      - taxon_rank
+      - common_name
+      - parent_taxon
+      - alternative_taxonomy_ids
+    slot_usage:
+      name:
+        description: The scientific name of the taxon, such as Populus trichocarpa.
+        close_mappings:
+          - dwc:scientificName
+    exact_mappings:
+      - dwc:Taxon
+      - schema:Taxon
+      - biolink:OrganismTaxon
+    close_mappings:
+      - NCIT:C40098
+      - edam:data_1868
+    related_mappings:
+      # nmdc:Organism lumps the classification with line identity and the
+      # nominal individual; see this module's header comments.
+      - nmdc:Organism
+      - COB:0000022
+
+  Strain:
+    is_a: Thing
+    mixins:
+      - Identified
+      - Measurable
+    description: >-
+      A named genetic line of organisms within one taxon, maintained and
+      propagated as a unit of genetic identity: a microbial strain or
+      isolate, a plant germplasm accession or cultivar, or an animal breed
+      or stock. Deriving a line by breeding, mutagenesis, engineering or
+      isolation creates a new Strain; the taxon it is classified_as stays
+      the same.
+    comments:
+      - >-
+        GENO:0000112 defines a strain or breed as organisms "bred or
+        experimentally manipulated with the goal of being genetically
+        identical". This class also takes lines maintained and named
+        without being isogenic: a heterogeneous landrace accession is a
+        Strain.
+      - >-
+        An isolate (the lineage from one isolation event, possibly not yet
+        designated) and a strain (the named, propagated identity) share
+        this class; an isolate's name goes in name or alternative_names,
+        where nmdc-schema uses a separate isolate_name slot.
+      - >-
+        The material individuals and portions of a line are Samples whose
+        sample_of points at the Strain; a Sample whose line is unknown
+        points sample_of at the OrganismTaxon. The act that creates a line
+        can be recorded as a Process whose has_input is the parent Strain
+        or source Sample and whose has_output is the new Strain.
+    aliases:
+      - germplasm
+      - accession
+      - cultivar
+      - breed
+      - line
+      - isolate
+      - stock
+    slots:
+      - name
+      - description
+      - classified_as
+      - derived_from_strain
+      - alternative_names
+      - source_accessions
+      - reference_publication
+    slot_usage:
+      name:
+        description: The line's designation, such as PV-4, DSM 17748 or BESC-97.
+    close_mappings:
+      - GENO:0000112
+    related_mappings:
+      - EFO:0007059
+      - nmdc:Organism
+
+  Genotype:
+    is_a: Thing
+    mixins:
+      - Identified
+    description: >-
+      Information about the genetic makeup of a line: a genomic background
+      plus the variations known relative to it. A Genotype is a
+      description, not material. The line it describes is a Strain, named
+      by genotype_of; the material individuals are Samples, which point
+      sample_of at the Strain or taxon, never at a Genotype.
+    comments:
+      - >-
+        Revising the known variants makes a new Genotype record; the
+        Strain it describes stays the same record. Strain and Genotype
+        are many-to-many: independently derived lines can carry the same
+        genotype, and one line can have several Genotype records.
+      - >-
+        A Strain with no Genotype rows is an uncharacterized line. A
+        genotype reported with no named line is recorded as a minimal
+        Strain (its taxon and nothing more) that the Genotype describes.
+      - >-
+        Measurements target the thing they describe: an inbreeding
+        coefficient or heterozygosity targets the Strain, an allele
+        frequency targets the Variant as a VariantMeasurement, and
+        call-set quality stays with the dataset reference_publication
+        points at.
+      - >-
+        Per-locus detail is GenotypeVariant rows. A genotype whose
+        variation complement is a whole dataset, such as resequencing
+        variant calls, points reference_publication at the dataset.
+    aliases:
+      - genetic makeup
+      - allelic composition
+    slots:
+      - name
+      - description
+      - genotype_of
+      - genomic_background
+      - reference_publication
+    slot_usage:
+      name:
+        description: >-
+          The genotype label as reported, such as pif4-101/pif4-101; Col-0
+          for a mutant line or BESC-97 resequencing genotype for a
+          resequenced accession.
+    exact_mappings:
+      - GENO:0000536
+      - biolink:Genotype
+
+  Variant:
+    is_a: Thing
+    mixins:
+      - Identified
+      - Measurable
+    description: >-
+      One sequence variant as a VCF data line describes it: a chromosome,
+      a 1-based position, a reference allele and one alternate allele,
+      relative to a named reference assembly. A multi-allelic VCF line
+      decomposes into one Variant record per alternate allele.
+    comments:
+      - >-
+        Only the site columns of VCF are modeled: CHROM, POS, ID, REF and
+        ALT. QUAL, FILTER and INFO describe one call set's evidence about
+        the site and go in VariantMeasurement rows. The id plays VCF's ID
+        column: a dbSNP or EVA rs id when one exists, a minted id
+        otherwise.
+      - >-
+        chromosome and reference_assembly are free text, not references
+        to the feature model's Contig and ContigCollection records.
+    aliases:
+      - sequence variant
+      - SNP
+      - VCF record
+    slots:
+      - name
+      - description
+      - chromosome
+      - position
+      - reference_allele
+      - alternate_allele
+      - reference_assembly
+    slot_usage:
+      name:
+        description: >-
+          A human-readable label for the variant, such as Chr14:6906754
+          G>A.
+    exact_mappings:
+      - SO:0001060
+      - biolink:SequenceVariant
+
+  GenotypeVariant:
+    is_a: Thing
+    description: >-
+      The association between a Genotype and one Variant: the genotype
+      carries the variant's alternate allele with the stated zygosity,
+      which is what one VCF GT call records. A genotype's set of
+      GenotypeVariant rows is its variation complement.
+    comments:
+      - >-
+        An association row with no id, like Measurement: one row per
+        (genotype, variant) pair. zygosity carries VCF's GT field; with
+        biallelic Variant records, 0/1 is heterozygous, 1/1
+        homozygous_alternate and 0/0 homozygous_reference.
+    aliases:
+      - variant call
+      - allele association
+      - GT
+    slots:
+      - genotype
+      - variant
+      - zygosity
+
+  VariantMeasurement:
+    is_a: Measurement
+    description: >-
+      A Measurement whose target is a Variant: one fact a call set,
+      population study or annotation source states about the site, such
+      as an allele frequency, a site quality or a filter status, with the
+      usual Measurement slots for value, unit, method, time and source.
+    comments:
+      - >-
+        VCF's per-site evidence columns go here: QUAL as a site-quality
+        row, FILTER as a coded_value row, and each INFO field as its own
+        row. One site can carry rows from many call sets.
+    slot_usage:
+      feature_of_interest:
+        range: Variant
+        required: true
+        description: The Variant the stated fact is about.
+
+slots:
+
+  genus:
+    description: >-
+      The genus the taxon belongs to, as text.
+    exact_mappings:
+      - dwc:genus
+    close_mappings:
+      - nmdc:organism_genus
+    examples:
+      - value: Populus
+      - value: Shewanella
+
+  specific_epithet:
+    description: >-
+      The species epithet of the scientific name: trichocarpa in Populus
+      trichocarpa. Use sp. when the taxon has no assigned species name.
+    exact_mappings:
+      - dwc:specificEpithet
+    close_mappings:
+      - nmdc:organism_species
+    examples:
+      - value: trichocarpa
+      - value: loihica
+      - value: sp.
+
+  taxon_rank:
+    description: >-
+      The rank of the taxon: species, genus, subspecies, variety.
+    exact_mappings:
+      - dwc:taxonRank
+    close_mappings:
+      - schema:taxonRank
+    examples:
+      - value: species
+      - value: genus
+
+  common_name:
+    description: A common (vernacular) name of the taxon, such as black cottonwood.
+    exact_mappings:
+      - dwc:vernacularName
+
+  parent_taxon:
+    description: >-
+      The taxon one rank up that this taxon belongs to: Populus
+      trichocarpa's parent_taxon is the genus Populus.
+    range: OrganismTaxon
+    exact_mappings:
+      - schema:parentTaxon
+    close_mappings:
+      - dwc:parentNameUsageID
+
+  alternative_taxonomy_ids:
+    description: >-
+      Identifiers for this taxon in taxonomic authorities other than the
+      one the id uses, such as GTDB, LPSN or SeqCode.
+    range: uriorcurie
+    multivalued: true
+
+  classified_as:
+    description: >-
+      The taxon this strain belongs to: the classification that does not
+      change when the line is bred, mutated or engineered.
+    range: OrganismTaxon
+    required: true
+    close_mappings:
+      - nmdc:classified_as
+      - biolink:in_taxon
+    comments:
+      - >-
+        Single-valued: other authorities' ids live in the taxon's
+        alternative_taxonomy_ids. nmdc:classified_as is multivalued.
+
+  derived_from_strain:
+    description: >-
+      The strains this strain was derived from: the pedigree parents of a
+      cross, the background line of an engineered mutant, or the strain an
+      isolate was subcultured from. Named apart from Sample's derived_from,
+      which records material lineage.
+    range: Strain
+    multivalued: true
+    aliases:
+      - parent line
+      - background
+      - pedigree parent
+    close_mappings:
+      - prov:wasDerivedFrom
+
+  alternative_names:
+    description: >-
+      Other designations the line is known by, such as another collection's
+      strain number or a synonymous cultivar name.
+    multivalued: true
+
+  source_accessions:
+    description: >-
+      Identifiers for this line in germplasm repositories or culture
+      collections, such as atcc:BAA-1088 or a GRIN accession URL.
+    range: uriorcurie
+    multivalued: true
+
+  genotype_of:
+    description: >-
+      The strains whose genetic makeup this genotype describes. More than
+      one when independently derived lines carry the same genotype; empty
+      for a designed genotype that no line carries yet.
+    range: Strain
+    multivalued: true
+
+  genomic_background:
+    description: >-
+      The line relative to which the variations are expressed: the
+      background strain of a constructed line, such as Col-0 for an
+      Arabidopsis T-DNA insertion line, or the reference line variants
+      were called against for a resequenced accession, such as Nisqually-1
+      for Populus trichocarpa.
+    range: Strain
+    aliases:
+      - background strain
+      - reference line
+
+  chromosome:
+    description: >-
+      The chromosome, scaffold or contig the variant is on, as the
+      reference assembly names it: the VCF CHROM field.
+    aliases:
+      - CHROM
+      - contig name
+    examples:
+      - value: Chr14
+
+  position:
+    description: >-
+      The 1-based position of the first base of reference_allele on the
+      chromosome: the VCF POS field.
+    range: integer
+    aliases:
+      - POS
+    examples:
+      - value: "6906754"
+
+  reference_allele:
+    description: >-
+      The allele the reference assembly carries at the position: the VCF
+      REF field.
+    aliases:
+      - REF
+    examples:
+      - value: G
+
+  alternate_allele:
+    description: >-
+      The one alternate allele this record describes: the VCF ALT field,
+      after decomposing any multi-allelic line into one record per
+      alternate.
+    aliases:
+      - ALT
+    examples:
+      - value: A
+
+  reference_assembly:
+    description: >-
+      The genome assembly the chromosome name and position refer to, as
+      an accession or release name: what the VCF header's ##reference
+      line names. The assembled line itself is a Strain, reached through
+      the genotype's genomic_background.
+    examples:
+      - value: GCA_000002775.3
+      - value: Ptrichocarpa_v4_1
+
+  genotype:
+    description: The Genotype this call belongs to.
+    range: Genotype
+    required: true
+
+  variant:
+    description: The Variant being called.
+    range: Variant
+    required: true
+
+  zygosity:
+    description: >-
+      How many copies of the alternate allele the genotype carries, as
+      VCF GT states it, reduced to a term for biallelic records.
+    range: ZygosityEnum
+    close_mappings:
+      - GENO:0000608
+
+  reference_publication:
+    description: >-
+      A publication, genome report or database record describing this
+      line, taxon or genotype, as a DOI, PMID or URL, following the MIxS
+      ref_biomaterial pattern.
+    range: uriorcurie
+    multivalued: true
+    close_mappings:
+      - nmdc:ref_biomaterial
+      - MIXS:0000025
+
+enums:
+
+  ZygosityEnum:
+    description: >-
+      The zygosity of one variant call: VCF's GT field reduced to a term,
+      reading 0 as the reference allele and 1 as the record's alternate
+      allele.
+    see_also:
+      - http://purl.obolibrary.org/obo/GENO_0000133
+    permissible_values:
+      heterozygous:
+        description: One copy of the alternate allele (GT 0/1).
+        meaning: GENO:0000135
+      homozygous_alternate:
+        description: Two copies of the alternate allele (GT 1/1).
+        meaning: GENO:0000136
+      homozygous_reference:
+        description: >-
+          No copy of the alternate allele (GT 0/0), when a call set states
+          reference calls explicitly.
+        meaning: GENO:0000136
+      hemizygous:
+        description: >-
+          One allele present where only one can be (GT 1), as at a haploid
+          or sex-chromosome locus; the usual case for bacteria and archaea.
+        meaning: GENO:0000134
+      unspecified:
+        description: >-
+          The variant is carried but the copy number is not stated (GT ./1
+          or unknown).
+        meaning: GENO:0000137

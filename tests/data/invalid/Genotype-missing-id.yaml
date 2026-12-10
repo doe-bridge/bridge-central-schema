@@ -1,0 +1,5 @@
+# Derived from Genotype-besc-97-resequencing.yaml with the required id
+# removed, so validation fails for exactly one reason.
+name: BESC-97 resequencing genotype
+genotype_of:
+  - example:strain-besc-97

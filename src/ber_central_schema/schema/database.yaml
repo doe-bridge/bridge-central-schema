@@ -18,10 +18,11 @@ comments:
     records are ids.
   - >-
     The list slots cover only the classes this schema defines that have
-    records of their own: Sample, Measurement, ContigCollection, Contig and
-    SequenceFeature. Attribute, FeatureLocation, LocationPart and
-    AlignmentTarget get no list, because their records only appear inside
-    another record.
+    records of their own: Sample, Measurement, OrganismTaxon, Strain,
+    Genotype, Variant, GenotypeVariant, VariantMeasurement,
+    ContigCollection, Contig and SequenceFeature. Attribute,
+    FeatureLocation, LocationPart and AlignmentTarget get no list, because
+    their records only appear inside another record.
 see_also:
   - https://github.com/doe-bridge/bridge-central-schema/issues/20
 
@@ -74,6 +75,12 @@ classes:
     slots:
       - sample_rows
       - measurement_rows
+      - organism_taxon_rows
+      - strain_rows
+      - genotype_rows
+      - variant_rows
+      - genotype_variant_rows
+      - variant_measurement_rows
       - contig_collection_rows
       - contig_rows
       - feature_rows
@@ -124,6 +131,63 @@ slots:
       one SequenceFeature record, which becomes one row of the SequenceFeature
       table.
     range: SequenceFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  organism_taxon_rows:
+    description: >-
+      The OrganismTaxon records in this file or mock database. Each item is
+      one flat OrganismTaxon record, which becomes one row of the
+      OrganismTaxon table.
+    range: OrganismTaxon
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  strain_rows:
+    description: >-
+      The Strain records in this file or mock database. Each item is one flat
+      Strain record, which becomes one row of the Strain table.
+    range: Strain
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  genotype_rows:
+    description: >-
+      The Genotype records in this file or mock database. Each item is one
+      flat Genotype record, which becomes one row of the Genotype table.
+    range: Genotype
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  variant_rows:
+    description: >-
+      The Variant records in this file or mock database. Each item is one
+      flat Variant record, which becomes one row of the Variant table.
+    range: Variant
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  genotype_variant_rows:
+    description: >-
+      The GenotypeVariant records in this file or mock database. Each item
+      is one flat GenotypeVariant association record, which becomes one row
+      of the GenotypeVariant table.
+    range: GenotypeVariant
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  variant_measurement_rows:
+    description: >-
+      The VariantMeasurement records in this file or mock database. Each
+      item is one flat VariantMeasurement record, which becomes one row of
+      the VariantMeasurement table.
+    range: VariantMeasurement
     multivalued: true
     inlined: true
     inlined_as_list: true

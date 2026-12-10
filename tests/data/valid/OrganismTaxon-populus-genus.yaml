@@ -1,0 +1,7 @@
+# The genus Populus, the parent_taxon of Populus trichocarpa
+# (OrganismTaxon-populus-trichocarpa.yaml). NCBI Taxonomy record
+# http://purl.obolibrary.org/obo/NCBITaxon_3689 (checked via OLS, 2026-12-09).
+id: NCBITaxon:3689
+name: Populus
+genus: Populus
+taxon_rank: genus

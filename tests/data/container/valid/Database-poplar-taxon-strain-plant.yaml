@@ -1,0 +1,82 @@
+# The organism spine in one Database document: a taxon (classification,
+# never changes), strains (named genetic lines; a new line would be a new
+# row with derived_from_strain), a genotype (information describing a line
+# through genotype_of) with one variant call, and the material plant and
+# leaf as Samples. The records match
+# tests/data/valid/OrganismTaxon-populus-trichocarpa.yaml,
+# Strain-poplar-besc-97.yaml, Strain-poplar-nisqually-1.yaml,
+# Genotype-besc-97-resequencing.yaml, Variant-poplar-chr14-snp.yaml,
+# GenotypeVariant-besc-97-chr14-snp.yaml and
+# VariantMeasurement-chr14-snp-allele-frequency.yaml.
+organism_taxon_rows:
+  - id: NCBITaxon:3689
+    name: Populus
+    genus: Populus
+    taxon_rank: genus
+  - id: NCBITaxon:3694
+    name: Populus trichocarpa
+    genus: Populus
+    specific_epithet: trichocarpa
+    taxon_rank: species
+    common_name: black cottonwood
+    parent_taxon: NCBITaxon:3689
+strain_rows:
+  - id: example:strain-besc-97
+    name: BESC-97
+    description: A Populus trichocarpa genotype from the BESC association mapping population.
+    classified_as: NCBITaxon:3694
+  - id: example:strain-nisqually-1
+    name: Nisqually-1
+    description: The clonally propagated Populus trichocarpa individual sequenced for the species reference genome.
+    classified_as: NCBITaxon:3694
+    reference_publication:
+      - https://doi.org/10.1126/science.1128691
+genotype_rows:
+  # The genotype hangs off the strain, not the samples: the plant and leaf
+  # reach it through sample_of -> strain <- genotype_of.
+  - id: example:genotype-besc-97
+    name: BESC-97 resequencing genotype
+    description: The genome-wide variant complement of the BESC-97 accession, called against the Nisqually-1 reference.
+    genotype_of:
+      - example:strain-besc-97
+    genomic_background: example:strain-nisqually-1
+    reference_publication:
+      - https://www.osti.gov/dataexplorer/biblio/dataset/1411410
+variant_rows:
+  - id: example:variant-chr14-6906754-g-a
+    name: Chr14:6906754 G>A
+    chromosome: Chr14
+    position: 6906754
+    reference_allele: G
+    alternate_allele: A
+    reference_assembly: Ptrichocarpa_v4_1
+genotype_variant_rows:
+  # One VCF GT field as an association row: the genotype carries the
+  # variant's alternate allele with the stated zygosity.
+  - genotype: example:genotype-besc-97
+    variant: example:variant-chr14-6906754-g-a
+    zygosity: heterozygous
+variant_measurement_rows:
+  # What a call set states about the site itself (here VCF's INFO/AF)
+  # targets the Variant, not the genotype or the samples.
+  - observed_property: bridge_property:allele_frequency
+    feature_of_interest: example:variant-chr14-6906754-g-a
+    raw_value: "AF=0.41"
+    numeric_value: 0.41
+    source_field: INFO/AF
+sample_rows:
+  # An individual plant grown from the BESC-97 accession. It represents the
+  # genotype, so sample_of points at the Strain; taxon is reached through
+  # the strain's classified_as.
+  - id: example:plant-1061
+    name: plant 1061
+    description: One greenhouse-grown Populus trichocarpa plant of genotype BESC-97.
+    sample_of: example:strain-besc-97
+  # A leaf clipped from that plant: material lineage in derived_from,
+  # representation in sample_of.
+  - id: example:leaf-1061-a
+    name: leaf 1061-A
+    description: A leaf harvested from plant 1061 for phenotyping.
+    derived_from:
+      - example:plant-1061
+    sample_of: example:plant-1061

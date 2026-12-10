@@ -1,0 +1,10 @@
+# Populus trichocarpa, NCBI Taxonomy record
+# http://purl.obolibrary.org/obo/NCBITaxon_3694 (label and parent checked via
+# OLS, 2026-12-09).
+id: NCBITaxon:3694
+name: Populus trichocarpa
+genus: Populus
+specific_epithet: trichocarpa
+taxon_rank: species
+common_name: black cottonwood
+parent_taxon: NCBITaxon:3689

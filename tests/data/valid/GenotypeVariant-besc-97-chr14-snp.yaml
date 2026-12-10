@@ -1,0 +1,7 @@
+# The call of the Chr14 SNP (Variant-poplar-chr14-snp.yaml) in the BESC-97
+# resequencing genotype (Genotype-besc-97-resequencing.yaml): one VCF GT
+# field as an association row, 0/1 reduced to heterozygous. No id, like
+# Measurement: one row per (genotype, variant) pair.
+genotype: example:genotype-besc-97
+variant: example:variant-chr14-6906754-g-a
+zygosity: heterozygous

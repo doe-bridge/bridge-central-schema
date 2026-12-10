@@ -1,0 +1,14 @@
+# Shewanella loihica PV-4, GOLD organism Go0000189
+# (https://gold.jgi.doe.gov/organism?id=Go0000189): the strain-identity half
+# of what nmdc:Organism carries in strain_name. The taxon half is
+# tests/data/valid/OrganismTaxon-shewanella-loihica.yaml.
+id: example:strain-shewanella-pv-4
+name: PV-4
+description: Type strain of Shewanella loihica, isolated from iron-rich microbial mats at the Loihi Seamount.
+classified_as: NCBITaxon:359303
+alternative_names:
+  - DSM 17748
+source_accessions:
+  - atcc:BAA-1088
+reference_publication:
+  - https://gold.jgi.doe.gov/organism?id=Go0000189
