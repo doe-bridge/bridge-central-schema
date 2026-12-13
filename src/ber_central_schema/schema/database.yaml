@@ -18,8 +18,8 @@ comments:
     records are ids.
   - >-
     The list slots cover the classes this schema defines whose records can
-    be rows of their own: Sample, Measurement, Attribute, ContigCollection,
-    Contig and SequenceFeature. An Attribute row in attribute_rows names the
+    be rows of their own: Sample, Measurement, PhenotypicMeasurement,
+    Attribute, ContigCollection, Contig and SequenceFeature. An Attribute row in attribute_rows names the
     record it describes in feature_of_interest. FeatureLocation, LocationPart
     and AlignmentTarget get no list, because their records only appear inside
     another record.
@@ -38,6 +38,7 @@ imports:
   - samples
   - measurements
   - attributes
+  - phenotypic_measurements
   - ber_feature_model
 
 classes:
@@ -76,6 +77,7 @@ classes:
     slots:
       - sample_rows
       - measurement_rows
+      - phenotypic_measurement_rows
       - attribute_rows
       - contig_collection_rows
       - contig_rows
@@ -98,6 +100,16 @@ slots:
       flat Measurement record, which becomes one row of the Measurement
       table.
     range: Measurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  phenotypic_measurement_rows:
+    description: >-
+      The PhenotypicMeasurement records in this file or mock database. Each
+      item is one flat PhenotypicMeasurement record, which becomes one row
+      of the PhenotypicMeasurement table.
+    range: PhenotypicMeasurement
     multivalued: true
     inlined: true
     inlined_as_list: true
