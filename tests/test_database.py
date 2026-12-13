@@ -31,7 +31,7 @@ INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
 ROWS_SLOT_CLASS = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
-    "organism_taxon_rows": "OrganismTaxon",
+    "ncbi_taxon_rows": "NCBITaxon",
     "strain_rows": "Strain",
     "genotype_rows": "Genotype",
     "variant_rows": "Variant",
@@ -47,7 +47,7 @@ ROWS_SLOT_CLASS = {
 ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
-    "organism_taxon_rows": "OrganismTaxon",
+    "ncbi_taxon_rows": "NCBITaxon",
     "strain_rows": "Strain",
     "genotype_rows": "Genotype",
     "variant_rows": "Variant",

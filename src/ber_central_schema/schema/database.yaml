@@ -18,7 +18,7 @@ comments:
     records are ids.
   - >-
     The list slots cover only the classes this schema defines that have
-    records of their own: Sample, Measurement, OrganismTaxon, Strain,
+    records of their own: Sample, Measurement, NCBITaxon, Strain,
     Genotype, Variant, GenotypeVariant, VariantMeasurement,
     ContigCollection, Contig and SequenceFeature. Attribute,
     FeatureLocation, LocationPart and AlignmentTarget get no list, because
@@ -75,7 +75,7 @@ classes:
     slots:
       - sample_rows
       - measurement_rows
-      - organism_taxon_rows
+      - ncbi_taxon_rows
       - strain_rows
       - genotype_rows
       - variant_rows
@@ -135,12 +135,12 @@ slots:
     inlined: true
     inlined_as_list: true
 
-  organism_taxon_rows:
+  ncbi_taxon_rows:
     description: >-
-      The OrganismTaxon records in this file or mock database. Each item is
-      one flat OrganismTaxon record, which becomes one row of the
-      OrganismTaxon table.
-    range: OrganismTaxon
+      The NCBITaxon records in this file or mock database. Each item is
+      one flat NCBITaxon record, which becomes one row of the
+      NCBITaxon table.
+    range: NCBITaxon
     multivalued: true
     inlined: true
     inlined_as_list: true

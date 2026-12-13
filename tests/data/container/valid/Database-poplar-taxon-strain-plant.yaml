@@ -3,12 +3,12 @@
 # row with derived_from_strain), a genotype (information describing a line
 # through genotype_of) with one variant call, and the material plant and
 # leaf as Samples. The records match
-# tests/data/valid/OrganismTaxon-populus-trichocarpa.yaml,
+# tests/data/valid/NCBITaxon-populus-trichocarpa.yaml,
 # Strain-poplar-besc-97.yaml, Strain-poplar-nisqually-1.yaml,
 # Genotype-besc-97-resequencing.yaml, Variant-poplar-chr14-snp.yaml,
 # GenotypeVariant-besc-97-chr14-snp.yaml and
 # VariantMeasurement-chr14-snp-allele-frequency.yaml.
-organism_taxon_rows:
+ncbi_taxon_rows:
   - id: NCBITaxon:3689
     name: Populus
     genus: Populus

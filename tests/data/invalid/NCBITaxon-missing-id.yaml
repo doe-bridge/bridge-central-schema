@@ -1,4 +1,4 @@
-# Derived from OrganismTaxon-populus-trichocarpa.yaml. Invalid only because
+# Derived from NCBITaxon-populus-trichocarpa.yaml. Invalid only because
 # it has no id, which the Identified mixin requires.
 name: Populus trichocarpa
 genus: Populus
