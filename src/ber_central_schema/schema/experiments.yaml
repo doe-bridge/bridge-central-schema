@@ -1,0 +1,139 @@
+---
+id: https://w3id.org/ber-data/bridge-central-schema/experiments
+name: experiments
+title: BRIDGE Experiments module
+description: >-
+  The Experiment class: one designed unit of work, such as a greenhouse
+  trial, a field survey, or one season of a campaign, at one place and
+  time. An Experiment groups the samples studied, the treatments applied,
+  the conditions held, and the datasets produced.
+license: Apache-2.0
+see_also:
+  - https://github.com/doe-bridge/bridge-central-schema
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  schema: http://schema.org/
+  biolink: https://w3id.org/biolink/vocab/
+  nmdc: https://w3id.org/nmdc/
+  OBI: http://purl.obolibrary.org/obo/OBI_
+  # PPEO is the OWL rendering of MIAPPE, so ppeo mappings carry MIAPPE names.
+  ppeo: http://purl.org/ppeo/PPEO.owl#
+
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+
+classes:
+
+  Experiment:
+    is_a: Thing
+    mixins:
+      - Identified
+      - Measurable
+    description: >-
+      One designed unit of work: a trial, a survey, or one season of a
+      campaign, at one place and time. An Experiment groups the samples
+      studied, the treatments applied, the conditions held, and the
+      datasets produced.
+    comments:
+      - >-
+        MIAPPE and ISA name this grain Study. It is named Experiment here
+        because the draft funded-unit class ResearchProject (PR #48) was
+        previously named Study, and nmdc:Study maps to ResearchProject.
+      - >-
+        A later module adds Treatment. A Treatment names its experiment in
+        part_of_experiment, and a Sample names its experiment in
+        associated_experiment.
+      - >-
+        Environment and husbandry conditions are Measurement records with
+        feature_of_interest the Experiment id and value_role setting (a
+        programmed temperature) or measured (a sensed one), written once
+        per experiment rather than once per sample.
+      - >-
+        An observational survey is an Experiment whose design varies no
+        factor. Most soil microbiome experiments are observational.
+      - >-
+        No public registry mints experiment ids, so sources mint their
+        own.
+    exact_mappings:
+      - ppeo:study
+    close_mappings:
+      - biolink:Study
+    related_mappings:
+      - OBI:0000066
+    aliases:
+      - study
+      - trial
+      - field season
+      - campaign season
+    slots:
+      - name
+      - description
+      - part_of_project
+      - design_description
+      - growth_facility
+      - start_date
+      - end_date
+      - associated_datasets
+
+slots:
+
+  part_of_project:
+    range: uriorcurie
+    description: >-
+      The id of the research project or initiative this experiment belongs
+      to.
+    comments:
+      - Becomes a ResearchProject reference when that class lands (PR #48).
+    close_mappings:
+      - schema:isPartOf
+
+  design_description:
+    description: >-
+      Free-text description of the experimental design: the factors
+      crossed, the number of replicates, the randomization.
+    comments:
+      - "MIAPPE: description of the experimental design."
+    close_mappings:
+      - ppeo:experimental_design
+
+  growth_facility:
+    description: >-
+      Where the work was done: a field site, a greenhouse, a growth
+      chamber, or a laboratory, with the facility named when it has a
+      name.
+    comments:
+      - "MIAPPE: growth facility."
+    close_mappings:
+      - ppeo:growth_facility
+
+  start_date:
+    description: >-
+      When the experiment started, in ISO 8601 at whatever resolution the
+      source gives: a year (2022), a month (2022-08), or a date
+      (2022-08-09).
+    close_mappings:
+      - schema:startDate
+
+  end_date:
+    description: >-
+      When the experiment ended, in ISO 8601 at whatever resolution the
+      source gives. Leave out while the experiment is running.
+    close_mappings:
+      - schema:endDate
+
+  associated_datasets:
+    range: uriorcurie
+    multivalued: true
+    description: >-
+      Ids of the datasets this experiment produced, such as DOIs or
+      repository accessions.
+    comments:
+      - Becomes a Dataset reference when that class lands (PR #42).
+    close_mappings:
+      - schema:dataset
