@@ -1,0 +1,12 @@
+# The +9 degree level of the SPRUCE temperature differential factor,
+# the warmest enclosures. Derived from
+# Treatment-spruce-warming-plus-4-5.yaml; the level is real
+# (https://mnspruce.ornl.gov/).
+id: example:treatment-spruce-warming-plus-9
+name: "+9 C above ambient"
+part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+factor_name: temperature_differential
+factor_type: soil_temperature_regime
+raw_value: "+9 C"
+numeric_value: 9
+unit: Cel

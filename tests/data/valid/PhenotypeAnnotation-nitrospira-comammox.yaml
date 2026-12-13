@@ -1,0 +1,12 @@
+# From Daims et al. 2015 (Nature 528:504-509, doi:10.1038/nature16461):
+# Candidatus Nitrospira inopinata performs complete nitrification,
+# oxidizing ammonia through nitrite to nitrate in one organism. A
+# taxon-level claim with no conditions: it holds under the conditions
+# of the reference.
+id: example:annotation-nitrospira-inopinata-comammox
+subject: NCBITaxon:1715989 # Candidatus Nitrospira inopinata
+phenotype_term: METPO:1005001 # nitrification
+single_reference: doi:10.1038/nature16461
+description: >-
+  Complete nitrification by a single organism: ammonia oxidized through
+  nitrite to nitrate.

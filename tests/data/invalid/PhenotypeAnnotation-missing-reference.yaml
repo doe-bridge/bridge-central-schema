@@ -1,0 +1,10 @@
+# Invalid: single_reference is required, because a claim stands on its
+# reference. Derived from PhenotypeAnnotation-nitrospira-comammox.yaml
+# with single_reference removed and nothing else changed, so it fails
+# for exactly one reason.
+id: example:annotation-nitrospira-inopinata-comammox
+subject: NCBITaxon:1715989 # Candidatus Nitrospira inopinata
+phenotype_term: METPO:1005001 # nitrification
+description: >-
+  Complete nitrification by a single organism: ammonia oxidized through
+  nitrite to nitrate.

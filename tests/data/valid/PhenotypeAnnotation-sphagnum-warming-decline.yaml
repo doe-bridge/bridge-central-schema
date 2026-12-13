@@ -1,0 +1,16 @@
+# From Norby, Childs, Hanson and Warren 2019 (Ecology and Evolution
+# 9:12571-12585, doi:10.1002/ece3.5722): annual Sphagnum productivity
+# in the SPRUCE experiment declined linearly with warming, and cover
+# fell below half in the warmest (+9 C) enclosures. The subject is the
+# Sphagnum genus taxon; the conditions are SPRUCE treatment records.
+id: example:annotation-sphagnum-spruce-decline
+subject: NCBITaxon:13804 # Sphagnum
+phenotype_term: PATO:0001492 # growth rate
+qualifier_term: PATO:0000911 # decreased rate
+single_reference: doi:10.1002/ece3.5722
+condition_treatments:
+  - example:treatment-spruce-warming-plus-9
+description: >-
+  Annual Sphagnum productivity declined linearly with increasing
+  temperature; cover fell from near 100 percent to under 50 percent in
+  the warmest enclosures.

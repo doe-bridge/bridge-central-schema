@@ -34,6 +34,7 @@ ROWS_SLOT_CLASS = {
     "attribute_rows": "Attribute",
     "experiment_rows": "Experiment",
     "treatment_rows": "Treatment",
+    "phenotype_annotation_rows": "PhenotypeAnnotation",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
@@ -47,6 +48,7 @@ ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "attribute_rows": "Attribute",
     "experiment_rows": "Experiment",
     "treatment_rows": "Treatment",
+    "phenotype_annotation_rows": "PhenotypeAnnotation",
 }
 
 

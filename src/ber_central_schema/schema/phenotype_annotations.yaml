@@ -1,0 +1,115 @@
+---
+id: https://w3id.org/ber-data/bridge-central-schema/phenotype_annotations
+name: phenotype_annotations
+title: BRIDGE Phenotype annotations module
+description: >-
+  The PhenotypeAnnotation class: a referenced claim that an organism,
+  strain or genotype shows a phenotype, from literature or curation,
+  kept apart from measurements.
+license: Apache-2.0
+see_also:
+  - https://github.com/doe-bridge/bridge-central-schema
+  # The class is modeled on the Alliance of Genome Resources phenotype
+  # annotation: statement, required reference, negation, conditions.
+  - https://github.com/alliance-genome/agr_curation_schema
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  biolink: https://w3id.org/biolink/vocab/
+  PATO: http://purl.obolibrary.org/obo/PATO_
+
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+  - treatments
+
+classes:
+
+  PhenotypeAnnotation:
+    is_a: Thing
+    mixins:
+      - Identified
+    description: >-
+      A referenced claim that an organism, strain or genotype shows a
+      phenotype: Sphagnum productivity decreases under warming,
+      Nitrospira inopinata performs complete nitrification. The claim
+      stands on its reference, not on measurements in this database.
+    comments:
+      - >-
+        A claim is not a Measurement. A Measurement with value_role
+        interpreted summarizes measurements in the same dataset; a
+        PhenotypeAnnotation comes from a publication or a curator and
+        always names its reference.
+      - >-
+        negated true records that the phenotype is absent: a
+        non-motile isolate, a line that does not flower early. Absence
+        of a claim records nothing.
+      - >-
+        condition_treatments names the levels under which the claim
+        holds. A claim with no conditions holds under the conditions of
+        the reference.
+      - >-
+        Most community-level soil datasets have no phenotype
+        annotations. Isolate descriptions and the literature are the
+        sources.
+    related_mappings:
+      - biolink:EntityToPhenotypicFeatureAssociation
+    slots:
+      - subject
+      - phenotype_term
+      - qualifier_term
+      - negated
+      - single_reference
+      - supported_by
+      - condition_treatments
+      - description
+
+slots:
+
+  subject:
+    range: uriorcurie
+    required: true
+    description: >-
+      The organism-level record the claim is about: a strain, taxon or
+      genotype id.
+
+  phenotype_term:
+    range: uriorcurie
+    required: true
+    description: >-
+      The phenotype claimed, as an ontology term: PATO, METPO, OBA or
+      TO.
+
+  qualifier_term:
+    range: uriorcurie
+    description: >-
+      A term that qualifies the phenotype, such as a PATO direction:
+      decreased, increased.
+
+  negated:
+    range: boolean
+    description: True when the claim is that the phenotype is absent.
+
+  single_reference:
+    range: uriorcurie
+    required: true
+    description: >-
+      The one publication or dataset the claim comes from: a DOI, PMID
+      or OSTI id.
+
+  supported_by:
+    range: uriorcurie
+    multivalued: true
+    description: >-
+      Ids of measurements or datasets that back the claim, when the
+      source provides them.
+
+  condition_treatments:
+    range: Treatment
+    multivalued: true
+    description: >-
+      The treatment levels under which the claimed phenotype holds.

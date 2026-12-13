@@ -1,0 +1,62 @@
+# The SPRUCE warming experiment in one Database document: the
+# experiment, three levels of its temperature differential factor (the
+# +0 control, +4.5 and +9), and a referenced claim that holds under the
+# +9 level. The records match tests/data/valid/
+# Experiment-spruce-whole-ecosystem-warming.yaml,
+# Treatment-spruce-warming-plus-0.yaml,
+# Treatment-spruce-warming-plus-4-5.yaml,
+# Treatment-spruce-warming-plus-9.yaml and
+# PhenotypeAnnotation-sphagnum-warming-decline.yaml.
+experiment_rows:
+  - id: example:experiment-spruce-whole-ecosystem-warming
+    name: SPRUCE whole-ecosystem warming
+    description: >-
+      Whole-ecosystem warming of a Picea mariana and Sphagnum bog, with
+      peatland microbial communities sampled across the warming levels.
+    part_of_project: nmdc:sty-11-33fbta56
+    design_description: >-
+      Five temperature differentials (+0, +2.25, +4.5, +6.75, +9 degrees C
+      above ambient) applied to air and peat in open enclosures, crossed
+      with ambient or elevated CO2.
+    growth_facility: field, S1 bog, Marcell Experimental Forest, Minnesota
+    start_date: "2015"
+    associated_datasets:
+      - doi:10.25585/1488099
+treatment_rows:
+  - id: example:treatment-spruce-warming-plus-0
+    name: "+0 C above ambient"
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+    factor_name: temperature_differential
+    factor_type: soil_temperature_regime
+    is_control: true
+    raw_value: "+0 C"
+    numeric_value: 0
+    unit: Cel
+  - id: example:treatment-spruce-warming-plus-4-5
+    name: "+4.5 C above ambient"
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+    factor_name: temperature_differential
+    factor_type: soil_temperature_regime
+    raw_value: "+4.5 C"
+    numeric_value: 4.5
+    unit: Cel
+  - id: example:treatment-spruce-warming-plus-9
+    name: "+9 C above ambient"
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+    factor_name: temperature_differential
+    factor_type: soil_temperature_regime
+    raw_value: "+9 C"
+    numeric_value: 9
+    unit: Cel
+phenotype_annotation_rows:
+  - id: example:annotation-sphagnum-spruce-decline
+    subject: NCBITaxon:13804 # Sphagnum
+    phenotype_term: PATO:0001492 # growth rate
+    qualifier_term: PATO:0000911 # decreased rate
+    single_reference: doi:10.1002/ece3.5722
+    condition_treatments:
+      - example:treatment-spruce-warming-plus-9
+    description: >-
+      Annual Sphagnum productivity declined linearly with increasing
+      temperature; cover fell from near 100 percent to under 50 percent in
+      the warmest enclosures.
