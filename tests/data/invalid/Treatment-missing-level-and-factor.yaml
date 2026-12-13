@@ -1,0 +1,9 @@
+# Invalid: neither name nor factor_name is populated, so the record says
+# neither which level it is nor which factor it is a level of. Derived
+# from Treatment-opal-67-spike-dose-200.yaml with both removed, so it
+# fails for exactly one reason (the any_of condition).
+id: example:treatment-opal-67-spike-dose-200
+part_of_experiment: example:experiment-opal-67
+factor_type: chemical_administration
+raw_value: "200"
+numeric_value: 200

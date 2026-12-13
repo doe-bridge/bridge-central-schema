@@ -1,0 +1,50 @@
+# A designed experiment in one Database document: the OPAL study 67
+# pennycress dose factorial, two of its six dose levels (the control arm
+# and one dose), and one plant of the dose-200 group. The chain is
+# Experiment <- part_of_experiment <- Treatment <- applied_treatments <-
+# Sample. The records match tests/data/valid/
+# Experiment-opal-67-dose-response.yaml,
+# Treatment-opal-67-spike-dose-0.yaml,
+# Treatment-opal-67-spike-dose-200.yaml and
+# Sample-opal-67-plant-29013.yaml.
+experiment_rows:
+  - id: example:experiment-opal-67
+    name: OPAL study 67 pennycress dose response
+    description: >-
+      Greenhouse genotype x dose factorial on Thlaspi arvense at the Advanced
+      Plant Phenotyping Laboratory, Oak Ridge National Laboratory.
+    part_of_project: example:investigation-appl-opal
+    design_description: >-
+      Genotype x dose factorial: 12 Thlaspi arvense genotypes crossed with a
+      six-level dose series (0, 50, 100, 200, 500, 1000 - analyte and unit
+      unconfirmed) at 5 replicates, 360 plants, 48 rounds over 2026-04-06 to
+      2026-05-07, five modalities, 25,752 weighing records.
+    growth_facility: >-
+      Advanced Plant Phenotyping Laboratory (APPL), Oak Ridge National
+      Laboratory; PSI PlantScreen Modular conveyor greenhouse system.
+    start_date: "2026-04-06"
+    end_date: "2026-05-07"
+treatment_rows:
+  - id: example:treatment-opal-67-spike-dose-0
+    name: spike_dose=0
+    part_of_experiment: example:experiment-opal-67
+    factor_name: spike_dose
+    factor_type: chemical_administration
+    is_control: true
+    raw_value: "0"
+    numeric_value: 0
+  - id: example:treatment-opal-67-spike-dose-200
+    name: spike_dose=200
+    part_of_experiment: example:experiment-opal-67
+    factor_name: spike_dose
+    factor_type: chemical_administration
+    raw_value: "200"
+    numeric_value: 200
+sample_rows:
+  - id: example:opal-67-plant-29013
+    name: plant 29013
+    description: >-
+      Pot-grown Thlaspi arvense plant of genotype RIL 407 in OPAL study 67.
+    associated_experiment: example:experiment-opal-67
+    applied_treatments:
+      - example:treatment-opal-67-spike-dose-200

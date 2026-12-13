@@ -6,7 +6,7 @@ description: >-
   The central BRIDGE schema for harmonized cross-BER data access. Defines
   shared base elements and composes domain modules (currently:
   core.yaml, measurements.yaml, samples.yaml, attributes.yaml,
-  experiments.yaml and ber_feature_model.yaml).
+  experiments.yaml, treatments.yaml and ber_feature_model.yaml).
 license: Apache-2.0
 comments:
   - >-
@@ -28,6 +28,8 @@ prefixes:
   # ScoreTypeEnum).
   MIXS: https://w3id.org/mixs/
   edam: http://edamontology.org/
+  # treatments.yaml's ExperimentalFactorTypeEnum uses EO in its meanings.
+  EO: http://purl.obolibrary.org/obo/EO_
   schema: http://schema.org/
 default_prefix: bridge_central_schema
 default_range: string
@@ -39,4 +41,5 @@ imports:
   - samples
   - attributes
   - experiments
+  - treatments
   - ber_feature_model

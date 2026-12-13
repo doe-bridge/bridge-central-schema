@@ -28,6 +28,7 @@ prefixes:
   MIXS: https://w3id.org/mixs/
   edam: http://edamontology.org/
   GENO: http://purl.obolibrary.org/obo/GENO_
+  EO: http://purl.obolibrary.org/obo/EO_
 default_prefix: bridge_central_schema
 default_range: string
 

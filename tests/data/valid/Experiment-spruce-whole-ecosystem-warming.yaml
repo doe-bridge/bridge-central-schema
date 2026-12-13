@@ -1,0 +1,20 @@
+# The SPRUCE whole-ecosystem warming experiment at the S1 bog, Marcell
+# Experimental Forest, Minnesota: a manipulative soil microbiome design,
+# unlike the observational East River survey. Project and dataset ids
+# are from the NMDC study record; design facts from the project site.
+# https://mnspruce.ornl.gov/
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:sty-11-33fbta56
+id: example:experiment-spruce-whole-ecosystem-warming
+name: SPRUCE whole-ecosystem warming
+description: >-
+  Whole-ecosystem warming of a Picea mariana and Sphagnum bog, with
+  peatland microbial communities sampled across the warming levels.
+part_of_project: nmdc:sty-11-33fbta56
+design_description: >-
+  Five temperature differentials (+0, +2.25, +4.5, +6.75, +9 degrees C
+  above ambient) applied to air and peat in open enclosures, crossed
+  with ambient or elevated CO2.
+growth_facility: field, S1 bog, Marcell Experimental Forest, Minnesota
+start_date: "2015"
+associated_datasets:
+  - doi:10.25585/1488099

@@ -1,0 +1,9 @@
+# Invalid: part_of_experiment is required. Derived from
+# Treatment-opal-67-spike-dose-200.yaml with part_of_experiment removed
+# and nothing else changed, so it fails for exactly one reason.
+id: example:treatment-opal-67-spike-dose-200
+name: spike_dose=200
+factor_name: spike_dose
+factor_type: chemical_administration
+raw_value: "200"
+numeric_value: 200

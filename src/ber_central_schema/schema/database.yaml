@@ -19,8 +19,8 @@ comments:
   - >-
     The list slots cover the classes this schema defines whose records can
     be rows of their own: Sample, Measurement, Attribute, Experiment,
-    ContigCollection, Contig and SequenceFeature. An Attribute row in
-    attribute_rows names the
+    Treatment, ContigCollection, Contig and SequenceFeature. An Attribute
+    row in attribute_rows names the
     record it describes in feature_of_interest. FeatureLocation, LocationPart
     and AlignmentTarget get no list, because their records only appear inside
     another record.
@@ -40,6 +40,7 @@ imports:
   - measurements
   - attributes
   - experiments
+  - treatments
   - ber_feature_model
 
 classes:
@@ -80,6 +81,7 @@ classes:
       - measurement_rows
       - attribute_rows
       - experiment_rows
+      - treatment_rows
       - contig_collection_rows
       - contig_rows
       - feature_rows
@@ -110,6 +112,15 @@ slots:
       The Experiment records in this file or mock database. Each item is one
       flat Experiment record, which becomes one row of the Experiment table.
     range: Experiment
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  treatment_rows:
+    description: >-
+      The Treatment records in this file or mock database. Each item is one
+      flat Treatment record, which becomes one row of the Treatment table.
+    range: Treatment
     multivalued: true
     inlined: true
     inlined_as_list: true

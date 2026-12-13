@@ -1,0 +1,11 @@
+# From ORNL APPL OPAL study 67 samples/observation_units.csv: plant
+# 29013 (obsUnitType plant), genotype RIL 407, tray 1587, factor value
+# spike_dose=200. The sample reaches its experiment through
+# associated_experiment and its dose group through applied_treatments.
+id: example:opal-67-plant-29013
+name: plant 29013
+description: >-
+  Pot-grown Thlaspi arvense plant of genotype RIL 407 in OPAL study 67.
+associated_experiment: example:experiment-opal-67
+applied_treatments:
+  - example:treatment-opal-67-spike-dose-200

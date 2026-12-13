@@ -57,6 +57,7 @@ default_range: string
 imports:
   - linkml:types
   - core
+  - treatments
 
 classes:
 
@@ -96,6 +97,8 @@ classes:
       - description
       - derived_from
       - sample_of
+      - associated_experiment
+      - applied_treatments
     see_also:
       - https://doe-bridge.github.io/bridge-central-schema/decisions/sample-is-material/
     close_mappings:
@@ -107,6 +110,20 @@ classes:
       - odm2sft:specimen
 
 slots:
+  associated_experiment:
+    description: The experiment this sample was collected or grown in.
+    range: Experiment
+    comments:
+      - "MIAPPE: the study an observation unit belongs to."
+  applied_treatments:
+    description: >-
+      The treatment levels applied to this sample, one per varied
+      factor. Empty for observational studies.
+    range: Treatment
+    multivalued: true
+    comments:
+      - "MIAPPE: the factor values of an observation unit
+        (obsUnitFactorValue in the OPAL export)."
   derived_from:
     description: >-
       The samples this sample was taken or made from, such as the scoop of

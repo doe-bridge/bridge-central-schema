@@ -1,0 +1,12 @@
+# The +4.5 degree level of the SPRUCE temperature differential factor
+# (levels +0, +2.25, +4.5, +6.75, +9 degrees C above ambient; air and
+# deep peat both heated). https://mnspruce.ornl.gov/
+# Experiment-spruce-whole-ecosystem-warming.yaml is the experiment.
+id: example:treatment-spruce-warming-plus-4-5
+name: "+4.5 C above ambient"
+part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+factor_name: temperature_differential
+factor_type: soil_temperature_regime
+raw_value: "+4.5 C"
+numeric_value: 4.5
+unit: Cel
