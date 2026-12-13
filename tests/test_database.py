@@ -31,6 +31,7 @@ INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
 ROWS_SLOT_CLASS = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
+    "attribute_rows": "Attribute",
     "ncbi_taxon_rows": "NCBITaxon",
     "strain_rows": "Strain",
     "genotype_rows": "Genotype",
@@ -47,6 +48,7 @@ ROWS_SLOT_CLASS = {
 ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
+    "attribute_rows": "Attribute",
     "ncbi_taxon_rows": "NCBITaxon",
     "strain_rows": "Strain",
     "genotype_rows": "Genotype",
@@ -180,6 +182,14 @@ def test_strand_word_form_fails_on_strand(container_python):
     """The Club Lake 6 counter-example fails because StrandEnum does not take the word plus."""
     found = container_problems(CONTAINER_DATA / "invalid" / "Database-strand-word-form.yaml", container_python)
     assert found == ["'plus' is not one of ['+', '-', '.', '?'] in /feature_rows/0/strand"]
+
+
+def test_invalid_method_fails_on_method(container_python):
+    """The invalid-method counter-example fails because MethodEnum spells SUPERFAMILY as supfam, not superfamily."""
+    found = container_problems(CONTAINER_DATA / "invalid" / "Database-invalid-method.yaml", container_python)
+    assert found == [
+        "'superfamily' is not one of ['pfam', 'cog', 'tigrfam', 'smart', 'supfam', 'cath_funfam', 'ko_ec', 'tmhmm', 'signalp'] in /feature_rows/0/method"
+    ]
 
 
 def test_main_schema_sql_has_no_dataset_table(main_ddl):
