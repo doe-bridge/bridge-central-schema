@@ -24,7 +24,7 @@ sample_rows:
   description: The protein fraction extracted from the input sample.
   derived_from:
   - nmdc:procsm-11-qef5nz09
-process_rows:
+mat_process_rows:
 - id: nmdc:extrp-11-1gs2gm22
   name: MPLEx extraction
   description: >-
