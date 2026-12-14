@@ -40,10 +40,6 @@ classes:
       - has_output
       - process_category
       - process_details
-    todos:
-      - >-
-        Is process_details = Attribute the right way to represent the requested key value table? 
-        Attribute doesn't have an ID slot (yet?) which violates contributing.md if we use it here
 
   # from squad meeting - "3 subclasses with common process type enums"
   MaterialTransformationProcess:
@@ -94,14 +90,16 @@ slots:
       The entity input to the process.
     range: uriorcurie
     multivalued: true
-    exact_mapping: nmdc:has_input
+    exact_mappings:
+      - nmdc:has_input
 
   has_output:
     description: >-
       The output produced by the process.
     range: uriorcurie
     multivalued: true
-    exact_mapping: nmdc:has_output
+    exact_mappings:
+      - nmdc:has_output
 
   process_category:
     description: >-

@@ -18,8 +18,9 @@ comments:
     records are ids.
   - >-
     The list slots cover only the classes this schema defines that have
-    records of their own: Sample, Measurement, ContigCollection, Contig and
-    SequenceFeature. Attribute, FeatureLocation, LocationPart and
+    records of their own: Sample, Measurement, ContigCollection, Contig,
+    SequenceFeature and MaterialTransformationProcess. Attribute,
+    FeatureLocation, LocationPart and
     AlignmentTarget get no list, because their records only appear inside
     another record.
 see_also:
@@ -37,6 +38,7 @@ imports:
   - samples
   - measurements
   - ber_feature_model
+  - process
 
 classes:
 
@@ -77,6 +79,7 @@ classes:
       - contig_collection_rows
       - contig_rows
       - feature_rows
+      - mat_process_rows
 
 slots:
 
@@ -124,6 +127,16 @@ slots:
       one SequenceFeature record, which becomes one row of the SequenceFeature
       table.
     range: SequenceFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  mat_process_rows:
+    description: >-
+      The MaterialTransformationProcess records in this file or mock
+      database. Each item is one flat MaterialTransformationProcess record,
+      which becomes one row of the MaterialTransformationProcess table.
+    range: MaterialTransformationProcess
     multivalued: true
     inlined: true
     inlined_as_list: true
