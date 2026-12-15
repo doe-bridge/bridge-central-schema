@@ -49,6 +49,9 @@ classes:
       - >-
         Previously named "Study". Renamed because this is about a funded unit
         of research rather than capturing study design or experimental details.
+      - >-
+        Funding information will be captured on CreditMetadata. If that changes,
+        then add funding information to the ResearchProject class.
     todos:
       - >-
         Add a has_credit_metadata slot (range CreditMetadata) once the credit
@@ -63,22 +66,6 @@ slots:
     close_mappings:
       - nmdc:websites
       - basalt_schema:websites
-
-  # funding_sources:
-  #   description: The funding sources for the research project.
-  #   range: AwardedFunding
-  #   multivalued: true
-  #   broad_mappings:
-  #     - basalt_schema:funding_sources
-  #     - nmdc:funding_sources
-  # funding_organization:
-  #   description: The organization providing the funding for the research project.
-  #   range: Organization # or string?
-  #   required: true
-  # funding_identifier:
-  #   description: Identifier for the funding source, such as a grant, award, or contract number.
-  #   range: string
-  #   required: true
 
   part_of:
     description: The larger initiative, investigation, or campaign this research project is part of.
