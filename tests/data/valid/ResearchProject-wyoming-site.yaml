@@ -1,7 +1,0 @@
-# Made-up example of a site-level project that is part of the 1000 Soils
-# Research Campaign in ResearchProject-1000-soils.yaml, to illustrate part_of.
-id: bridge-study-1000-soils-wyoming-id
-name: 1000 Soils Wyoming Site Sampling
-description: Site-level sampling and analysis of soils collected at Wyoming watershed sites for the 1000 Soils Research Campaign.
-part_of:
-  - bridge-study-1000-soils-id
