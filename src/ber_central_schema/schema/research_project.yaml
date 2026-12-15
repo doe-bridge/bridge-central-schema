@@ -1,6 +1,6 @@
 # Draft BRIDGE ResearchProject class (draft)
 id: https://w3id.org/ber-data/bridge-central-schema/research-project
-name: research-project
+name: research_project
 title: BRIDGE ResearchProject module (draft)
 description: >-
   The ResearchProject class: a funded unit of research under which samples
