@@ -332,18 +332,6 @@ classes:
       - https://credit.niso.org/
 
 
-##########################################################
-# Stub Dataset class to show how credit could be reused
-# Delete when Dataset class is merged in
-
-  Dataset:
-    is_a: Thing
-    description: >-
-      A placeholder for the Dataset class proposed in https://github.com/doe-bridge/bridge-central-schema/pull/42
-    slots:
-      - has_credit_metadata
-
-
 slots:
 
   applies_to_agent:
