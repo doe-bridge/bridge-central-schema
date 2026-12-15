@@ -1,0 +1,99 @@
+# Draft BRIDGE ResearchProject class (draft)
+id: https://w3id.org/ber-data/bridge-central-schema/research-project
+name: research-project
+title: BRIDGE ResearchProject module (draft)
+description: >-
+  The ResearchProject class: a funded unit of research under which samples
+  and/or data may be collected and processed.
+license: Apache-2.0
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  nmdc: https://w3id.org/nmdc/
+  basalt_schema: https://emsl-computing.github.io/BASALT-Schema/elements/
+
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - ber_central_schema
+
+classes:
+
+  ResearchProject:
+    is_a: Thing
+    description: >-
+      A research initiative, proposal or project under which samples and/or data
+      may be collected and processed.
+    aliases:
+      - project
+      - initiative
+      - investigation
+      - campaign
+    close_mappings:
+      # nmdc:Study aliases include "project" and "proposal".
+      - nmdc:Study
+      # BASALT Study holds an EMSL user project (project_id, proposal abstract).
+      - basalt_schema:Study
+    mixins:
+      - Identified
+    slots:
+      - name
+      - description
+      - websites
+      - part_of
+      - associated_products
+    comments:
+      - >-
+        Previously named "Study". Renamed because this is about a funded unit
+        of research rather than capturing study design or experimental details.
+    todos:
+      - >-
+        Add a has_credit_metadata slot (range CreditMetadata) once the credit
+        metadata modelling on study-umbrella-modelling is merged in.
+
+slots:
+
+  websites:
+    description: The websites associated with the research project.
+    range: uri
+    multivalued: true
+    close_mappings:
+      - nmdc:websites
+      - basalt_schema:websites
+
+  # funding_sources:
+  #   description: The funding sources for the research project.
+  #   range: AwardedFunding
+  #   multivalued: true
+  #   broad_mappings:
+  #     - basalt_schema:funding_sources
+  #     - nmdc:funding_sources
+  # funding_organization:
+  #   description: The organization providing the funding for the research project.
+  #   range: Organization # or string?
+  #   required: true
+  # funding_identifier:
+  #   description: Identifier for the funding source, such as a grant, award, or contract number.
+  #   range: string
+  #   required: true
+
+  part_of:
+    description: The larger initiative, investigation, or campaign this research project is part of.
+    range: ResearchProject
+    multivalued: true
+    exact_mappings:
+      - nmdc:part_of
+
+  associated_products:
+    description: >-
+      External link(s) to products associated with the project,
+      such as publications, datasets, or software.
+    range: uriorcurie
+    multivalued: true
+    narrow_mappings:
+      - nmdc:alternative_identifiers
+      - nmdc:associated_dois
+      - basalt_schema:associated_dois
