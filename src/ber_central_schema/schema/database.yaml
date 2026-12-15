@@ -35,7 +35,7 @@ imports:
   - core
   - samples
   - measurements
-  - credit-metadata
+  - credit_metadata
 
 classes:
 

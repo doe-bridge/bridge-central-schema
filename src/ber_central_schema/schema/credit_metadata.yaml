@@ -1,7 +1,6 @@
-# Draft BRIDGE credit metadata classes (draft)
-id: https://w3id.org/ber-data/bridge-central-schema/credit-metadata
-name: credit-metadata
-title: BRIDGE Credit Metadata classes (draft)
+id: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
+name: credit_metadata
+title: BRIDGE Credit Metadata classes
 description: >-
   Shared classes for researchers and contribution credit.
 license: Apache-2.0
