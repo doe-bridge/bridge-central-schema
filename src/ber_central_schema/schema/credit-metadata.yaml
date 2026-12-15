@@ -1,9 +1,9 @@
-# Draft BRIDGE Study umbrella class (draft)
-id: https://w3id.org/ber-data/bridge-central-schema/study
-name: study
-title: BRIDGE Study umbrella classes (draft)
+# Draft BRIDGE credit metadata classes (draft)
+id: https://w3id.org/ber-data/bridge-central-schema/credit-metadata
+name: credit-metadata
+title: BRIDGE Credit Metadata classes (draft)
 description: >-
-  Shared classes for research projects, researchers, and contribution credit.
+  Shared classes for researchers and contribution credit.
 license: Apache-2.0
 
 prefixes:
@@ -33,35 +33,6 @@ imports:
   - ber_central_schema
 
 classes:
-
-  ResearchProject:
-    is_a: Thing
-    description: >-
-      A research initiative, proposal or project under which samples and/or data
-      may be collected and processed.
-    aliases:
-      - project
-      - initiative
-      - investigation
-      - campaign
-    close_mappings:
-      # nmdc:Study aliases include "project" and "proposal".
-      - nmdc:Study
-      # BASALT Study holds an EMSL user project (project_id, proposal abstract).
-      - basalt_schema:Study
-    mixins:
-      - Identified
-    slots:
-      - name
-      - description
-      - websites
-      - part_of
-      - associated_products
-      - has_credit_metadata
-    comments:
-      - >-
-        Previously named "Study". Renamed because this is about a funded unit
-        of research rather than capturing study design or experimental details.
 
 ##########################################################
 # Agent/Person/Organization hierarchy
@@ -231,8 +202,8 @@ classes:
 
   FundingReference:
     description: >-
-      A funding source for the study, including the name of the funder
-      and the grant, award, or contract number.
+      A funding source for the creditable resource, including the name of the
+      funder and the grant, award, or contract number.
     class_uri: schema:MonetaryGrant
     close_mappings:
       - dcm:FundingReference
@@ -331,9 +302,9 @@ classes:
       - associated researchers
     description: >-
       This class supports binding an agent (a Person or an Organization)
-      to a CreditMetadata instance with a CRediT Contributor Role. 
-      An Agent can appear more than once on the same study with
-      different roles.
+      to a CreditMetadata instance with a CRediT Contributor Role.
+      An Agent can appear more than once on the same CreditMetadata record
+      with different roles.
     slots:
       - applies_to_agent
       - applies_to_credit_metadata
@@ -408,48 +379,8 @@ slots:
     close_mappings:
       - nmdc:ror
       - dcm:organization_id
-  websites:
-    description: The websites associated with the study.
-    range: uri
-    multivalued: true
-    close_mappings:
-      - nmdc:websites
-      - basalt_schema:websites
-
-  # funding_sources:
-  #   description: The funding sources for the study.
-  #   range: AwardedFunding
-  #   multivalued: true
-  #   broad_mappings:
-  #     - basalt_schema:funding_sources
-  #     - nmdc:funding_sources
-  # funding_organization:
-  #   description: The organization providing the funding for the study.
-  #   range: Organization # or string?
-  #   required: true
-  # funding_identifier:
-  #   description: Identifier for the funding source, such as a grant, award, or contract number.
-  #   range: string
-  #   required: true
-  part_of:
-    description: The larger initiative, investigation, or campaign this research project is part of.
-    range: ResearchProject
-    multivalued: true
-    exact_mappings:
-      - nmdc:part_of
-  associated_products:
-    description: >-
-      External link(s) to products associated with the project,
-      such as publications, datasets, or software.
-    range: uriorcurie
-    multivalued: true
-    narrow_mappings:
-      - nmdc:alternative_identifiers
-      - nmdc:associated_dois
-      - basalt_schema:associated_dois
-
   has_credit_metadata:
-    description: The credit metadata associated with the study.
+    description: The credit metadata associated with the resource.
     range: CreditMetadata
 
   ##########################################################

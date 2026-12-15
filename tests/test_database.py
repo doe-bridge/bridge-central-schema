@@ -32,7 +32,6 @@ INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
 ROWS_SLOT_CLASS = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
-    "research_project_rows": "ResearchProject",
     "credit_metadata_rows": "CreditMetadata",
     "person_rows": "Person",
     "organization_rows": "Organization",

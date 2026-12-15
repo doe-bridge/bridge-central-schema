@@ -23,7 +23,7 @@ prefixes:
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
   linkml: https://w3id.org/linkml/
   schema: http://schema.org/
-  # Declared here (not just in study.yaml) as a workaround: pythongen only
+  # Declared here (not just in credit-metadata.yaml) as a workaround: pythongen only
   # scans class_uri/slot_uri/mappings for which prefixes to emit as
   # CurieNamespace declarations, so prefixes used exclusively inside enum
   # permissible_value `meaning:` fields (as these are) get referenced in
@@ -43,4 +43,4 @@ imports:
   - measurements
   - samples
   - attributes
-  - study
+  - credit-metadata
