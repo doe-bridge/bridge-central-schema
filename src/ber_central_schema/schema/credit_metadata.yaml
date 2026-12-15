@@ -316,7 +316,7 @@ classes:
       An Agent can appear more than once on the same CreditMetadata record
       with different roles.
     slots:
-      - applies_to_agent
+      - applies_to_actor
       - applies_to_credit_metadata
       - applied_roles
     class_uri: prov:Association
@@ -334,12 +334,12 @@ classes:
 
 slots:
 
-  applies_to_agent:
+  applies_to_actor:
     description: The agent (person or organization) this credit association applies to.
-    range: Agent
+    range: Actor
     required: true
     close_mappings:
-      - nmdc:applies_to_agent
+      - nmdc:applies_to_actor
   applies_to_credit_metadata:
     description: The CreditMetadata record (e.g. for a dataset or research project) this credit association applies to.
     range: CreditMetadata
@@ -620,7 +620,7 @@ slots:
     examples:
       - value: CC-BY-NC-ND-4.0
       - value: Apache-2.0
-    close_mappings:
+    exact_mappings:
       - dcm:License.id
   license_url:
     description: URL for the license.
@@ -700,7 +700,7 @@ slots:
     slot_uri: schema:url
     description: URL for the grant.
     range: uriorcurie
-    pattern: "^[a-zA-Z0-9.-_]+:\\S"
+    pattern: "^[a-zA-Z0-9._-]+:\\S"
     exact_mappings:
       - dcm:grant_url
       - DataCite:attributes.funding_references.award_url
@@ -714,75 +714,78 @@ enums:
   CreditEnum:
     permissible_values:
       Conceptualization:
-        description: Conceptualization
+        title: Conceptualization
         exact_mappings:
           - dcm:conceptualization
       Data curation:
-        description: Data curation
+        title: Data curation
         exact_mappings:
           - dcm:data_curation
-      Formal Analysis:
-        description: Formal Analysis
+      Formal analysis:
+        title: Formal analysis
         exact_mappings:
           - dcm:formal_analysis
       Funding acquisition:
-        description: Funding acquisition
+        title: Funding acquisition
         exact_mappings:
           - dcm:funding_acquisition
       Investigation:
-        description: Investigation
+        title: Investigation
         exact_mappings:
           - dcm:investigation
       Methodology:
-        description: Methodology
+        title: Methodology
         exact_mappings:
           - dcm:methodology
       Project administration:
-        description: Project administration
+        title: Project administration
         exact_mappings:
           - dcm:project_administration
       Resources:
-        description: Resources
+        title: Resources
         exact_mappings:
           - dcm:resources
       Software:
-        description: Software
+        title: Software
         exact_mappings:
           - dcm:software
       Supervision:
-        description: Supervision
+        title: Supervision
         exact_mappings:
           - dcm:supervision
       Validation:
-        description: Validation
+        title: Validation
         exact_mappings:
           - dcm:validation
       Visualization:
-        description: Visualization
+        title: Visualization
         exact_mappings:
           - dcm:visualization
       Writing original draft:
-        description: "Writing original draft"
+        title: "Writing - original draft"
         exact_mappings:
           - dcm:writing_original_draft
       Writing review and editing:
-        description: "Writing review & editing"
+        title: "Writing - review & editing"
         exact_mappings:
           - dcm:writing_review_editing
       Principal Investigator:
+        title: Principal Investigator
         description: principal investigator role
         meaning: OBI:0000103
         related_mappings:
           - dcm:project_leader
       Submitter:
+        title: Submitter
         description: the person(s) who enter study and biosample metadata into the BRIDGE submission portal
         meaning: EFO:0001741
       Contact Person:
+        title: Contact Person
         description: The person to contact regarding the study or dataset.
         exact_mappings:
           - dcm:contact_person
     comments:
-      - CreditEnums come from https://casrai.org/credit/
+      - CreditEnums come from https://casrai.org/credit/ and credit_engine
       - We could add more of the values from https://kbase.github.io/credit_engine/ContributorRole/ if that would be helpful
     see_also:
       - https://kbase.github.io/credit_engine/ContributorRole/
