@@ -36,7 +36,7 @@ classes:
 ##########################################################
 # Agent/Person/Organization hierarchy
 
-  Agent:
+  Actor:
     is_a: Thing
     abstract: true
     description: >-
@@ -51,7 +51,7 @@ classes:
       - name
 
   Person:
-    is_a: Agent
+    is_a: Actor
     description: >-
       An individual, independent of any study or role they hold on one.
     slots:
@@ -74,7 +74,7 @@ classes:
       - Currently this inherits id from Agent. Are we minting these IDs? Could we use ORCID as primary key or would that be too limiting?
 
   Organization:
-    is_a: Agent
+    is_a: Actor
     description: A social or legal institution, such as a company or consortium.
     slots:
       - ror
@@ -93,6 +93,17 @@ classes:
         basalt_schema:InstitutionEnum or nmdc:ProcessingInstitutionEnum
     todos:
       - Currently this inherits id from Agent. Are we minting these IDs? Could we use ror as primary key or would that be too limiting?
+
+  SoftwareAgent:
+    is_a: Actor
+    description: >-
+      A computer program which acts on behalf of a user or another program.
+    close_mappings:
+      - prov:softwareAgent
+    comments:
+      - >-
+        Definition from Wikipedia which cites Nwana, H.S. (1996). 
+        "Software Agents: An Overview".
 
 ##########################################################
 # Other credit-related classes adapted from https://github.com/kbase/credit_engine/tree/develop/schema/dcm
