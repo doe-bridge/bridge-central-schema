@@ -17,10 +17,13 @@ comments:
     record becomes one flat row of that class's table, whose links to other
     records are ids.
   - >-
-    The list slots cover only the classes this schema defines that have
-    records of their own: Sample, Measurement, CreditMetadata, Person,
-    Organization and ContributorRoles. Attribute gets no list, because its
-    records only appear inside another record.
+    The list slots cover the classes this schema defines whose records can
+    be rows of their own: Sample, Measurement, Attribute, ContigCollection,
+    CreditMetadata, Person, Organization, ContributorRoles,
+    Contig and SequenceFeature. An Attribute row in attribute_rows names the
+    record it describes in feature_of_interest. FeatureLocation, LocationPart
+    and AlignmentTarget get no list, because their records only appear inside
+    another record.
 see_also:
   - https://github.com/doe-bridge/bridge-central-schema/issues/20
 
@@ -35,6 +38,8 @@ imports:
   - core
   - samples
   - measurements
+  - attributes
+  - ber_feature_model
   - credit_metadata
 
 classes:
@@ -61,11 +66,11 @@ classes:
         Each list slot sets multivalued, inlined and inlined_as_list itself.
         NMDC's Database instead has every list slot mix in one slot,
         object_set, that carries those settings. That is not done here,
-        because with two list slots it saves little: on 2026-12-03 the
+        because with two list slots it saved little: on 2026-12-03 the
         generated SQL and JSON Schema were the same with and without it. A
         mixin slot also passes on only those settings, not descriptions, so
-        each list slot still needs its own. Revisit when a third list slot is
-        added.
+        each list slot still needs its own. There are now six list slots, so
+        this choice is due to be revisited.
     see_also:
       - https://github.com/doe-bridge/bridge-central-schema/pull/41
     aliases:
@@ -73,6 +78,10 @@ classes:
     slots:
       - sample_rows
       - measurement_rows
+      - attribute_rows
+      - contig_collection_rows
+      - contig_rows
+      - feature_rows
       - credit_metadata_rows
       - person_rows
       - organization_rows
@@ -95,6 +104,46 @@ slots:
       flat Measurement record, which becomes one row of the Measurement
       table.
     range: Measurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  attribute_rows:
+    description: >-
+      The free-standing Attribute records in this file or mock database. Each
+      item is one flat Attribute record, which becomes one row of the
+      Attribute table, and fills feature_of_interest to say which record it
+      describes.
+    range: Attribute
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  contig_collection_rows:
+    description: >-
+      The ContigCollection records in this file or mock database. Each item is
+      one flat ContigCollection record, which becomes one row of the
+      ContigCollection table.
+    range: ContigCollection
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  contig_rows:
+    description: >-
+      The Contig records in this file or mock database. Each item is one flat
+      Contig record, which becomes one row of the Contig table.
+    range: Contig
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  feature_rows:
+    description: >-
+      The SequenceFeature records in this file or mock database. Each item is
+      one SequenceFeature record, which becomes one row of the SequenceFeature
+      table.
+    range: SequenceFeature
     multivalued: true
     inlined: true
     inlined_as_list: true

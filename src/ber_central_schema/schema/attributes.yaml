@@ -16,6 +16,7 @@ default_prefix: bridge_central_schema
 default_range: string
 imports:
   - linkml:types
+  - core
 classes:
   Attribute:
     class_uri: bridge_central_schema:Attribute
@@ -23,7 +24,7 @@ classes:
     description: One named value attached to a record by a consuming model.
     notes:
       - GFF column 9 is a minimal use case, alongside tabular annotations and metadata.
-        This module has no dependency on GFF, Feature, Contig, or a genomic coordinate system.
+        This module has no dependency on GFF, SequenceFeature, Contig, or a genomic coordinate system.
       - A key is not an identifier; repeated keys can remain separate entries in an ordered list.
         Consuming models choose attachment and cardinality. Keys are source names, not a controlled vocabulary.
       - Each value of a multivalued source attribute is its own Attribute entry, with the same key,
@@ -31,6 +32,14 @@ classes:
       - attribute_cv_id and numeric_value follow the NMDC AttributeValue pattern that BERtron and the
         KBase CDM use (an optional attribute CURIE plus the raw string, with a typed value), which
         this pair can be projected onto later. key and value keep the source's text.
+      - feature_of_interest says which record an Attribute describes. It is optional, so an
+        Attribute listed inside another record does not repeat that record's id. A free-standing
+        Attribute row, such as a row of the Attribute table loaded on its own, must fill
+        feature_of_interest, or nothing says which record the row describes.
+      - This module imports core only for the feature_of_interest slot, so it still has no
+        dependency on the Measurement module.
+    slots:
+      - feature_of_interest
     attributes:
       key:
         slot_uri: bridge_central_schema:key

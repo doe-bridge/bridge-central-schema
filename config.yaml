@@ -55,10 +55,16 @@ generator_args:
   shex:
     mergeimports: true
   # gen-project calls its SQL DDL generator sqltable, so a sqlddl key here
-  # is ignored. No table is made for an abstract class.
+  # is ignored.
   sqltable:
     mergeimports: true
-    generate_abstract_class_ddl: false
+    # Tables for abstract classes stay on until a step before SQL generation
+    # makes a copy of the schema without abstract classes and mixins. Turning
+    # them off breaks any slot whose range is an abstract class, and any
+    # multivalued slot on one, because LinkML's gen-sqltables keeps foreign
+    # keys to the tables it skips:
+    # https://github.com/linkml/linkml/issues/4166
+    generate_abstract_class_ddl: true
   typescript:
     mergeimports: true
     metadata: true

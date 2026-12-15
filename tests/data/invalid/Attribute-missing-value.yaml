@@ -1,2 +1,2 @@
-# The Name attribute of the first Pfam hit in Dataset-001 without its required value.
+# The Name attribute of the first Pfam hit in tests/data/container/valid/Database-nmdc-cds-three-pfam-hits.yaml without its required value.
 key: Name

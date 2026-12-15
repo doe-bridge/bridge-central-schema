@@ -1,0 +1,10 @@
+# Synthetic: a SequenceFeature with an undeclared slot. The feature model's classes are closed.
+feature_rows:
+  - feature_id: cds-1
+    seqid: refseq:NC_000913.3
+    feature_type: CDS
+    start: 1
+    end: 30
+    coordinate_system: contig
+    strand: "+"
+    gene_symbol: abcD
