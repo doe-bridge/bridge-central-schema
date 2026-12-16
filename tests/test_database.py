@@ -35,6 +35,7 @@ ROWS_SLOT_CLASS = {
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
+    "mat_process_rows": "MaterialTransformationProcess",
 }
 # The list slots whose rows must each equal a single-record example in
 # tests/data/valid. The feature model examples are whole files that cite their

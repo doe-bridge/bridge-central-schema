@@ -1,0 +1,8 @@
+# Synthetic sample, the metabolite fraction output by the MPLEx (metabolite,
+# protein, and lipid extraction) method described in
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC5069757/ .
+id: nmdc:procsm-11-agrdnv67
+name: MPLEx metabolite extract
+description: The metabolite fraction extracted from the input sample.
+derived_from:
+- nmdc:procsm-11-qef5nz09
