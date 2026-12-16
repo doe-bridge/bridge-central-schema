@@ -74,21 +74,6 @@ feature_rows:
   product_sources:
   - KEGG.ORTHOLOGY:K00059
   translated_sequence: MKRLDNKVAIVTGASKGIGAGIAKAFGAEGAAVVVNYARDHEGAERVVREITGKGGRAIAVQGDVAQRSDAQRLVAEAKKAFGRLDVLVNNAGVFSFAPFEQFSEQEFHRQFNTNVLGMFLMIEAALPAFGAEGGSIINIGSTTSATAYPALSIYVASKSAVNGLTRVLSKEFGPRKIRVNALNPGGTETEGAHAAGVMGAEAKKQIIASTPLGRVGQPEDIARVAVFLASDDAGWLTGEIIFANGGNK
-  attributes:
-  - key: translation_table
-    value: '11'
-  - key: start_type
-    value: ATG
-  - key: genemark_agreement
-    value: GeneMark called the identical 104-853 boundary independently (score 66.84 vs Prodigal's 85.0);
-      not instantiated as a separate SequenceFeature here since the coordinates are identical, not a competing
-      claim
-  - key: phylogeny_subject_gene_ids
-    value: img.gene:2698062542
-  - key: phylogeny_subject_taxon_oid
-    value: img.taxon:2695420919
-  - key: phylogeny_percent_identity
-    value: '93.98'
   taxonomic_lineage:
   - Bacteria
   - Pseudomonadota
@@ -111,15 +96,6 @@ feature_rows:
   score: 518
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  attributes:
-  - key: subject_gene_ids
-    value: img.gene:2698062542
-  - key: evalue
-    value: '9.2e-163'
-  - key: percent_identity
-    value: '93.98'
-  - key: alignment_length
-    value: '249'
   ontology_term:
   - EC:1.1.1.100
   dbxref:
@@ -137,17 +113,6 @@ feature_rows:
   score_type: bit_score
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  attributes:
-  - key: fake_percent_id
-    value: '98.88'
-  - key: alignment_length
-    value: '247'
-  - key: independent_domain_e-value
-    value: '2.9e-72'
-  - key: full_sequence_e-value
-    value: '2.3e-72'
-  - key: full_sequence_bitscore
-    value: '239.4'
   dbxref:
   - COG:COG1028
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cath
@@ -164,17 +129,6 @@ feature_rows:
   score_type: bit_score
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  attributes:
-  - key: fake_percent_id
-    value: '98.39'
-  - key: alignment_length
-    value: '247'
-  - key: independent_domain_e-value
-    value: '4.6e-88'
-  - key: full_sequence_e-value
-    value: '4.1e-88'
-  - key: full_sequence_bitscore
-    value: '290.5'
   dbxref:
   - CATH:3.40.50.720
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_pfam
@@ -191,15 +145,6 @@ feature_rows:
   score_type: bit_score
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  attributes:
-  - key: Name
-    value: adh_short_C2
-  - key: fake_percent_id
-    value: '99.22'
-  - key: alignment_length
-    value: '237'
-  - key: e-value
-    value: '8.3e-67'
   dbxref:
   - PFAM:PF13561
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
@@ -216,17 +161,6 @@ feature_rows:
   score_type: bit_score
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  attributes:
-  - key: fake_percent_id
-    value: '97.57'
-  - key: alignment_length
-    value: '244'
-  - key: independent_domain_e-value
-    value: '6.4e-85'
-  - key: full_sequence_e-value
-    value: '5.2e-85'
-  - key: full_sequence_bitscore
-    value: '280.6'
   dbxref:
   - SUPFAM:51735
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
@@ -251,17 +185,6 @@ feature_rows:
   product_sources:
   - KEGG.ORTHOLOGY:K00986
   translated_sequence: MHENRETSEAPAAKHCGRTAGEGSSRTARMYIFEESDSGIIPMNHSNKDGKPYAESEEGRPLIKENTHQPSTYPTQSEKRVSQGLAGVRKAAKDNKEMKFTALLHHLTIDLLRDSFYALKRKAAPGVDGVTWQEYETGLQDRLVDLHSRVHRGAYRAKPSRRVYIEKEDGRQRPLGVAALEDKVVQQAVVTILNQIYEEDFLGFSYGFRPGRSQHQALDALSYALLRKKVNYVLDADIRGFFDNLDKSWLIKFVEHRVADPRILRLIQKWLNAGVMEEGKWSEMKTGT
-  attributes:
-  - key: translation_table
-    value: '11'
-  - key: partial
-    value: 3'
-  - key: phylogeny_subject_gene_ids
-    value: img.gene:2841323647
-  - key: phylogeny_subject_taxon_oid
-    value: img.taxon:2841323159
-  - key: phylogeny_percent_identity
-    value: '79.86'
   taxonomic_lineage:
   - Bacteria
   - Acidobacteriota
@@ -286,11 +209,6 @@ feature_rows:
   strand: '-'
   phase: 0
   is_selected: false
-  attributes:
-  - key: translation_table
-    value: '11'
-  - key: partial
-    value: 3'
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866_ko_ec
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -304,19 +222,6 @@ feature_rows:
   score: 532
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
-  attributes:
-  - key: subject_gene_ids
-    value: img.gene:2841323647
-  - key: subject_gene_ids
-    value: img.gene:2841327450
-  - key: subject_gene_ids
-    value: img.gene:2841327638
-  - key: evalue
-    value: '2.7e-166'
-  - key: percent_identity
-    value: '79.86'
-  - key: alignment_length
-    value: '288'
   ontology_term:
   - EC:2.7.7.49
   dbxref:
@@ -336,11 +241,6 @@ feature_rows:
   strand: '-'
   phase: 0
   is_selected: false
-  attributes:
-  - key: translation_table
-    value: '11'
-  - key: partial
-    value: 3'
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_887_1104
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -353,13 +253,6 @@ feature_rows:
   coordinate_system: contig
   score: 170.0
   strand: '-'
-  attributes:
-  - key: e-value
-    value: '2.1e-53'
-  - key: accession
-    value: group-II-D1D4-6
-  - key: note
-    value: Group II catalytic intron D1-D4-6
   dbxref:
   - rfam:RF02005
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
@@ -373,17 +266,6 @@ feature_rows:
   end: 183
   coordinate_system: contig
   strand: .
-  attributes:
-  - key: number_of_repeats
-    value: '3'
-  - key: average_repeat_length
-    value: '20'
-  - key: median_repeat_length
-    value: '20'
-  - key: average_spacer_length
-    value: '24'
-  - key: median_spacer_length
-    value: '22'
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183_DR1
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -423,3 +305,160 @@ feature_rows:
   strand: .
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
+attribute_rows:
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
+  key: translation_table
+  value: '11'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
+  key: start_type
+  value: ATG
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
+  key: genemark_agreement
+  value: GeneMark called the identical 104-853 boundary independently (score 66.84 vs Prodigal's 85.0); not instantiated as a separate SequenceFeature here since the coordinates are identical, not a competing claim
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
+  key: phylogeny_subject_gene_ids
+  value: img.gene:2698062542
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
+  key: phylogeny_subject_taxon_oid
+  value: img.taxon:2695420919
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
+  key: phylogeny_percent_identity
+  value: '93.98'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_ko_ec
+  key: subject_gene_ids
+  value: img.gene:2698062542
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_ko_ec
+  key: evalue
+  value: '9.2e-163'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_ko_ec
+  key: percent_identity
+  value: '93.98'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_ko_ec
+  key: alignment_length
+  value: '249'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cog
+  key: fake_percent_id
+  value: '98.88'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cog
+  key: alignment_length
+  value: '247'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cog
+  key: independent_domain_e-value
+  value: '2.9e-72'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cog
+  key: full_sequence_e-value
+  value: '2.3e-72'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cog
+  key: full_sequence_bitscore
+  value: '239.4'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cath
+  key: fake_percent_id
+  value: '98.39'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cath
+  key: alignment_length
+  value: '247'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cath
+  key: independent_domain_e-value
+  value: '4.6e-88'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cath
+  key: full_sequence_e-value
+  value: '4.1e-88'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cath
+  key: full_sequence_bitscore
+  value: '290.5'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_pfam
+  key: Name
+  value: adh_short_C2
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_pfam
+  key: fake_percent_id
+  value: '99.22'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_pfam
+  key: alignment_length
+  value: '237'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_pfam
+  key: e-value
+  value: '8.3e-67'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  key: fake_percent_id
+  value: '97.57'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  key: alignment_length
+  value: '244'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  key: independent_domain_e-value
+  value: '6.4e-85'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  key: full_sequence_e-value
+  value: '5.2e-85'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  key: full_sequence_bitscore
+  value: '280.6'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
+  key: translation_table
+  value: '11'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
+  key: partial
+  value: 3'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
+  key: phylogeny_subject_gene_ids
+  value: img.gene:2841323647
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
+  key: phylogeny_subject_taxon_oid
+  value: img.taxon:2841323159
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
+  key: phylogeny_percent_identity
+  value: '79.86'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_740
+  key: translation_table
+  value: '11'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_740
+  key: partial
+  value: 3'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866_ko_ec
+  key: subject_gene_ids
+  value: img.gene:2841323647
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866_ko_ec
+  key: subject_gene_ids
+  value: img.gene:2841327450
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866_ko_ec
+  key: subject_gene_ids
+  value: img.gene:2841327638
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866_ko_ec
+  key: evalue
+  value: '2.7e-166'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866_ko_ec
+  key: percent_identity
+  value: '79.86'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866_ko_ec
+  key: alignment_length
+  value: '288'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_3_65
+  key: translation_table
+  value: '11'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_3_65
+  key: partial
+  value: 3'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_887_1104
+  key: e-value
+  value: '2.1e-53'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_887_1104
+  key: accession
+  value: group-II-D1D4-6
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_887_1104
+  key: note
+  value: Group II catalytic intron D1-D4-6
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
+  key: number_of_repeats
+  value: '3'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
+  key: average_repeat_length
+  value: '20'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
+  key: median_repeat_length
+  value: '20'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
+  key: average_spacer_length
+  value: '24'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
+  key: median_spacer_length
+  value: '22'
