@@ -6,7 +6,9 @@ which come from records already in tests/data/valid. The Attribute table here ha
 """
 
 import importlib.util
+import json
 import sys
+import urllib.parse
 from pathlib import Path
 
 import duckdb
@@ -123,3 +125,61 @@ def test_nmdc_biosample_becomes_rows_without_network():
         ("alternative_identifiers", "a:2", None, None),
         ("env_medium", "bulk soil [ENVO:00005802]", None, None),
     ]
+
+
+def empty_attribute_table():
+    con = duckdb.connect()
+    con.execute(
+        "CREATE TABLE attribute (id INTEGER, feature_of_interest TEXT, key TEXT, value TEXT, "
+        "attribute_cv_id TEXT, numeric_value DOUBLE)"
+    )
+    return con
+
+
+def test_repeated_key_with_a_newline_cannot_leave_the_comment():
+    key = "note\nDROP TABLE victim;\n--"
+    rows = [
+        {"id": 1, "feature_of_interest": "s1", "key": key, "value": "a"},
+        {"id": 2, "feature_of_interest": "s1", "key": key, "value": "b"},
+    ]
+    sql, _ = pivot.pivot_view_sql(rows, "v", dialect="duckdb")
+    con = empty_attribute_table()
+    con.execute("CREATE TABLE victim (x INTEGER)")
+    con.execute(sql)
+    assert "victim" in [row[0] for row in con.execute("SHOW TABLES").fetchall()]
+
+
+@pytest.mark.parametrize("keys", [["sample_id"], ["Name", "name"]], ids=["sample_id", "case"])
+def test_keys_that_give_the_same_column_name_are_refused(keys):
+    rows = [{"id": i, "feature_of_interest": "s1", "key": k, "value": "x"} for i, k in enumerate(keys, 1)]
+    with pytest.raises(ValueError, match="same column name"):
+        pivot.pivot_view_sql(rows, "v", dialect="duckdb")
+
+
+def test_nmdc_fetch_reads_every_page(monkeypatch):
+    pages = {1: [{"id": "a"}, {"id": "b"}], 2: [{"id": "c"}]}
+
+    class Response:
+        def __init__(self, body):
+            self.body = body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return json.dumps(self.body).encode()
+
+    def fake_urlopen(request, timeout):
+        page = int(urllib.parse.parse_qs(urllib.parse.urlparse(request.full_url).query)["page"][0])
+        return Response({"meta": {"count": 3}, "results": pages[page]})
+
+    monkeypatch.setattr(pivot.urllib.request, "urlopen", fake_urlopen)
+    assert [b["id"] for b in pivot.fetch_nmdc_biosamples("nmdc:sty-x", per_page=2)] == ["a", "b", "c"]
+
+
+def test_numeric_looking_text_stays_text():
+    rows = pivot.nmdc_biosamples_to_rows([{"id": "nmdc:bsm-11-x", "samp_name": "001"}])
+    assert [(r["key"], r["value"], r.get("numeric_value")) for r in rows] == [("samp_name", "001", None)]

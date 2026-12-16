@@ -110,6 +110,13 @@ def repeated_values_expression(key: str, dialect: str) -> str:
 def pivot_view_sql(rows: list[dict], view: str, table: str = "attribute", dialect: str = "trino") -> tuple[str, list[str]]:
     """Return the CREATE VIEW statement and the keys that have more than one value on a sample."""
     profiles = profile_keys(rows)
+    # Trino and DuckDB compare column names without case, and sample_id is taken by the view.
+    seen = {"sample_id": "sample_id (the view's first column)"}
+    for p in profiles:
+        folded = p.key.casefold()
+        if folded in seen:
+            raise ValueError(f"key {p.key!r} gives the same column name as {seen[folded]!r}")
+        seen[folded] = p.key
     repeated = [p.key for p in profiles if p.max_values_per_sample > 1]
     columns = []
     for p in profiles:
@@ -125,7 +132,8 @@ def pivot_view_sql(rows: list[dict], view: str, table: str = "attribute", dialec
     if repeated:
         header.append(
             f"-- Keys with more than one value on some sample, joined with {REPEAT_SEPARATOR!r}: "
-            + ", ".join(repeated)
+            # JSON strings escape newlines, so a key cannot end this comment line.
+            + ", ".join(json.dumps(key) for key in repeated)
         )
     sql = "\n".join(
         header
@@ -142,11 +150,21 @@ def pivot_view_sql(rows: list[dict], view: str, table: str = "attribute", dialec
 # ---------- optional: one NMDC study's biosamples as Attribute rows ----------
 
 
-def fetch_nmdc_biosamples(study_id: str) -> list[dict]:
-    query = urllib.parse.urlencode({"filter": f"associated_studies:{study_id}", "per_page": 2000})
-    request = urllib.request.Request(f"{NMDC_API}/biosamples?{query}", headers=USER_AGENT)
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return json.load(response)["results"]
+def fetch_nmdc_biosamples(study_id: str, per_page: int = 2000) -> list[dict]:
+    """Read every page: the API returns at most per_page records and reports the total in meta.count."""
+    results: list[dict] = []
+    page = 1
+    while True:
+        query = urllib.parse.urlencode(
+            {"filter": f"associated_studies:{study_id}", "per_page": per_page, "page": page}
+        )
+        request = urllib.request.Request(f"{NMDC_API}/biosamples?{query}", headers=USER_AGENT)
+        with urllib.request.urlopen(request, timeout=120) as response:
+            body = json.load(response)
+        results.extend(body["results"])
+        if not body["results"] or len(results) >= body["meta"]["count"]:
+            return results
+        page += 1
 
 
 def nmdc_value_as_text(value) -> tuple[str, float | None]:
@@ -155,7 +173,9 @@ def nmdc_value_as_text(value) -> tuple[str, float | None]:
     if isinstance(value, (int, float)):
         return str(value), float(value)
     if isinstance(value, str):
-        return value, float(value) if PLAIN_NUMBER.match(value.strip()) else None
+        # A string such as a sample name "001" stays text. Only typed numbers and QuantityValue
+        # numbers become numeric_value.
+        return value, None
     if isinstance(value, dict):
         number = value.get("has_numeric_value")
         if "has_raw_value" in value:
