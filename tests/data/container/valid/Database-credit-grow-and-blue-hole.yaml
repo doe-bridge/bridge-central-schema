@@ -74,6 +74,7 @@ credit_metadata_rows:
     credit_added_timestamp: 1797364890
 
   # A JGI dataset from the same project. Both records cite the JGI award DOI 10.46936/10.25585/60001289.
+  # The title and description are copied as the source has them, including "feshwater", "worlds" and "database-".
   - id: bridge_central_schema:credit-jdp-5fa4fb4647675a20c852c60b
     resource_type: dataset
     titles:
@@ -261,5 +262,5 @@ contributor_role_rows:
     applied_roles:
       - Data curation
       - Contact Person
-  # The figshare record lists Jordon Beckler and Frank Stewart with no roles. applied_roles is required,
-  # so they cannot be linked to the record without inventing a role.
+# The figshare record lists Jordon Beckler and Frank Stewart with no roles. applied_roles is required,
+# so they cannot be linked to the record without inventing a role.
