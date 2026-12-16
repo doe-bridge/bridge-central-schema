@@ -226,37 +226,37 @@ organization_rows:
 
 contributor_role_rows:
   # GROW project roles, from the NMDC study's has_credit_associations.
-  - applies_to_agent: bridge_central_schema:person-kelly-wrighton
+  - applies_to_actor: bridge_central_schema:person-kelly-wrighton
     applies_to_credit_metadata: bridge_central_schema:credit-grow-project
     applied_roles:
       - Principal Investigator
-  - applies_to_agent: bridge_central_schema:person-rebecca-daly
-    applies_to_credit_metadata: bridge_central_schema:credit-grow-project
-    applied_roles:
-      - Principal Investigator
-      - Investigation
-  - applies_to_agent: bridge_central_schema:person-james-stegen
-    applies_to_credit_metadata: bridge_central_schema:credit-grow-project
-    applied_roles:
-      - Principal Investigator
-  - applies_to_agent: bridge_central_schema:person-mikayla-borton
+  - applies_to_actor: bridge_central_schema:person-rebecca-daly
     applies_to_credit_metadata: bridge_central_schema:credit-grow-project
     applied_roles:
       - Principal Investigator
       - Investigation
-  - applies_to_agent: bridge_central_schema:person-byron-crump
+  - applies_to_actor: bridge_central_schema:person-james-stegen
+    applies_to_credit_metadata: bridge_central_schema:credit-grow-project
+    applied_roles:
+      - Principal Investigator
+  - applies_to_actor: bridge_central_schema:person-mikayla-borton
+    applies_to_credit_metadata: bridge_central_schema:credit-grow-project
+    applied_roles:
+      - Principal Investigator
+      - Investigation
+  - applies_to_actor: bridge_central_schema:person-byron-crump
     applies_to_credit_metadata: bridge_central_schema:credit-grow-project
     applied_roles:
       - Principal Investigator
       - Investigation
   # The JGI dataset record gives Kelly Wrighton the DataCite roles investigation and project_leader.
   # CreditEnum has Investigation but nothing for project_leader.
-  - applies_to_agent: bridge_central_schema:person-kelly-wrighton
+  - applies_to_actor: bridge_central_schema:person-kelly-wrighton
     applies_to_credit_metadata: bridge_central_schema:credit-jdp-5fa4fb4647675a20c852c60b
     applied_roles:
       - Investigation
   # The figshare record gives Nastassia Patin the DataCite roles data_curator and contact_person.
-  - applies_to_agent: bridge_central_schema:person-nastassia-patin
+  - applies_to_actor: bridge_central_schema:person-nastassia-patin
     applies_to_credit_metadata: bridge_central_schema:credit-figshare-12644048-v1
     applied_roles:
       - Data curation
