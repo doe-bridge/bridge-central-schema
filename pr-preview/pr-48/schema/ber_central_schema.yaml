@@ -2248,8 +2248,8 @@ slots:
   applies_to_actor:
     name: applies_to_actor
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/applies_to_actor
-    description: The agent (person or organization) this credit association applies
-      to.
+    description: The person, organization, or software agent this credit association
+      applies to.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
     close_mappings:
     - nmdc:applies_to_actor
@@ -2274,7 +2274,7 @@ slots:
   applied_roles:
     name: applied_roles
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/applied_roles
-    description: The role the agent played in the research project or dataset.
+    description: The role the actor played in the research project or dataset.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
     close_mappings:
     - dcm:contributor_roles
@@ -4802,9 +4802,8 @@ classes:
   Actor:
     name: Actor
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Actor
-    description: A person or organization that bears responsibility for an activity,
-      for the existence of an entity, or for another agent's activity. `name` is inherited
-      from NamedThing.
+    description: An actor that bears responsibility for an activity, for the existence
+      of an entity, or for another actor's activity.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
     close_mappings:
     - prov:Agent
@@ -4823,7 +4822,7 @@ classes:
     todos:
     - pros and cons of one slot for full name vs. separate slots for given and family
       names?
-    - Currently this inherits id from Agent. Are we minting these IDs? Could we use
+    - Currently this inherits id from Actor. Are we minting these IDs? Could we use
       ORCID as primary key or would that be too limiting?
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
     close_mappings:
@@ -4852,7 +4851,7 @@ classes:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Organization
     description: A social or legal institution, such as a company or consortium.
     todos:
-    - Currently this inherits id from Agent. Are we minting these IDs? Could we use
+    - Currently this inherits id from Actor. Are we minting these IDs? Could we use
       ror as primary key or would that be too limiting?
     comments:
     - If we populate enough Organizations we could use this in place of basalt_schema:InstitutionEnum
@@ -4902,9 +4901,8 @@ classes:
       saved_by, timestamp) has been flattened into this class rather than kept as
       a nested 'meta' object, per request.
     - 'credit_engine''s ''contributors'' slot is not reused directly here: CreditAssociation
-      joins an Agent (Person or Organization) to a CreditMetadata record instead,
-      each with one or more roles from CreditEnum, which replaces credit_engine''s
-      Contributor class.'
+      joins an Actor to a CreditMetadata record instead, each with one or more roles
+      from CreditEnum, which replaces credit_engine''s Contributor class.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
     exact_mappings:
     - dcm:CreditMetadata
@@ -5107,8 +5105,8 @@ classes:
   ContributorRoles:
     name: ContributorRoles
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/ContributorRoles
-    description: This class supports binding an agent (a Person or an Organization)
-      to a CreditMetadata instance with a CRediT Contributor Role. An Agent can appear
+    description: This class supports binding an Actor (Person, Organization, SoftwareAgent)
+      to a CreditMetadata instance with a CRediT Contributor Role. An Actor can appear
       more than once on the same CreditMetadata record with different roles.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
     see_also:
@@ -5430,6 +5428,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-16T17:52:59'
+source_file_date: '2026-12-16T17:55:55'
 source_file_size: 2190
 
