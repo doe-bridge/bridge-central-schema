@@ -547,7 +547,7 @@
 
 
 <h1 id="bridge-central-schema">BRIDGE Central Schema</h1>
-<p>The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and composes domain modules (currently: core.yaml, measurements.yaml, samples.yaml, attributes.yaml and ber_feature_model.yaml).</p>
+<p>The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and composes domain modules (currently: core.yaml, measurements.yaml, samples.yaml, attributes.yaml, ber_feature_model.yaml and research_project.yaml).</p>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema">https://w3id.org/ber-data/bridge-central-schema</a></p>
 <p>Name: ber-central-schema</p>
 <h2 id="classes">Classes</h2>
@@ -620,6 +620,10 @@
 <td>A process that transforms physical entities into other physical entities</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ResearchProject/">ResearchProject</a></td>
+<td>A research initiative, proposal or project under which samples and/or data ma...</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Sample/">Sample</a></td>
 <td>A material entity that is part of a target or a member of a population, and t...</td>
 </tr>
@@ -634,6 +638,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="associated_products/">associated_products</a></td>
+<td>External link(s) to products associated with the project, such as publication...</td>
+</tr>
 <tr>
 <td><a href="attribute_cv_id/">attribute_cv_id</a></td>
 <td>A CURIE for what the key means, from an ontology or controlled vocabulary, fo...</td>
@@ -827,6 +835,10 @@
 <td>GFF3 column-9 Parent tag(s)</td>
 </tr>
 <tr>
+<td><a href="part_of/">part_of</a></td>
+<td>The larger initiative, investigation, or campaign this research project is pa...</td>
+</tr>
+<tr>
 <td><a href="parts/">parts</a></td>
 <td>Parts in biological traversal order, including strand orientation</td>
 </tr>
@@ -993,6 +1005,10 @@
 <tr>
 <td><a href="was_generated_by/">was_generated_by</a></td>
 <td>The workflow execution (or tool run) that produced this ContigCollection, Con...</td>
+</tr>
+<tr>
+<td><a href="websites/">websites</a></td>
+<td>The websites associated with the research project</td>
 </tr>
 </tbody>
 </table>

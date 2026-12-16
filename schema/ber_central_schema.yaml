@@ -1,7 +1,7 @@
 name: ber-central-schema
 description: 'The central BRIDGE schema for harmonized cross-BER data access. Defines
   shared base elements and composes domain modules (currently: core.yaml, measurements.yaml,
-  samples.yaml, attributes.yaml and ber_feature_model.yaml).'
+  samples.yaml, attributes.yaml, ber_feature_model.yaml and research_project.yaml).'
 title: BRIDGE Central Schema
 comments:
 - 'Root classes and mixins (Thing, Identified, Measurable) are in core.yaml. Standards
@@ -20,6 +20,7 @@ imports:
 - samples
 - attributes
 - ber_feature_model
+- research_project
 - process
 - ber_central_schema
 license: Apache-2.0
@@ -715,6 +716,7 @@ slots:
     owner: Process
     domain_of:
     - Sample
+    - ResearchProject
     - Process
     range: string
   description:
@@ -728,6 +730,7 @@ slots:
     owner: Process
     domain_of:
     - Sample
+    - ResearchProject
     - Process
     range: string
   feature_of_interest:
@@ -2137,6 +2140,50 @@ slots:
     domain_of:
     - SequenceFeature
     range: string
+  websites:
+    name: websites
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/websites
+    description: The websites associated with the research project.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/research_project
+    close_mappings:
+    - nmdc:websites
+    - basalt_schema:websites
+    slot_uri: bridge_central_schema:websites
+    owner: ResearchProject
+    domain_of:
+    - ResearchProject
+    range: uri
+    multivalued: true
+  part_of:
+    name: part_of
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/part_of
+    description: The larger initiative, investigation, or campaign this research project
+      is part of.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/research_project
+    exact_mappings:
+    - nmdc:part_of
+    slot_uri: bridge_central_schema:part_of
+    owner: ResearchProject
+    domain_of:
+    - ResearchProject
+    range: ResearchProject
+    multivalued: true
+  associated_products:
+    name: associated_products
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/associated_products
+    description: External link(s) to products associated with the project, such as
+      publications, datasets, or software.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/research_project
+    narrow_mappings:
+    - nmdc:alternative_identifiers
+    - nmdc:associated_dois
+    - basalt_schema:associated_dois
+    slot_uri: bridge_central_schema:associated_products
+    owner: ResearchProject
+    domain_of:
+    - ResearchProject
+    range: uriorcurie
+    multivalued: true
   protocol_link:
     name: protocol_link
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/protocol_link
@@ -2974,6 +3021,39 @@ classes:
         name: strand
         required: true
     class_uri: bridge_central_schema:LocationPart
+  ResearchProject:
+    name: ResearchProject
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ResearchProject
+    description: A research initiative, proposal or project under which samples and/or
+      data may be collected and processed.
+    todos:
+    - Add a has_credit_metadata slot (range CreditMetadata) once the credit metadata
+      modelling on study-umbrella-modelling is merged in.
+    comments:
+    - Previously named "Study". Renamed because this is about a funded unit of research
+      rather than capturing study design or experimental details.
+    - Funding information will be captured on CreditMetadata. If that changes, then
+      add funding information to the ResearchProject class.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/research_project
+    aliases:
+    - project
+    - initiative
+    - investigation
+    - campaign
+    close_mappings:
+    - nmdc:Study
+    - basalt_schema:Study
+    is_a: Thing
+    mixins:
+    - Identified
+    slots:
+    - name
+    - description
+    - websites
+    - part_of
+    - associated_products
+    - id
+    class_uri: bridge_central_schema:ResearchProject
   Process:
     name: Process
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Process
@@ -3065,6 +3145,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-16T17:22:04'
-source_file_size: 1513
+source_file_date: '2026-12-16T17:38:19'
+source_file_size: 1557
 

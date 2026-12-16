@@ -177,6 +177,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/ResearchProject/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/Sample/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -230,6 +234,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/ValueRoleEnum/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/associated_products/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -429,6 +437,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/part_of/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/parts/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -594,6 +606,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/was_generated_by/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/websites/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
