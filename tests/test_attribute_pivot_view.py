@@ -1,28 +1,21 @@
-"""Checks the pivot view that scripts/attribute_pivot_view.py writes over free-standing
+"""Checks the pivot view that ber_central_schema.attribute_pivot_view writes over free-standing
 Attribute rows, by creating it in an in-memory DuckDB. No network.
 
 The rows are the attribute_rows of tests/data/container/valid/Database-attribute-sample-sheet.yaml,
 which come from records already in tests/data/valid. The Attribute table here has the columns gen-sqltables makes for Attribute.
 """
 
-import importlib.util
 import json
-import sys
 import urllib.parse
 from pathlib import Path
 
 import duckdb
 import pytest
 
+from ber_central_schema import attribute_pivot_view as pivot
+
 ROOT = Path(__file__).resolve().parent.parent
 ROWS = ROOT / "tests" / "data" / "container" / "valid" / "Database-attribute-sample-sheet.yaml"
-SCRIPT = ROOT / "scripts" / "attribute_pivot_view.py"
-
-spec = importlib.util.spec_from_file_location("attribute_pivot_view", SCRIPT)
-pivot = importlib.util.module_from_spec(spec)
-# The script's dataclass looks its module up in sys.modules while the module loads.
-sys.modules[spec.name] = pivot
-spec.loader.exec_module(pivot)
 
 SAMPLES = [
     "gold:Gb0239762",

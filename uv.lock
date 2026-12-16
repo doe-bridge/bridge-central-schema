@@ -197,6 +197,7 @@ name = "ber-central-schema"
 source = { editable = "." }
 dependencies = [
     { name = "linkml-runtime" },
+    { name = "pyyaml" },
 ]
 
 [package.dev-dependencies]
@@ -211,7 +212,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "linkml-runtime", specifier = ">=1.12.1" }]
+requires-dist = [
+    { name = "linkml-runtime", specifier = ">=1.12.1" },
+    { name = "pyyaml", specifier = ">=6.0" },
+]
 
 [package.metadata.requires-dev]
 dev = [
