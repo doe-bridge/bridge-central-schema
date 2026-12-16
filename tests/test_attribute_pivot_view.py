@@ -176,3 +176,8 @@ def test_nmdc_fetch_reads_every_page(monkeypatch):
 def test_numeric_looking_text_stays_text():
     rows = pivot.nmdc_biosamples_to_rows([{"id": "nmdc:bsm-11-x", "samp_name": "001"}])
     assert [(r["key"], r["value"], r.get("numeric_value")) for r in rows] == [("samp_name", "001", None)]
+
+
+def test_no_rows_is_an_error_not_broken_sql():
+    with pytest.raises(ValueError, match="no Attribute rows"):
+        pivot.pivot_view_sql([], "v", dialect="duckdb")

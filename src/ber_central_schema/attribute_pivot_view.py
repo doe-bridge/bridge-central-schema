@@ -109,6 +109,8 @@ def repeated_values_expression(key: str, dialect: str) -> str:
 
 def pivot_view_sql(rows: list[dict], view: str, table: str = "attribute", dialect: str = "trino") -> tuple[str, list[str]]:
     """Return the CREATE VIEW statement and the keys that have more than one value on a sample."""
+    if not rows:
+        raise ValueError("no Attribute rows, so there is no view to write")
     profiles = profile_keys(rows)
     # Trino and DuckDB compare column names without case, and sample_id is taken by the view.
     seen = {"sample_id": "sample_id (the view's first column)"}
@@ -241,7 +243,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.rows or not args.view:
         parser.error("give a rows file and --view, or --nmdc-study")
-    sql, repeated = pivot_view_sql(read_rows(args.rows), args.view, args.table, args.dialect)
+    try:
+        sql, repeated = pivot_view_sql(read_rows(args.rows), args.view, args.table, args.dialect)
+    except ValueError as error:
+        parser.error(str(error))
     if repeated:
         print(f"keys with more than one value on some sample: {', '.join(repeated)}", file=sys.stderr)
     if args.output:
