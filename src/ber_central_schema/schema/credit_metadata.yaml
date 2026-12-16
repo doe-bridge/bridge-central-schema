@@ -34,15 +34,14 @@ imports:
 classes:
 
 ##########################################################
-# Agent/Person/Organization hierarchy
+# Actor/Person/Organization hierarchy
 
   Actor:
     is_a: Thing
     abstract: true
     description: >-
-      A person or organization that bears responsibility for an activity, for
-      the existence of an entity, or for another agent's activity. `name` is
-      inherited from NamedThing.
+      An actor that bears responsibility for an activity, for
+      the existence of an entity, or for another actor's activity.
     close_mappings:
       - prov:Agent
     mixins:
@@ -71,7 +70,7 @@ classes:
       - dcm:Contributor
     todos:
       - pros and cons of one slot for full name vs. separate slots for given and family names?
-      - Currently this inherits id from Agent. Are we minting these IDs? Could we use ORCID as primary key or would that be too limiting?
+      - Currently this inherits id from Actor. Are we minting these IDs? Could we use ORCID as primary key or would that be too limiting?
 
   Organization:
     is_a: Actor
@@ -92,17 +91,17 @@ classes:
         If we populate enough Organizations we could use this in place of
         basalt_schema:InstitutionEnum or nmdc:ProcessingInstitutionEnum
     todos:
-      - Currently this inherits id from Agent. Are we minting these IDs? Could we use ror as primary key or would that be too limiting?
+      - Currently this inherits id from Actor. Are we minting these IDs? Could we use ror as primary key or would that be too limiting?
 
   SoftwareAgent:
     is_a: Actor
     description: >-
       A computer program which acts on behalf of a user or another program.
     close_mappings:
-      - prov:softwareAgent
+      - prov:SoftwareAgent
     comments:
       - >-
-        Definition from Wikipedia which cites Nwana, H.S. (1996). 
+        Definition from Wikipedia which cites Nwana, H.S. (1996).
         "Software Agents: An Overview".
 
 ##########################################################
@@ -112,7 +111,7 @@ classes:
     description: >-
       Credit (citation) metadata for a creditable resource, such as a
       ResearchProject or Dataset, adapted from kbase/credit_engine's
-      CreditMetadata class. 
+      CreditMetadata class.
     comments:
       - >-
         The 'identifier' field from credit_engine is supplied by the
@@ -124,7 +123,7 @@ classes:
         request.
       - >-
         credit_engine's 'contributors' slot is not reused directly here:
-        CreditAssociation joins an Agent (Person or Organization) to a
+        ContributorRoles joins an Actor to a
         CreditMetadata record instead, each with one or more roles from
         CreditEnum, which replaces credit_engine's Contributor class.
     exact_mappings:
@@ -292,8 +291,8 @@ classes:
       - relationship_type
       - relationship_type_information
     todos:
-      - >- 
-        would like a less overloaded name for this class. IdentifierRelationship or something. It's used by the related_identifiers slot 
+      - >-
+        would like a less overloaded name for this class. IdentifierRelationship or something. It's used by the related_identifiers slot
 
   ResourceTitle:
     description: >-
@@ -311,12 +310,12 @@ classes:
       - credit table
       - associated researchers
     description: >-
-      This class supports binding an agent (a Person or an Organization)
+      This class supports binding an Actor (Person, Organization, SoftwareAgent)
       to a CreditMetadata instance with a CRediT Contributor Role.
-      An Agent can appear more than once on the same CreditMetadata record
+      An Actor can appear more than once on the same CreditMetadata record
       with different roles.
     slots:
-      - applies_to_agent
+      - applies_to_actor
       - applies_to_credit_metadata
       - applied_roles
     class_uri: prov:Association
@@ -334,9 +333,21 @@ classes:
 
 slots:
 
-  applies_to_agent:
-    description: The agent (person or organization) this credit association applies to.
-    range: Agent
+  applies_to_actor:
+    description: The Person, Organization or SoftwareAgent this credit association applies to.
+    any_of:
+      - range: Person
+      - range: Organization
+      - range: SoftwareAgent
+    comments:
+      - >-
+        any_of is used instead of range Actor because Actor is abstract.
+        gen-sqltables gives a slot whose range is an abstract class a
+        foreign key to an empty table, so every ContributorRoles row would
+        be refused (see the schema comments in core.yaml and
+        https://github.com/linkml/linkml/issues/4166). With any_of the
+        column is plain text, so a check at load time has to confirm that
+        each value is the id of a Person, Organization or SoftwareAgent.
     required: true
     close_mappings:
       - nmdc:applies_to_agent
@@ -345,7 +356,7 @@ slots:
     range: CreditMetadata
     required: true
   applied_roles:
-    description: The role the agent played in the research project or dataset.
+    description: The role the actor played in the research project or dataset.
     range: CreditEnum
     required: true
     multivalued: true
@@ -476,7 +487,7 @@ slots:
     exact_mappings:
       - dcm:resource_type
   resource_url:
-    description: The URL of the resource. 
+    description: The URL of the resource.
     comments:
       - e.g., a landing page for a dataset, a repository page
     range: uri
@@ -620,7 +631,7 @@ slots:
     examples:
       - value: CC-BY-NC-ND-4.0
       - value: Apache-2.0
-    close_mappings:
+    exact_mappings:
       - dcm:License.id
   license_url:
     description: URL for the license.
@@ -700,7 +711,7 @@ slots:
     slot_uri: schema:url
     description: URL for the grant.
     range: uriorcurie
-    pattern: "^[a-zA-Z0-9.-_]+:\\S"
+    pattern: "^[a-zA-Z0-9._-]+:\\S"
     exact_mappings:
       - dcm:grant_url
       - DataCite:attributes.funding_references.award_url
@@ -714,75 +725,78 @@ enums:
   CreditEnum:
     permissible_values:
       Conceptualization:
-        description: Conceptualization
+        title: Conceptualization
         exact_mappings:
           - dcm:conceptualization
       Data curation:
-        description: Data curation
+        title: Data curation
         exact_mappings:
           - dcm:data_curation
-      Formal Analysis:
-        description: Formal Analysis
+      Formal analysis:
+        title: Formal analysis
         exact_mappings:
           - dcm:formal_analysis
       Funding acquisition:
-        description: Funding acquisition
+        title: Funding acquisition
         exact_mappings:
           - dcm:funding_acquisition
       Investigation:
-        description: Investigation
+        title: Investigation
         exact_mappings:
           - dcm:investigation
       Methodology:
-        description: Methodology
+        title: Methodology
         exact_mappings:
           - dcm:methodology
       Project administration:
-        description: Project administration
+        title: Project administration
         exact_mappings:
           - dcm:project_administration
       Resources:
-        description: Resources
+        title: Resources
         exact_mappings:
           - dcm:resources
       Software:
-        description: Software
+        title: Software
         exact_mappings:
           - dcm:software
       Supervision:
-        description: Supervision
+        title: Supervision
         exact_mappings:
           - dcm:supervision
       Validation:
-        description: Validation
+        title: Validation
         exact_mappings:
           - dcm:validation
       Visualization:
-        description: Visualization
+        title: Visualization
         exact_mappings:
           - dcm:visualization
       Writing original draft:
-        description: "Writing original draft"
+        title: "Writing - original draft"
         exact_mappings:
           - dcm:writing_original_draft
       Writing review and editing:
-        description: "Writing review & editing"
+        title: "Writing - review & editing"
         exact_mappings:
           - dcm:writing_review_editing
       Principal Investigator:
+        title: Principal Investigator
         description: principal investigator role
         meaning: OBI:0000103
         related_mappings:
           - dcm:project_leader
       Submitter:
+        title: Submitter
         description: the person(s) who enter study and biosample metadata into the BRIDGE submission portal
         meaning: EFO:0001741
       Contact Person:
+        title: Contact Person
         description: The person to contact regarding the study or dataset.
         exact_mappings:
           - dcm:contact_person
     comments:
-      - CreditEnums come from https://casrai.org/credit/
+      - CreditEnums come from https://casrai.org/credit/ and credit_engine
       - We could add more of the values from https://kbase.github.io/credit_engine/ContributorRole/ if that would be helpful
     see_also:
       - https://kbase.github.io/credit_engine/ContributorRole/

@@ -26,5 +26,5 @@ credit_metadata_schema_version: "0.0.8"
 saved_by: bridge_central_schema:example-curator
 credit_added_timestamp: 1768435200
 resource_url: https://www.emsl.pnnl.gov/project/60141
-content_url: 
+content_url:
   - https://search.emsl.pnnl.gov/?project_id_search=60141
