@@ -4889,11 +4889,11 @@ classes:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/SoftwareAgent
     description: A computer program which acts on behalf of a user or another program.
     comments:
-    - 'Definition from Wikipedia which cites Nwana, H.S. (1996).  "Software Agents:
+    - 'Definition from Wikipedia which cites Nwana, H.S. (1996). "Software Agents:
       An Overview".'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
     close_mappings:
-    - prov:softwareAgent
+    - prov:SoftwareAgent
     is_a: Actor
     slots:
     - name
@@ -4902,9 +4902,8 @@ classes:
   CreditMetadata:
     name: CreditMetadata
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/CreditMetadata
-    description: 'Credit (citation) metadata for a creditable resource, such as a
-      ResearchProject or Dataset, adapted from kbase/credit_engine''s CreditMetadata
-      class. '
+    description: Credit (citation) metadata for a creditable resource, such as a ResearchProject
+      or Dataset, adapted from kbase/credit_engine's CreditMetadata class.
     comments:
     - The 'identifier' field from credit_engine is supplied by the Identified mixin's
       'id' slot instead of a separate slot here.
@@ -5073,8 +5072,8 @@ classes:
       to some other entity, e.g. a related dataset, publication, or award referenced
       from a CreditMetadata record.
     todos:
-    - 'would like a less overloaded name for this class. IdentifierRelationship or
-      something. It''s used by the related_identifiers slot '
+    - would like a less overloaded name for this class. IdentifierRelationship or
+      something. It's used by the related_identifiers slot
     comments:
     - Kept as its own class, rather than a bare (multivalued) id slot, because it
       pairs each identifier with a typed, directional relationship_type (e.g. is_part_of,
@@ -5439,6 +5438,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-16T17:59:16'
+source_file_date: '2026-12-16T18:03:21'
 source_file_size: 2190
 
