@@ -66,7 +66,9 @@ class KeyProfile:
 
 def read_rows(path: Path) -> list[dict]:
     text = path.read_text()
-    rows = json.loads(text) if path.suffix == ".json" else yaml.safe_load(text)
+    document = json.loads(text) if path.suffix == ".json" else yaml.safe_load(text)
+    # A Database document keeps its Attribute rows under attribute_rows. A bare list is the rows.
+    rows = (document.get("attribute_rows") or []) if isinstance(document, dict) else document
     for position, row in enumerate(rows, start=1):
         row.setdefault("id", position)
     return rows
@@ -198,7 +200,7 @@ def nmdc_slot_uris(schema_path: Path) -> dict[str, str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("rows", nargs="?", type=Path, help="YAML or JSON list of Attribute rows")
+    parser.add_argument("rows", nargs="?", type=Path, help="YAML or JSON list of Attribute rows, or a Database document with attribute_rows")
     parser.add_argument("--view", help="name of the view to create")
     parser.add_argument("--table", default="attribute", help="Attribute table the view reads")
     parser.add_argument("--dialect", default="trino", choices=["trino", "duckdb"])

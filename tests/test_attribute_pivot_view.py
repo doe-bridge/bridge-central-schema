@@ -1,8 +1,8 @@
 """Checks the pivot view that scripts/attribute_pivot_view.py writes over free-standing
 Attribute rows, by creating it in an in-memory DuckDB. No network.
 
-The rows in tests/data/attribute_pivot/attribute-rows.yaml come from records already in
-tests/data/valid. The Attribute table here has the columns gen-sqltables makes for Attribute.
+The rows are the attribute_rows of tests/data/container/valid/Database-attribute-sample-sheet.yaml,
+which come from records already in tests/data/valid. The Attribute table here has the columns gen-sqltables makes for Attribute.
 """
 
 import importlib.util
@@ -13,7 +13,7 @@ import duckdb
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-ROWS = ROOT / "tests" / "data" / "attribute_pivot" / "attribute-rows.yaml"
+ROWS = ROOT / "tests" / "data" / "container" / "valid" / "Database-attribute-sample-sheet.yaml"
 SCRIPT = ROOT / "scripts" / "attribute_pivot_view.py"
 
 spec = importlib.util.spec_from_file_location("attribute_pivot_view", SCRIPT)

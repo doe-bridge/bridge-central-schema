@@ -13,10 +13,10 @@ Units are not in the number columns, because `Attribute` has no unit slot. The u
 
 ## Generate the SQL
 
-The rows file is a YAML or JSON list of Attribute rows for one study. `tests/data/attribute_pivot/attribute-rows.yaml` is a small example.
+The rows file is a YAML or JSON list of Attribute rows for one study, or a `Database` document whose `attribute_rows` hold them. `tests/data/container/valid/Database-attribute-sample-sheet.yaml` is a small example, validated with the other container examples.
 
 ```
-uv run python scripts/attribute_pivot_view.py tests/data/attribute_pivot/attribute-rows.yaml \
+uv run python scripts/attribute_pivot_view.py tests/data/container/valid/Database-attribute-sample-sheet.yaml \
     --view memory.default.sample_sheet --table memory.default.attribute -o sample_sheet.sql
 ```
 
