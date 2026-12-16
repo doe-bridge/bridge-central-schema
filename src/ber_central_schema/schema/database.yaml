@@ -41,6 +41,8 @@ imports:
   - measurements
   - attributes
   - ber_feature_model
+  - credit_metadata
+  - process
 
 classes:
 
@@ -82,6 +84,11 @@ classes:
       - contig_collection_rows
       - contig_rows
       - feature_rows
+      - credit_metadata_rows
+      - person_rows
+      - organization_rows
+      - contributor_role_rows
+      - mat_process_rows
 
 slots:
 
@@ -140,6 +147,54 @@ slots:
       one SequenceFeature record, which becomes one row of the SequenceFeature
       table.
     range: SequenceFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  credit_metadata_rows:
+    description: >-
+      The CreditMetadata records in this file or mock database. Each item is
+      one flat CreditMetadata record, which becomes one row of the
+      CreditMetadata table.
+    range: CreditMetadata
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  
+  person_rows:
+    description: >-
+      The Person records in this file or mock database. Each item is one flat
+      Person record, which becomes one row of the Person table.
+    range: Person
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  
+  organization_rows:
+    description: >-
+      The Organization records in this file or mock database. Each item is one flat
+      Organization record, which becomes one row of the Organization table.
+    range: Organization
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  
+  contributor_role_rows:
+    description: >-
+      The ContributorRole records in this file or mock database. Each item is
+      one flat ContributorRole record, which becomes one row of the
+      ContributorRole table.
+    range: ContributorRoles
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  mat_process_rows:
+    description: >-
+      The MaterialTransformationProcess records in this file or mock
+      database. Each item is one flat MaterialTransformationProcess record,
+      which becomes one row of the MaterialTransformationProcess table.
+    range: MaterialTransformationProcess
     multivalued: true
     inlined: true
     inlined_as_list: true
