@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/feature_shape/">
+        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/parent_physical_feature/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: feature_shape - ber-central-schema</title>
+        <title>Slot: parent_physical_feature - ber-central-schema</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-feature_shape" class="md-skip">
+        <a href="#slot-parent_physical_feature" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: feature_shape
+              Slot: parent_physical_feature
             
           </span>
         </div>
@@ -474,10 +474,10 @@
   
 
 
-<h1 id="slot-feature_shape">Slot: feature_shape</h1>
-<p><em>Geometric form that best represents the feature.</em></p>
+<h1 id="slot-parent_physical_feature">Slot: parent_physical_feature</h1>
+<p><em>A physical feature at the organizational level above this one, such as the plot containing a point or a larger plot containing a smaller plot.</em></p>
 <div>
-<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/feature_shape">bridge_central_schema:feature_shape</a></p>
+<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/parent_physical_feature">bridge_central_schema:parent_physical_feature</a></p>
 <!-- no inheritance hierarchy -->
 <h2 id="applicable-classes">Applicable Classes</h2>
 <table>
@@ -508,29 +508,11 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../FeatureShapeEnum/">FeatureShapeEnum</a></td>
+<td><a href="../PhysicalFeature/">PhysicalFeature</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
 <td><a href="../PhysicalFeature/">PhysicalFeature</a></td>
-</tr>
-<tr>
-<td>### Cardinality and Requirements</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Recommended</td>
-<td>Yes</td>
 </tr>
 </tbody>
 </table>
@@ -550,30 +532,30 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>bridge_central_schema:feature_shape</td>
+<td>bridge_central_schema:parent_physical_feature</td>
 </tr>
 <tr>
 <td>native</td>
-<td>bridge_central_schema:feature_shape</td>
+<td>bridge_central_schema:parent_physical_feature</td>
 </tr>
 <tr>
 <td>close</td>
-<td>essdive_location_v2:location_shape</td>
+<td>essdive_location_v2:parent_location_id</td>
 </tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">feature_shape</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Geometric form that best represents the feature.</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parent_physical_feature</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A physical feature at the organizational level above this one, such as</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the plot containing a point or a larger plot containing a smaller plot.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">close_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">essdive_location_v2:location_shape</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">essdive_location_v2:parent_location_id</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhysicalFeature</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FeatureShapeEnum</span>
-<span class="nt">recommended</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhysicalFeature</span>
 </code></pre></div>
 </details>
 </div>

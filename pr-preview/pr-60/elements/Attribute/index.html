@@ -303,6 +303,8 @@
     click Attribute href "../Attribute/"
       Attribute : attribute_cv_id
 
+      Attribute : feature_of_interest
+
       Attribute : key
 
       Attribute : numeric_value
@@ -337,6 +339,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="../feature_of_interest/">feature_of_interest</a></td>
+<td>0..1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
+<td>A reference to the thing a record describes</td>
+<td>direct</td>
+</tr>
 <tr>
 <td><a href="../key/">key</a></td>
 <td>1 <br/> <a href="../String/">String</a></td>
@@ -388,6 +396,8 @@
 <li>A key is not an identifier; repeated keys can remain separate entries in an ordered list. Consuming models choose attachment and cardinality. Keys are source names, not a controlled vocabulary.</li>
 <li>Each value of a multivalued source attribute is its own Attribute entry, with the same key, in source order; one entry never holds a joined list.</li>
 <li>attribute_cv_id and numeric_value follow the NMDC AttributeValue pattern that BERtron and the KBase CDM use (an optional attribute CURIE plus the raw string, with a typed value), which this pair can be projected onto later. key and value keep the source's text.</li>
+<li>feature_of_interest says which record an Attribute describes. It is optional, so an Attribute listed inside another record does not repeat that record's id. A free-standing Attribute row, such as a row of the Attribute table loaded on its own, must fill feature_of_interest, or nothing says which record the row describes.</li>
+<li>This module imports core only for the feature_of_interest slot, so it still has no dependency on the Measurement module.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -433,7 +443,15 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and the KBase CDM use (an optional attribute CURIE plus the raw string, with a typed</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">value), which this pair can be projected onto later. key and value keep the source's</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">text.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">feature_of_interest says which record an Attribute describes. It is optional, so</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an Attribute listed inside another record does not repeat that record's id. A free-standing</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Attribute row, such as a row of the Attribute table loaded on its own, must fill</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">feature_of_interest, or nothing says which record the row describes.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This module imports core only for the feature_of_interest slot, so it still has</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">no dependency on the Measurement module.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
+<span class="nt">slots</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">feature_of_interest</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">key</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">key</span>
@@ -510,6 +528,12 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and the KBase CDM use (an optional attribute CURIE plus the raw string, with a typed</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">value), which this pair can be projected onto later. key and value keep the source's</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">text.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">feature_of_interest says which record an Attribute describes. It is optional, so</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an Attribute listed inside another record does not repeat that record's id. A free-standing</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Attribute row, such as a row of the Attribute table loaded on its own, must fill</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">feature_of_interest, or nothing says which record the row describes.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This module imports core only for the feature_of_interest slot, so it still has</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">no dependency on the Measurement module.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">key</span><span class="p">:</span>
@@ -570,6 +594,33 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurement</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Attribute</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">double</span>
+<span class="w">  </span><span class="nt">feature_of_interest</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">feature_of_interest</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">reference</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">thing</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">describes.</span><span class="nv"> </span><span class="s">For</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">Attribute,</span><span class="nv"> </span><span class="s">it</span>
+<span class="w">      </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">key</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">about.</span><span class="nv"> </span><span class="s">For</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Measurement,</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">target</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">property</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">measured:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">sample,</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">organism,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">site</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">plot,</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">stream.</span><span class="nv"> </span><span class="s">Only</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">reference:</span><span class="nv"> </span><span class="s">classes</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">samples</span><span class="nv"> </span><span class="s">belong</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Samples,</span><span class="nv"> </span><span class="s">Projects,</span>
+<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">Processes</span><span class="nv"> </span><span class="s">Modelling</span><span class="nv"> </span><span class="s">Squad,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">classes</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">sites,</span><span class="nv"> </span><span class="s">plots</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">landscape</span>
+<span class="w">      </span><span class="s">features</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Landscape/Physical</span><span class="nv"> </span><span class="s">Features</span><span class="nv"> </span><span class="s">module</span><span class="nv"> </span><span class="s">proposed</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">2026-10-07</span>
+<span class="w">      </span><span class="s">BRIDGE</span><span class="nv"> </span><span class="s">DM</span><span class="nv"> </span><span class="s">notes.'</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Defined here rather than in measurements.yaml so that Attribute and Measurement</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">share one definition, and attributes.yaml needs only core, not the Measurement</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">module.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sosa:hasFeatureOfInterest links an observation, actuation or sampling to the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">thing it is about. That fits Measurement exactly, which is the slot's first</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">use. It fits Attribute only loosely, because an Attribute is not an observation.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The range stays uriorcurie until https://github.com/doe-bridge/bridge-central-schema/issues/71</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">decides it.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
+<span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sosa:hasFeatureOfInterest</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Attribute</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurement</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Attribute</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
 <span class="nt">class_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:Attribute</span>
 </code></pre></div>
 </details>

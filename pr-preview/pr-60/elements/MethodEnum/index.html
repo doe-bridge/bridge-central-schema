@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/parent_feature/">
+        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/MethodEnum/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: parent_feature - ber-central-schema</title>
+        <title>Enum: Method (MethodEnum) - ber-central-schema</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-parent_feature" class="md-skip">
+        <a href="#enum-method-methodenum" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: parent_feature
+              Enum: Method (MethodEnum)
             
           </span>
         </div>
@@ -365,10 +365,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#applicable-classes" class="md-nav__link">
+  <a href="#permissible-values" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Applicable Classes
+        Permissible Values
       
     </span>
   </a>
@@ -376,30 +376,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#properties" class="md-nav__link">
+  <a href="#slots" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Properties
+        Slots
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Properties">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#type-and-range" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type and Range
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -428,17 +411,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#mappings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Mappings
-      
-    </span>
-  </a>
   
 </li>
       
@@ -474,45 +446,79 @@
   
 
 
-<h1 id="slot-parent_feature">Slot: parent_feature</h1>
-<p><em>A physical feature at the organizational level above this one, such as the plot containing a point or a larger plot containing a smaller plot.</em></p>
+<h1 id="enum-method-methodenum">Enum: Method (MethodEnum)</h1>
+<p><em>Annotation method or reference database that produced an evidence hit.</em></p>
 <div>
-<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/parent_feature">bridge_central_schema:parent_feature</a></p>
-<!-- no inheritance hierarchy -->
-<h2 id="applicable-classes">Applicable Classes</h2>
+<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/MethodEnum">bridge_central_schema:MethodEnum</a></p>
+<h2 id="permissible-values">Permissible Values</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pfam</td>
+<td>None</td>
+<td>Pfam protein families, <a href="https://www">https://www</a></td>
+</tr>
+<tr>
+<td>cog</td>
+<td>None</td>
+<td>Clusters of Orthologous Genes, <a href="https://www">https://www</a></td>
+</tr>
+<tr>
+<td>tigrfam</td>
+<td>None</td>
+<td>TIGRFAMs protein families, <a href="https://www">https://www</a></td>
+</tr>
+<tr>
+<td>smart</td>
+<td>None</td>
+<td>SMART protein domains, <a href="https://smart">https://smart</a></td>
+</tr>
+<tr>
+<td>supfam</td>
+<td>None</td>
+<td>SUPERFAMILY structural domain assignments, <a href="https://supfam">https://supfam</a></td>
+</tr>
+<tr>
+<td>cath_funfam</td>
+<td>None</td>
+<td>CATH functional families (FunFams), <a href="https://www">https://www</a></td>
+</tr>
+<tr>
+<td>ko_ec</td>
+<td>None</td>
+<td>KEGG Orthology assignments and the EC numbers that come with them, <a href="https://ww">https://ww</a>...</td>
+</tr>
+<tr>
+<td>tmhmm</td>
+<td>None</td>
+<td>TMHMM transmembrane helix predictions</td>
+</tr>
+<tr>
+<td>signalp</td>
+<td>None</td>
+<td>SignalP signal peptide predictions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="slots">Slots</h2>
 <table>
 <thead>
 <tr>
 <th>Name</th>
 <th>Description</th>
-<th>Modifies Slot</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="../PhysicalFeature/">PhysicalFeature</a></td>
-<td>An identifiable place or environmental feature where a property may be observ...</td>
-<td>no</td>
-</tr>
-</tbody>
-</table>
-<h2 id="properties">Properties</h2>
-<h3 id="type-and-range">Type and Range</h3>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Range</td>
-<td><a href="../PhysicalFeature/">PhysicalFeature</a></td>
-</tr>
-<tr>
-<td>Domain Of</td>
-<td><a href="../PhysicalFeature/">PhysicalFeature</a></td>
+<td><a href="../method/">method</a></td>
+<td>The annotation method or reference database whose search produced this featur...</td>
 </tr>
 </tbody>
 </table>
@@ -521,41 +527,42 @@
 <ul>
 <li>from schema: <a href="https://w3id.org/ber-data/bridge-central-schema">https://w3id.org/ber-data/bridge-central-schema</a></li>
 </ul>
-<h2 id="mappings">Mappings</h2>
-<table>
-<thead>
-<tr>
-<th>Mapping Type</th>
-<th>Mapped Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>self</td>
-<td>bridge_central_schema:parent_feature</td>
-</tr>
-<tr>
-<td>native</td>
-<td>bridge_central_schema:parent_feature</td>
-</tr>
-<tr>
-<td>close</td>
-<td>essdive_location_v2:parent_location_id</td>
-</tr>
-</tbody>
-</table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parent_feature</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A physical feature at the organizational level above this one, such as</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the plot containing a point or a larger plot containing a smaller plot.</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MethodEnum</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Annotation method or reference database that produced an evidence hit.</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">close_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">essdive_location_v2:parent_location_id</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhysicalFeature</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhysicalFeature</span>
+<span class="nt">permissible_values</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pfam</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pfam</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Pfam protein families, https://www.ebi.ac.uk/interpro/entry/pfam/</span>
+<span class="w">  </span><span class="nt">cog</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cog</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Clusters of Orthologous Genes, https://www.ncbi.nlm.nih.gov/research/cog/</span>
+<span class="w">  </span><span class="nt">tigrfam</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tigrfam</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TIGRFAMs protein families, https://www.ncbi.nlm.nih.gov/genome/annotation_prok/tigrfams/</span>
+<span class="w">  </span><span class="nt">smart</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smart</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SMART protein domains, https://smart.embl.de/</span>
+<span class="w">  </span><span class="nt">supfam</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">supfam</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SUPERFAMILY structural domain assignments, https://supfam.org/</span>
+<span class="w">  </span><span class="nt">cath_funfam</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cath_funfam</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CATH functional families (FunFams), https://www.cathdb.info/</span>
+<span class="w">  </span><span class="nt">ko_ec</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ko_ec</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KEGG Orthology assignments and the EC numbers that come with them,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">https://www.genome.jp/kegg/ko.html</span>
+<span class="w">  </span><span class="nt">tmhmm</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tmhmm</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TMHMM transmembrane helix predictions.</span>
+<span class="w">  </span><span class="nt">signalp</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">signalp</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SignalP signal peptide predictions.</span>
 </code></pre></div>
 </details>
 </div>

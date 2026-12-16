@@ -315,18 +315,18 @@
     click Thing href "../Thing/"
       Thing &lt;|-- Measurement
         click Measurement href "../Measurement/"
-      Thing &lt;|-- PhysicalFeature
-        click PhysicalFeature href "../PhysicalFeature/"
       Thing &lt;|-- Sample
         click Sample href "../Sample/"
+      Thing &lt;|-- PhysicalFeature
+        click PhysicalFeature href "../PhysicalFeature/"
 
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
 <ul>
 <li><strong>Thing</strong><ul>
 <li><a href="../Measurement/">Measurement</a></li>
-<li><a href="../PhysicalFeature/">PhysicalFeature</a> [ <a href="../Identified/">Identified</a>]</li>
 <li><a href="../Sample/">Sample</a> [ <a href="../Identified/">Identified</a> <a href="../Measurable/">Measurable</a>]</li>
+<li><a href="../PhysicalFeature/">PhysicalFeature</a> [ <a href="../Identified/">Identified</a> <a href="../Measurable/">Measurable</a>]</li>
 </ul>
 </li>
 </ul>

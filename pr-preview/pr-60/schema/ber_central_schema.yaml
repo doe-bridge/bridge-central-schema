@@ -1,7 +1,7 @@
 name: ber-central-schema
 description: 'The central BRIDGE schema for harmonized cross-BER data access. Defines
   shared base elements and composes domain modules (currently: core.yaml, measurements.yaml,
-  physical_features.yaml, samples.yaml, attributes.yaml and ber_feature_model.yaml).'
+  samples.yaml, attributes.yaml and ber_feature_model.yaml, physical_features.yaml).'
 title: BRIDGE Central Schema
 comments:
 - 'Root classes and mixins (Thing, Identified, Measurable) are in core.yaml. Standards
@@ -17,8 +17,8 @@ imports:
 - linkml:types
 - core
 - measurements
-- physical_features
 - samples
+- physical_features
 - attributes
 - ber_feature_model
 license: Apache-2.0
@@ -583,6 +583,42 @@ enums:
         text: score
         description: A tool-specific score of no more specific kind.
         meaning: edam:data_1772
+  MethodEnum:
+    name: MethodEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/MethodEnum
+    description: Annotation method or reference database that produced an evidence
+      hit.
+    title: Method
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/feature-model
+    permissible_values:
+      pfam:
+        text: pfam
+        description: Pfam protein families, https://www.ebi.ac.uk/interpro/entry/pfam/
+      cog:
+        text: cog
+        description: Clusters of Orthologous Genes, https://www.ncbi.nlm.nih.gov/research/cog/
+      tigrfam:
+        text: tigrfam
+        description: TIGRFAMs protein families, https://www.ncbi.nlm.nih.gov/genome/annotation_prok/tigrfams/
+      smart:
+        text: smart
+        description: SMART protein domains, https://smart.embl.de/
+      supfam:
+        text: supfam
+        description: SUPERFAMILY structural domain assignments, https://supfam.org/
+      cath_funfam:
+        text: cath_funfam
+        description: CATH functional families (FunFams), https://www.cathdb.info/
+      ko_ec:
+        text: ko_ec
+        description: KEGG Orthology assignments and the EC numbers that come with
+          them, https://www.genome.jp/kegg/ko.html
+      tmhmm:
+        text: tmhmm
+        description: TMHMM transmembrane helix predictions.
+      signalp:
+        text: signalp
+        description: SignalP signal peptide predictions.
   TopologyEnum:
     name: TopologyEnum
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/TopologyEnum
@@ -691,10 +727,9 @@ slots:
     - dcterms:identifier
     slot_uri: schema:identifier
     identifier: true
-    owner: PhysicalFeature
+    owner: Identified
     domain_of:
     - Identified
-    - PhysicalFeature
     range: uriorcurie
     required: true
   name:
@@ -708,10 +743,10 @@ slots:
     mappings:
     - schema:name
     slot_uri: schema:name
-    owner: Sample
+    owner: PhysicalFeature
     domain_of:
-    - PhysicalFeature
     - Sample
+    - PhysicalFeature
     range: string
   description:
     name: description
@@ -721,11 +756,39 @@ slots:
     mappings:
     - schema:description
     slot_uri: schema:description
-    owner: Sample
+    owner: PhysicalFeature
     domain_of:
-    - PhysicalFeature
     - Sample
+    - PhysicalFeature
     range: string
+  feature_of_interest:
+    name: feature_of_interest
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/feature_of_interest
+    description: 'A reference to the thing a record describes. For an Attribute, it
+      is the record that the key and value are about. For a Measurement, it is the
+      target whose property was measured: a sample, an organism, a site or plot, a
+      stream. Only a reference: classes for samples belong to the Samples, Projects,
+      and Processes Modelling Squad, and classes for sites, plots and other landscape
+      features to the Landscape/Physical Features module proposed in the 2026-10-07
+      BRIDGE DM notes.'
+    comments:
+    - Defined here rather than in measurements.yaml so that Attribute and Measurement
+      share one definition, and attributes.yaml needs only core, not the Measurement
+      module.
+    - sosa:hasFeatureOfInterest links an observation, actuation or sampling to the
+      thing it is about. That fits Measurement exactly, which is the slot's first
+      use. It fits Attribute only loosely, because an Attribute is not an observation.
+    - The range stays uriorcurie until https://github.com/doe-bridge/bridge-central-schema/issues/71
+      decides it.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    exact_mappings:
+    - sosa:hasFeatureOfInterest
+    slot_uri: bridge_central_schema:feature_of_interest
+    owner: Attribute
+    domain_of:
+    - Measurement
+    - Attribute
+    range: uriorcurie
   measurement_id:
     name: measurement_id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/measurement_id
@@ -777,22 +840,6 @@ slots:
     domain_of:
     - Measurement
     range: string
-  feature_of_interest:
-    name: feature_of_interest
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/feature_of_interest
-    description: 'A reference to the target whose property was measured: a sample,
-      an organism, a site or plot, a stream. Only a reference: classes for samples
-      belong to the Samples, Projects, and Processes Modelling Squad, and classes
-      for sites, plots and other landscape features to the Landscape/Physical Features
-      module proposed in the 2026-10-07 BRIDGE DM notes.'
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/measurements
-    exact_mappings:
-    - sosa:hasFeatureOfInterest
-    slot_uri: bridge_central_schema:feature_of_interest
-    owner: Measurement
-    domain_of:
-    - Measurement
-    range: uriorcurie
   raw_value:
     name: raw_value
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/raw_value
@@ -1085,6 +1132,57 @@ slots:
     domain_of:
     - Measurement
     range: string
+  derived_from:
+    name: derived_from
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/derived_from
+    description: The samples this sample was taken or made from, such as the scoop
+      of mud a silt fraction was separated from, or the cores pooled into a composite.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/samples
+    aliases:
+    - subsample of
+    - child of
+    - parent sample
+    close_mappings:
+    - prov:wasDerivedFrom
+    - RO:0001000
+    - odm2rel:isDerivedFrom
+    slot_uri: bridge_central_schema:derived_from
+    owner: Sample
+    domain_of:
+    - Sample
+    range: Sample
+    multivalued: true
+  sample_of:
+    name: sample_of
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/sample_of
+    description: The target or population this sample is intended to represent, such
+      as a beach, the silt of a beach, a forest, or the red blood cells of a person.
+    comments:
+    - Prefer the id of a specific instance, such as the sample a subsample was taken
+      to represent, a physical feature, or an outside record such as the UniProt accession
+      of the protein an enzyme sample represents. An ontology class, such as an ENVO
+      term, is accepted when the target has no id of its own, but it says only what
+      kind of target it is, not which one. Leave sample_of out when neither is known.
+    - Range is uriorcurie rather than a class because the target can be of any type,
+      and a polymorphic range would give the SQL DDL a foreign key to an empty table.
+    - Recommended rather than required because, as the SOSA definition notes, the
+      identity and even the type of the target may not be known when observations
+      are made.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/samples
+    aliases:
+    - sampled feature
+    - is sample of
+    - represents
+    - target
+    - population
+    exact_mappings:
+    - sosa:isSampleOf
+    slot_uri: bridge_central_schema:sample_of
+    owner: Sample
+    domain_of:
+    - Sample
+    range: uriorcurie
+    recommended: true
   source_location_id:
     name: source_location_id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/source_location_id
@@ -1108,28 +1206,28 @@ slots:
     domain_of:
     - PhysicalFeature
     range: string
-  feature_shape:
-    name: feature_shape
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/feature_shape
+  physical_feature_shape:
+    name: physical_feature_shape
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/physical_feature_shape
     description: Geometric form that best represents the feature.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
     close_mappings:
     - essdive_location_v2:location_shape
-    slot_uri: bridge_central_schema:feature_shape
+    slot_uri: bridge_central_schema:physical_feature_shape
     owner: PhysicalFeature
     domain_of:
     - PhysicalFeature
     range: FeatureShapeEnum
     recommended: true
-  parent_feature:
-    name: parent_feature
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/parent_feature
+  parent_physical_feature:
+    name: parent_physical_feature
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/parent_physical_feature
     description: A physical feature at the organizational level above this one, such
       as the plot containing a point or a larger plot containing a smaller plot.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
     close_mappings:
     - essdive_location_v2:parent_location_id
-    slot_uri: bridge_central_schema:parent_feature
+    slot_uri: bridge_central_schema:parent_physical_feature
     owner: PhysicalFeature
     domain_of:
     - PhysicalFeature
@@ -1409,57 +1507,6 @@ slots:
     domain_of:
     - PhysicalFeature
     range: string
-  derived_from:
-    name: derived_from
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/derived_from
-    description: The samples this sample was taken or made from, such as the scoop
-      of mud a silt fraction was separated from, or the cores pooled into a composite.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/samples
-    aliases:
-    - subsample of
-    - child of
-    - parent sample
-    close_mappings:
-    - prov:wasDerivedFrom
-    - RO:0001000
-    - odm2rel:isDerivedFrom
-    slot_uri: bridge_central_schema:derived_from
-    owner: Sample
-    domain_of:
-    - Sample
-    range: Sample
-    multivalued: true
-  sample_of:
-    name: sample_of
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/sample_of
-    description: The target or population this sample is intended to represent, such
-      as a beach, the silt of a beach, a forest, or the red blood cells of a person.
-    comments:
-    - Prefer the id of a specific instance, such as the sample a subsample was taken
-      to represent, a physical feature, or an outside record such as the UniProt accession
-      of the protein an enzyme sample represents. An ontology class, such as an ENVO
-      term, is accepted when the target has no id of its own, but it says only what
-      kind of target it is, not which one. Leave sample_of out when neither is known.
-    - Range is uriorcurie rather than a class because the target can be of any type,
-      and a polymorphic range would give the SQL DDL a foreign key to an empty table.
-    - Recommended rather than required because, as the SOSA definition notes, the
-      identity and even the type of the target may not be known when observations
-      are made.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/samples
-    aliases:
-    - sampled feature
-    - is sample of
-    - represents
-    - target
-    - population
-    exact_mappings:
-    - sosa:isSampleOf
-    slot_uri: bridge_central_schema:sample_of
-    owner: Sample
-    domain_of:
-    - Sample
-    range: uriorcurie
-    recommended: true
   topology:
     name: topology
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/topology
@@ -2082,6 +2129,38 @@ slots:
     domain_of:
     - SequenceFeature
     range: string
+  method:
+    name: method
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/method
+    description: The annotation method or reference database whose search produced
+      this feature, such as Pfam or KEGG Orthology.
+    title: Method
+    notes:
+    - Distinct from feature_type, which says what kind of feature the row is (protein_hmm_match
+      for a Pfam hit), from source, which is the tool and version (GFF3 column 2),
+      and from generated_by, which is the run. Set it on evidence hits; leave it unset
+      on gene and RNA calls, where source already names the caller.
+    - feature_id has no required format, which is why method is a separate slot to
+      filter on. The IMG per-method converter in feature-table-corpus forms a hit's
+      feature_id as <source ID>|<method>|<accession> today, and should join the parts
+      with underscores instead, per the feature_id notes. In either form, when method
+      is set on such a hit it equals that middle part, except for TMHMM and SignalP
+      hits, whose feature_id carries the IMG file suffixes tmh and cleavage_sites
+      while method is tmhmm or signalp. Other data, such as tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml,
+      ends hit IDs in source-specific suffixes such as _pfam and _cath, which are
+      not always MethodEnum values (_cath is cath_funfam), so a method taken from
+      a feature_id needs mapping.
+    - Added so one table can hold every method's hits and still be filtered or partitioned
+      by method. Before it, the method was only inside feature_id, and two converters
+      spelled SUPERFAMILY hits differently (supfam and superfamily).
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/feature-model
+    mappings:
+    - bridge_central_schema:method
+    slot_uri: bridge_central_schema:method
+    owner: SequenceFeature
+    domain_of:
+    - SequenceFeature
+    range: MethodEnum
   start:
     name: start
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/start
@@ -2914,221 +2993,6 @@ classes:
         property_label:
           name: property_label
           required: true
-  PhysicalFeature:
-    name: PhysicalFeature
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/PhysicalFeature
-    description: An identifiable place or environmental feature where a property may
-      be observed or measured, or which organizes smaller physical features. A plot,
-      point, stream reach, tower, or modeled location can be a physical feature. A
-      sample, sensor, or organism at a place has its own identity.
-    comments:
-    - Coordinates are recommended but optional. Supply either latitude and longitude
-      in WGS84 or alternate x and y with their reference system and unit, but not
-      both sets. For a point they locate the feature; for a curve or surface they
-      give a representative position. A feature may have no coordinates.
-    - Physical features can be linked into hierarchical relationships using parent_feature
-      to reference a higher-level physical feature.
-    - Data source location IDs may be scoped differently. Ingest constructs a URI
-      or CURIE for id, retains the source value in source_location_id, and resolves
-      parent_location_id to the parent's BRIDGE identifier.
-    - If data source physical feature does not have name, it is recommended to reuse
-      the source_location_id.
-    - LinkML checks that vertical_position_bottom and vertical_position_top are supplied
-      together and are not combined with vertical_position, but does not enforce their
-      numeric order.
-    - The ESS-DIVE Location Reporting Format linked in see_also is a pre-release version.
-    - BASIN-3D's related feature classes and fields are currently defined in Python,
-      not as published LinkML elements with term URIs. The upstream repository is
-      a conceptual reference for this class and has close_mappings to the Feature
-      > SamplingFeature > SpatialSamplingFeature MonitoringFeature class with feature_type
-      and feature_shape attributes.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
-    see_also:
-    - https://github.com/ess-dive-workspace/essdive-location-metadata/blob/release-v2.0.0/term_guide.md
-    - https://github.com/BASIN-3D/basin3d
-    aliases:
-    - location
-    - environmental feature
-    is_a: Thing
-    mixins:
-    - Identified
-    slots:
-    - PhysicalFeature_id
-    - PhysicalFeature_name
-    - PhysicalFeature_description
-    - source_location_id
-    - physical_feature_type
-    - feature_shape
-    - parent_feature
-    - latitude
-    - longitude
-    - alt_coordinate_x
-    - alt_coordinate_y
-    - alt_coordinate_reference_system
-    - alt_coordinate_unit
-    - location_confidence
-    - location_coordinates
-    - location_accuracy
-    - elevation
-    - elevation_datum
-    - vertical_position
-    - vertical_position_bottom
-    - vertical_position_top
-    - vertical_position_reference
-    - location_alias
-    - coordinate_measurement_method
-    - location_information_source
-    - location_supplemental_file_name
-    - notes
-    slot_usage:
-      id:
-        name: id
-        close_mappings:
-        - essdive_location_v2:location_id
-      name:
-        name: name
-        close_mappings:
-        - essdive_location_v2:location_name
-        required: true
-      description:
-        name: description
-        close_mappings:
-        - essdive_location_v2:location_description
-        required: true
-    class_uri: bridge_central_schema:PhysicalFeature
-    rules:
-    - preconditions:
-        slot_conditions:
-          latitude:
-            name: latitude
-            required: true
-      postconditions:
-        slot_conditions:
-          longitude:
-            name: longitude
-            required: true
-      description: Latitude and longitude must be supplied together.
-    - preconditions:
-        slot_conditions:
-          longitude:
-            name: longitude
-            required: true
-      postconditions:
-        slot_conditions:
-          latitude:
-            name: latitude
-            required: true
-      description: Longitude and latitude must be supplied together.
-    - preconditions:
-        slot_conditions:
-          alt_coordinate_x:
-            name: alt_coordinate_x
-            required: true
-      postconditions:
-        slot_conditions:
-          alt_coordinate_y:
-            name: alt_coordinate_y
-            required: true
-      description: Alternate x requires alternate y.
-    - preconditions:
-        slot_conditions:
-          alt_coordinate_y:
-            name: alt_coordinate_y
-            required: true
-      postconditions:
-        slot_conditions:
-          alt_coordinate_reference_system:
-            name: alt_coordinate_reference_system
-            required: true
-      description: Alternate y requires the alternate reference system.
-    - preconditions:
-        slot_conditions:
-          alt_coordinate_reference_system:
-            name: alt_coordinate_reference_system
-            required: true
-      postconditions:
-        slot_conditions:
-          alt_coordinate_unit:
-            name: alt_coordinate_unit
-            required: true
-      description: The alternate reference system requires the alternate unit.
-    - preconditions:
-        slot_conditions:
-          alt_coordinate_unit:
-            name: alt_coordinate_unit
-            required: true
-      postconditions:
-        slot_conditions:
-          alt_coordinate_x:
-            name: alt_coordinate_x
-            required: true
-      description: The alternate unit requires alternate x.
-    - preconditions:
-        slot_conditions:
-          elevation:
-            name: elevation
-            required: true
-      postconditions:
-        slot_conditions:
-          elevation_datum:
-            name: elevation_datum
-            required: true
-      description: Elevation requires its datum.
-    - preconditions:
-        slot_conditions:
-          vertical_position_bottom:
-            name: vertical_position_bottom
-            required: true
-      postconditions:
-        slot_conditions:
-          vertical_position_top:
-            name: vertical_position_top
-            required: true
-      description: A vertical interval bottom requires a top.
-    - preconditions:
-        slot_conditions:
-          vertical_position_top:
-            name: vertical_position_top
-            required: true
-      postconditions:
-        slot_conditions:
-          vertical_position_bottom:
-            name: vertical_position_bottom
-            required: true
-      description: A vertical interval top requires a bottom.
-    - preconditions:
-        slot_conditions:
-          location_coordinates:
-            name: location_coordinates
-            required: true
-      postconditions:
-        slot_conditions:
-          feature_shape:
-            name: feature_shape
-            required: true
-      description: Location coordinates require a feature shape.
-    none_of:
-    - slot_conditions:
-        latitude:
-          name: latitude
-          required: true
-        alt_coordinate_x:
-          name: alt_coordinate_x
-          required: true
-    - slot_conditions:
-        vertical_position:
-          name: vertical_position
-          required: true
-        vertical_position_bottom:
-          name: vertical_position_bottom
-          required: true
-    - slot_conditions:
-        vertical_position:
-          name: vertical_position
-          required: true
-        vertical_position_top:
-          name: vertical_position_top
-          required: true
   Sample:
     name: Sample
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Sample
@@ -3173,6 +3037,211 @@ classes:
     - sample_of
     - id
     class_uri: bridge_central_schema:Sample
+  PhysicalFeature:
+    name: PhysicalFeature
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/PhysicalFeature
+    description: An identifiable place or environmental feature where a property may
+      be observed or measured, or which organizes smaller physical features. A plot,
+      point, stream reach, tower, or modeled location can be a physical feature. A
+      sample, sensor, or organism at a place has its own identity.
+    comments:
+    - Coordinates are recommended but optional. Supply either latitude and longitude
+      in WGS84 or alternate x and y with their reference system and unit, but not
+      both sets. For a point they locate the feature; for a curve or surface they
+      give a representative position. A feature may have no coordinates.
+    - Physical features can be linked into hierarchical relationships using parent_physical_feature
+      to reference a higher-level physical feature.
+    - Data source location IDs may be scoped differently. Ingest constructs a URI
+      or CURIE for id, retains the source value in source_location_id, and resolves
+      parent_location_id to the parent's BRIDGE identifier.
+    - If data source physical feature does not have name, it is recommended to reuse
+      the source_location_id.
+    - LinkML checks that vertical_position_bottom and vertical_position_top are supplied
+      together and are not combined with vertical_position, but does not enforce their
+      numeric order.
+    - The ESS-DIVE Location Reporting Format linked in see_also is a pre-release version.
+    - BASIN-3D's related feature classes and fields are currently defined in Python,
+      not as published LinkML elements with term URIs. The upstream repository is
+      a conceptual reference for this class and has close_mappings to the Feature
+      > SamplingFeature > SpatialSamplingFeature MonitoringFeature class with feature_type
+      and feature_shape attributes.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    see_also:
+    - https://github.com/ess-dive-workspace/essdive-location-metadata/blob/release-v2.0.0/term_guide.md
+    - https://github.com/BASIN-3D/basin3d
+    aliases:
+    - location
+    - environmental feature
+    is_a: Thing
+    mixins:
+    - Identified
+    - Measurable
+    slots:
+    - PhysicalFeature_name
+    - PhysicalFeature_description
+    - source_location_id
+    - physical_feature_type
+    - physical_feature_shape
+    - parent_physical_feature
+    - latitude
+    - longitude
+    - alt_coordinate_x
+    - alt_coordinate_y
+    - alt_coordinate_reference_system
+    - alt_coordinate_unit
+    - location_confidence
+    - location_coordinates
+    - location_accuracy
+    - elevation
+    - elevation_datum
+    - vertical_position
+    - vertical_position_bottom
+    - vertical_position_top
+    - vertical_position_reference
+    - location_alias
+    - coordinate_measurement_method
+    - location_information_source
+    - location_supplemental_file_name
+    - notes
+    - PhysicalFeature_id
+    slot_usage:
+      id:
+        name: id
+        close_mappings:
+        - essdive_location_v2:location_id
+      name:
+        name: name
+        close_mappings:
+        - essdive_location_v2:location_name
+        required: true
+      description:
+        name: description
+        close_mappings:
+        - essdive_location_v2:location_description
+        required: true
+    class_uri: bridge_central_schema:PhysicalFeature
+    rules:
+    - preconditions:
+        slot_conditions:
+          latitude:
+            name: latitude
+            required: true
+      postconditions:
+        slot_conditions:
+          longitude:
+            name: longitude
+            required: true
+      description: Latitude and longitude must be supplied together.
+    - preconditions:
+        slot_conditions:
+          longitude:
+            name: longitude
+            required: true
+      postconditions:
+        slot_conditions:
+          latitude:
+            name: latitude
+            required: true
+      description: Longitude and latitude must be supplied together.
+    - preconditions:
+        any_of:
+        - slot_conditions:
+            alt_coordinate_x:
+              name: alt_coordinate_x
+              required: true
+        - slot_conditions:
+            alt_coordinate_y:
+              name: alt_coordinate_y
+              required: true
+        - slot_conditions:
+            alt_coordinate_reference_system:
+              name: alt_coordinate_reference_system
+              required: true
+        - slot_conditions:
+            alt_coordinate_unit:
+              name: alt_coordinate_unit
+              required: true
+      postconditions:
+        slot_conditions:
+          alt_coordinate_x:
+            name: alt_coordinate_x
+            required: true
+          alt_coordinate_y:
+            name: alt_coordinate_y
+            required: true
+          alt_coordinate_reference_system:
+            name: alt_coordinate_reference_system
+            required: true
+          alt_coordinate_unit:
+            name: alt_coordinate_unit
+            required: true
+      description: Alternate coordinates must be supplied as a complete group.
+    - preconditions:
+        slot_conditions:
+          elevation:
+            name: elevation
+            required: true
+      postconditions:
+        slot_conditions:
+          elevation_datum:
+            name: elevation_datum
+            required: true
+      description: Elevation requires its datum.
+    - preconditions:
+        slot_conditions:
+          vertical_position_bottom:
+            name: vertical_position_bottom
+            required: true
+      postconditions:
+        slot_conditions:
+          vertical_position_top:
+            name: vertical_position_top
+            required: true
+      description: A vertical interval bottom requires a top.
+    - preconditions:
+        slot_conditions:
+          vertical_position_top:
+            name: vertical_position_top
+            required: true
+      postconditions:
+        slot_conditions:
+          vertical_position_bottom:
+            name: vertical_position_bottom
+            required: true
+      description: A vertical interval top requires a bottom.
+    - preconditions:
+        slot_conditions:
+          location_coordinates:
+            name: location_coordinates
+            required: true
+      postconditions:
+        slot_conditions:
+          physical_feature_shape:
+            name: physical_feature_shape
+            required: true
+      description: Location coordinates require a feature shape.
+    none_of:
+    - slot_conditions:
+        latitude:
+          name: latitude
+          required: true
+        alt_coordinate_x:
+          name: alt_coordinate_x
+          required: true
+    - slot_conditions:
+        vertical_position:
+          name: vertical_position
+          required: true
+        vertical_position_bottom:
+          name: vertical_position_bottom
+          required: true
+    - slot_conditions:
+        vertical_position:
+          name: vertical_position
+          required: true
+        vertical_position_top:
+          name: vertical_position_top
+          required: true
   Attribute:
     name: Attribute
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Attribute
@@ -3191,10 +3260,18 @@ classes:
       BERtron and the KBase CDM use (an optional attribute CURIE plus the raw string,
       with a typed value), which this pair can be projected onto later. key and value
       keep the source's text.
+    - feature_of_interest says which record an Attribute describes. It is optional,
+      so an Attribute listed inside another record does not repeat that record's id.
+      A free-standing Attribute row, such as a row of the Attribute table loaded on
+      its own, must fill feature_of_interest, or nothing says which record the row
+      describes.
+    - This module imports core only for the feature_of_interest slot, so it still
+      has no dependency on the Measurement module.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
     exact_mappings:
     - bridge_central_schema:Attribute
     slots:
+    - feature_of_interest
     - attribute__key
     - attribute__value
     - attribute__attribute_cv_id
@@ -3312,6 +3389,7 @@ classes:
     - seqid
     - source
     - feature_type
+    - method
     - start
     - end
     - coordinate_system
@@ -3415,6 +3493,6 @@ classes:
     class_uri: bridge_central_schema:LocationPart
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-11T23:44:44'
+source_file_date: '2026-12-16T16:26:36'
 source_file_size: 1547
 

@@ -547,7 +547,7 @@
 
 
 <h1 id="bridge-central-schema">BRIDGE Central Schema</h1>
-<p>The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and composes domain modules (currently: core.yaml, measurements.yaml, physical_features.yaml, samples.yaml, attributes.yaml and ber_feature_model.yaml).</p>
+<p>The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and composes domain modules (currently: core.yaml, measurements.yaml, samples.yaml, attributes.yaml and ber_feature_model.yaml, physical_features.yaml).</p>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema">https://w3id.org/ber-data/bridge-central-schema</a></p>
 <p>Name: ber-central-schema</p>
 <h2 id="classes">Classes</h2>
@@ -716,11 +716,7 @@
 </tr>
 <tr>
 <td><a href="feature_of_interest/">feature_of_interest</a></td>
-<td>A reference to the target whose property was measured: a sample, an organism,...</td>
-</tr>
-<tr>
-<td><a href="feature_shape/">feature_shape</a></td>
-<td>Geometric form that best represents the feature</td>
+<td>A reference to the thing a record describes</td>
 </tr>
 <tr>
 <td><a href="feature_type/">feature_type</a></td>
@@ -823,6 +819,10 @@
 <td>Contig collections this contig belongs to, for example its isolate genome, or...</td>
 </tr>
 <tr>
+<td><a href="method/">method</a></td>
+<td>The annotation method or reference database whose search produced this featur...</td>
+</tr>
+<tr>
 <td><a href="minimum_numeric_value/">minimum_numeric_value</a></td>
 <td>The lower end of a range, or the lower bound of a one-sided value</td>
 </tr>
@@ -871,7 +871,7 @@
 <td>GFF3 column-9 Parent tag(s)</td>
 </tr>
 <tr>
-<td><a href="parent_feature/">parent_feature</a></td>
+<td><a href="parent_physical_feature/">parent_physical_feature</a></td>
 <td>A physical feature at the organizational level above this one, such as the pl...</td>
 </tr>
 <tr>
@@ -881,6 +881,10 @@
 <tr>
 <td><a href="phase/">phase</a></td>
 <td>GFF3 column 8</td>
+</tr>
+<tr>
+<td><a href="physical_feature_shape/">physical_feature_shape</a></td>
+<td>Geometric form that best represents the feature</td>
 </tr>
 <tr>
 <td><a href="physical_feature_type/">physical_feature_type</a></td>
@@ -1100,6 +1104,10 @@
 <tr>
 <td><a href="LocationOperatorEnum/">LocationOperatorEnum</a></td>
 <td>Relationship between ordered location parts</td>
+</tr>
+<tr>
+<td><a href="MethodEnum/">MethodEnum</a></td>
+<td>Annotation method or reference database that produced an evidence hit</td>
 </tr>
 <tr>
 <td><a href="MissingValueReasonEnum/">MissingValueReasonEnum</a></td>

@@ -313,10 +313,10 @@
 <pre class="mermaid"><code> classDiagram
     class Identified
     click Identified href "../Identified/"
-      Identified &lt;|-- PhysicalFeature
-        click PhysicalFeature href "../PhysicalFeature/"
       Identified &lt;|-- Sample
         click Sample href "../Sample/"
+      Identified &lt;|-- PhysicalFeature
+        click PhysicalFeature href "../PhysicalFeature/"
 
       Identified : id
 
@@ -366,12 +366,12 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../PhysicalFeature/">PhysicalFeature</a></td>
-<td>An identifiable place or environmental feature where a property may be observ...</td>
-</tr>
-<tr>
 <td><a href="../Sample/">Sample</a></td>
 <td>A material entity that is part of a target or a member of a population, and t...</td>
+</tr>
+<tr>
+<td><a href="../PhysicalFeature/">PhysicalFeature</a></td>
+<td>An identifiable place or environmental feature where a property may be observ...</td>
 </tr>
 </tbody>
 </table>
@@ -459,7 +459,6 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhysicalFeature</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
