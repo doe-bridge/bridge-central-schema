@@ -1,0 +1,19 @@
+# Per-prefix OAK adapters for linkml-term-validator (run via `just validate-terms`).
+#
+# A prefix mapped to an adapter resolves labels live from that ontology. A
+# prefix mapped to "" has no OAK adapter; its labels come only from the
+# committed seed cache in .linkml-term-validator-cache/. The recipe runs with
+# --strict, so any term that does not resolve (from an adapter or the cache)
+# or whose label matches nothing on the permissible value is an error: a new
+# id under a cache-only prefix must be hand-verified and added to the cache.
+ontology_adapters:
+  # PECO (Plant Experimental Conditions Ontology) has a semantic-sql build.
+  PECO: sqlite:obo:peco
+  # MIxS is LinkML, not OWL: no OAK adapter. Labels are the term titles in
+  # GenomicsStandardsConsortium/mixs src/mixs/schema/mixs.yaml, seeded in
+  # the cache by hand.
+  MIXS: ""
+  # EDAM's semantic-sql build keys terms as EDAM:data_1667, but this repo's
+  # CURIEs use the lowercase edam: prefix, which the adapter cannot look up.
+  # Labels are seeded in the cache by hand from the EDAM build.
+  edam: ""

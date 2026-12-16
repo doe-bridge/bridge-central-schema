@@ -762,18 +762,28 @@ enums:
         title: Metagenome-Assembled Genome
         description: Sequences assembled from DNA of mixed community and binned.
         meaning: MIXS:0010011
+        # Each alias below is the MIxS label of the meaning; the deliberate
+        # checklist-not-genome-kind mapping is explained in the enum's notes.
+        aliases:
+          - MIMAG
       metagenome:
         description: Sequences assembled from DNA of mixed community.
         meaning: MIXS:0010007
+        aliases:
+          - MIMS
       metatranscriptome:
         description: Sequences assembled from RNA of mixed community.
       sag:
         title: Single Amplified Genome
         description: Sequences assembled from DNA of single cell.
         meaning: MIXS:0010010
+        aliases:
+          - Minimum Information About a Single Amplified Genome
       virus:
         description: Sequences assembled from uncultivated virus genome (DNA/RNA).
         meaning: MIXS:0010012
+        aliases:
+          - Minimum Information About an Uncultivated Virus Genome
       marker:
         description: Sequences from targeted region of DNA.
   ScoreTypeEnum:
@@ -783,12 +793,15 @@ enums:
       - EDAM terms checked in OLS on 2026-09-25; none is obsolete.
     permissible_values:
       bit_score:
+        title: Bit score
         description: A score normalised so that scores from different searches compare, in bits.
         meaning: edam:data_2335
       e_value:
+        title: E-value
         description: Expected number of hits at least this good by chance.
         meaning: edam:data_1667
       p_value:
+        title: P-value
         description: Probability of a result at least this extreme by chance.
         meaning: edam:data_1669
       score:
