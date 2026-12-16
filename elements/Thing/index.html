@@ -317,6 +317,8 @@
         click Measurement href "../Measurement/"
       Thing &lt;|-- Sample
         click Sample href "../Sample/"
+      Thing &lt;|-- Process
+        click Process href "../Process/"
 
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
@@ -324,6 +326,7 @@
 <li><strong>Thing</strong><ul>
 <li><a href="../Measurement/">Measurement</a></li>
 <li><a href="../Sample/">Sample</a> [ <a href="../Identified/">Identified</a> <a href="../Measurable/">Measurable</a>]</li>
+<li><a href="../Process/">Process</a> [ <a href="../Identified/">Identified</a>]</li>
 </ul>
 </li>
 </ul>

@@ -20,6 +20,8 @@ imports:
 - samples
 - attributes
 - ber_feature_model
+- process
+- ber_central_schema
 license: Apache-2.0
 prefixes:
   bridge_central_schema:
@@ -626,6 +628,57 @@ enums:
         text: protein
         description: start/end are amino-acid positions within the parent feature's
           translated sequence, not nucleotide positions on any contig.
+  MaterialProcessingEnum:
+    name: MaterialProcessingEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/MaterialProcessingEnum
+    description: A set of labels for common processes that involve the transformation
+      of physical materials.
+    todos:
+    - add more PVs as we learn more about BRIDGE data partners
+    from_schema: https://w3id.org/ber-data/process
+    permissible_values:
+      extraction:
+        text: extraction
+      pooling:
+        text: pooling
+      mixing:
+        text: mixing
+      fractionation:
+        text: fractionation
+      filtration:
+        text: filtration
+  DataGenerationEnum:
+    name: DataGenerationEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/DataGenerationEnum
+    description: A set of labels for common processes that involve the generation
+      of data about physical entities.
+    todos:
+    - add more PVs as we learn more about BRIDGE data partners
+    from_schema: https://w3id.org/ber-data/process
+    permissible_values:
+      nucleic_acid_sequencing:
+        text: nucleic_acid_sequencing
+      mass_spectrometry:
+        text: mass_spectrometry
+      imaging:
+        text: imaging
+  DataTransformationEnum:
+    name: DataTransformationEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/DataTransformationEnum
+    description: A set of labels for common processes that involve the transformation
+      of data.
+    todos:
+    - add more PVs as we learn more about BRIDGE data partners
+    from_schema: https://w3id.org/ber-data/process
+    permissible_values:
+      annotation:
+        text: annotation
+      assembly:
+        text: assembly
+      taxonomy_analysis:
+        text: taxonomy_analysis
+      molecular_formula_assignment:
+        text: molecular_formula_assignment
 slots:
   id:
     name: id
@@ -659,9 +712,10 @@ slots:
     mappings:
     - schema:name
     slot_uri: schema:name
-    owner: Sample
+    owner: Process
     domain_of:
     - Sample
+    - Process
     range: string
   description:
     name: description
@@ -671,9 +725,10 @@ slots:
     mappings:
     - schema:description
     slot_uri: schema:description
-    owner: Sample
+    owner: Process
     domain_of:
     - Sample
+    - Process
     range: string
   feature_of_interest:
     name: feature_of_interest
@@ -2082,6 +2137,67 @@ slots:
     domain_of:
     - SequenceFeature
     range: string
+  protocol_link:
+    name: protocol_link
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/protocol_link
+    description: A link to a document describing the protocol used in the process.
+    from_schema: https://w3id.org/ber-data/process
+    slot_uri: bridge_central_schema:protocol_link
+    owner: MaterialTransformationProcess
+    domain_of:
+    - MaterialTransformationProcess
+    range: uriorcurie
+  has_input:
+    name: has_input
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/has_input
+    description: The entity input to the process.
+    from_schema: https://w3id.org/ber-data/process
+    exact_mappings:
+    - nmdc:has_input
+    slot_uri: bridge_central_schema:has_input
+    owner: Process
+    domain_of:
+    - Process
+    range: uriorcurie
+    multivalued: true
+  has_output:
+    name: has_output
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/has_output
+    description: The output produced by the process.
+    from_schema: https://w3id.org/ber-data/process
+    exact_mappings:
+    - nmdc:has_output
+    slot_uri: bridge_central_schema:has_output
+    owner: Process
+    domain_of:
+    - Process
+    range: uriorcurie
+    multivalued: true
+  process_category:
+    name: process_category
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/process_category
+    description: A label representing the type of process if it falls into a commonly
+      used category.
+    from_schema: https://w3id.org/ber-data/process
+    slot_uri: bridge_central_schema:process_category
+    owner: Process
+    domain_of:
+    - Process
+    range: string
+    multivalued: true
+  process_details:
+    name: process_details
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/process_details
+    description: Additional details about the process.
+    from_schema: https://w3id.org/ber-data/process
+    slot_uri: bridge_central_schema:process_details
+    owner: Process
+    domain_of:
+    - Process
+    range: Attribute
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   attribute__key:
     name: attribute__key
     description: Source-reported attribute name, unnormalized (for example a GFF tag
@@ -2341,6 +2457,57 @@ slots:
     usage_slot_name: strand
     range: StrandEnum
     required: true
+  MaterialTransformationProcess_process_category:
+    name: MaterialTransformationProcess_process_category
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/process_category
+    description: A label representing the type of process if it falls into a commonly
+      used category.
+    from_schema: https://w3id.org/ber-data/process
+    is_a: process_category
+    domain: MaterialTransformationProcess
+    slot_uri: bridge_central_schema:process_category
+    alias: process_category
+    owner: MaterialTransformationProcess
+    domain_of:
+    - MaterialTransformationProcess
+    is_usage_slot: true
+    usage_slot_name: process_category
+    range: MaterialProcessingEnum
+    multivalued: true
+  DataGenerationProcess_process_category:
+    name: DataGenerationProcess_process_category
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/process_category
+    description: A label representing the type of process if it falls into a commonly
+      used category.
+    from_schema: https://w3id.org/ber-data/process
+    is_a: process_category
+    domain: DataGenerationProcess
+    slot_uri: bridge_central_schema:process_category
+    alias: process_category
+    owner: DataGenerationProcess
+    domain_of:
+    - DataGenerationProcess
+    is_usage_slot: true
+    usage_slot_name: process_category
+    range: DataGenerationEnum
+    multivalued: true
+  DataTransformationProcess_process_category:
+    name: DataTransformationProcess_process_category
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/process_category
+    description: A label representing the type of process if it falls into a commonly
+      used category.
+    from_schema: https://w3id.org/ber-data/process
+    is_a: process_category
+    domain: DataTransformationProcess
+    slot_uri: bridge_central_schema:process_category
+    alias: process_category
+    owner: DataTransformationProcess
+    domain_of:
+    - DataTransformationProcess
+    is_usage_slot: true
+    usage_slot_name: process_category
+    range: DataTransformationEnum
+    multivalued: true
 classes:
   Thing:
     name: Thing
@@ -2807,8 +2974,97 @@ classes:
         name: strand
         required: true
     class_uri: bridge_central_schema:LocationPart
+  Process:
+    name: Process
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Process
+    description: A process within the BRIDGE framework, representing a sequence of
+      actions or steps taken to achieve a specific outcome.
+    from_schema: https://w3id.org/ber-data/process
+    is_a: Thing
+    abstract: true
+    mixins:
+    - Identified
+    slots:
+    - name
+    - description
+    - has_input
+    - has_output
+    - process_category
+    - process_details
+    - id
+    class_uri: bridge_central_schema:Process
+  MaterialTransformationProcess:
+    name: MaterialTransformationProcess
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/MaterialTransformationProcess
+    description: A process that transforms physical entities into other physical entities.
+    from_schema: https://w3id.org/ber-data/process
+    close_mappings:
+    - nmdc:MaterialProcessing
+    - basalt_schema:SampleProcessing
+    is_a: Process
+    slots:
+    - name
+    - description
+    - has_input
+    - has_output
+    - process_details
+    - id
+    - protocol_link
+    - MaterialTransformationProcess_process_category
+    slot_usage:
+      process_category:
+        name: process_category
+        range: MaterialProcessingEnum
+    class_uri: bridge_central_schema:MaterialTransformationProcess
+  DataGenerationProcess:
+    name: DataGenerationProcess
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/DataGenerationProcess
+    description: A process that generates data about physical entities.
+    todos:
+    - how does the idea of data generation as a process relate to the Measurement
+      class?
+    from_schema: https://w3id.org/ber-data/process
+    close_mappings:
+    - nmdc:DataGeneration
+    - basalt_schema:DataGenerationActivity
+    is_a: Process
+    slots:
+    - name
+    - description
+    - has_input
+    - has_output
+    - process_details
+    - id
+    - DataGenerationProcess_process_category
+    slot_usage:
+      process_category:
+        name: process_category
+        range: DataGenerationEnum
+    class_uri: bridge_central_schema:DataGenerationProcess
+  DataTransformationProcess:
+    name: DataTransformationProcess
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/DataTransformationProcess
+    description: A process that transforms data.
+    from_schema: https://w3id.org/ber-data/process
+    close_mappings:
+    - nmdc:WorkflowExecution
+    - basalt_schema:DataProcessingActivity
+    is_a: Process
+    slots:
+    - name
+    - description
+    - has_input
+    - has_output
+    - process_details
+    - id
+    - DataTransformationProcess_process_category
+    slot_usage:
+      process_category:
+        name: process_category
+        range: DataTransformationEnum
+    class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-11T23:38:57'
-source_file_size: 1501
+source_file_date: '2026-12-16T17:22:04'
+source_file_size: 1513
 

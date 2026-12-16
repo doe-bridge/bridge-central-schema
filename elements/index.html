@@ -604,6 +604,22 @@
 <td>A Thing that states one value of one property of one target, as reported by a...</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Process/">Process</a></td>
+<td>A process within the BRIDGE framework, representing a sequence of actions or ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="DataGenerationProcess/">DataGenerationProcess</a></td>
+<td>A process that generates data about physical entities</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="DataTransformationProcess/">DataTransformationProcess</a></td>
+<td>A process that transforms data</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MaterialTransformationProcess/">MaterialTransformationProcess</a></td>
+<td>A process that transforms physical entities into other physical entities</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Sample/">Sample</a></td>
 <td>A material entity that is part of a target or a member of a population, and t...</td>
 </tr>
@@ -693,6 +709,14 @@
 <tr>
 <td><a href="gap/">gap</a></td>
 <td>The alignment in GFF3 Gap form, a CIGAR-like string of operations and lengths</td>
+</tr>
+<tr>
+<td><a href="has_input/">has_input</a></td>
+<td>The entity input to the process</td>
+</tr>
+<tr>
+<td><a href="has_output/">has_output</a></td>
+<td>The output produced by the process</td>
 </tr>
 <tr>
 <td><a href="id/">id</a></td>
@@ -811,6 +835,14 @@
 <td>GFF3 column 8</td>
 </tr>
 <tr>
+<td><a href="process_category/">process_category</a></td>
+<td>A label representing the type of process if it falls into a commonly used cat...</td>
+</tr>
+<tr>
+<td><a href="process_details/">process_details</a></td>
+<td>Additional details about the process</td>
+</tr>
+<tr>
 <td><a href="product/">product</a></td>
 <td>Human-readable functional product name for a gene, e</td>
 </tr>
@@ -821,6 +853,10 @@
 <tr>
 <td><a href="property_label/">property_label</a></td>
 <td>The name of the measured property as free text, for values whose property has...</td>
+</tr>
+<tr>
+<td><a href="protocol_link/">protocol_link</a></td>
+<td>A link to a document describing the protocol used in the process</td>
 </tr>
 <tr>
 <td><a href="quality_flag/">quality_flag</a></td>
@@ -982,12 +1018,24 @@
 <td>Which coordinate space a SequenceFeature's start/end are measured in</td>
 </tr>
 <tr>
+<td><a href="DataGenerationEnum/">DataGenerationEnum</a></td>
+<td>A set of labels for common processes that involve the generation of data abou...</td>
+</tr>
+<tr>
+<td><a href="DataTransformationEnum/">DataTransformationEnum</a></td>
+<td>A set of labels for common processes that involve the transformation of data</td>
+</tr>
+<tr>
 <td><a href="EndpointStatusEnum/">EndpointStatusEnum</a></td>
 <td>Relationship of the true endpoint to the reported position</td>
 </tr>
 <tr>
 <td><a href="LocationOperatorEnum/">LocationOperatorEnum</a></td>
 <td>Relationship between ordered location parts</td>
+</tr>
+<tr>
+<td><a href="MaterialProcessingEnum/">MaterialProcessingEnum</a></td>
+<td>A set of labels for common processes that involve the transformation of physi...</td>
 </tr>
 <tr>
 <td><a href="MethodEnum/">MethodEnum</a></td>
