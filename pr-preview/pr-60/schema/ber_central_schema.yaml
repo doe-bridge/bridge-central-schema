@@ -1495,14 +1495,14 @@ slots:
     domain_of:
     - PhysicalFeature
     range: string
-  notes:
-    name: notes
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/notes
+  additional_details:
+    name: additional_details
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/additional_details
     description: Additional context about the physical feature.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
     close_mappings:
     - essdive_location_v2:notes
-    slot_uri: bridge_central_schema:notes
+    slot_uri: bridge_central_schema:additional_details
     owner: PhysicalFeature
     domain_of:
     - PhysicalFeature
@@ -3045,10 +3045,10 @@ classes:
       point, stream reach, tower, or modeled location can be a physical feature. A
       sample, sensor, or organism at a place has its own identity.
     comments:
-    - Coordinates are recommended but optional. Supply either latitude and longitude
-      in WGS84 or alternate x and y with their reference system and unit, but not
-      both sets. For a point they locate the feature; for a curve or surface they
-      give a representative position. A feature may have no coordinates.
+    - Every physical feature requires either latitude and longitude in WGS84 or alternate
+      x and y with their reference system and unit, but not both sets. For a point
+      they locate the feature; for a curve or surface they give a representative point.
+      location_coordinates alone does not satisfy this requirement.
     - Physical features can be linked into hierarchical relationships using parent_physical_feature
       to reference a higher-level physical feature.
     - Data source location IDs may be scoped differently. Ingest constructs a URI
@@ -3102,7 +3102,7 @@ classes:
     - coordinate_measurement_method
     - location_information_source
     - location_supplemental_file_name
-    - notes
+    - additional_details
     - PhysicalFeature_id
     slot_usage:
       id:
@@ -3220,6 +3220,31 @@ classes:
             name: physical_feature_shape
             required: true
       description: Location coordinates require a feature shape.
+    any_of:
+    - slot_conditions:
+        latitude:
+          name: latitude
+          required: true
+    - slot_conditions:
+        longitude:
+          name: longitude
+          required: true
+    - slot_conditions:
+        alt_coordinate_x:
+          name: alt_coordinate_x
+          required: true
+    - slot_conditions:
+        alt_coordinate_y:
+          name: alt_coordinate_y
+          required: true
+    - slot_conditions:
+        alt_coordinate_reference_system:
+          name: alt_coordinate_reference_system
+          required: true
+    - slot_conditions:
+        alt_coordinate_unit:
+          name: alt_coordinate_unit
+          required: true
     none_of:
     - slot_conditions:
         latitude:
@@ -3493,6 +3518,6 @@ classes:
     class_uri: bridge_central_schema:LocationPart
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-16T16:26:36'
+source_file_date: '2026-12-16T17:08:03'
 source_file_size: 1547
 

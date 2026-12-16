@@ -378,15 +378,18 @@
 
 
 <h1 id="physicalfeature-items-to-revisit">PhysicalFeature: items to revisit</h1>
-<p>These are open design questions for <code>PhysicalFeature</code>, not decisions about the schema.</p>
+<p>These are design questions for <code>PhysicalFeature</code>; resolved items record the decisions made.</p>
 <ol>
 <li><strong>Bounding boxes and <code>location_coordinates</code>.</strong> Discuss whether bounding boxes are common enough across BRIDGE to need a dedicated slot or other shared handling. The existing <code>location_coordinates</code> slot could hold bounding box coordinates; confirm the intended JSON representation and whether that is sufficient.</li>
 <li><strong>Habitat and environment type.</strong> Consider a dedicated habitat or environment type slot, or whether the <code>Attribute</code> concept can cover this and other observations or characterizations of a physical feature.</li>
-<li><strong>Feature type.</strong> Revisit the <code>feature_type</code> slot. BASIN-3D has a feature type, but ESS-DIVE deliberately omitted one because an enumeration that contributors would use consistently seemed impractical. ESS-DIVE instead encourages contributors to include common feature type descriptors in the location name or description; examples are currently in a figure in the <a href="https://github.com/ess-dive-workspace/essdive-location-metadata/blob/release-v2.0.0/instructions.md">ESS-DIVE instructions</a>.</li>
+<li><strong>Physical feature type.</strong> Revisit the <code>physical_feature_type</code> slot. BASIN-3D has a feature type, but ESS-DIVE deliberately omitted one because an enumeration that contributors would use consistently seemed impractical. ESS-DIVE instead encourages contributors to include common feature type descriptors in the location name or description; examples are currently in a figure in the <a href="https://github.com/ess-dive-workspace/essdive-location-metadata/blob/release-v2.0.0/instructions.md">ESS-DIVE instructions</a>.</li>
 <li><strong>Source location identifiers.</strong> Discuss why <code>source_location_id</code> is needed alongside <code>id</code> and whether source identifiers should follow a common pattern across BRIDGE classes, including <code>Measurement.source_record_id</code>.</li>
 <li><strong>Site.</strong> Reconcile the Site concept with <code>PhysicalFeature</code>, including whether Site should be a subclass or use a physical feature reference.</li>
-<li><strong>Notes.</strong> Discuss the purpose of the <code>notes</code> slot and when to use it instead of <code>description</code> or an attribute.</li>
+<li><strong>Notes — Resolved.</strong> Renamed <code>notes</code> to <code>additional_details</code> for additional context about the physical feature, retaining the ESS-DIVE <code>notes</code> mapping.</li>
 <li><strong><code>other</code> enum values.</strong> <code>ElevationDatumEnum</code> and <code>VerticalPositionReferenceEnum</code> currently include <code>other</code> for ESS-DIVE compatibility. Discuss how to handle these values, which are not desired in BRIDGE schemas.</li>
+<li><strong>Both coordinate systems.</strong> Discuss whether a physical feature may supply both latitude/longitude and the complete alternate-coordinate suite. The current schema requires one complete suite and prohibits supplying both.</li>
+<li><strong>Geometry as a position.</strong> Discuss whether <code>location_coordinates</code> alone should satisfy the geocoordinate requirement, so that latitude/longitude, the complete alternate-coordinate suite, or <code>location_coordinates</code> would be required. Currently, every physical feature requires latitude/longitude or the complete alternate-coordinate suite, with a representative point for curves and surfaces; <code>location_coordinates</code> alone is insufficient. Related to #1.</li>
+<li><strong>Support for human structure.</strong> Do we need a volume shape for human structures like a greenhouse? (if we decide to support these types of human locations)</li>
 </ol>
 
 
