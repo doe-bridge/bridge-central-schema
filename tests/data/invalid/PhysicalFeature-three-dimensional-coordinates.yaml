@@ -5,3 +5,5 @@ name: Three-dimensional coordinate text
 description: A point coordinate array containing an unsupported third ordinate.
 physical_feature_shape: point
 location_coordinates: '[1,2,3]'
+latitude: 0
+longitude: 0

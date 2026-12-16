@@ -5,3 +5,5 @@ name: Nonnumeric coordinate text
 description: A point coordinate array containing text rather than a number.
 physical_feature_shape: point
 location_coordinates: '["west",1]'
+latitude: 0
+longitude: 0

@@ -60,7 +60,7 @@ classes:
       - coordinate_measurement_method
       - location_information_source
       - location_supplemental_file_name
-      - notes
+      - additional_details
     slot_usage:
       id:
         close_mappings:
@@ -73,6 +73,26 @@ classes:
         required: true
         close_mappings:
           - essdive_location_v2:location_description
+    # Require a supplied position; the rules below enforce complete coordinate groups.
+    any_of:
+      - slot_conditions:
+          latitude:
+            required: true
+      - slot_conditions:
+          longitude:
+            required: true
+      - slot_conditions:
+          alt_coordinate_x:
+            required: true
+      - slot_conditions:
+          alt_coordinate_y:
+            required: true
+      - slot_conditions:
+          alt_coordinate_reference_system:
+            required: true
+      - slot_conditions:
+          alt_coordinate_unit:
+            required: true
     none_of:
       - slot_conditions:
           latitude:
@@ -171,11 +191,11 @@ classes:
               required: true
     comments:
       - >-
-        Coordinates are recommended but optional. Supply either latitude and
-        longitude in WGS84 or alternate x and y with their reference system
-        and unit, but not both sets. For a point they locate the feature; for a
-        curve or surface they give a representative position. A feature may
-        have no coordinates.
+        Every physical feature requires either latitude and longitude in
+        WGS84 or alternate x and y with their reference system and unit, but
+        not both sets. For a point they locate the feature; for a curve or
+        surface they give a representative point. location_coordinates alone
+        does not satisfy this requirement.
       - >-
         Physical features can be linked into hierarchical relationships using
         parent_physical_feature to reference a higher-level physical feature.
@@ -362,7 +382,7 @@ slots:
     close_mappings:
       - essdive_location_v2:location_supplemental_file_name
 
-  notes:
+  additional_details:
     description: Additional context about the physical feature.
     close_mappings:
       - essdive_location_v2:notes

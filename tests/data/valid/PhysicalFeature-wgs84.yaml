@@ -17,4 +17,4 @@ location_alias: LBNL-hillslope
 coordinate_measurement_method: Garmin eTrex 10
 location_information_source: Field survey
 location_supplemental_file_name: plot_1.jpeg
-notes: Soil sampling occurs quarterly.
+additional_details: Soil sampling occurs quarterly.
