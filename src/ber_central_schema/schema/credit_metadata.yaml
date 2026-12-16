@@ -98,10 +98,10 @@ classes:
     description: >-
       A computer program which acts on behalf of a user or another program.
     close_mappings:
-      - prov:softwareAgent
+      - prov:SoftwareAgent
     comments:
       - >-
-        Definition from Wikipedia which cites Nwana, H.S. (1996). 
+        Definition from Wikipedia which cites Nwana, H.S. (1996).
         "Software Agents: An Overview".
 
 ##########################################################
@@ -111,7 +111,7 @@ classes:
     description: >-
       Credit (citation) metadata for a creditable resource, such as a
       ResearchProject or Dataset, adapted from kbase/credit_engine's
-      CreditMetadata class. 
+      CreditMetadata class.
     comments:
       - >-
         The 'identifier' field from credit_engine is supplied by the
@@ -291,8 +291,8 @@ classes:
       - relationship_type
       - relationship_type_information
     todos:
-      - >- 
-        would like a less overloaded name for this class. IdentifierRelationship or something. It's used by the related_identifiers slot 
+      - >-
+        would like a less overloaded name for this class. IdentifierRelationship or something. It's used by the related_identifiers slot
 
   ResourceTitle:
     description: >-
@@ -487,7 +487,7 @@ slots:
     exact_mappings:
       - dcm:resource_type
   resource_url:
-    description: The URL of the resource. 
+    description: The URL of the resource.
     comments:
       - e.g., a landing page for a dataset, a repository page
     range: uri

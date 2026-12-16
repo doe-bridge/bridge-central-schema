@@ -160,7 +160,7 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  
+
   person_rows:
     description: >-
       The Person records in this file or mock database. Each item is one flat
@@ -169,7 +169,7 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  
+
   organization_rows:
     description: >-
       The Organization records in this file or mock database. Each item is one flat
@@ -178,7 +178,7 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  
+
   contributor_role_rows:
     description: >-
       The ContributorRole records in this file or mock database. Each item is
