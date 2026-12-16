@@ -28,8 +28,8 @@ prefixes:
   # ScoreTypeEnum).
   MIXS: https://w3id.org/mixs/
   edam: http://edamontology.org/
-  # treatments.yaml's ExperimentalFactorTypeEnum uses EO in its meanings.
-  EO: http://purl.obolibrary.org/obo/EO_
+  # treatments.yaml's ExperimentalFactorTypeEnum uses PECO in its meanings.
+  PECO: http://purl.obolibrary.org/obo/PECO_
   schema: http://schema.org/
 default_prefix: bridge_central_schema
 default_range: string

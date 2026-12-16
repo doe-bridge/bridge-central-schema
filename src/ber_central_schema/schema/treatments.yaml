@@ -16,10 +16,10 @@ prefixes:
   linkml: https://w3id.org/linkml/
   schema: http://schema.org/
   EFO: http://www.ebi.ac.uk/efo/EFO_
+  # PECO succeeds the legacy Plant Environment Ontology (EO) that MIAPPE
+  # Appendix II cites for factor types; the EO numeric id space carried over.
   PECO: http://purl.obolibrary.org/obo/PECO_
-  # EO is the legacy Plant Environment Ontology, cited by MIAPPE Appendix
-  # II for factor types. PECO succeeds it.
-  EO: http://purl.obolibrary.org/obo/EO_
+  MIXS: https://w3id.org/mixs/
   # PPEO is the OWL rendering of MIAPPE, so ppeo mappings carry MIAPPE names.
   ppeo: http://purl.org/ppeo/PPEO.owl#
 
@@ -138,87 +138,133 @@ enums:
 
   ExperimentalFactorTypeEnum:
     description: >-
-      Experimental factor types from MIAPPE Appendix II. Non-exhaustive;
-      meanings are legacy Plant Environment Ontology (EO) ids as MIAPPE
-      cites them.
+      Experimental factor types from MIAPPE Appendix II. Non-exhaustive.
+      MIAPPE cites legacy Plant Environment Ontology (EO) ids; meanings
+      here are the live successors in PECO, or MIxS where PECO retired
+      the term without a replacement.
     permissible_values:
       seasonal_environment:
+        title: seasonal environment exposure
         description: Exposure to given conditions of regional seasons.
-        meaning: EO:0007038
+        meaning: PECO:0007027
+        comments:
+          - "MIAPPE cites EO:0007038, which PECO narrowed to autumn
+            season exposure."
       air_treatment_regime:
+        title: air temperature regimen
         description: Exposure to wind or air with varying temperature.
-        meaning: EO:0007161
+        meaning: MIXS:0000551
+        comments:
+          - "MIAPPE cites EO:0007161 (air temperature exposure),
+            obsolete in PECO with no replacement, so the meaning is the
+            MIxS term."
       soil_temperature_regime:
+        title: temperature exposure
         description: Exposure to varying soil temperature.
-        meaning: EO:0007161
+        meaning: PECO:0007175
+        comments:
+          - PECO has no soil-specific temperature term.
       soil_treatment_regime:
+        title: soil environment exposure
         description: Soil or growth media with varying contents.
-        meaning: EO:0007161
+        meaning: PECO:0007049
       antibiotic_regime:
+        title: antibiotic exposure
         description: Application of antibiotics.
-        meaning: EO:0007041
+        meaning: PECO:0007041
       chemical_administration:
+        title: chemical exposure
         description: Application of chemicals.
-        meaning: EO:0007189
+        meaning: PECO:0007189
       biotic_treatment:
+        title: biotic plant exposure
         description: >-
           Application of a biotic factor such as a microbe, insect,
           animal or plant.
-        meaning: EO:0007357
+        meaning: PECO:0007357
       fertilizer_regime:
+        title: plant nutrient exposure
         description: Application of a fertilizer.
-        meaning: EO:0007085
+        meaning: PECO:0007241
+        comments:
+          - "MIAPPE cites EO:0007085 (fertilizer exposure), obsolete in
+            PECO."
       fungicide_regime:
+        title: fungicide exposure
         description: Application of a fungicide.
-        meaning: EO:0007268
+        meaning: PECO:0007268
       gaseous_regime:
+        title: gaseous exposure
         description: Application of a gas or combination of gases.
-        meaning: EO:0007023
+        meaning: PECO:0007023
       gravity:
+        title: gravity exposure
         description: Presence, absence or modified levels of gravity.
-        meaning: EO:0007146
+        meaning: PECO:0007146
       plant_hormone_regime:
+        title: plant growth hormone exposure
         description: Application of growth hormones.
-        meaning: EO:0007165
+        meaning: PECO:0007165
       herbicide_regime:
+        title: herbicide exposure
         description: Application of a herbicide.
-        meaning: EO:0007183
+        meaning: PECO:0007183
       mechanical_treatment:
+        title: mechanical damage exposure
         description: Application of a mechanical force.
-        meaning: EO:0007373
+        meaning: PECO:0007373
       chemical_regime:
+        title: mineral exposure
         description: >-
           Inorganic chemicals, nutriment or organic chemicals as a
           supplement.
-        meaning: EO:0007044
+        meaning: PECO:0007044
       humidity_regimen:
+        title: humidity exposure
         description: Exposure to varying humidity.
-        meaning: EO:0007359
+        meaning: PECO:0007197
+        comments:
+          - "MIAPPE cites EO:0007359, which in PECO is the generic plant
+            experimental condition."
       radiation_regime:
+        title: radiation exposure
         description: >-
           Exposure to a radiation type, intensity or quantity (light,
           UV-B, X-ray).
-        meaning: EO:0007151
+        meaning: PECO:0007151
       rainfall_regime:
+        title: rainfall exposure
         description: Exposure to a given amount of rainfall.
-        meaning: EO:0007181
+        meaning: PECO:0007181
       salt_regime:
+        title: sodium chloride exposure
         description: Salts as a supplement to growth media.
-        meaning: EO:0007185
+        meaning: PECO:0007048
+        comments:
+          - "MIAPPE cites EO:0007185 (salt exposure), obsolete in PECO."
       watering_regime:
+        title: watering exposure
         description: Exposure to watering frequencies.
-        meaning: EO:0007383
+        meaning: PECO:0007383
       water_temperature_regime:
+        title: water temperature regimen
         description: Exposure to water with varying temperature.
-        meaning: EO:0007160
+        meaning: MIXS:0000590
+        comments:
+          - "MIAPPE cites EO:0007160 (water temperature exposure),
+            obsolete in PECO with only high- and cold-specific
+            replacements, so the meaning is the MIxS term."
       standing_water_regime:
+        title: standing water exposure
         description: Exposure to standing water.
-        meaning: EO:0007282
+        meaning: PECO:0007282
       pesticide_regime:
+        title: pesticide exposure
         description: Application of a pesticide.
-        meaning: EO:0007167
+        meaning: PECO:0007167
       ph_regime:
+        title: pH exposure
         description: Exposure to varying pH of the growth media.
-        meaning: EO:0007171
+        meaning: PECO:0007171
       other_perturbation:
         description: Any other perturbation not covered by the listed types.
