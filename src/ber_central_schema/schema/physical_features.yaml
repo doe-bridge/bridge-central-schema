@@ -15,10 +15,14 @@ default_range: string
 
 imports:
   - linkml:types
+  - core
 
 classes:
   PhysicalFeature:
-    is_a: NamedThing
+    is_a: Thing
+    mixins:
+      - Identified
+      - Measurable
     description: >-
       An identifiable place or environmental feature where a property may be
       observed or measured, or which organizes smaller physical features.
@@ -31,13 +35,12 @@ classes:
       - https://github.com/ess-dive-workspace/essdive-location-metadata/blob/release-v2.0.0/term_guide.md
       - https://github.com/BASIN-3D/basin3d
     slots:
-      - id
       - name
       - description
       - source_location_id
-      - feature_type
-      - feature_shape
-      - parent_feature
+      - physical_feature_type
+      - physical_feature_shape
+      - parent_physical_feature
       - latitude
       - longitude
       - alt_coordinate_x
@@ -105,50 +108,21 @@ classes:
           slot_conditions:
             latitude:
               required: true
-      - description: Alternate x requires the complete alternate coordinate group.
+      - description: Alternate coordinates must be supplied as a complete group.
         preconditions:
-          slot_conditions:
-            alt_coordinate_x:
-              required: true
-        postconditions:
-          slot_conditions:
-            alt_coordinate_y:
-              required: true
-            alt_coordinate_reference_system:
-              required: true
-            alt_coordinate_unit:
-              required: true
-      - description: Alternate y requires the complete alternate coordinate group.
-        preconditions:
-          slot_conditions:
-            alt_coordinate_y:
-              required: true
-        postconditions:
-          slot_conditions:
-            alt_coordinate_x:
-              required: true
-            alt_coordinate_reference_system:
-              required: true
-            alt_coordinate_unit:
-              required: true
-      - description: Alternate reference system requires the complete alternate coordinate group.
-        preconditions:
-          slot_conditions:
-            alt_coordinate_reference_system:
-              required: true
-        postconditions:
-          slot_conditions:
-            alt_coordinate_x:
-              required: true
-            alt_coordinate_y:
-              required: true
-            alt_coordinate_unit:
-              required: true
-      - description: Alternate unit requires the complete alternate coordinate group.
-        preconditions:
-          slot_conditions:
-            alt_coordinate_unit:
-              required: true
+          any_of:
+            - slot_conditions:
+                alt_coordinate_x:
+                  required: true
+            - slot_conditions:
+                alt_coordinate_y:
+                  required: true
+            - slot_conditions:
+                alt_coordinate_reference_system:
+                  required: true
+            - slot_conditions:
+                alt_coordinate_unit:
+                  required: true
         postconditions:
           slot_conditions:
             alt_coordinate_x:
@@ -156,6 +130,8 @@ classes:
             alt_coordinate_y:
               required: true
             alt_coordinate_reference_system:
+              required: true
+            alt_coordinate_unit:
               required: true
       - description: Elevation requires its datum.
         preconditions:
@@ -191,7 +167,7 @@ classes:
               required: true
         postconditions:
           slot_conditions:
-            feature_shape:
+            physical_feature_shape:
               required: true
     comments:
       - >-
@@ -202,7 +178,7 @@ classes:
         have no coordinates.
       - >-
         Physical features can be linked into hierarchical relationships using
-        parent_feature to reference a higher-level physical feature.
+        parent_physical_feature to reference a higher-level physical feature.
       - >-
         Data source location IDs may be scoped differently. Ingest constructs a
         URI or CURIE for id, retains the source value in source_location_id,
@@ -230,19 +206,19 @@ slots:
     close_mappings:
       - essdive_location_v2:location_id
 
-  feature_type:
+  physical_feature_type:
     description: >-
       The kind of feature, such as plot, site, point, transect, or stream reach.
       This describes the feature independently of its geometric shape.
 
-  feature_shape:
+  physical_feature_shape:
     range: FeatureShapeEnum
     recommended: true
     description: Geometric form that best represents the feature.
     close_mappings:
       - essdive_location_v2:location_shape
 
-  parent_feature:
+  parent_physical_feature:
     range: PhysicalFeature
     description: >-
       A physical feature at the organizational level above this one, such as
@@ -304,7 +280,7 @@ slots:
       Source-provided text containing a 2D GeoJSON coordinate array for a
       point, curve, or surface, in the same reference system and unit as its
       representative position.
-    # Textual JSON coordinate syntax only; geometry and feature_shape are not checked here.
+    # Textual JSON coordinate syntax only; geometry and physical_feature_shape are not checked here.
     pattern: '^[ \t\r\n]*(?:\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\]|\[[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\](?:[ \t\r\n]*,[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\])*[ \t\r\n]*\]|\[[ \t\r\n]*\[[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\](?:[ \t\r\n]*,[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\])*[ \t\r\n]*\](?:[ \t\r\n]*,[ \t\r\n]*\[[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\](?:[ \t\r\n]*,[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\])*[ \t\r\n]*\])*[ \t\r\n]*\])[ \t\r\n]*$'
     close_mappings:
       - essdive_location_v2:location_coordinates

@@ -1,0 +1,7 @@
+# Synthetic values; invalid only because alt_coordinate_x is missing.
+id: urn:uuid:8ffdb526-6d07-5756-97a6-be7ef5e1f430
+name: Alternate position missing x
+description: A feature whose alternate position is missing only its x coordinate.
+alt_coordinate_y: 0
+alt_coordinate_reference_system: local
+alt_coordinate_unit: meter
