@@ -6,5 +6,6 @@ description: A feature with both a single vertical position and an interval.
 vertical_position: -0.05
 vertical_position_bottom: -0.1
 vertical_position_top: 0
+vertical_position_reference: ground_surface
 latitude: 0
 longitude: 0

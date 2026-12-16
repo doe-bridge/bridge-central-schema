@@ -79,6 +79,44 @@ def test_geometry_alone_does_not_supply_position(validator, shape, geometry):
     ).results
 
 
+@pytest.mark.parametrize("value", [-1, 0, 1], ids=["negative", "zero", "positive"])
+@pytest.mark.parametrize(
+    "fields,remaining_errors",
+    [
+        (("vertical_position",), 0),
+        (("vertical_position_bottom",), 1),
+        (("vertical_position_top",), 1),
+        (("vertical_position_bottom", "vertical_position_top"), 0),
+    ],
+    ids=["single", "bottom-only", "top-only", "interval"],
+)
+def test_numeric_vertical_positions_require_reference(
+    validator, fields, remaining_errors, value
+):
+    """Each numeric position triggers one reference error, including zero."""
+    data = {**BASE, **WGS84, **{field: value for field in fields}}
+    errors = validator.validate(data, target_class="PhysicalFeature").results
+    message = "'vertical_position_reference' is a required property"
+    assert sum(message in error.message for error in errors) == 1
+    assert len(errors) == remaining_errors + 1, [error.message for error in errors]
+
+    errors = validator.validate(
+        {**data, "vertical_position_reference": "ground_surface"},
+        target_class="PhysicalFeature",
+    ).results
+    assert len(errors) == remaining_errors, [error.message for error in errors]
+    assert all(message not in error.message for error in errors)
+
+
+@pytest.mark.parametrize("reference", [None, "ground_surface"])
+def test_vertical_reference_optional_without_numeric_positions(validator, reference):
+    data = {**BASE, **WGS84}
+    if reference is not None:
+        data["vertical_position_reference"] = reference
+    errors = validator.validate(data, target_class="PhysicalFeature").results
+    assert not errors, [error.message for error in errors]
+
+
 @pytest.mark.parametrize("path", EXAMPLES, ids=lambda path: path.name)
 def test_physical_feature_example(validator, path):
     data = yaml.safe_load(path.read_text())

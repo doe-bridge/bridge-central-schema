@@ -9,3 +9,4 @@ longitude: 0
 location_coordinates: '[0,0]'
 vertical_position_bottom: 0
 vertical_position_top: 0
+vertical_position_reference: ground_surface

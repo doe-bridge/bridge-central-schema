@@ -162,6 +162,22 @@ classes:
           slot_conditions:
             elevation_datum:
               required: true
+      - description: Numeric vertical positions require a reference.
+        preconditions:
+          any_of:
+            - slot_conditions:
+                vertical_position:
+                  required: true
+            - slot_conditions:
+                vertical_position_bottom:
+                  required: true
+            - slot_conditions:
+                vertical_position_top:
+                  required: true
+        postconditions:
+          slot_conditions:
+            vertical_position_reference:
+              required: true
       - description: A vertical interval bottom requires a top.
         preconditions:
           slot_conditions:
@@ -209,7 +225,8 @@ classes:
       - >-
         LinkML checks that vertical_position_bottom and vertical_position_top
         are supplied together and are not combined with vertical_position,
-        but does not enforce their numeric order.
+        but does not enforce their numeric order. Any numeric vertical
+        position, including zero, requires vertical_position_reference.
       - >-
         The ESS-DIVE Location Reporting Format linked in see_also is a
         pre-release version.
@@ -353,7 +370,8 @@ slots:
     range: VerticalPositionReferenceEnum
     description: >-
       Reference for vertical_position, vertical_position_bottom, and
-      vertical_position_top. Negative position values are below this
+      vertical_position_top. Required when any of these numeric positions
+      is supplied, including zero. Negative position values are below this
       reference and positive values are above it.
     close_mappings:
       - essdive_location_v2:vertical_position_reference
