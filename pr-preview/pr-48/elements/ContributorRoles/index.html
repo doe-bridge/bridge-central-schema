@@ -314,15 +314,6 @@
 
       ContributorRoles : applies_to_actor
 
-
-
-
-
-        ContributorRoles --&gt; "1" Actor : applies_to_actor
-        click Actor href "../Actor/"
-
-
-
       ContributorRoles : applies_to_credit_metadata
 
 
@@ -364,8 +355,8 @@
 <tbody>
 <tr>
 <td><a href="../applies_to_actor/">applies_to_actor</a></td>
-<td>1 <br/> <a href="../Actor/">Actor</a></td>
-<td>The person, organization, or software agent this credit association applies t...</td>
+<td>1 <br/> <a href="../String/">String</a> or <br/><a href="../Person/">Person</a> or <br/><a href="../Organization/">Organization</a> or <br/><a href="../SoftwareAgent/">SoftwareAgent</a></td>
+<td>The Person, Organization or SoftwareAgent this credit association applies to</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -478,17 +469,28 @@
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">applies_to_actor</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">applies_to_actor</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The person, organization, or software agent this credit association</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Person, Organization or SoftwareAgent this credit association</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">applies to.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">any_of is used instead of range Actor because Actor is abstract. gen-sqltables</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">gives a slot whose range is an abstract class a foreign key to an empty table,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">so every ContributorRoles row would be refused (see the schema comments in core.yaml</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and https://github.com/linkml/linkml/issues/4166). With any_of the column is</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">plain text, so a check at load time has to confirm that each value is the id</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of a Person, Organization or SoftwareAgent.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">close_mappings</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmdc:applies_to_actor</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmdc:applies_to_agent</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ContributorRoles</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ContributorRoles</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Actor</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Person</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organization</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SoftwareAgent</span>
 <span class="w">  </span><span class="nt">applies_to_credit_metadata</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">applies_to_credit_metadata</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The CreditMetadata record (e.g. for a dataset or research project)</span>

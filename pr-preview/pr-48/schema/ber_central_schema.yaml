@@ -2248,17 +2248,28 @@ slots:
   applies_to_actor:
     name: applies_to_actor
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/applies_to_actor
-    description: The person, organization, or software agent this credit association
+    description: The Person, Organization or SoftwareAgent this credit association
       applies to.
+    comments:
+    - any_of is used instead of range Actor because Actor is abstract. gen-sqltables
+      gives a slot whose range is an abstract class a foreign key to an empty table,
+      so every ContributorRoles row would be refused (see the schema comments in core.yaml
+      and https://github.com/linkml/linkml/issues/4166). With any_of the column is
+      plain text, so a check at load time has to confirm that each value is the id
+      of a Person, Organization or SoftwareAgent.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
     close_mappings:
-    - nmdc:applies_to_actor
+    - nmdc:applies_to_agent
     slot_uri: bridge_central_schema:applies_to_actor
     owner: ContributorRoles
     domain_of:
     - ContributorRoles
-    range: Actor
+    range: string
     required: true
+    any_of:
+    - range: Person
+    - range: Organization
+    - range: SoftwareAgent
   applies_to_credit_metadata:
     name: applies_to_credit_metadata
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/applies_to_credit_metadata
@@ -4900,7 +4911,7 @@ classes:
     - credit_engine's 'Metadata' class (credit_metadata_schema_version, credit_metadata_source,
       saved_by, timestamp) has been flattened into this class rather than kept as
       a nested 'meta' object, per request.
-    - 'credit_engine''s ''contributors'' slot is not reused directly here: CreditAssociation
+    - 'credit_engine''s ''contributors'' slot is not reused directly here: ContributorRoles
       joins an Actor to a CreditMetadata record instead, each with one or more roles
       from CreditEnum, which replaces credit_engine''s Contributor class.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
@@ -5428,6 +5439,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-16T17:55:55'
+source_file_date: '2026-12-16T17:59:16'
 source_file_size: 2190
 
