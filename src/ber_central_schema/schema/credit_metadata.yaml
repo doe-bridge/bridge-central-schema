@@ -34,15 +34,14 @@ imports:
 classes:
 
 ##########################################################
-# Agent/Person/Organization hierarchy
+# Actor/Person/Organization hierarchy
 
   Actor:
     is_a: Thing
     abstract: true
     description: >-
-      A person or organization that bears responsibility for an activity, for
-      the existence of an entity, or for another agent's activity. `name` is
-      inherited from NamedThing.
+      An actor that bears responsibility for an activity, for
+      the existence of an entity, or for another actor's activity.
     close_mappings:
       - prov:Agent
     mixins:
@@ -71,7 +70,7 @@ classes:
       - dcm:Contributor
     todos:
       - pros and cons of one slot for full name vs. separate slots for given and family names?
-      - Currently this inherits id from Agent. Are we minting these IDs? Could we use ORCID as primary key or would that be too limiting?
+      - Currently this inherits id from Actor. Are we minting these IDs? Could we use ORCID as primary key or would that be too limiting?
 
   Organization:
     is_a: Actor
@@ -92,7 +91,7 @@ classes:
         If we populate enough Organizations we could use this in place of
         basalt_schema:InstitutionEnum or nmdc:ProcessingInstitutionEnum
     todos:
-      - Currently this inherits id from Agent. Are we minting these IDs? Could we use ror as primary key or would that be too limiting?
+      - Currently this inherits id from Actor. Are we minting these IDs? Could we use ror as primary key or would that be too limiting?
 
   SoftwareAgent:
     is_a: Actor
@@ -124,7 +123,7 @@ classes:
         request.
       - >-
         credit_engine's 'contributors' slot is not reused directly here:
-        CreditAssociation joins an Agent (Person or Organization) to a
+        CreditAssociation joins an Actor to a
         CreditMetadata record instead, each with one or more roles from
         CreditEnum, which replaces credit_engine's Contributor class.
     exact_mappings:
@@ -311,9 +310,9 @@ classes:
       - credit table
       - associated researchers
     description: >-
-      This class supports binding an agent (a Person or an Organization)
+      This class supports binding an Actor (Person, Organization, SoftwareAgent)
       to a CreditMetadata instance with a CRediT Contributor Role.
-      An Agent can appear more than once on the same CreditMetadata record
+      An Actor can appear more than once on the same CreditMetadata record
       with different roles.
     slots:
       - applies_to_actor
@@ -335,7 +334,7 @@ classes:
 slots:
 
   applies_to_actor:
-    description: The agent (person or organization) this credit association applies to.
+    description: The person, organization, or software agent this credit association applies to.
     range: Actor
     required: true
     close_mappings:
@@ -345,7 +344,7 @@ slots:
     range: CreditMetadata
     required: true
   applied_roles:
-    description: The role the agent played in the research project or dataset.
+    description: The role the actor played in the research project or dataset.
     range: CreditEnum
     required: true
     multivalued: true
