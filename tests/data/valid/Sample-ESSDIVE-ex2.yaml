@@ -1,28 +1,7 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2870
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 ArialMT;\f1\froman\fcharset0 Times-Roman;}
-{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
-{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
-\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\deftab720
-\pard\pardeftab720\partightenfactor0
-
-\f0\fs29\fsmilli14667 \cf0 \expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec2 # ESS-DIVE Sample Example. Based on Birkeback et al., 2026 (doi:10.15485/3630796).
-\f1\fs24 \
-
-\f0\fs29\fsmilli14667 # Parent IGSN for this sample is a Site (doi:10.58052/IEJ9B069L).
-\f1\fs24 \
-
-\f0\fs29\fsmilli14667 id: doi:10.58052/IEJ9B069M
-\f1\fs24 \
-
-\f0\fs29\fsmilli14667 name: 2025_slANPP_4_1_RHGR_Current_Leaf
-\f1\fs24 \
-
-\f0\fs29\fsmilli14667 description: Plot 4 Subplot 1 Rhododendron groenlandicum Current Year Leaf Tissue
-\f1\fs24 \
-
-\f0\fs29\fsmilli14667 derived_from:\'a0
-\f1\fs24 \
-
-\f0\fs29\fsmilli14667 sample_of: ENVO:00002268}
+# ESS-DIVE Sample Example. Based on Birkeback et al., 2026 (doi:10.15485/3630796).
+# Parent IGSN for this sample is a Site (doi:10.58052/IEJ9B069L).
+id: doi:10.58052/IEJ9B069M
+name: 2025_slANPP_4_1_RHGR_Current_Leaf
+description: Plot 4 Subplot 1 Rhododendron groenlandicum Current Year Leaf Tissue
+derived_from: 
+sample_of: ENVO:00002268
