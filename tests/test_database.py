@@ -223,11 +223,9 @@ def test_invalid_method_fails_on_method(container_python):
     ]
 
 
-def test_main_schema_sql_has_no_dataset_table(main_ddl):
-    """The feature model once had its own container class, Dataset. The Database
-    container replaced it, so no container table of either name reaches the SQL."""
-    assert "Dataset" not in table_names(main_ddl)
-    assert "Dataset_id" not in main_ddl
+def test_main_schema_sql_has_dataset_table(main_ddl):
+    """Dataset metadata is a concrete entity with its own deployed table."""
+    assert "Dataset" in table_names(main_ddl)
 
 
 @pytest.mark.parametrize("path", VALID_CONTAINER_FILES, ids=lambda p: p.name)

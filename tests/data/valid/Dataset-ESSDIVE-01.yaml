@@ -12,10 +12,6 @@ citation: >-
   Ely K; Rogers A (2026): Stomatal response of six Arctic plant species,
   Utqiagvik (Barrow), Alaska, 2022. Next-Generation Ecosystem Experiments
   (NGEE) Arctic. Dataset. doi:10.15485/17067910
-landing_page: https://data.ess-dive.lbl.gov/view/doi:10.15485/17067910
-access_url: https://data.ess-dive.lbl.gov/view/ess-dive-edb05d58b182ca2-20261002T190018892
-license: http://creativecommons.org/licenses/by/4.0/
-publication_date: '2026'
 temporal_coverage_start: '2022-07-15'
 temporal_coverage_end: '2022-07-27'
 # Provisional relative identifier for the location described by ESS-DIVE.
@@ -34,11 +30,3 @@ methods:
     using four LI-COR 6400XT systems. A slow light-response protocol measured
     stomatal response at five irradiance levels while controlling carbon dioxide
     concentration and keeping leaf temperature near ambient conditions.
-creators:
-  - https://orcid.org/0000-0002-3915-001X
-  - https://orcid.org/0000-0001-9262-7430
-funders:
-  - http://dx.doi.org/10.13039/100006206
-award:
-  - DE-AC05-00OR22725
-contact: https://orcid.org/0000-0002-3915-001X
