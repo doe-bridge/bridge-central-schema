@@ -27,11 +27,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: organism
-    value: Escherichia phage phiX174
-  - key: mol_type
-    value: genomic DNA
   dbxref:
   - NCBITaxon:2886930
 - feature_id: NC_001422.1_feature-2
@@ -59,9 +54,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: true
-  attributes:
-  - key: locus_tag
-    value: phiX174p01
   dbxref:
   - NCBIGene:2546398
 - feature_id: NC_001422.1_feature-3
@@ -89,23 +81,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: true
-  attributes:
-  - key: locus_tag
-    value: phiX174p01
-  - key: function
-    value: viral strand synthesis
-  - key: note
-    value: rf replication
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: DNA replication initiation
-  - key: protein_id
-    value: NP_040703.1
-  - key: translation
-    value: MVRSYYPSECHADYFDFERIEALKPAIEACGISTLSQSPMLGFHKQMDNRIKLLEEILSFRMQGVEFDNGDMYVDGHKAASDVRDEFVSVTEKLMDELAQCYNVLPQLDINNTIDHRPEGDEKWFLENEKTVTQFCRKLAAERPLKDIRDEYNYPKKKGIKDECSRLLEASTMKSRRGFAIQRLMNAMRQAHADGWFIVFDTLTLADDRLEAFYDNPNALRDYFRDIGRMVLAAEGRKANDSHADCYQYFCVPEYGTANGRLHFHAVHFMRTLPTGSVDPNFGRRVRNRRQLNSLQNTWPYGYSMPIAVRYTQDAFSRSGWLWPVDAKGEPLKATSYMAVGFYVAKYVNKKSDMDLAAKGLGAKEWNNSLKTKLSLLPKKLFRIRMSRNFGMKMLTMTNLSTECLIQLTKLGYDATPFNQILKQNAKREMRLRLGKVTVADVLAAQPVTTNLLKFMRASIKMIGVSNLQSFIASMTQKLTLSDISDESKNYLDKAGITTACLRIKSKWTAGGK
   product: DNA replication initiation
   translated_sequence: MVRSYYPSECHADYFDFERIEALKPAIEACGISTLSQSPMLGFHKQMDNRIKLLEEILSFRMQGVEFDNGDMYVDGHKAASDVRDEFVSVTEKLMDELAQCYNVLPQLDINNTIDHRPEGDEKWFLENEKTVTQFCRKLAAERPLKDIRDEYNYPKKKGIKDECSRLLEASTMKSRRGFAIQRLMNAMRQAHADGWFIVFDTLTLADDRLEAFYDNPNALRDYFRDIGRMVLAAEGRKANDSHADCYQYFCVPEYGTANGRLHFHAVHFMRTLPTGSVDPNFGRRVRNRRQLNSLQNTWPYGYSMPIAVRYTQDAFSRSGWLWPVDAKGEPLKATSYMAVGFYVAKYVNKKSDMDLAAKGLGAKEWNNSLKTKLSLLPKKLFRIRMSRNFGMKMLTMTNLSTECLIQLTKLGYDATPFNQILKQNAKREMRLRLGKVTVADVLAAQPVTTNLLKFMRASIKMIGVSNLQSFIASMTQKLTLSDISDESKNYLDKAGITTACLRIKSKWTAGGK
   dbxref:
@@ -135,9 +110,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: true
-  attributes:
-  - key: locus_tag
-    value: phiX174p02
   dbxref:
   - NCBIGene:2546406
 - feature_id: NC_001422.1_feature-5
@@ -165,21 +137,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: true
-  attributes:
-  - key: locus_tag
-    value: phiX174p02
-  - key: function
-    value: shut off host DNA synthesis
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: DNA replication initiation
-  - key: protein_id
-    value: NP_040704.1
-  - key: translation
-    value: MKSRRGFAIQRLMNAMRQAHADGWFIVFDTLTLADDRLEAFYDNPNALRDYFRDIGRMVLAAEGRKANDSHADCYQYFCVPEYGTANGRLHFHAVHFMRTLPTGSVDPNFGRRVRNRRQLNSLQNTWPYGYSMPIAVRYTQDAFSRSGWLWPVDAKGEPLKATSYMAVGFYVAKYVNKKSDMDLAAKGLGAKEWNNSLKTKLSLLPKKLFRIRMSRNFGMKMLTMTNLSTECLIQLTKLGYDATPFNQILKQNAKREMRLRLGKVTVADVLAAQPVTTNLLKFMRASIKMIGVSNLQSFIASMTQKLTLSDISDESKNYLDKAGITTACLRIKSKWTAGGK
   product: DNA replication initiation
   translated_sequence: MKSRRGFAIQRLMNAMRQAHADGWFIVFDTLTLADDRLEAFYDNPNALRDYFRDIGRMVLAAEGRKANDSHADCYQYFCVPEYGTANGRLHFHAVHFMRTLPTGSVDPNFGRRVRNRRQLNSLQNTWPYGYSMPIAVRYTQDAFSRSGWLWPVDAKGEPLKATSYMAVGFYVAKYVNKKSDMDLAAKGLGAKEWNNSLKTKLSLLPKKLFRIRMSRNFGMKMLTMTNLSTECLIQLTKLGYDATPFNQILKQNAKREMRLRLGKVTVADVLAAQPVTTNLLKFMRASIKMIGVSNLQSFIASMTQKLTLSDISDESKNYLDKAGITTACLRIKSKWTAGGK
   dbxref:
@@ -209,9 +166,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: true
-  attributes:
-  - key: locus_tag
-    value: phiX174p03
   dbxref:
   - NCBIGene:2546405
 - feature_id: NC_001422.1_feature-7
@@ -239,21 +193,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: true
-  attributes:
-  - key: locus_tag
-    value: phiX174p03
-  - key: function
-    value: capsid morphogenesis
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: head morphogenesis
-  - key: protein_id
-    value: NP_040705.1
-  - key: translation
-    value: MEQLTKNQAVATSQEAVQNQNEPQLRDENAHNDKSVHGVLNPTYQAGLRRDAVQPDIEAERKKRDEIEAGKSYCSRRFGGATCDDKSAQIYARFDKNDWRIQPAEFYRFHDAEVNTFGYF
   product: head morphogenesis
   translated_sequence: MEQLTKNQAVATSQEAVQNQNEPQLRDENAHNDKSVHGVLNPTYQAGLRRDAVQPDIEAERKKRDEIEAGKSYCSRRFGGATCDDKSAQIYARFDKNDWRIQPAEFYRFHDAEVNTFGYF
   dbxref:
@@ -277,13 +216,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p03
-  - key: note
-    value: in am18 and am35 [14]
-  - key: replace
-    value: t
 - feature_id: NC_001422.1_feature-9
   source_files:
   - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
@@ -303,13 +235,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p03
-  - key: note
-    value: ts116 [14]
-  - key: replace
-    value: c
 - feature_id: NC_001422.1_feature-10
   source_files:
   - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
@@ -329,9 +254,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p04
   dbxref:
   - NCBIGene:2546403
 - feature_id: NC_001422.1_feature-11
@@ -353,19 +275,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p04
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: K
-  - key: protein_id
-    value: NP_040706.1
-  - key: translation
-    value: MSRKIILIKQELLLLVYELNRSGLLAENEKIRPILAQLEKLLLCDLSPSTNDSVKN
   product: K
   translated_sequence: MSRKIILIKQELLLLVYELNRSGLLAENEKIRPILAQLEKLLLCDLSPSTNDSVKN
   dbxref:
@@ -389,13 +298,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p04
-  - key: note
-    value: am6 [14]
-  - key: replace
-    value: c
 - feature_id: NC_001422.1_feature-13
   source_files:
   - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
@@ -415,13 +317,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p04
-  - key: note
-    value: am6 [14]
-  - key: replace
-    value: a
 - feature_id: NC_001422.1_feature-14
   source_files:
   - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
@@ -441,9 +336,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p05
   dbxref:
   - NCBIGene:2546402
 - feature_id: NC_001422.1_feature-15
@@ -465,21 +357,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p05
-  - key: note
-    value: DNA maturation
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: terminase
-  - key: protein_id
-    value: NP_040707.1
-  - key: translation
-    value: MRKFDLSLRSSRSSYFATFRHQLTILSKTDALDEEKWLNMLGTFVKDWFRYESHFVHGRDSLVDILKERGLLSESDAVQPLIGKKS
   product: terminase
   translated_sequence: MRKFDLSLRSSRSSYFATFRHQLTILSKTDALDEEKWLNMLGTFVKDWFRYESHFVHGRDSLVDILKERGLLSESDAVQPLIGKKS
   dbxref:
@@ -503,9 +380,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p06
   dbxref:
   - NCBIGene:2546408
 - feature_id: NC_001422.1_feature-17
@@ -527,11 +401,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p06
-  - key: product
-    value: major transcript
   product: major transcript
   dbxref:
   - NCBIGene:2546408
@@ -554,9 +423,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p07
   dbxref:
   - NCBIGene:2546399
 - feature_id: NC_001422.1_feature-19
@@ -578,11 +444,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p07
-  - key: product
-    value: minor transcript
   product: minor transcript
   dbxref:
   - NCBIGene:2546399
@@ -605,21 +466,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p07
-  - key: function
-    value: capsid morphogenesis
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: head morphogenesis
-  - key: protein_id
-    value: NP_040708.1
-  - key: translation
-    value: MSQVTEQSVRFQTALASIKLIQASAVLDLTEDDFDFLTSNKVWIATDRSRARRCVEACVYGTLDFVGYPRFPAPVEFIAAVIAYYVHPVNIQTACLIMEGAEFTENIINGVERPVKAAELFAFTLRVRAGNTDVLTDAEENVRQKLRAEGVM
   product: head morphogenesis
   translated_sequence: MSQVTEQSVRFQTALASIKLIQASAVLDLTEDDFDFLTSNKVWIATDRSRARRCVEACVYGTLDFVGYPRFPAPVEFIAAVIAYYVHPVNIQTACLIMEGAEFTENIINGVERPVKAAELFAFTLRVRAGNTDVLTDAEENVRQKLRAEGVM
   dbxref:
@@ -643,9 +489,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p08
   dbxref:
   - NCBIGene:2546400
 - feature_id: NC_001422.1_feature-22
@@ -667,21 +510,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p08
-  - key: function
-    value: cell lysis
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: endolysin
-  - key: protein_id
-    value: NP_040709.1
-  - key: translation
-    value: MVRWTLWDTLAFLLLLSLLLPSLLIMFIPSTFKRPVSSWKALNLRKTLLMASSVRLKPLNCSRLPCVYAQETLTFLLTQKKTCVKNYVRKE
   product: endolysin
   translated_sequence: MVRWTLWDTLAFLLLLSLLLPSLLIMFIPSTFKRPVSSWKALNLRKTLLMASSVRLKPLNCSRLPCVYAQETLTFLLTQKKTCVKNYVRKE
   dbxref:
@@ -705,9 +533,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p09
   dbxref:
   - NCBIGene:2546404
 - feature_id: NC_001422.1_feature-24
@@ -729,21 +554,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p09
-  - key: note
-    value: core protein
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: DNA condensation
-  - key: protein_id
-    value: NP_040710.1
-  - key: translation
-    value: MSKGKKRSGARPGRPQPLRGTKGKRKGARLWYVGGQQF
   product: DNA condensation
   translated_sequence: MSKGKKRSGARPGRPQPLRGTKGKRKGARLWYVGGQQF
   dbxref:
@@ -767,21 +577,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p06
-  - key: note
-    value: major coat protein
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: major head protein
-  - key: protein_id
-    value: NP_040711.1
-  - key: translation
-    value: MSNIQTGAERMPHDLSHLGFLAGQIGRLITISTTPVIAGDSFEMDAVGALRLSPLRRGLAIDSTVDIFTFYVPHRHVYGEQWIKFMKDGVNATPLPTVNTTGYIDHAAFLGTINPDTNKIPKHLFQGYLNIYNNYFKAPWMPDRTEANPNELNQDDARYGFRCCHLKNIWTAPLPPETELSRQMTTSTTSIDIMGLQAAYANLHTDQERDYFMQRYHDVISSFGGKTSYDADNRPLLVMRSNLWASGYDVDGTDQTSLGQFSGRVQQTYKHSVPRFFVPEHGTMFTLALVRFPPTATKEIQYLNAKGALTYTDIAGDPVLYGNLPPREISMKDVFRSGDSSKKFKIAEGQWYRYAPSYVSPAYHLLEGFPFIQEPPSGDLQERVLIRHHDYDQCFQSVQLLQWNSQVKFNVTVYRNLPTTRDSIMTS
   product: major head protein
   translated_sequence: MSNIQTGAERMPHDLSHLGFLAGQIGRLITISTTPVIAGDSFEMDAVGALRLSPLRRGLAIDSTVDIFTFYVPHRHVYGEQWIKFMKDGVNATPLPTVNTTGYIDHAAFLGTINPDTNKIPKHLFQGYLNIYNNYFKAPWMPDRTEANPNELNQDDARYGFRCCHLKNIWTAPLPPETELSRQMTTSTTSIDIMGLQAAYANLHTDQERDYFMQRYHDVISSFGGKTSYDADNRPLLVMRSNLWASGYDVDGTDQTSLGQFSGRVQQTYKHSVPRFFVPEHGTMFTLALVRFPPTATKEIQYLNAKGALTYTDIAGDPVLYGNLPPREISMKDVFRSGDSSKKFKIAEGQWYRYAPSYVSPAYHLLEGFPFIQEPPSGDLQERVLIRHHDYDQCFQSVQLLQWNSQVKFNVTVYRNLPTTRDSIMTS
   dbxref:
@@ -805,9 +600,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p10
   dbxref:
   - NCBIGene:2546401
 - feature_id: NC_001422.1_feature-27
@@ -829,19 +621,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p10
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: major spike protein
-  - key: protein_id
-    value: NP_040712.1
-  - key: translation
-    value: MFQTFISRHNSNFFSDKLVLTSVTPASSAPVLQTPKATSSTLYFDSLTVNAGNGGFLHCIQMDTSVNAANQVVSVGADIAFDADPKFFACLVRFESSSVPTTLPTAYDVYPLNGRHDGGYYTVKDCVTIDVLPRTPGNNVYVGFMVWSNFTATKCRGLVSLNQVIKEIICLQPLK
   product: major spike protein
   translated_sequence: MFQTFISRHNSNFFSDKLVLTSVTPASSAPVLQTPKATSSTLYFDSLTVNAGNGGFLHCIQMDTSVNAANQVVSVGADIAFDADPKFFACLVRFESSSVPTTLPTAYDVYPLNGRHDGGYYTVKDCVTIDVLPRTPGNNVYVGFMVWSNFTATKCRGLVSLNQVIKEIICLQPLK
   dbxref:
@@ -865,9 +644,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p11
   dbxref:
   - NCBIGene:2546407
 - feature_id: NC_001422.1_feature-29
@@ -889,23 +665,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p11
-  - key: function
-    value: adsorption
-  - key: note
-    value: minor spike protein
-  - key: codon_start
-    value: '1'
-  - key: transl_table
-    value: '11'
-  - key: product
-    value: pilot protein for DNA ejection
-  - key: protein_id
-    value: NP_040713.1
-  - key: translation
-    value: MFGAIAGGIASALAGGAMSKLFGGGQKAASGGIQGDVLATDNNTVGMGDAGIKSAIQGSNVPNPDEAAPSFVSGAMAKAGKGLLEGTLQAGTSAVSDKLLDLVGLGGKSAADKGKDTRDYLAAAFPELNAWERAGADASSAGMVDAGFENQKELTKMQLDNQKEIAEMQNETQKEIAGIQSATSRQNTKDQVYAQNEMLAYQQKESTARVASIMENTNLSKQQQVSEIMRQMLTQAQTAGQYFTNDQIKEMTRKVSAEVDLVHQQTQNQRYGSSHIGATAKDISNVVTDAASGVVDIFHGIDKAVADTWNNFWKDGKADGIGSNLSRK
   product: pilot protein for DNA ejection
   translated_sequence: MFGAIAGGIASALAGGAMSKLFGGGQKAASGGIQGDVLATDNNTVGMGDAGIKSAIQGSNVPNPDEAAPSFVSGAMAKAGKGLLEGTLQAGTSAVSDKLLDLVGLGGKSAADKGKDTRDYLAAAFPELNAWERAGADASSAGMVDAGFENQKELTKMQLDNQKEIAEMQNETQKEIAGIQSATSRQNTKDQVYAQNEMLAYQQKESTARVASIMENTNLSKQQQVSEIMRQMLTQAQTAGQYFTNDQIKEMTRKVSAEVDLVHQQTQNQRYGSSHIGATAKDISNVVTDAASGVVDIFHGIDKAVADTWNNFWKDGKADGIGSNLSRK
   dbxref:
@@ -929,11 +688,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p06
-  - key: note
-    value: transcription start site
 - feature_id: NC_001422.1_feature-31
   source_files:
   - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
@@ -953,11 +707,6 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p01
-  - key: note
-    value: origin of viral strand synthesis
 - feature_id: NC_001422.1_feature-32
   source_files:
   - https://github.com/turbomam/feature-table-corpus/blob/v0.1.0/corpus/sources/ncbi-refseq/NC_001422.1_2026-09-21.gb
@@ -977,8 +726,340 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  attributes:
-  - key: locus_tag
-    value: phiX174p02
-  - key: note
-    value: transcription start site
+attribute_rows:
+- feature_of_interest: NC_001422.1_feature-1
+  key: organism
+  value: Escherichia phage phiX174
+- feature_of_interest: NC_001422.1_feature-1
+  key: mol_type
+  value: genomic DNA
+- feature_of_interest: NC_001422.1_feature-2
+  key: locus_tag
+  value: phiX174p01
+- feature_of_interest: NC_001422.1_feature-3
+  key: locus_tag
+  value: phiX174p01
+- feature_of_interest: NC_001422.1_feature-3
+  key: function
+  value: viral strand synthesis
+- feature_of_interest: NC_001422.1_feature-3
+  key: note
+  value: rf replication
+- feature_of_interest: NC_001422.1_feature-3
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-3
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-3
+  key: product
+  value: DNA replication initiation
+- feature_of_interest: NC_001422.1_feature-3
+  key: protein_id
+  value: NP_040703.1
+- feature_of_interest: NC_001422.1_feature-3
+  key: translation
+  value: MVRSYYPSECHADYFDFERIEALKPAIEACGISTLSQSPMLGFHKQMDNRIKLLEEILSFRMQGVEFDNGDMYVDGHKAASDVRDEFVSVTEKLMDELAQCYNVLPQLDINNTIDHRPEGDEKWFLENEKTVTQFCRKLAAERPLKDIRDEYNYPKKKGIKDECSRLLEASTMKSRRGFAIQRLMNAMRQAHADGWFIVFDTLTLADDRLEAFYDNPNALRDYFRDIGRMVLAAEGRKANDSHADCYQYFCVPEYGTANGRLHFHAVHFMRTLPTGSVDPNFGRRVRNRRQLNSLQNTWPYGYSMPIAVRYTQDAFSRSGWLWPVDAKGEPLKATSYMAVGFYVAKYVNKKSDMDLAAKGLGAKEWNNSLKTKLSLLPKKLFRIRMSRNFGMKMLTMTNLSTECLIQLTKLGYDATPFNQILKQNAKREMRLRLGKVTVADVLAAQPVTTNLLKFMRASIKMIGVSNLQSFIASMTQKLTLSDISDESKNYLDKAGITTACLRIKSKWTAGGK
+- feature_of_interest: NC_001422.1_feature-4
+  key: locus_tag
+  value: phiX174p02
+- feature_of_interest: NC_001422.1_feature-5
+  key: locus_tag
+  value: phiX174p02
+- feature_of_interest: NC_001422.1_feature-5
+  key: function
+  value: shut off host DNA synthesis
+- feature_of_interest: NC_001422.1_feature-5
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-5
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-5
+  key: product
+  value: DNA replication initiation
+- feature_of_interest: NC_001422.1_feature-5
+  key: protein_id
+  value: NP_040704.1
+- feature_of_interest: NC_001422.1_feature-5
+  key: translation
+  value: MKSRRGFAIQRLMNAMRQAHADGWFIVFDTLTLADDRLEAFYDNPNALRDYFRDIGRMVLAAEGRKANDSHADCYQYFCVPEYGTANGRLHFHAVHFMRTLPTGSVDPNFGRRVRNRRQLNSLQNTWPYGYSMPIAVRYTQDAFSRSGWLWPVDAKGEPLKATSYMAVGFYVAKYVNKKSDMDLAAKGLGAKEWNNSLKTKLSLLPKKLFRIRMSRNFGMKMLTMTNLSTECLIQLTKLGYDATPFNQILKQNAKREMRLRLGKVTVADVLAAQPVTTNLLKFMRASIKMIGVSNLQSFIASMTQKLTLSDISDESKNYLDKAGITTACLRIKSKWTAGGK
+- feature_of_interest: NC_001422.1_feature-6
+  key: locus_tag
+  value: phiX174p03
+- feature_of_interest: NC_001422.1_feature-7
+  key: locus_tag
+  value: phiX174p03
+- feature_of_interest: NC_001422.1_feature-7
+  key: function
+  value: capsid morphogenesis
+- feature_of_interest: NC_001422.1_feature-7
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-7
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-7
+  key: product
+  value: head morphogenesis
+- feature_of_interest: NC_001422.1_feature-7
+  key: protein_id
+  value: NP_040705.1
+- feature_of_interest: NC_001422.1_feature-7
+  key: translation
+  value: MEQLTKNQAVATSQEAVQNQNEPQLRDENAHNDKSVHGVLNPTYQAGLRRDAVQPDIEAERKKRDEIEAGKSYCSRRFGGATCDDKSAQIYARFDKNDWRIQPAEFYRFHDAEVNTFGYF
+- feature_of_interest: NC_001422.1_feature-8
+  key: locus_tag
+  value: phiX174p03
+- feature_of_interest: NC_001422.1_feature-8
+  key: note
+  value: in am18 and am35 [14]
+- feature_of_interest: NC_001422.1_feature-8
+  key: replace
+  value: t
+- feature_of_interest: NC_001422.1_feature-9
+  key: locus_tag
+  value: phiX174p03
+- feature_of_interest: NC_001422.1_feature-9
+  key: note
+  value: ts116 [14]
+- feature_of_interest: NC_001422.1_feature-9
+  key: replace
+  value: c
+- feature_of_interest: NC_001422.1_feature-10
+  key: locus_tag
+  value: phiX174p04
+- feature_of_interest: NC_001422.1_feature-11
+  key: locus_tag
+  value: phiX174p04
+- feature_of_interest: NC_001422.1_feature-11
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-11
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-11
+  key: product
+  value: K
+- feature_of_interest: NC_001422.1_feature-11
+  key: protein_id
+  value: NP_040706.1
+- feature_of_interest: NC_001422.1_feature-11
+  key: translation
+  value: MSRKIILIKQELLLLVYELNRSGLLAENEKIRPILAQLEKLLLCDLSPSTNDSVKN
+- feature_of_interest: NC_001422.1_feature-12
+  key: locus_tag
+  value: phiX174p04
+- feature_of_interest: NC_001422.1_feature-12
+  key: note
+  value: am6 [14]
+- feature_of_interest: NC_001422.1_feature-12
+  key: replace
+  value: c
+- feature_of_interest: NC_001422.1_feature-13
+  key: locus_tag
+  value: phiX174p04
+- feature_of_interest: NC_001422.1_feature-13
+  key: note
+  value: am6 [14]
+- feature_of_interest: NC_001422.1_feature-13
+  key: replace
+  value: a
+- feature_of_interest: NC_001422.1_feature-14
+  key: locus_tag
+  value: phiX174p05
+- feature_of_interest: NC_001422.1_feature-15
+  key: locus_tag
+  value: phiX174p05
+- feature_of_interest: NC_001422.1_feature-15
+  key: note
+  value: DNA maturation
+- feature_of_interest: NC_001422.1_feature-15
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-15
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-15
+  key: product
+  value: terminase
+- feature_of_interest: NC_001422.1_feature-15
+  key: protein_id
+  value: NP_040707.1
+- feature_of_interest: NC_001422.1_feature-15
+  key: translation
+  value: MRKFDLSLRSSRSSYFATFRHQLTILSKTDALDEEKWLNMLGTFVKDWFRYESHFVHGRDSLVDILKERGLLSESDAVQPLIGKKS
+- feature_of_interest: NC_001422.1_feature-16
+  key: locus_tag
+  value: phiX174p06
+- feature_of_interest: NC_001422.1_feature-17
+  key: locus_tag
+  value: phiX174p06
+- feature_of_interest: NC_001422.1_feature-17
+  key: product
+  value: major transcript
+- feature_of_interest: NC_001422.1_feature-18
+  key: locus_tag
+  value: phiX174p07
+- feature_of_interest: NC_001422.1_feature-19
+  key: locus_tag
+  value: phiX174p07
+- feature_of_interest: NC_001422.1_feature-19
+  key: product
+  value: minor transcript
+- feature_of_interest: NC_001422.1_feature-20
+  key: locus_tag
+  value: phiX174p07
+- feature_of_interest: NC_001422.1_feature-20
+  key: function
+  value: capsid morphogenesis
+- feature_of_interest: NC_001422.1_feature-20
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-20
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-20
+  key: product
+  value: head morphogenesis
+- feature_of_interest: NC_001422.1_feature-20
+  key: protein_id
+  value: NP_040708.1
+- feature_of_interest: NC_001422.1_feature-20
+  key: translation
+  value: MSQVTEQSVRFQTALASIKLIQASAVLDLTEDDFDFLTSNKVWIATDRSRARRCVEACVYGTLDFVGYPRFPAPVEFIAAVIAYYVHPVNIQTACLIMEGAEFTENIINGVERPVKAAELFAFTLRVRAGNTDVLTDAEENVRQKLRAEGVM
+- feature_of_interest: NC_001422.1_feature-21
+  key: locus_tag
+  value: phiX174p08
+- feature_of_interest: NC_001422.1_feature-22
+  key: locus_tag
+  value: phiX174p08
+- feature_of_interest: NC_001422.1_feature-22
+  key: function
+  value: cell lysis
+- feature_of_interest: NC_001422.1_feature-22
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-22
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-22
+  key: product
+  value: endolysin
+- feature_of_interest: NC_001422.1_feature-22
+  key: protein_id
+  value: NP_040709.1
+- feature_of_interest: NC_001422.1_feature-22
+  key: translation
+  value: MVRWTLWDTLAFLLLLSLLLPSLLIMFIPSTFKRPVSSWKALNLRKTLLMASSVRLKPLNCSRLPCVYAQETLTFLLTQKKTCVKNYVRKE
+- feature_of_interest: NC_001422.1_feature-23
+  key: locus_tag
+  value: phiX174p09
+- feature_of_interest: NC_001422.1_feature-24
+  key: locus_tag
+  value: phiX174p09
+- feature_of_interest: NC_001422.1_feature-24
+  key: note
+  value: core protein
+- feature_of_interest: NC_001422.1_feature-24
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-24
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-24
+  key: product
+  value: DNA condensation
+- feature_of_interest: NC_001422.1_feature-24
+  key: protein_id
+  value: NP_040710.1
+- feature_of_interest: NC_001422.1_feature-24
+  key: translation
+  value: MSKGKKRSGARPGRPQPLRGTKGKRKGARLWYVGGQQF
+- feature_of_interest: NC_001422.1_feature-25
+  key: locus_tag
+  value: phiX174p06
+- feature_of_interest: NC_001422.1_feature-25
+  key: note
+  value: major coat protein
+- feature_of_interest: NC_001422.1_feature-25
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-25
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-25
+  key: product
+  value: major head protein
+- feature_of_interest: NC_001422.1_feature-25
+  key: protein_id
+  value: NP_040711.1
+- feature_of_interest: NC_001422.1_feature-25
+  key: translation
+  value: MSNIQTGAERMPHDLSHLGFLAGQIGRLITISTTPVIAGDSFEMDAVGALRLSPLRRGLAIDSTVDIFTFYVPHRHVYGEQWIKFMKDGVNATPLPTVNTTGYIDHAAFLGTINPDTNKIPKHLFQGYLNIYNNYFKAPWMPDRTEANPNELNQDDARYGFRCCHLKNIWTAPLPPETELSRQMTTSTTSIDIMGLQAAYANLHTDQERDYFMQRYHDVISSFGGKTSYDADNRPLLVMRSNLWASGYDVDGTDQTSLGQFSGRVQQTYKHSVPRFFVPEHGTMFTLALVRFPPTATKEIQYLNAKGALTYTDIAGDPVLYGNLPPREISMKDVFRSGDSSKKFKIAEGQWYRYAPSYVSPAYHLLEGFPFIQEPPSGDLQERVLIRHHDYDQCFQSVQLLQWNSQVKFNVTVYRNLPTTRDSIMTS
+- feature_of_interest: NC_001422.1_feature-26
+  key: locus_tag
+  value: phiX174p10
+- feature_of_interest: NC_001422.1_feature-27
+  key: locus_tag
+  value: phiX174p10
+- feature_of_interest: NC_001422.1_feature-27
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-27
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-27
+  key: product
+  value: major spike protein
+- feature_of_interest: NC_001422.1_feature-27
+  key: protein_id
+  value: NP_040712.1
+- feature_of_interest: NC_001422.1_feature-27
+  key: translation
+  value: MFQTFISRHNSNFFSDKLVLTSVTPASSAPVLQTPKATSSTLYFDSLTVNAGNGGFLHCIQMDTSVNAANQVVSVGADIAFDADPKFFACLVRFESSSVPTTLPTAYDVYPLNGRHDGGYYTVKDCVTIDVLPRTPGNNVYVGFMVWSNFTATKCRGLVSLNQVIKEIICLQPLK
+- feature_of_interest: NC_001422.1_feature-28
+  key: locus_tag
+  value: phiX174p11
+- feature_of_interest: NC_001422.1_feature-29
+  key: locus_tag
+  value: phiX174p11
+- feature_of_interest: NC_001422.1_feature-29
+  key: function
+  value: adsorption
+- feature_of_interest: NC_001422.1_feature-29
+  key: note
+  value: minor spike protein
+- feature_of_interest: NC_001422.1_feature-29
+  key: codon_start
+  value: '1'
+- feature_of_interest: NC_001422.1_feature-29
+  key: transl_table
+  value: '11'
+- feature_of_interest: NC_001422.1_feature-29
+  key: product
+  value: pilot protein for DNA ejection
+- feature_of_interest: NC_001422.1_feature-29
+  key: protein_id
+  value: NP_040713.1
+- feature_of_interest: NC_001422.1_feature-29
+  key: translation
+  value: MFGAIAGGIASALAGGAMSKLFGGGQKAASGGIQGDVLATDNNTVGMGDAGIKSAIQGSNVPNPDEAAPSFVSGAMAKAGKGLLEGTLQAGTSAVSDKLLDLVGLGGKSAADKGKDTRDYLAAAFPELNAWERAGADASSAGMVDAGFENQKELTKMQLDNQKEIAEMQNETQKEIAGIQSATSRQNTKDQVYAQNEMLAYQQKESTARVASIMENTNLSKQQQVSEIMRQMLTQAQTAGQYFTNDQIKEMTRKVSAEVDLVHQQTQNQRYGSSHIGATAKDISNVVTDAASGVVDIFHGIDKAVADTWNNFWKDGKADGIGSNLSRK
+- feature_of_interest: NC_001422.1_feature-30
+  key: locus_tag
+  value: phiX174p06
+- feature_of_interest: NC_001422.1_feature-30
+  key: note
+  value: transcription start site
+- feature_of_interest: NC_001422.1_feature-31
+  key: locus_tag
+  value: phiX174p01
+- feature_of_interest: NC_001422.1_feature-31
+  key: note
+  value: origin of viral strand synthesis
+- feature_of_interest: NC_001422.1_feature-32
+  key: locus_tag
+  value: phiX174p02
+- feature_of_interest: NC_001422.1_feature-32
+  key: note
+  value: transcription start site

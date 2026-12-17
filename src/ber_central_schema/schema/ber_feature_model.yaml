@@ -136,7 +136,6 @@ classes:
       - strand
       - phase
       - parent
-      - attributes
       - was_generated_by
       - source_files
       - is_selected
@@ -650,19 +649,6 @@ slots:
         which repeats the same ID across multiple GFF3 lines.
       - The 2026-09-17 BRIDGE discussion confirmed that this relationship does not
         have to be flattened into a join table.
-  attributes:
-    slot_uri: bridge_central_schema:attributes
-    title: Attributes
-    # Close, not exact: column 9 is one text field, and this is its ordered key/value pairs.
-    close_mappings:
-      - gff3:attributes
-    multivalued: true
-    inlined_as_list: true
-    list_elements_ordered: true
-    range: Attribute
-    description: Additional source annotations, metadata, and evidence, including GFF tags not given their own slots.
-    notes:
-      - See the Attribute class description for why this stays generic rather than typed.
   was_generated_by:
     slot_uri: prov:wasGeneratedBy
     exact_mappings:
