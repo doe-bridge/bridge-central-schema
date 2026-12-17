@@ -17,3 +17,8 @@ validate-terms:
     --config oak_config.yaml \
     --cache-dir .linkml-term-validator-cache \
     {{source_schema_dir}}/ber_central_schema_container.yaml
+
+# Write a pivot view over free-standing Attribute rows: just attribute-pivot ROWS.yaml VIEW [extra options]
+attribute-pivot rows view *args:
+  uv run python -m ber_central_schema.attribute_pivot_view {{rows}} --view {{view}} {{args}}
+

@@ -1,0 +1,97 @@
+# The Attribute rows behind docs/attribute-pivot-view.md and tests/test_attribute_pivot_view.py,
+# with the Sample records they describe. Each sample row is a copy of its single-record example in
+# tests/data/valid, named before it. Every attribute key and value is copied from a record that
+# already appears in tests/data/valid, named before each group: the Sample examples give name,
+# description and derived_from, Attribute-003.yaml gives ecosystem_type, and Measurement-003.yaml
+# gives the numeric storage temperature (key = its source_field, value = its raw_value,
+# numeric_value and the MIxS id in its comment). Each value of derived_from is its own row, so the
+# composite sample has three rows for that key.
+
+sample_rows:
+  # Sample-east-river-soil.yaml
+  # NMDC biosample, https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-kj72y166 .
+  - id: nmdc:bsm-11-kj72y166
+    name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
+    description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+  # Sample-soil-composite.yaml
+  # NMDC processed sample, the output of Pooling nmdc:poolp-11-0182hr36, which
+  # pooled three soil biosamples from the Santa Rita Experimental Range, Arizona,
+  # collected 2019-08-06.
+  # https://api.microbiomedata.org/nmdcschema/ids/nmdc:procsm-11-et8gxg57
+  - id: nmdc:procsm-11-et8gxg57
+    name: SRER_002-M-20190806-COMP
+    derived_from:
+      - nmdc:bsm-11-ny2ak907
+      - nmdc:bsm-11-s1dqva16
+      - nmdc:bsm-11-w8tdk409
+  # Sample-soil-subsample.yaml
+  # NMDC processed sample, the output of SubSamplingProcess
+  # nmdc:subspr-11-004wpx78 (2 g of soil, taken at EMSL).
+  # https://api.microbiomedata.org/nmdcschema/ids/nmdc:procsm-11-qef5nz09
+  - id: nmdc:procsm-11-qef5nz09
+    name: nmdc:bsm-11-kj72y166_subsample
+    description: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
+    derived_from:
+      - nmdc:bsm-11-kj72y166
+  # Sample-wyoming-soil.yaml
+  # NMDC biosample from the 1000 Soils project, collected 2022-08-09 at site
+  # 22WY010 in Wyoming. Measurement-003.yaml in this folder reports a value on it.
+  # https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-03dy0348
+  - id: nmdc:bsm-11-03dy0348
+    name: 1000 soils - WY10_CoreB_BTM
+  # Sample-club-lake-6.yaml
+  # GOLD biosample Gb0239762, https://gold.jgi.doe.gov/biosample?id=Gb0239762 ,
+  # the sample behind the Club Lake #6 example on
+  # https://github.com/doe-bridge/bridge-central-schema/pull/5#discussion_r4620631680 .
+  - id: gold:Gb0239762
+    name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
+
+attribute_rows:
+  # Sample-east-river-soil.yaml
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: name
+    value: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: description
+    value: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+  # Attribute-003.yaml
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: ecosystem_type
+    value: Soil
+  # Sample-soil-composite.yaml
+  - feature_of_interest: nmdc:procsm-11-et8gxg57
+    key: name
+    value: SRER_002-M-20190806-COMP
+  - feature_of_interest: nmdc:procsm-11-et8gxg57
+    key: derived_from
+    value: nmdc:bsm-11-ny2ak907
+  - feature_of_interest: nmdc:procsm-11-et8gxg57
+    key: derived_from
+    value: nmdc:bsm-11-s1dqva16
+  - feature_of_interest: nmdc:procsm-11-et8gxg57
+    key: derived_from
+    value: nmdc:bsm-11-w8tdk409
+  # Sample-soil-subsample.yaml
+  - feature_of_interest: nmdc:procsm-11-qef5nz09
+    key: name
+    value: nmdc:bsm-11-kj72y166_subsample
+  - feature_of_interest: nmdc:procsm-11-qef5nz09
+    key: description
+    value: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
+  - feature_of_interest: nmdc:procsm-11-qef5nz09
+    key: derived_from
+    value: nmdc:bsm-11-kj72y166
+  # Sample-wyoming-soil.yaml
+  - feature_of_interest: nmdc:bsm-11-03dy0348
+    key: name
+    value: 1000 soils - WY10_CoreB_BTM
+  # Measurement-003.yaml, the same sample
+  - feature_of_interest: nmdc:bsm-11-03dy0348
+    key: samp_store_temp
+    value: -80 Celsius
+    attribute_cv_id: MIXS:0000110
+    numeric_value: -80
+  # Sample-club-lake-6.yaml
+  - feature_of_interest: gold:Gb0239762
+    key: name
+    value: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
