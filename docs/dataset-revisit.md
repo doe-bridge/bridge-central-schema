@@ -30,7 +30,7 @@ list when integrating another schema branch or mapping a new source dataset.
 | DS-17 | Resolved | Dataset funding and awards | Remove direct funding and award fields; future CreditMetadata funding references will pair a funder with grant details. | This placement decision is settled; credit integration is tracked by DS-19. | [Credit metadata preparation](#credit-metadata-preparation) |
 | DS-18 | Resolved | Dataset licensing | The Dataset license slot and its requirement have been removed; future licenses belong in CreditMetadata. | Dataset licensing placement is settled; required-license and identifier-governance questions are deferred to DS-19. | [Credit metadata preparation](#credit-metadata-preparation) |
 | DS-19 | Open | `Dataset.has_credit_metadata` | Add only a class TODO for a future slot with range CreditMetadata, matching ResearchProject. | The shared credit model merges; add the slot, restore deferred metadata through it, and reconcile validation requirements. | [Credit metadata preparation](#credit-metadata-preparation) |
-| DS-20 | Open | `Dataset.methods` | Keep the multivalued dataset-level narrative summary. | Evaluate whether it should remain here, move to credit resource descriptions of type methods, or be complemented by structured process provenance. | [Credit metadata preparation](#credit-metadata-preparation) |
+| DS-20 | Open | `Dataset.methods` | Keep a single high-level methods summary. | Evaluate whether it should remain here, move to credit resource descriptions of type methods, or be complemented by structured process provenance. | [Credit metadata preparation](#credit-metadata-preparation) |
 | DS-21 | Open | `Dataset.persistent_identifier`, `Dataset.citation` | Keep both because the credit draft has no dedicated equivalents for the dataset's own PID and formatted citation. | Credit integration provides a representation that preserves these meanings separately from the credit record id and identifiers of related resources. | [Credit metadata preparation](#credit-metadata-preparation) |
 
 ## Credit metadata preparation
@@ -150,6 +150,7 @@ are distinct from its mappings to `dcm:` and other vocabularies.
 | `resource_descriptions[].description_text` | None declared on either field. `methods` is a DescriptionType value with meaning `DataCite:Methods`. |
 
 ### Conditions and remaining gaps
+ToDo: will address these when credit metadata is merged and added as a slot.
 
 - An old access URL may actually be a repository landing page, as in the
   ESS-DIVE example. Check what it identifies before choosing `content_url`;

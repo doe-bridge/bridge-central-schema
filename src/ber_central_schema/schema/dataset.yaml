@@ -150,9 +150,8 @@ slots:
       - essdive:variableMeasured
 
   methods:
-    multivalued: true
     description: >-
-      A dataset-level summary of methods used to collect, process, or analyze
+      A high-level summary of methods used to collect, process, or analyze
       the data included in the dataset.
     close_mappings:
       - schema:measurementTechnique

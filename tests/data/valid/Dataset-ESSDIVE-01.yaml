@@ -23,9 +23,8 @@ keywords:
   - ESS-DIVE CSV File Formatting Guidelines Reporting Format
   - ESS-DIVE File Level Metadata Reporting Format
   - ESS-DIVE Leaf-Level Gas Exchange Reporting Format
-methods:
-  - >-
-    Leaf gas exchange was measured in situ on 82 leaves from six tundra species
-    using four LI-COR 6400XT systems. A slow light-response protocol measured
-    stomatal response at five irradiance levels while controlling carbon dioxide
-    concentration and keeping leaf temperature near ambient conditions.
+methods: >-
+  Leaf gas exchange was measured in situ on 82 leaves from six tundra species
+  using four LI-COR 6400XT systems. A slow light-response protocol measured
+  stomatal response at five irradiance levels while controlling carbon dioxide
+  concentration and keeping leaf temperature near ambient conditions.
