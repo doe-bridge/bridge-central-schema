@@ -12,6 +12,7 @@ prefixes:
   edam: http://edamontology.org/
   kb_cdm: http://kbase.github.io/cdm-schema/linkml/
   nmdc: https://w3id.org/nmdc/
+  schema: http://schema.org/
 default_prefix: bridge_central_schema
 default_range: string
 imports:
@@ -20,6 +21,10 @@ imports:
 classes:
   Attribute:
     class_uri: bridge_central_schema:Attribute
+    close_mappings:
+      - schema:PropertyValue
+    related_mappings:
+      - nmdc:AttributeValue
     title: Attribute
     description: One named value attached to a record by a consuming model.
     notes:
@@ -64,6 +69,8 @@ slots:
     title: Key
     range: string
     description: Source-reported attribute name, unnormalized.
+    related_mappings:
+      - schema:name
     examples:
       - value: Name
         description: >-
@@ -81,6 +88,8 @@ slots:
       the source format defines decoded.
     comments:
       - GFF3 writes a comma inside an attribute value as %2C. value stores the comma.
+    close_mappings:
+      - schema:value
   attribute_cv_id:
     title: Attribute CV ID
     range: uriorcurie
@@ -95,3 +104,5 @@ slots:
           (tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml). Both take this CURIE.
     exact_mappings:
       - kb_cdm:attribute_cv_id
+    close_mappings:
+      - schema:propertyID

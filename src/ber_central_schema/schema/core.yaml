@@ -41,6 +41,7 @@ prefixes:
   BFO: http://purl.obolibrary.org/obo/BFO_
   dcterms: http://purl.org/dc/terms/
   nmdc: https://w3id.org/nmdc/
+  OBI: http://purl.obolibrary.org/obo/OBI_
 default_prefix: bridge_central_schema
 default_range: string
 
@@ -182,3 +183,4 @@ slots:
         each module defined its own numeric_value with the same URI.
     close_mappings:
       - nmdc:has_numeric_value
+      - OBI:0001937
