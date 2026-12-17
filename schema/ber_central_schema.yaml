@@ -1970,28 +1970,6 @@ slots:
     - SequenceFeature
     range: SequenceFeature
     multivalued: true
-  attributes:
-    name: attributes
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/attributes
-    description: Additional source annotations, metadata, and evidence, including
-      GFF tags not given their own slots.
-    title: Attributes
-    notes:
-    - See the Attribute class description for why this stays generic rather than typed.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/feature-model
-    mappings:
-    - bridge_central_schema:attributes
-    close_mappings:
-    - gff3:attributes
-    slot_uri: bridge_central_schema:attributes
-    list_elements_ordered: true
-    owner: SequenceFeature
-    domain_of:
-    - SequenceFeature
-    range: Attribute
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
   was_generated_by:
     name: was_generated_by
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/was_generated_by
@@ -2928,7 +2906,6 @@ classes:
     - strand
     - phase
     - parent
-    - attributes
     - was_generated_by
     - source_files
     - is_selected
@@ -3145,6 +3122,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-17T01:26:37'
+source_file_date: '2026-12-17T18:42:25'
 source_file_size: 1557
 
