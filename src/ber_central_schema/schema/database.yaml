@@ -40,6 +40,7 @@ imports:
   - measurements
   - attributes
   - ber_feature_model
+  - process
 
 classes:
 
@@ -87,6 +88,7 @@ classes:
       - contig_collection_rows
       - contig_rows
       - feature_rows
+      - mat_process_rows
 
 slots:
 
@@ -202,6 +204,13 @@ slots:
       item is one flat VariantMeasurement record, which becomes one row of
       the VariantMeasurement table.
     range: VariantMeasurement
+
+  mat_process_rows:
+    description: >-
+      The MaterialTransformationProcess records in this file or mock
+      database. Each item is one flat MaterialTransformationProcess record,
+      which becomes one row of the MaterialTransformationProcess table.
+    range: MaterialTransformationProcess
     multivalued: true
     inlined: true
     inlined_as_list: true

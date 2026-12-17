@@ -1,0 +1,86 @@
+# Draft BRIDGE ResearchProject class (draft)
+id: https://w3id.org/ber-data/bridge-central-schema/research_project
+name: research_project
+title: BRIDGE ResearchProject module (draft)
+description: >-
+  The ResearchProject class: a funded unit of research under which samples
+  and/or data may be collected and processed.
+license: Apache-2.0
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  nmdc: https://w3id.org/nmdc/
+  basalt_schema: https://emsl-computing.github.io/BASALT-Schema/elements/
+
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - ber_central_schema
+
+classes:
+
+  ResearchProject:
+    is_a: Thing
+    description: >-
+      A research initiative, proposal or project under which samples and/or data
+      may be collected and processed.
+    aliases:
+      - project
+      - initiative
+      - investigation
+      - campaign
+    close_mappings:
+      # nmdc:Study aliases include "project" and "proposal".
+      - nmdc:Study
+      # BASALT Study holds an EMSL user project (project_id, proposal abstract).
+      - basalt_schema:Study
+    mixins:
+      - Identified
+    slots:
+      - name
+      - description
+      - websites
+      - part_of
+      - associated_products
+    comments:
+      - >-
+        Previously named "Study". Renamed because this is about a funded unit
+        of research rather than capturing study design or experimental details.
+      - >-
+        Funding information will be captured on CreditMetadata. If that changes,
+        then add funding information to the ResearchProject class.
+    todos:
+      - >-
+        Add a has_credit_metadata slot (range CreditMetadata) once the credit
+        metadata modelling on study-umbrella-modelling is merged in.
+
+slots:
+
+  websites:
+    description: The websites associated with the research project.
+    range: uri
+    multivalued: true
+    close_mappings:
+      - nmdc:websites
+      - basalt_schema:websites
+
+  part_of:
+    description: The larger initiative, investigation, or campaign this research project is part of.
+    range: ResearchProject
+    multivalued: true
+    exact_mappings:
+      - nmdc:part_of
+
+  associated_products:
+    description: >-
+      External link(s) to products associated with the project,
+      such as publications, datasets, or software.
+    range: uriorcurie
+    multivalued: true
+    narrow_mappings:
+      - nmdc:alternative_identifiers
+      - nmdc:associated_dois
+      - basalt_schema:associated_dois
