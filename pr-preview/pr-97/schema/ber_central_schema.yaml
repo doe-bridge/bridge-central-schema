@@ -34,8 +34,8 @@ prefixes:
   MIXS:
     prefix_prefix: MIXS
     prefix_reference: https://w3id.org/mixs/
-  edam:
-    prefix_prefix: edam
+  EDAM:
+    prefix_prefix: EDAM
     prefix_reference: http://edamontology.org/
   schema:
     prefix_prefix: schema
@@ -497,22 +497,22 @@ enums:
         text: bit_score
         description: A score normalised so that scores from different searches compare,
           in bits.
-        meaning: edam:data_2335
+        meaning: EDAM:data_2335
         title: Bit score
       e_value:
         text: e_value
         description: Expected number of hits at least this good by chance.
-        meaning: edam:data_1667
+        meaning: EDAM:data_1667
         title: E-value
       p_value:
         text: p_value
         description: Probability of a result at least this extreme by chance.
-        meaning: edam:data_1669
+        meaning: EDAM:data_1669
         title: P-value
       score:
         text: score
         description: A tool-specific score of no more specific kind.
-        meaning: edam:data_1772
+        meaning: EDAM:data_1772
   MethodEnum:
     name: MethodEnum
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/MethodEnum
@@ -2290,7 +2290,7 @@ slots:
   attribute__attribute_cv_id:
     name: attribute__attribute_cv_id
     description: A CURIE for what the key means, from an ontology or controlled vocabulary,
-      for example edam:data_1667 (E-value) for both e-value and evalue. key keeps
+      for example EDAM:data_1667 (E-value) for both e-value and evalue. key keeps
       the source spelling either way.
     title: Attribute CV ID
     from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
@@ -2838,7 +2838,7 @@ classes:
       attribute_cv_id:
         name: attribute_cv_id
         description: A CURIE for what the key means, from an ontology or controlled
-          vocabulary, for example edam:data_1667 (E-value) for both e-value and evalue.
+          vocabulary, for example EDAM:data_1667 (E-value) for both e-value and evalue.
           key keeps the source spelling either way.
         title: Attribute CV ID
         exact_mappings:
@@ -3156,6 +3156,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-17T00:44:12'
+source_file_date: '2026-12-17T00:54:57'
 source_file_size: 1557
 
