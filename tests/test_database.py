@@ -40,6 +40,7 @@ ROWS_SLOT_CLASS = {
     "dataset_rows": "Dataset",
     "research_project_rows": "ResearchProject",
     "dataset_research_project_association_rows": "DatasetResearchProjectAssociation",
+    "dataset_variable_measured_association_rows": "DatasetVariableMeasuredAssociation",
 }
 # The list slots whose rows must each equal a single-record example in
 # tests/data/valid. The feature model examples are whole files that cite their
@@ -51,6 +52,7 @@ ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "dataset_rows": "Dataset",
     "research_project_rows": "ResearchProject",
     "dataset_research_project_association_rows": "DatasetResearchProjectAssociation",
+    "dataset_variable_measured_association_rows": "DatasetVariableMeasuredAssociation",
 }
 
 
@@ -197,6 +199,9 @@ DATASET_PROJECT_EXAMPLE = CONTAINER_DATA / "valid" / "Database-dataset-research-
 ASSOCIATION_INSERT = (
     'INSERT INTO "DatasetResearchProjectAssociation" (dataset, research_project) VALUES (?, ?)'
 )
+VARIABLE_ASSOCIATION_INSERT = (
+    'INSERT INTO "DatasetVariableMeasuredAssociation" (dataset, variable_measured) VALUES (?, ?)'
+)
 
 
 @pytest.fixture(scope="module")
@@ -277,6 +282,59 @@ def test_dataset_rejects_legacy_associated_studies():
     found = MAIN_VALIDATOR.validate(dataset, "Dataset").results
     assert len(found) == 1
     assert "associated_studies" in found[0].message
+
+
+def test_dataset_variable_many_to_many_links(dataset_project_db, dataset_project_example):
+    pairs = [
+        (row["dataset"], row["variable_measured"])
+        for row in dataset_project_example["dataset_variable_measured_association_rows"]
+    ]
+    dataset_project_db.executemany(VARIABLE_ASSOCIATION_INSERT, pairs)
+    stored = dataset_project_db.execute(
+        'SELECT dataset, variable_measured FROM "DatasetVariableMeasuredAssociation"'
+    ).fetchall()
+    assert sorted(stored) == sorted(pairs)
+    assert len(stored) == 3
+    assert len({dataset for dataset, _ in stored}) == 2
+    assert len({variable for _, variable in stored}) == 2
+
+
+def test_dataset_variable_duplicate_pair_is_rejected(dataset_project_db, dataset_project_example):
+    row = dataset_project_example["dataset_variable_measured_association_rows"][0]
+    pair = (row["dataset"], row["variable_measured"])
+    dataset_project_db.execute(VARIABLE_ASSOCIATION_INSERT, pair)
+    with pytest.raises(sqlite3.IntegrityError, match="UNIQUE constraint failed"):
+        dataset_project_db.execute(VARIABLE_ASSOCIATION_INSERT, pair)
+
+
+def test_dataset_variable_dangling_dataset_is_rejected(dataset_project_db):
+    with pytest.raises(sqlite3.IntegrityError, match="FOREIGN KEY constraint failed"):
+        dataset_project_db.execute(
+            VARIABLE_ASSOCIATION_INSERT,
+            ("urn:uuid:c8a56fd2-a018-48b5-9e2a-c9cfd40346db", "bridge_property:ph"),
+        )
+
+
+def test_dataset_variable_endpoint_columns(dataset_project_db):
+    columns = {
+        row[1]: row for row in dataset_project_db.execute('PRAGMA table_info("DatasetVariableMeasuredAssociation")')
+    }
+    for name in ("dataset", "variable_measured"):
+        assert columns[name][2] == "TEXT"
+        assert columns[name][3] == 1  # NOT NULL
+    targets = {
+        (row[3], row[2], row[4])
+        for row in dataset_project_db.execute('PRAGMA foreign_key_list("DatasetVariableMeasuredAssociation")')
+    }
+    assert targets == {("dataset", "Dataset", "id")}
+
+
+def test_dataset_rejects_legacy_variable_measured():
+    dataset = yaml.safe_load((DATA / "valid" / "Dataset-001.yaml").read_text())
+    dataset["variable_measured"] = ["bridge_property:soil_organic_carbon_content"]
+    found = MAIN_VALIDATOR.validate(dataset, "Dataset").results
+    assert len(found) == 1
+    assert "variable_measured" in found[0].message
 
 
 @pytest.mark.parametrize("path", VALID_CONTAINER_FILES, ids=lambda p: p.name)

@@ -1,0 +1,6 @@
+# Synthetic link migrated from tests/data/valid/Dataset-001.yaml.
+# Retained for test_valid_container_rows_are_existing_examples: every association
+# row in tests/data/container/valid/Database-dataset-research-project.yaml needs
+# a matching standalone example, even when its validation rules are repeated.
+dataset: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+variable_measured: bridge_property:soil_organic_carbon_content

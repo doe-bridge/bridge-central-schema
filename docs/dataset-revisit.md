@@ -21,7 +21,7 @@ list when integrating another schema branch or mapping a new source dataset.
 | DS-07 | Open | `PartialDateTime` | Reuse the measurements type for year, year-month, date, or offset date-time; its pattern does not check calendar-valid days. | A consumer needs calendar-valid dates or a shared date policy is agreed. | — |
 | DS-08 | Resolved | Dataset base classes and date type | Use Thing and Identified from core, explicitly declare name and description, and import measurements for PartialDateTime. | The provisional base-class arrangement has been reconciled with the current modules. | [Credit metadata preparation](#credit-metadata-preparation) |
 | DS-10 | Open | `Dataset.spatial_coverage` | Store one or more Location URI/CURIE identifiers when the optional slot is present; no Location class is defined yet. | When Location is defined, revisit to make sure still works b/c this will require a separate table (I think) and the ability to make locaiton ids unique | — |
-| DS-11 | Open | `Dataset.variable_measured`, `variable_measured_label` | Keep BRIDGE property IDs and unmatched free-text names in separate optional lists; entries are not paired by position. | This approach is similar to Measurements. Do people like it? | — |
+| DS-11 | Open | DatasetVariableMeasuredAssociation and `Dataset.variable_measured_label` | Store identified variables as dataset/property association rows; retain unmatched free-text names on Dataset. Rows and labels are not paired by position. | Evaluate the remaining free-text fallback and its relationship to the vocabulary. | [Dataset and measured-variable associations](#dataset-and-measured-variable-associations) |
 | DS-12 | Open | `Dataset` multivalued slots | Several Dataset slots currently allow multiple values (`multivalued: true`). | Confirm which slots should allow multiple values and whether any need a different cardinality. | — |
 | DS-13 | Open | Dataset contents and files | Dataset currently does not expose its constituent files. | Decide whether to add a separate class linking a dataset ID to a filename, description, and possibly a file ID. Some datasets provide file descriptions; others have informative filenames. | — |
 | DS-14 | Resolved | Study and Project concepts | Dataset associations target ResearchProject, a funded research initiative; this does not equate projects with study designs. | Separate study-design modelling is outside this association. | [Dataset and ResearchProject associations](#dataset-and-researchproject-associations) |
@@ -66,7 +66,9 @@ has no explicit Creator role or contributor-order field.
 Keep `temporal_coverage_start` and `temporal_coverage_end` on Dataset even though
 the credit model can express coverage as an event date. Their PartialDateTime
 range comes from the explicit measurements import. Spatial coverage, keywords,
-and measured-variable fields retain their current shapes. Project links now
+and unmatched measured-variable labels retain their current shapes. Identified
+variables now use [DatasetVariableMeasuredAssociation](#dataset-and-measured-variable-associations)
+rows. Project links now
 use [DatasetResearchProjectAssociation](#dataset-and-researchproject-associations)
 instead of the old `associated_studies` list and remain outside credit metadata.
 Methods remain a dataset-level summary pending a separate evaluation; no
@@ -118,7 +120,7 @@ mapping. The `essdive:` prefix is the provisional
 | `associated_studies` | No proposed credit destination | None declared | None declared | Removed from Dataset; each link becomes a DatasetResearchProjectAssociation row referencing the Dataset and ResearchProject record IDs. |
 | `spatial_coverage` | No proposed credit destination | close: `essdive:spatialCoverage` | `slot_uri: schema:spatialCoverage` | Retained on Dataset. |
 | `keywords` | No proposed credit destination | close: `essdive:keywords` | `slot_uri: schema:keywords` | Retained on Dataset. |
-| `variable_measured` | No proposed credit destination | close: `essdive:variableMeasured` | `slot_uri: schema:variableMeasured` | Retained on Dataset as BRIDGE property identifiers. |
+| `variable_measured` | No proposed credit destination | close: `essdive:variableMeasured` | `slot_uri: schema:variableMeasured` | Subsequently moved from Dataset to DatasetVariableMeasuredAssociation rows; the annotations in this table describe the historical source slot. |
 | `variable_measured_label` | No proposed credit destination | close: `essdive:variableMeasured` | None declared | Retained on Dataset as unmatched free-text names. |
 
 At class level, the old Dataset declares `close_mappings: [essdive:Dataset]`
@@ -174,6 +176,13 @@ are distinct from its mappings to `dcm:` and other vocabularies.
 
 ## Dataset and ResearchProject associations
 
+Association classes and their supporting slots are defined in `associations.yaml`,
+renamed from `dataset_research_project.yaml`. Its module ID ends in
+`/associations`; imports of the old module must be updated. The existing
+DatasetResearchProjectAssociation class URI, endpoint names, and unique key
+are unchanged. The module imports entity definitions rather than defining
+entity classes itself.
+
 DatasetResearchProjectAssociation is one flat row per Dataset and ResearchProject
 pair. It has exactly two required, single-valued fields, `dataset` and
 `research_project`, each a non-inlined reference to the corresponding record's
@@ -223,3 +232,52 @@ example in `tests/data/container/valid/Database-dataset-research-project.yaml`
 uses two datasets, two projects, and three associations to demonstrate both
 directions of the many-to-many relationship. The real ESS-DIVE example gains
 no fabricated project association.
+
+## Dataset and measured-variable associations
+
+DatasetVariableMeasuredAssociation is one flat row per Dataset and BRIDGE
+property pair, with exactly two required, single-valued fields:
+
+```yaml
+dataset: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+variable_measured: bridge_property:soil_organic_carbon_content
+```
+
+`dataset` references a Dataset record's ID without embedding the record.
+`variable_measured` is a URI/CURIE matching `^bridge_property:[a-z0-9_]+$`
+and must name a term in `src/ber_central_schema/terms/bridge_property.tsv`.
+The association has no Thing or Identified inheritance and no schema-level ID.
+The `dataset_variable_measured_pair` unique key covers both endpoints. Multiple
+variables can describe a dataset, and the same variable can describe multiple
+datasets.
+
+This replaces `Dataset.variable_measured`. For each property ID in that old
+list, emit one association row with the same Dataset ID and property ID, then
+remove the list from the Dataset record. Preserve unmatched names in
+`Dataset.variable_measured_label`; these labels are not paired by position with
+association rows. This change does not create Measurement records or derive
+dataset variables from individual observations.
+
+The new scalar endpoint has a local BRIDGE predicate and close mappings to
+`schema:variableMeasured` and `essdive:variableMeasured`. The former direct
+`slot_uri: schema:variableMeasured` described a property of Dataset; it is not
+carried onto the association endpoint. The historical crosswalk above records
+the old slot's annotations.
+
+Schema validation checks required fields, scalar references, and property-ID
+syntax. Repository tests check vocabulary membership for valid standalone and
+container examples. A well-formed but undefined property ID can therefore pass
+schema validation; incoming data loaders must check the TSV separately.
+There is no property entity table, SQL foreign key to the TSV, or generated
+enum. SQL generation adds a storage key, a required Dataset foreign key, a
+required text property column, and a uniqueness constraint on the endpoint
+pair. Relational loaders must enforce Dataset existence and pair uniqueness.
+
+The Database container exposes
+`dataset_variable_measured_association_rows`. Its synthetic
+`Database-dataset-research-project.yaml` example includes the migrated
+soil-carbon link and two made-up pH links to demonstrate both directions of
+the many-to-many relationship. All three rows have matching standalone
+DatasetVariableMeasuredAssociation examples. Keep those fixtures even when
+they repeat validation coverage: `test_valid_container_rows_are_existing_examples`
+requires each container association row to have a matching standalone example.

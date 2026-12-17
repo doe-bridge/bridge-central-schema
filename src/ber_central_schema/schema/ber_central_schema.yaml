@@ -7,7 +7,7 @@ description: >-
   shared base elements and composes domain modules (currently:
   core.yaml, measurements.yaml, samples.yaml, attributes.yaml,
   ber_feature_model.yaml, research_project.yaml, dataset.yaml, and
-  dataset_research_project.yaml).
+  associations.yaml).
 license: Apache-2.0
 comments:
   - >-
@@ -43,4 +43,4 @@ imports:
   - research_project
   - process
   - dataset
-  - dataset_research_project
+  - associations

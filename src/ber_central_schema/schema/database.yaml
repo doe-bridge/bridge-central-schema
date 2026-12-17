@@ -20,7 +20,8 @@ comments:
     The list slots cover the classes this schema defines whose records can
     be rows of their own: Sample, Measurement, Attribute, ContigCollection,
     Contig, SequenceFeature, MaterialTransformationProcess, Dataset,
-    ResearchProject and DatasetResearchProjectAssociation.
+    ResearchProject, DatasetResearchProjectAssociation and
+    DatasetVariableMeasuredAssociation.
     An Attribute row in attribute_rows names the record it describes
     in feature_of_interest. FeatureLocation, LocationPart
     and AlignmentTarget get no list, because their records only appear inside
@@ -42,7 +43,7 @@ imports:
   - attributes
   - ber_feature_model
   - process
-  - dataset_research_project
+  - associations
 
 classes:
 
@@ -71,7 +72,7 @@ classes:
         because with two list slots it saved little: on 2026-12-03 the
         generated SQL and JSON Schema were the same with and without it. A
         mixin slot also passes on only those settings, not descriptions, so
-        each list slot still needs its own. There are now ten list slots, so
+        each list slot still needs its own. There are now eleven list slots, so
         this choice is due to be revisited.
     see_also:
       - https://github.com/doe-bridge/bridge-central-schema/pull/41
@@ -88,6 +89,7 @@ classes:
       - dataset_rows
       - research_project_rows
       - dataset_research_project_association_rows
+      - dataset_variable_measured_association_rows
 
 slots:
 
@@ -183,6 +185,16 @@ slots:
       The DatasetResearchProjectAssociation records in this file or mock
       database. Each item becomes one flat row linking a dataset to a project.
     range: DatasetResearchProjectAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  dataset_variable_measured_association_rows:
+    description: >-
+      The DatasetVariableMeasuredAssociation records in this file or mock
+      database. Each item becomes one flat row linking a dataset to a BRIDGE
+      property term.
+    range: DatasetVariableMeasuredAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true
