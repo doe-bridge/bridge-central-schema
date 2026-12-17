@@ -1,11 +1,12 @@
 # Dataset draft: decisions to revisit
 
-This register covers the Dataset, core, and agents work on the `dataset-class`
+This register covers the Dataset and shared-core work on the `dataset-class`
 branch. It records provisional choices that need more evidence or coordination
 with another schema branch. It does not replace the [Measurements open questions](measurements-hackathon-2026-09-30.md#open-questions-for-the-group).
 
 Keep each ID stable. When a choice is settled, change its status to **Resolved**
-and link the deciding PR or issue; do not remove the row. Open a
+and link the deciding PR, issue, or local decision section; do not remove the
+row. Open a
 [repository issue](https://github.com/doe-bridge/bridge-central-schema/issues)
 when an item is ready for independent work, and add its link here. Review this
 list when integrating another schema branch or mapping a new source dataset.
@@ -13,18 +14,158 @@ list when integrating another schema branch or mapping a new source dataset.
 | ID | Schema element | Current choice | Revisit when | Status | Issue or decision |
 | --- | --- | --- | --- | --- | --- |
 | DS-01 | `dataset.yaml` `essdive` prefix and mappings | Use the provisional ESS-DIVE elements URL for `close_mappings`. | The ESS-DIVE schema has a configured, stable term URL; check whether the mappings should use it. | Open | — |
-| DS-02 | `Dataset.associated_studies` | Store study identifiers as `uriorcurie` values. | The Study/Project model merges; choose its class range and relationship semantics. | Open | — |
-| DS-04 | `Agent`, `Person`, `Organization` | Define these once in `agents.yaml`; Dataset refers to them by identifier. | The credit/umbrella branch merges; reconcile. | Open | — |
-| DS-05 | `Dataset.contact`, `creators`, `contributors` | Use non-inlined `Agent` references; contact email is optional. | Revisit with credit/umbrella approach. | Open | — |
-| DS-06 | `Dataset.funders` | Keep funder identifiers as `uriorcurie` values. | Attribution is revisited; decide whether to range this slot to `Organization` or other approach. Not all funders have ORCIDs. | Open | — |
-| DS-07 | `PartialDateTime` | Accept year, year-month, date, or offset date-time using a pattern that does not check calendar-valid days. | A consumer needs calendar-valid dates or a shared date policy is agreed. This issue is noted somewhere in the Measurements dev | Open | — |
-| DS-08 | `NamedThing` and `PartialDateTime` | Temporarily put in core.yaml | Reconcile when PR#39 is merged | Open | — |
+| DS-02 | `Dataset.associated_studies` | Store study or project identifiers as `uriorcurie` values. | Align the range and relationship semantics with the existing ResearchProject class in a separate update. | Open | — |
+| DS-04 | Local attribution classes | Remove the provisional people and organization classes; use the shared credit model when integrated. | This removal decision is settled; credit integration is tracked by DS-19. | Resolved | [Credit metadata preparation](#credit-metadata-preparation) |
+| DS-05 | Dataset attribution slots | Remove direct creator, contributor, and contact fields in preparation for shared credit metadata. | This removal decision is settled; credit integration is tracked by DS-19. | Resolved | [Credit metadata preparation](#credit-metadata-preparation) |
+| DS-06 | Dataset funder identifiers | Remove direct funder identifiers in favor of future structured credit funding references. | This placement decision is settled; credit integration is tracked by DS-19. | Resolved | [Credit metadata preparation](#credit-metadata-preparation) |
+| DS-07 | `PartialDateTime` | Reuse the measurements type for year, year-month, date, or offset date-time; its pattern does not check calendar-valid days. | A consumer needs calendar-valid dates or a shared date policy is agreed. | Open | — |
+| DS-08 | Dataset base classes and date type | Use Thing and Identified from core, explicitly declare name and description, and import measurements for PartialDateTime. | The provisional base-class arrangement has been reconciled with the current modules. | Resolved | [Credit metadata preparation](#credit-metadata-preparation) |
 | DS-10 | `Dataset.spatial_coverage` | Store one or more Location URI/CURIE identifiers when the optional slot is present; no Location class is defined yet. | When Location is defined, revisit to make sure still works b/c this will require a separate table (I think) and the ability to make locaiton ids unique | Open | — |
 | DS-11 | `Dataset.variable_measured`, `variable_measured_label` | Keep BRIDGE property IDs and unmatched free-text names in separate optional lists; entries are not paired by position. | This approach is similar to Measurements. Do people like it? | Open | — |
 | DS-12 | `Dataset` multivalued slots | Several Dataset slots currently allow multiple values (`multivalued: true`). | Confirm which slots should allow multiple values and whether any need a different cardinality. | Open | — |
 | DS-13 | Dataset contents and files | Dataset currently does not expose its constituent files. | Decide whether to add a separate class linking a dataset ID to a filename, description, and possibly a file ID. Some datasets provide file descriptions; others have informative filenames. | Open | — |
-| DS-14 | Study and Project concepts | `Dataset.associated_studies` currently allows identifiers for studies or projects without asserting that the concepts are equivalent. | Confirm whether Study and Project are more or less equivalent or should be modeled as separate classes when the Study/Project work is integrated. | Open | — |
+| DS-14 | Study and Project concepts | `Dataset.associated_studies` allows identifiers for studies or projects without asserting that the concepts are equivalent; ResearchProject now models a funded research initiative. | Confirm how dataset associations relate to ResearchProject and whether a separate study-design concept is needed. | Open | — |
 | DS-15 | ESS-DIVE `Dataset.provider` and BRIDGE Study/Project | No ESS-DIVE provider mapping is assigned to `Dataset.associated_studies`. ESS-DIVE uses one primary DOE project as the dataset publisher. | Check whether that provider role fits the BRIDGE Study/Project concept and `associated_studies`, or needs a separate relationship. | Open | — |
 | DS-16 | ESS-DIVE provider IDs in `Dataset.associated_studies` | ESS-DIVE provider projects should be listed as associated studies, but their stable local IDs are bare identifiers rather than URI/CURIE values; the current ESS-DIVE example omits the provider. | Decide whether to namespace [ESS-DIVE project](https://data.ess-dive.lbl.gov/projects) IDs as URI/CURIE values or map them to BRIDGE Study IDs without implying that they are PIDs, then populate the example. | Open | — |
-| DS-17 | `Dataset.funders`, `Dataset.award` | Record funding organizations and award or contract numbers on Dataset. | When Study merges, decide whether funding fields belong on Dataset, Study, or both, and how overlapping values relate. | Open | — |
-| DS-18 | `Dataset.license` | Require a license URI without restricting it to an enum. | Decide whether dataset license options should be governed by an enum and which licenses it should allow. | Open | — |
+| DS-17 | Dataset funding and awards | Remove direct funding and award fields; future CreditMetadata funding references will pair a funder with grant details. | This placement decision is settled; credit integration is tracked by DS-19. | Resolved | [Credit metadata preparation](#credit-metadata-preparation) |
+| DS-18 | Dataset licensing | Remove the Dataset license slot and its requirement; future licenses belong in CreditMetadata. | At credit integration, decide whether a license should be required and how license identifiers or options are governed. | Open | [Credit metadata preparation](#credit-metadata-preparation) |
+| DS-19 | `Dataset.has_credit_metadata` | Add only a class TODO for a future slot with range CreditMetadata, matching ResearchProject. | The shared credit model merges; add the slot, restore deferred metadata through it, and reconcile validation requirements. | Open | [Credit metadata preparation](#credit-metadata-preparation) |
+| DS-20 | `Dataset.methods` | Keep the multivalued dataset-level narrative summary. | Evaluate whether it should remain here, move to credit resource descriptions of type methods, or be complemented by structured process provenance. | Open | [Credit metadata preparation](#credit-metadata-preparation) |
+| DS-21 | `Dataset.persistent_identifier`, `Dataset.citation` | Keep both because the credit draft has no dedicated equivalents for the dataset's own PID and formatted citation. | Credit integration provides a representation that preserves these meanings separately from the credit record id and identifiers of related resources. | Open | [Credit metadata preparation](#credit-metadata-preparation) |
+
+## Credit metadata preparation
+
+Dataset remains a Thing with the Identified mixin, which supplies its required
+`id`. Thing itself has no slots. The global definitions of `name` and
+`description` in core make them available for reuse but do not attach them to
+every Thing. Dataset explicitly declares both: `name` is required and
+`description` is recommended. They remain available on Dataset even though
+credit metadata can also describe titles and abstracts.
+
+The provisional local attribution module and its examples have been removed.
+The shared credit model is not imported or copied onto this branch. As on
+ResearchProject, adding `has_credit_metadata` with range CreditMetadata is a
+class TODO until that model is integrated.
+
+This is a breaking change for Dataset records. Remove these fields from their
+Dataset representation: `landing_page`, `access_url`, `publication_date`,
+`related_works`, `creators`, `contributors`, `funders`, `award`, `license`, and
+`contact`. These values are intended for future credit metadata: resource and
+content URLs, lifecycle event dates, related identifiers, contributor roles,
+funding references, and licenses. Until integration, there is no Dataset field
+for them, and a license is no longer required. Retain the source metadata
+outside these interim Dataset records so it can be mapped when credit metadata
+is available; this update does not migrate it into a placeholder class.
+
+Keep `persistent_identifier` and `citation`: a credit record's id is not
+necessarily the dataset's PID, and identifiers of related resources do not
+replace the dataset's own formatted citation. Creator credit and contributor
+order also need attention during credit integration because the reviewed draft
+has no explicit Creator role or contributor-order field.
+
+Keep `temporal_coverage_start` and `temporal_coverage_end` on Dataset even though
+the credit model can express coverage as an event date. Their PartialDateTime
+range comes from the explicit measurements import. Spatial coverage, keywords,
+measured-variable fields, and study associations retain their current shapes.
+Methods remain a dataset-level summary pending a separate evaluation; no
+structured process relationship is introduced here.
+
+### Proposed field crosswalk
+
+The source definitions are the pre-cleanup
+[Dataset module](https://github.com/doe-bridge/bridge-central-schema/blob/93548bd66c62728858d951175a5674d5f5f19087/src/ber_central_schema/schema/dataset.yaml)
+and shared
+[core slots](https://github.com/doe-bridge/bridge-central-schema/blob/93548bd66c62728858d951175a5674d5f5f19087/src/ber_central_schema/schema/core.yaml)
+at `93548bd`, compared with the
+[credit metadata draft](https://github.com/doe-bridge/bridge-central-schema/blob/4e66c7f9ae0aa00193895df2c5dc8ac054239b2b/src/ber_central_schema/schema/credit_metadata.yaml)
+at `4e66c7f` on `origin/study-umbrella-modelling`. These are proposed value
+correspondences for later integration, not implemented migrations or new
+LinkML mapping declarations. Paths below start at CreditMetadata unless
+another class is named; `[]` denotes a multivalued field.
+
+The ESS-DIVE and schema.org columns reproduce annotations on the **old Dataset
+fields**, including the global core definitions for id, name, and description.
+`close`, `exact`, and `related` mean `close_mappings`, `exact_mappings`, and
+`related_mappings`; `slot_uri` is recorded separately and is not an exact
+mapping declaration. **None declared** means the source field has no annotation
+in that namespace. No field below declares an ESS-DIVE or schema.org exact
+mapping. The `essdive:` prefix is the provisional
+`https://ess-dive.github.io/essdive-linkml-schemas/elements/`; `schema:` is
+`http://schema.org/`.
+
+| Old Dataset field | Proposed credit destination | ESS-DIVE annotation | schema.org annotation | Qualification |
+| --- | --- | --- | --- | --- |
+| `landing_page` | `resource_url` | None declared | `slot_uri: schema:url` | Removed from Dataset; describes the resource's landing page. |
+| `access_url` | `content_url[]` | None declared | None declared | Removed from Dataset; use this destination only for a content-access URL, not a landing page. |
+| `publication_date` | `event_dates[].date`, with `event: issued` | close: `essdive:datePublished` | `slot_uri: schema:datePublished` | Removed from Dataset; preserve the original date precision. |
+| `related_works` | `related_identifiers[].id`, with `description` and `relationship_type` as supported by the source | close: `essdive:citation` | `slot_uri: schema:citation` | Removed from Dataset; a formatted citation alone may not provide a resolvable identifier. |
+| `creators` | Separate `ContributorRoles` records linked by `applies_to_actor` and `applies_to_credit_metadata` | close: `essdive:creator` | `slot_uri: schema:creator` | Removed from Dataset; the draft has no explicit Creator role or ordering field. |
+| `contributors` | Separate `ContributorRoles` records with source-supported `applied_roles[]` | close: `essdive:contributor` | `slot_uri: schema:contributor` | Removed from Dataset; an unqualified contributor list does not establish the required roles. |
+| `contact` | Separate `ContributorRoles` record with `applied_roles: [Contact Person]` | close: `essdive:editor` | close: `schema:editor` | Removed from Dataset; link the contact actor to the credit record. |
+| `funders` | `funding[].funder` | close: `essdive:funder` | `slot_uri: schema:funder` | Removed from Dataset; the destination references an Organization record. |
+| `award` | `funding[].grant_id` | close: `essdive:award` | `slot_uri: schema:award` | Removed from Dataset; establish which funder, if any, belongs to each award from source evidence. |
+| `license` | `licenses[].license_url` | close: `essdive:license` | `slot_uri: schema:license` | Removed from Dataset; put the old URI into a License object. Credit licenses are optional in the reviewed draft. |
+| `name` | Possible parallel representation in `titles[].title` | close: `essdive:name` | `slot_uri: schema:name` (core) | Retained and required on Dataset; this is not a move. |
+| `description` | Possible parallel representation in `resource_descriptions[].description_text` | close: `essdive:description` | `slot_uri: schema:description` (core) | Retained and recommended on Dataset; select description type from source meaning, not automatically abstract. |
+| `methods` | Candidate: `resource_descriptions[].description_text`, with `description_type: methods` | close: `essdive:measurementTechnique` | `slot_uri: schema:measurementTechnique` | Retained on Dataset; placement and structured process provenance need later evaluation. |
+| `temporal_coverage_start` | No move; credit can also express a coverage EventDate | close: `essdive:startDate` | related: `schema:startDate` | Retained on Dataset, separately from publication and other lifecycle dates. |
+| `temporal_coverage_end` | No move; credit can also express a coverage EventDate | close: `essdive:endDate` | related: `schema:endDate` | Retained on Dataset, separately from publication and other lifecycle dates. |
+| `persistent_identifier` | No dedicated equivalent | close: `essdive:id` | close: `schema:identifier` | Retained on Dataset; do not substitute the credit record's id. |
+| `citation` | No dedicated equivalent | None declared | None declared | Retained on Dataset; its `slot_uri` is `dcterms:bibliographicCitation`, not `schema:citation`. |
+| `id` | No proposed transfer | None declared | `slot_uri: schema:identifier` (core) | Retained as the Dataset record id; credit records have their own identity. |
+| `associated_studies` | No proposed credit destination | None declared | None declared | Retained on Dataset; ResearchProject alignment remains open. |
+| `spatial_coverage` | No proposed credit destination | close: `essdive:spatialCoverage` | `slot_uri: schema:spatialCoverage` | Retained on Dataset. |
+| `keywords` | No proposed credit destination | close: `essdive:keywords` | `slot_uri: schema:keywords` | Retained on Dataset. |
+| `variable_measured` | No proposed credit destination | close: `essdive:variableMeasured` | `slot_uri: schema:variableMeasured` | Retained on Dataset as BRIDGE property identifiers. |
+| `variable_measured_label` | No proposed credit destination | close: `essdive:variableMeasured` | None declared | Retained on Dataset as unmatched free-text names. |
+
+At class level, the old Dataset declares `close_mappings: [essdive:Dataset]`
+and `class_uri: schema:Dataset`; the latter is a class URI, not an explicit
+exact mapping. The core id slot also declares a close mapping to
+`dcterms:identifier`, outside the two namespaces tabulated above.
+
+### Annotations on the proposed credit destinations
+
+The old Dataset annotations above are not automatically annotations on their
+credit destinations. The reviewed credit draft declares no ESS-DIVE mappings
+on these destinations and no schema.org close or exact mappings on them. Its
+relevant schema.org annotations are the following slot or class URIs; these
+are distinct from its mappings to `dcm:` and other vocabularies.
+
+| Credit destination | Declared schema.org annotation |
+| --- | --- |
+| `resource_url`, `content_url[]` | None declared. |
+| `event_dates[]`, `EventDate.date`, `EventDate.event` | None declared. `issued` is an EventType value with meaning `DataCite:issued`. |
+| `related_identifiers[]` | None declared on the list slot. PermanentID's inherited `id` has `slot_uri: schema:identifier`; its `description` has `slot_uri: schema:description`. |
+| `ContributorRoles` and its three slots | None declared. The class URI is `prov:Association`, not a schema.org URI. |
+| `funding[]` | `slot_uri: schema:funding`; FundingReference has `class_uri: schema:MonetaryGrant`. |
+| `FundingReference.funder` | `slot_uri: schema:funder`. |
+| `FundingReference.grant_id` | `slot_uri: schema:identifier`, not `schema:award`. |
+| `licenses[]`, `License.license_url` | `slot_uri: schema:license` on the list slot; none declared on `license_url`. |
+| `titles[].title` | `slot_uri: schema:name` on ResourceTitle's `title`; none declared on the list slot. |
+| `resource_descriptions[].description_text` | None declared on either field. `methods` is a DescriptionType value with meaning `DataCite:Methods`. |
+
+### Conditions and remaining gaps
+
+- An old access URL may actually be a repository landing page, as in the
+  ESS-DIVE example. Check what it identifies before choosing `content_url`;
+  use `resource_url` for a landing page and retain unresolved alternatives in
+  source metadata rather than treating them as direct content links.
+- Related works require identifier resolution before they can become
+  PermanentID records. When an identifier is known, its original citation text
+  can be preserved in `description`. Select a directional relationship only
+  when supported by the source; do not fabricate an identifier for free text.
+- ContributorRoles requires an actor, a credit record, and at least one role.
+  Creator status, contributor order, and contributors without known roles
+  remain gaps; do not assign an arbitrary CRediT role to make a record fit.
+  Contact Person is an explicit supported role.
+- The old `funders` and `award` lists are not paired by position. Build funding
+  references from source evidence, allowing a funder-only or award-only record
+  when their association is unknown. FundingReference additionally requires
+  its own id through Identified.
+- A license URI maps to `license_url`; deriving an SPDX `license_id` requires
+  separate identification. The old required license and the credit draft's
+  optional license list do not have equivalent validation requirements.
+- Name, description, and methods correspondences do not move those fields in
+  this update. Temporal coverage remains on Dataset, while the dataset PID and
+  formatted citation still need dedicated treatment during credit integration.

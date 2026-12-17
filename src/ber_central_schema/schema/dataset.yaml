@@ -11,7 +11,6 @@ prefixes:
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
   linkml: https://w3id.org/linkml/
   bridge_property: https://w3id.org/ber-data/bridge-property/
-  ber_registry: https://w3id.org/ber-data/ber-data-registry/
   schema: http://schema.org/
   dcterms: http://purl.org/dc/terms/
   # Provisional ESS-DIVE elements URL; its w3id.org schema prefix is not configured.
@@ -21,15 +20,15 @@ default_prefix: bridge_central_schema
 default_range: string
 
 imports:
-  # Placeholder core file imported until other related PRs merged.
   - core
-  # Reconcile these Agent, Person, and Organization definitions with the credit/umbrella branch when it merges.
-  - agents
+  - measurements
 
 classes:
 
   Dataset:
-    is_a: NamedThing
+    is_a: Thing
+    mixins:
+      - Identified
     class_uri: schema:Dataset
     description: >-
       An identifiable collection of related data and metadata that can be
@@ -37,11 +36,10 @@ classes:
     close_mappings:
       - essdive:Dataset
     slots:
+      - name
+      - description
       - persistent_identifier
-      - landing_page
-      - access_url
       - associated_studies
-      - publication_date
       - temporal_coverage_start
       - temporal_coverage_end
       - spatial_coverage
@@ -50,13 +48,6 @@ classes:
       - variable_measured_label
       - methods
       - citation
-      - related_works
-      - creators
-      - contributors
-      - funders
-      - award
-      - license
-      - contact
     slot_usage:
       name:
         required: true
@@ -70,13 +61,35 @@ classes:
     comments:
       - >-
         The inherited id identifies the BRIDGE dataset record. A published
-        dataset's persistent identifier, landing page, and primary data access
-        URL are separate because they need not resolve to the same resource.
+        dataset's persistent identifier is separate because it need not
+        identify the BRIDGE record.
       - >-
         The ESS-DIVE mapping denotes a similar dataset metadata profile, not
         identical validation requirements. ESS-DIVE's required deposit fields
-        remain optional here except for the dataset title. A data license is
-        also required.
+        are not enforced here; this class requires an id and a dataset title.
+      - >-
+        Attribution, funding, licenses, publication dates, related works, and
+        landing and access URLs are deferred to shared credit metadata. Until
+        that model is integrated, Dataset has no slots for those values.
+      - >-
+        The dataset's own persistent identifier and formatted citation remain
+        here because the credit metadata draft has no dedicated equivalents.
+        Temporal coverage remains here independently of credit lifecycle dates.
+    todos:
+      - >-
+        Add a has_credit_metadata slot (range CreditMetadata) once the credit
+        metadata modelling on study-umbrella-modelling is merged in.
+      - >-
+        Make the spatial_coverage slot have a range of PhysicalFeature once
+        the physcial feature modeling on physical-feature-location is merged in.
+      - >-
+        Evaluate whether the dataset-level methods summary should remain here,
+        be represented by CreditMetadata resource_descriptions with type
+        methods, or be complemented by structured process provenance.
+      - >-
+        Evaluate whether temporal_coverage_start and temporal_coverage_end can
+        be supported by credit_metadata. There is an event type 'coverage' for
+        event but the Event.date seems to only be able to take a single date.
 
 slots:
 
@@ -84,33 +97,18 @@ slots:
     range: uriorcurie
     description: >-
       A persistent identifier for the published dataset, such as a DOI URL.
-      Distinct from the BRIDGE record id and the dataset's landing page.
+      Distinct from the BRIDGE record id.
     close_mappings:
       - schema:identifier
       - essdive:id
-
-  landing_page:
-    range: uri
-    slot_uri: schema:url
-    description: A web page describing the dataset.
-
-  access_url:
-    range: uri
-    description: The primary URL from which the data can be obtained.
 
   associated_studies:
     range: uriorcurie
     multivalued: true
     description: >-
       Identifiers of research studies or projects associated with the dataset.
-      References can be given a Study range when that class is merged.
-
-  publication_date:
-    range: PartialDateTime
-    slot_uri: schema:datePublished
-    description: The date or year when the dataset was published, if applicable.
-    close_mappings:
-      - essdive:datePublished
+      Alignment with the ResearchProject class and its relationship semantics
+      remains to be decided.
 
   temporal_coverage_start:
     range: PartialDateTime
@@ -133,9 +131,7 @@ slots:
     multivalued: true
     minimum_cardinality: 1
     slot_uri: schema:spatialCoverage
-    description: >-
-      Identifiers of locations covered by the dataset. These can be ranged to
-      the Location class when that class is defined.
+    description: Locations covered by the dataset.
     close_mappings:
       - essdive:spatialCoverage
 
@@ -170,7 +166,9 @@ slots:
   methods:
     multivalued: true
     slot_uri: schema:measurementTechnique
-    description: Methods used to collect, process, or analyze the data.
+    description: >-
+      A dataset-level summary of methods used to collect, process, or analyze
+      the data included in the dataset.
     close_mappings:
       - essdive:measurementTechnique
 
@@ -178,60 +176,3 @@ slots:
     range: string
     slot_uri: dcterms:bibliographicCitation
     description: A formatted citation for this dataset itself.
-
-  related_works:
-    multivalued: true
-    slot_uri: schema:citation
-    description: Citations for related publications or datasets.
-    close_mappings:
-      - essdive:citation
-
-  creators:
-    range: Agent
-    multivalued: true
-    inlined: false
-    slot_uri: schema:creator
-    description: Identifiers of people or organizations credited as dataset creators.
-    close_mappings:
-      - essdive:creator
-
-  contributors:
-    range: Agent
-    multivalued: true
-    inlined: false
-    slot_uri: schema:contributor
-    description: Identifiers of other people or organizations contributing to the dataset.
-    close_mappings:
-      - essdive:contributor
-
-  funders:
-    range: uriorcurie
-    multivalued: true
-    slot_uri: schema:funder
-    description: Identifiers of organizations that funded the dataset's creation.
-    close_mappings:
-      - essdive:funder
-
-  award:
-    range: string
-    multivalued: true
-    slot_uri: schema:award
-    description: Funding award or contract numbers associated with the dataset.
-    close_mappings:
-      - essdive:award
-
-  license:
-    range: uri
-    required: true
-    slot_uri: schema:license
-    description: URI of the license governing reuse of the dataset's data.
-    close_mappings:
-      - essdive:license
-
-  contact:
-    range: Agent
-    inlined: false
-    description: Identifier of the primary person or organization to contact about the dataset.
-    close_mappings:
-      - schema:editor
-      - essdive:editor
