@@ -431,6 +431,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -502,7 +513,7 @@
 
 
 <h1 id="slot-value-value">Slot: Value (value)</h1>
-<p><em>The source's text for one value, as a string: not typed or normalized, with any escaping the source format defines decoded (a GFF3 %2C is stored as a comma).</em></p>
+<p><em>The source's text for one value, as a string: not typed or normalized, with any escaping the source format defines decoded.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/value">bridge_central_schema:value</a></p>
 <!-- no inheritance hierarchy -->
@@ -543,6 +554,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>GFF3 writes a comma inside an attribute value as %2C. value stores the comma.</li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -571,8 +586,10 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">source</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">text</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">value,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">string:</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">typed</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">normalized,</span>
-<span class="w">  </span><span class="s">with</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">escaping</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">format</span><span class="nv"> </span><span class="s">defines</span><span class="nv"> </span><span class="s">decoded</span><span class="nv"> </span><span class="s">(a</span><span class="nv"> </span><span class="s">GFF3</span><span class="nv"> </span><span class="s">%2C</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">stored</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">comma).'</span>
+<span class="w">  </span><span class="s">with</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">escaping</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">format</span><span class="nv"> </span><span class="s">defines</span><span class="nv"> </span><span class="s">decoded.'</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Value</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GFF3 writes a comma inside an attribute value as %2C. value stores the comma.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
