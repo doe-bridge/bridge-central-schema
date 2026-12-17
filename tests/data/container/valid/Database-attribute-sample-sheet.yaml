@@ -1,11 +1,12 @@
 # The Attribute rows behind docs/attribute-pivot-view.md and tests/test_attribute_pivot_view.py,
 # with the Sample records they describe. Each sample row is a copy of its single-record example in
-# tests/data/valid, named before it. Every attribute key and value is copied from a record that
-# already appears in tests/data/valid, named before each group: the Sample examples give name,
-# description and derived_from, Attribute-003.yaml gives ecosystem_type, and Measurement-003.yaml
-# gives the numeric storage temperature (key = its source_field, value = its raw_value,
-# numeric_value and the MIxS id in its comment). Each value of derived_from is its own row, so the
-# composite sample has three rows for that key.
+# tests/data/valid, named before it. Attribute rows hold only facts that Sample has no slot for:
+# name, description and derived_from are Sample slots, so they are filled on the sample rows and
+# never repeated as Attribute rows. The keys and values come from the NMDC API record for each
+# sample, linked before it below, read 2026-12-17, except the numeric storage temperature, which
+# Measurement-003.yaml gives (key = its source_field, value = its raw_value, numeric_value and the
+# MIxS id in its comment). Each value of a list field is its own row, so alternative_identifiers
+# has three rows on the East River sample and analysis_type has two on the Wyoming sample.
 
 sample_rows:
   # Sample-east-river-soil.yaml
@@ -47,51 +48,35 @@ sample_rows:
     name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
 
 attribute_rows:
-  # Sample-east-river-soil.yaml
-  - feature_of_interest: nmdc:bsm-11-kj72y166
-    key: name
-    value: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
-  - feature_of_interest: nmdc:bsm-11-kj72y166
-    key: description
-    value: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
-  # Attribute-003.yaml
+  # Sample-east-river-soil.yaml, https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-kj72y166
   - feature_of_interest: nmdc:bsm-11-kj72y166
     key: ecosystem_type
     value: Soil
-  # Sample-soil-composite.yaml
-  - feature_of_interest: nmdc:procsm-11-et8gxg57
-    key: name
-    value: SRER_002-M-20190806-COMP
-  - feature_of_interest: nmdc:procsm-11-et8gxg57
-    key: derived_from
-    value: nmdc:bsm-11-ny2ak907
-  - feature_of_interest: nmdc:procsm-11-et8gxg57
-    key: derived_from
-    value: nmdc:bsm-11-s1dqva16
-  - feature_of_interest: nmdc:procsm-11-et8gxg57
-    key: derived_from
-    value: nmdc:bsm-11-w8tdk409
-  # Sample-soil-subsample.yaml
-  - feature_of_interest: nmdc:procsm-11-qef5nz09
-    key: name
-    value: nmdc:bsm-11-kj72y166_subsample
-  - feature_of_interest: nmdc:procsm-11-qef5nz09
-    key: description
-    value: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
-  - feature_of_interest: nmdc:procsm-11-qef5nz09
-    key: derived_from
-    value: nmdc:bsm-11-kj72y166
-  # Sample-wyoming-soil.yaml
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: ecosystem_subtype
+    value: Meadow
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: alternative_identifiers
+    value: gold:Gb0191679
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: alternative_identifiers
+    value: gold:Gb0192126
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: alternative_identifiers
+    value: img.taxon:3300042852
+  # Sample-wyoming-soil.yaml, https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-03dy0348
   - feature_of_interest: nmdc:bsm-11-03dy0348
-    key: name
-    value: 1000 soils - WY10_CoreB_BTM
+    key: ecosystem_type
+    value: Soil
+  - feature_of_interest: nmdc:bsm-11-03dy0348
+    key: analysis_type
+    value: metagenomics
+  - feature_of_interest: nmdc:bsm-11-03dy0348
+    key: analysis_type
+    value: natural organic matter
   # Measurement-003.yaml, the same sample
   - feature_of_interest: nmdc:bsm-11-03dy0348
     key: samp_store_temp
     value: -80 Celsius
     attribute_cv_id: MIXS:0000110
     numeric_value: -80
-  # Sample-club-lake-6.yaml
-  - feature_of_interest: gold:Gb0239762
-    key: name
-    value: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"

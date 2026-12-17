@@ -255,6 +255,8 @@ feature_rows:
   strand: '-'
   dbxref:
   - rfam:RF02005
+  note:
+  - Group II catalytic intron D1-D4-6
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -444,9 +446,6 @@ attribute_rows:
 - feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_887_1104
   key: accession
   value: group-II-D1D4-6
-- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_887_1104
-  key: note
-  value: Group II catalytic intron D1-D4-6
 - feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
   key: number_of_repeats
   value: '3'
