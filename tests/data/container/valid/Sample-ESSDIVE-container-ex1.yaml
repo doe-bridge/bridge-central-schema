@@ -1,0 +1,380 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 ArialMT;\f1\froman\fcharset0 Times-Roman;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs29\fsmilli14667 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 # ESS-DIVE Sample Example with Parent and Child Samples. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+\
+
+\f0\fs29\fsmilli14667 sample_rows:
+\f1\fs24 \
+\
+
+\f0\fs29\fsmilli14667 # Parent IGSN soil core. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).\'a0
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0- id: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0name: BE201907091COP
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0description: Collected in-between heated plot 1H and unheated control plot 1C from a deep soil warming experiment, outside the zone affected by experimental warming (over three meters away)
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0sample_of: ENVO:00005769
+\f1\fs24 \
+\
+
+\f0\fs29\fsmilli14667 # Child IGSN, section of soil core. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).\'a0
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0- id: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0name: BE201907091COP0010
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0description: Section of core collected in-between heated plot 1H and unheated control plot 1C from a deep soil warming experiment, outside the zone affected by experimental warming (over three meters away)
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0derived_from: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0sample_of: ENVO:00005769
+\f1\fs24 \
+\
+
+\f0\fs29\fsmilli14667 attribute_rows:
+\f1\fs24 \
+\
+
+\f0\fs29\fsmilli14667 # Parent sample core - material. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: material
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: soil
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - purpose. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: purpose
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Microbiology; Biogeochemistry
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - local environmental context. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: local_environmental_context
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: mountain forest soil [ENVO_00005769]; forest soil [ENVO_00002261]; mountain [ENVO:00000081]
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - biome. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: biome
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: temperate woodand biome [ENVO_01000221]; temperate coniferous forest biome [ENVO_01000211]
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - sample type. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: sample_type
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Marine and lacustrine samples > Core
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - collection date/time. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: collection_datetime
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: 2019-07-09
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - collector name. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: collector_name
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Eoin L. Brodie
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - sample collection method. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: sample_collection_method
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Coring
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - sample collection method description. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: sample_collection_method_description
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Collected with a multi-stage corer 5 cm in diameter using a 10 kg hand-held slide-hammer
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - project. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: project
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: LBNL Belowground Biogeochemistry SFA
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - current archive. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: current_archive
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Lawrence Berkeley National Laboratory; CA; USA
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Parent sample core - current archive contact. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009U
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: current_archive_contact
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Eoin L. Brodie; elbrodie@lbl.gov
+\f1\fs24 \
+\
+\
+
+\f0\fs29\fsmilli14667 # Child sample - material. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: material
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: soil
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - purpose. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: purpose
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Chracterization of enzyme kinetics and temperature sensitivity through the soil profile
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - local environmental context. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: local_environmental_context
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: mountain forest soil [ENVO_00005769]; forest soil [ENVO_00002261]; mountain [ENVO:00000081]
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - biome. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: biome
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: temperate woodand biome [ENVO_01000221]; temperate coniferous forest biome [ENVO_01000211]
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - sample type. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: sample_type
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Marine and lacustrine samples > Core section
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - collection date/time. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: collection_datetime
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: 2019-07-09
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - depth min. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: core_depth_min
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: 0.1
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - depth max. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: core_depth_max
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: 0.2
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - depth unit. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: core_depth_unit
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: M
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - collector name. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: collector_name
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Eoin L. Brodie
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - sample collection method. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: sample_collection_method
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Coring
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - sample collection method description. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: sample_collection_method_description
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Collected with a multi-stage corer 5 cm in diameter using a 10 kg hand-held slide-hammer
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - project. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: project
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: LBNL Belowground Biogeochemistry SFA
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - current archive. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: current_archive
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Lawrence Berkeley National Laboratory; CA; USA
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 # Child sample - current archive contact. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0- feature_of_interest: doi:10.58052/IEBWE009Y
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0key: current_archive_contact
+\f1\fs24 \
+
+\f0\fs29\fsmilli14667 \'a0\'a0\'a0\'a0value: Eoin L. Brodie; elbrodie@lbl.gov}
