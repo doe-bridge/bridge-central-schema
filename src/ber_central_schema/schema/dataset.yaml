@@ -3,7 +3,8 @@ name: dataset
 title: BRIDGE Dataset Module
 description: >-
   Metadata for an identifiable collection of related data and metadata.
-  A dataset may be unpublished or published, and may relate to multiple research projects.
+  A dataset may be unpublished or published, and may relate to multiple
+  research projects.
 license: Apache-2.0
 version: 0.5.0
 
@@ -65,7 +66,7 @@ classes:
       - >-
         The ESS-DIVE mapping denotes a similar dataset metadata profile, not
         identical validation requirements. ESS-DIVE's required deposit fields
-        are not enforced here; this class requires an id and a dataset title.
+        are not enforced here; this class requires an id and a dataset name.
       - >-
         Attribution, funding, licenses, publication dates, related works, and
         landing and access URLs are deferred to shared credit metadata. Until
@@ -83,7 +84,7 @@ classes:
         metadata modelling on study-umbrella-modelling is merged in.
       - >-
         Make the spatial_coverage slot have a range of PhysicalFeature once
-        the physcial feature modeling on physical-feature-location is merged in.
+        the physical feature modeling on physical-feature-location is merged in.
       - >-
         Evaluate whether the dataset-level methods summary should remain here,
         be represented by CreditMetadata resource_descriptions with type
@@ -125,7 +126,7 @@ slots:
     multivalued: true
     minimum_cardinality: 1
     slot_uri: schema:spatialCoverage
-    description: Locations covered by the dataset.
+    description: Physical locations covered by the dataset.
     close_mappings:
       - essdive:spatialCoverage
 
@@ -159,11 +160,11 @@ slots:
 
   methods:
     multivalued: true
-    slot_uri: schema:measurementTechnique
     description: >-
       A dataset-level summary of methods used to collect, process, or analyze
       the data included in the dataset.
     close_mappings:
+      - schema:measurementTechnique
       - essdive:measurementTechnique
 
   citation:
