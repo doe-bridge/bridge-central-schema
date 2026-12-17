@@ -170,6 +170,7 @@ slots:
     exact_mappings:
       - sosa:hasFeatureOfInterest
   numeric_value:
+    title: Numeric value
     range: double
     description: >-
       A single number parsed from the source's text: raw_value on a
