@@ -3265,9 +3265,11 @@ classes:
       some submission targets require it for particular sample kinds, as JGI does
       for viral samples.
     - 'Taxon-level facts, such as an expected genome size or a tolerated pressure
-      range, are Measurements targeting the taxon, not dedicated columns: nmdc:Organism''s
-      estimated_size and gc_content, and GOLD''s per-organism measurements (Measurement-005),
-      are stated this way.'
+      range (nmdc:Organism''s estimated_size and gc_content, GOLD''s per-organism
+      measurements, Measurement-005), are not modeled yet: this class is deliberately
+      not Measurable, so plain Measurements never point at reference records the way
+      they point at Samples. Whether such facts land as Attribute rows or as a reference-scoped
+      Measurement subclass is an open question from this module''s review.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
     structured_aliases:
     - literal_form: OrganismTaxon
@@ -3294,7 +3296,6 @@ classes:
     is_a: Thing
     mixins:
     - Identified
-    - Measurable
     slots:
     - NCBITaxon_name
     - description
@@ -3375,7 +3376,6 @@ classes:
     is_a: Thing
     mixins:
     - Identified
-    - Measurable
     slots:
     - Strain_name
     - description
@@ -3941,6 +3941,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-17T15:48:01'
+source_file_date: '2026-12-17T15:53:02'
 source_file_size: 1453
 
