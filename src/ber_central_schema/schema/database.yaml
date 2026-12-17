@@ -204,6 +204,9 @@ slots:
       item is one flat VariantMeasurement record, which becomes one row of
       the VariantMeasurement table.
     range: VariantMeasurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
 
   mat_process_rows:
     description: >-
