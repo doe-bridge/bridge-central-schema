@@ -3454,6 +3454,6 @@ classes:
         - variable_measured
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-17T19:11:19'
+source_file_date: '2026-12-17T19:17:28'
 source_file_size: 1622
 
