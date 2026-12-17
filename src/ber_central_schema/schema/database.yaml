@@ -43,7 +43,7 @@ imports:
   - research_project
   - physical_features
   - dataset
-  - dataset_research_project
+  - associations
 
 classes:
 
@@ -92,6 +92,7 @@ classes:
       - physical_feature_rows
       - dataset_rows
       - dataset_research_project_association_rows
+      - dataset_variable_measured_association_rows
 
 slots:
 
@@ -215,6 +216,16 @@ slots:
       The DatasetResearchProjectAssociation records in this file or mock
       database. Each item becomes one flat row linking a dataset to a project.
     range: DatasetResearchProjectAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  dataset_variable_measured_association_rows:
+    description: >-
+      The DatasetVariableMeasuredAssociation records in this file or mock
+      database. Each item becomes one flat row linking a dataset to a BRIDGE
+      property term.
+    range: DatasetVariableMeasuredAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true

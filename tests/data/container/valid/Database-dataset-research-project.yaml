@@ -2,6 +2,10 @@
 # Dataset-002.yaml, ResearchProject-synthetic-soil-survey.yaml,
 # ResearchProject-synthetic-watershed.yaml, and DatasetResearchProjectAssociation-001.yaml
 # through DatasetResearchProjectAssociation-003.yaml in tests/data/valid/.
+# Measured-variable links reproduce DatasetVariableMeasuredAssociation-001.yaml
+# through DatasetVariableMeasuredAssociation-003.yaml. The soil-carbon link was
+# migrated from Dataset-001.yaml; the two pH links are made up.
+
 dataset_rows:
   - id: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
     name: Soil survey draft
@@ -12,8 +16,6 @@ dataset_rows:
       - urn:uuid:7a93b612-524d-4bb8-8e4e-63198a7a0fdd
     keywords:
       - soil
-    variable_measured:
-      - bridge_property:soil_organic_carbon_content
     variable_measured_label:
       - soil moisture
   - id: urn:uuid:f1fa4dfe-343a-4e69-9171-63be5879f141
@@ -24,11 +26,13 @@ dataset_rows:
       - urn:uuid:1f966109-6e43-4cfe-aa33-858ab9ec60c4
     methods:
       - Continuous sensor monitoring.
+
 research_project_rows:
   - id: urn:uuid:b8400b98-57d9-4200-99b2-c169e7d437b4
     name: Soil survey research project
   - id: urn:uuid:70ad6f28-95e9-44e6-a37e-ce9d2148ad55
     name: Watershed research project
+
 dataset_research_project_association_rows:
   - dataset: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
     research_project: urn:uuid:b8400b98-57d9-4200-99b2-c169e7d437b4
@@ -36,3 +40,11 @@ dataset_research_project_association_rows:
     research_project: urn:uuid:70ad6f28-95e9-44e6-a37e-ce9d2148ad55
   - dataset: urn:uuid:f1fa4dfe-343a-4e69-9171-63be5879f141
     research_project: urn:uuid:b8400b98-57d9-4200-99b2-c169e7d437b4
+
+dataset_variable_measured_association_rows:
+  - dataset: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+    variable_measured: bridge_property:soil_organic_carbon_content
+  - dataset: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+    variable_measured: bridge_property:ph
+  - dataset: urn:uuid:f1fa4dfe-343a-4e69-9171-63be5879f141
+    variable_measured: bridge_property:ph

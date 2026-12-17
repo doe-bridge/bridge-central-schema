@@ -14,7 +14,6 @@ prefixes:
   bridge_property: https://w3id.org/ber-data/bridge-property/
   schema: http://schema.org/
   dcterms: http://purl.org/dc/terms/
-  # Provisional ESS-DIVE elements URL; its w3id.org schema prefix is not configured.
   essdive: https://ess-dive.github.io/essdive-linkml-schemas/elements/
 
 default_prefix: bridge_central_schema
@@ -44,7 +43,6 @@ classes:
       - temporal_coverage_end
       - spatial_coverage
       - keywords
-      - variable_measured
       - variable_measured_label
       - methods
       - citation
@@ -78,6 +76,10 @@ classes:
       - >-
         Associations with ResearchProject records are stored separately in
         DatasetResearchProjectAssociation rows, one per dataset and project pair.
+      - >-
+        Identified measured variables are stored separately in
+        DatasetVariableMeasuredAssociation rows, one per dataset and property
+        pair. variable_measured_label retains unmatched free-text names.
     todos:
       - >-
         Add a has_credit_metadata slot (range CreditMetadata) once the credit
@@ -137,24 +139,13 @@ slots:
     close_mappings:
       - essdive:keywords
 
-  variable_measured:
-    range: uriorcurie
-    multivalued: true
-    slot_uri: schema:variableMeasured
-    pattern: "^bridge_property:[a-z0-9_]+$"
-    description: >-
-      Measured variables represented in the dataset, as BRIDGE property
-      identifiers (bridge_property:). Use variable_measured_label for variables
-      without an identifier.
-    close_mappings:
-      - essdive:variableMeasured
-
   variable_measured_label:
     range: string
     multivalued: true
     description: >-
       Names of measured variables as free text, when no BRIDGE property
-      identifier exists. Use variable_measured whenever an identifier exists.
+      identifier exists. Use DatasetVariableMeasuredAssociation rows whenever
+      an identifier exists.
     close_mappings:
       - essdive:variableMeasured
 
