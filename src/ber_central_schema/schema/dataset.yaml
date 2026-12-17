@@ -3,7 +3,7 @@ name: dataset
 title: BRIDGE Dataset Module
 description: >-
   Metadata for an identifiable collection of related data and metadata.
-  A dataset may be unpublished or published, and may relate to multiple studies.
+  A dataset may be unpublished or published, and may relate to multiple research projects.
 license: Apache-2.0
 version: 0.5.0
 
@@ -39,7 +39,6 @@ classes:
       - name
       - description
       - persistent_identifier
-      - associated_studies
       - temporal_coverage_start
       - temporal_coverage_end
       - spatial_coverage
@@ -75,6 +74,9 @@ classes:
         The dataset's own persistent identifier and formatted citation remain
         here because the credit metadata draft has no dedicated equivalents.
         Temporal coverage remains here independently of credit lifecycle dates.
+      - >-
+        Associations with ResearchProject records are stored separately in
+        DatasetResearchProjectAssociation rows, one per dataset and project pair.
     todos:
       - >-
         Add a has_credit_metadata slot (range CreditMetadata) once the credit
@@ -101,14 +103,6 @@ slots:
     close_mappings:
       - schema:identifier
       - essdive:id
-
-  associated_studies:
-    range: uriorcurie
-    multivalued: true
-    description: >-
-      Identifiers of research studies or projects associated with the dataset.
-      Alignment with the ResearchProject class and its relationship semantics
-      remains to be decided.
 
   temporal_coverage_start:
     range: PartialDateTime

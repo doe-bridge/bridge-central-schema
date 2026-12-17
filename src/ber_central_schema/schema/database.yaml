@@ -42,6 +42,8 @@ imports:
   - process
   - research_project
   - physical_features
+  - dataset
+  - dataset_research_project
 
 classes:
 
@@ -88,6 +90,8 @@ classes:
       - data_transformation_rows
       - research_project_rows
       - physical_feature_rows
+      - dataset_rows
+      - dataset_research_project_association_rows
 
 slots:
 
@@ -192,6 +196,25 @@ slots:
       The PhysicalFeature records in this file or mock database. Each item is one
       flat PhysicalFeature record, which becomes one row of the PhysicalFeature table.
     range: PhysicalFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  dataset_rows:
+    description: >-
+      The Dataset records in this file or mock database. Each item becomes
+      one row of the Dataset table.
+    range: Dataset
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+
+  dataset_research_project_association_rows:
+    description: >-
+      The DatasetResearchProjectAssociation records in this file or mock
+      database. Each item becomes one flat row linking a dataset to a project.
+    range: DatasetResearchProjectAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true

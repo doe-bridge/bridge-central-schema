@@ -8,6 +8,7 @@ schema makes no Database table.
 """
 
 import re
+import sqlite3
 from pathlib import Path
 
 import pytest
@@ -40,6 +41,8 @@ ROWS_SLOT_CLASS = {
     "data_transformation_rows": "DataTransformationProcess",
     "research_project_rows": "ResearchProject",
     "physical_feature_rows": "PhysicalFeature",
+    "dataset_rows": "Dataset",
+    "dataset_research_project_association_rows": "DatasetResearchProjectAssociation",
 }
 # The list slots whose rows must each equal a single-record example in
 # tests/data/valid. The feature model examples are whole files that cite their
@@ -48,6 +51,9 @@ ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
     "attribute_rows": "Attribute",
+    "dataset_rows": "Dataset",
+    "research_project_rows": "ResearchProject",
+    "dataset_research_project_association_rows": "DatasetResearchProjectAssociation",
 }
 
 
@@ -226,6 +232,92 @@ def test_invalid_method_fails_on_method(container_python):
 def test_main_schema_sql_has_dataset_table(main_ddl):
     """Dataset metadata is a concrete entity with its own deployed table."""
     assert "Dataset" in table_names(main_ddl)
+
+
+DATASET_PROJECT_EXAMPLE = CONTAINER_DATA / "valid" / "Database-dataset-research-project.yaml"
+ASSOCIATION_INSERT = (
+    'INSERT INTO "DatasetResearchProjectAssociation" (dataset, research_project) VALUES (?, ?)'
+)
+
+
+@pytest.fixture(scope="module")
+def dataset_project_example():
+    return yaml.safe_load(DATASET_PROJECT_EXAMPLE.read_text())
+
+
+@pytest.fixture
+def dataset_project_db(main_ddl, dataset_project_example):
+    """Use the actual generated DDL with foreign keys enforced."""
+    connection = sqlite3.connect(":memory:")
+    try:
+        connection.execute("PRAGMA foreign_keys = ON")
+        connection.executescript(main_ddl)
+        connection.executemany(
+            'INSERT INTO "Dataset" (id, name) VALUES (?, ?)',
+            [(row["id"], row["name"]) for row in dataset_project_example["dataset_rows"]],
+        )
+        connection.executemany(
+            'INSERT INTO "ResearchProject" (id, name) VALUES (?, ?)',
+            [(row["id"], row["name"]) for row in dataset_project_example["research_project_rows"]],
+        )
+        yield connection
+    finally:
+        connection.close()
+
+
+def test_dataset_project_many_to_many_links(dataset_project_db, dataset_project_example):
+    pairs = [
+        (row["dataset"], row["research_project"])
+        for row in dataset_project_example["dataset_research_project_association_rows"]
+    ]
+    dataset_project_db.executemany(ASSOCIATION_INSERT, pairs)
+    stored = dataset_project_db.execute(
+        'SELECT dataset, research_project FROM "DatasetResearchProjectAssociation"'
+    ).fetchall()
+    assert sorted(stored) == sorted(pairs)
+    assert len(stored) == 3
+    assert len({dataset for dataset, _ in stored}) == 2
+    assert len({project for _, project in stored}) == 2
+
+
+def test_dataset_project_duplicate_pair_is_rejected(dataset_project_db, dataset_project_example):
+    row = dataset_project_example["dataset_research_project_association_rows"][0]
+    pair = (row["dataset"], row["research_project"])
+    dataset_project_db.execute(ASSOCIATION_INSERT, pair)
+    with pytest.raises(sqlite3.IntegrityError, match="UNIQUE constraint failed"):
+        dataset_project_db.execute(ASSOCIATION_INSERT, pair)
+
+
+@pytest.mark.parametrize("missing_endpoint", ["dataset", "research_project"])
+def test_dataset_project_dangling_reference_is_rejected(
+    dataset_project_db, dataset_project_example, missing_endpoint
+):
+    row = dict(dataset_project_example["dataset_research_project_association_rows"][0])
+    row[missing_endpoint] = "urn:uuid:c8a56fd2-a018-48b5-9e2a-c9cfd40346db"
+    with pytest.raises(sqlite3.IntegrityError, match="FOREIGN KEY constraint failed"):
+        dataset_project_db.execute(ASSOCIATION_INSERT, (row["dataset"], row["research_project"]))
+
+
+def test_dataset_project_endpoint_columns_are_text_foreign_keys(dataset_project_db):
+    columns = {
+        row[1]: row for row in dataset_project_db.execute('PRAGMA table_info("DatasetResearchProjectAssociation")')
+    }
+    for name in ("dataset", "research_project"):
+        assert columns[name][2] == "TEXT"
+        assert columns[name][3] == 1  # NOT NULL
+    targets = {
+        (row[3], row[2], row[4])
+        for row in dataset_project_db.execute('PRAGMA foreign_key_list("DatasetResearchProjectAssociation")')
+    }
+    assert targets == {("dataset", "Dataset", "id"), ("research_project", "ResearchProject", "id")}
+
+
+def test_dataset_rejects_legacy_associated_studies():
+    dataset = yaml.safe_load((DATA / "valid" / "Dataset-001.yaml").read_text())
+    dataset["associated_studies"] = ["urn:uuid:b8400b98-57d9-4200-99b2-c169e7d437b4"]
+    found = MAIN_VALIDATOR.validate(dataset, "Dataset").results
+    assert len(found) == 1
+    assert "associated_studies" in found[0].message
 
 
 @pytest.mark.parametrize("path", VALID_CONTAINER_FILES, ids=lambda p: p.name)
