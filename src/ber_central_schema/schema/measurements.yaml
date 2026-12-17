@@ -197,12 +197,6 @@ slots:
     close_mappings:
       - nmdc:has_raw_value
 
-  numeric_value:
-    range: double
-    description: A single number parsed from raw_value.
-    close_mappings:
-      - nmdc:has_numeric_value
-
   minimum_numeric_value:
     range: double
     description: The lower end of a range, or the lower bound of a one-sided value.
