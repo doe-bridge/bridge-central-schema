@@ -142,3 +142,9 @@ dmypy.json
 .idea
 # Local vscode editor config
 .vscode
+
+# linkml-term-validator writes refreshable label caches for live-adapter
+# prefixes (EDAM, PECO); only the hand-verified MIxS seed is tracked.
+.linkml-term-validator-cache/*
+!.linkml-term-validator-cache/README.md
+!.linkml-term-validator-cache/mixs/

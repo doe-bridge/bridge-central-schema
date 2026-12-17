@@ -4,20 +4,18 @@ Committed label cache for `just validate-terms` (see `oak_config.yaml` at the
 repo root). One directory per CURIE prefix, each holding a `terms.csv` with
 `curie,label,retrieved_at` rows.
 
-The `mixs/` and `edam/` entries are **hand-verified seeds**: neither prefix
-has a working OAK adapter (MIxS is LinkML, not OWL; EDAM's semantic-sql build
-only answers uppercase `EDAM:` CURIEs), so the validator can only resolve
-these terms from this cache. Before adding a row here, verify the id and
-label yourself against the source:
+The `mixs/` entries are **hand-verified seeds**: MIxS is published as a
+LinkML schema, not OWL, so no OAK adapter can serve it and the validator can
+only resolve its terms from this cache. Before adding a row here, verify the
+id and label yourself against the source: the term's `title` in
+<https://github.com/GenomicsStandardsConsortium/mixs>
+`src/mixs/schema/mixs.yaml` (match on `slot_uri`/`class_uri`).
 
-- MIxS: the term's `title` in
-  <https://github.com/GenomicsStandardsConsortium/mixs>
-  `src/mixs/schema/mixs.yaml` (match on `slot_uri`/`class_uri`).
-- EDAM: <https://edamontology.org/> or OLS, keeping the label exactly as
-  published.
+A MIXS term that has no row here fails validation on purpose: that is the
+prompt to go verify it. This directory can be retired entirely once OAK can
+read a LinkML schema as a vocabulary
+(<https://github.com/INCATools/ontology-access-kit> feature request).
 
-A schema term under these prefixes that has no row here fails validation on
-purpose: that is the prompt to go verify it.
-
-Prefixes with a live adapter (for example PECO) may also write rows here as
-an ordinary cache; those rows are refreshable and need no hand-verification.
+Prefixes with a live adapter (for example PECO and EDAM) also write rows
+here as an ordinary cache when the validator runs; those directories are
+refreshable, need no hand-verification, and are gitignored.

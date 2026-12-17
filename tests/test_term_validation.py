@@ -8,6 +8,7 @@ so a validator or config change that would let a hallucinated id through again
 touch prefixes that have a live adapter, and so never need the network.
 """
 
+import shutil
 from pathlib import Path
 
 import pytest
@@ -20,7 +21,13 @@ CACHE_DIR = REPO_ROOT / ".linkml-term-validator-cache"
 
 
 def validate_enum_value(tmp_path: Path, value_yaml: str) -> list:
-    """Validate a one-enum schema exactly as `just validate-terms` would."""
+    """Validate a one-enum schema exactly as `just validate-terms` would.
+
+    The repo's seed cache is copied into tmp_path because the validator
+    creates prefix directories inside its cache dir even on lookups.
+    """
+    cache_copy = tmp_path / "cache"
+    shutil.copytree(CACHE_DIR, cache_copy)
     schema = tmp_path / "schema.yaml"
     schema.write_text(
         f"""---
@@ -29,7 +36,6 @@ name: term-validation-test
 prefixes:
   linkml: https://w3id.org/linkml/
   MIXS: https://w3id.org/mixs/
-  edam: http://edamontology.org/
   UBERON: http://purl.obolibrary.org/obo/UBERON_
 default_range: string
 imports:
@@ -44,7 +50,7 @@ enums:
         ValidationConfig(
             strict_mode=True,
             oak_config_path=OAK_CONFIG,
-            cache_dir=CACHE_DIR,
+            cache_dir=cache_copy,
         )
     )
     result = validator.validate_schema(schema)

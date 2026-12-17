@@ -9,11 +9,12 @@
 ontology_adapters:
   # PECO (Plant Experimental Conditions Ontology) has a semantic-sql build.
   PECO: sqlite:obo:peco
-  # MIxS is LinkML, not OWL: no OAK adapter. Labels are the term titles in
+  # EDAM has one too; it keys terms as uppercase EDAM: CURIEs, which is why
+  # the schema writes EDAM:data_1667, not edam:data_1667.
+  EDAM: sqlite:obo:edam
+  # MIxS is LinkML, not OWL: no OAK adapter can serve it (its gen-owl ttl
+  # carries snake_case names as rdfs:label, the human label only in
+  # dcterms:title). Labels are the term titles in
   # GenomicsStandardsConsortium/mixs src/mixs/schema/mixs.yaml, seeded in
-  # the cache by hand.
+  # the cache by hand until OAK grows a LinkML-schema adapter.
   MIXS: ""
-  # EDAM's semantic-sql build keys terms as EDAM:data_1667, but this repo's
-  # CURIEs use the lowercase edam: prefix, which the adapter cannot look up.
-  # Labels are seeded in the cache by hand from the EDAM build.
-  edam: ""

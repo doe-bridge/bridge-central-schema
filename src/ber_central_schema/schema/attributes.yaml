@@ -9,7 +9,7 @@ license: https://creativecommons.org/publicdomain/zero/1.0/
 prefixes:
   linkml: https://w3id.org/linkml/
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
-  edam: http://edamontology.org/
+  EDAM: http://edamontology.org/
   kb_cdm: http://kbase.github.io/cdm-schema/linkml/
   nmdc: https://w3id.org/nmdc/
 default_prefix: bridge_central_schema
@@ -61,7 +61,7 @@ classes:
         range: uriorcurie
         description: >-
           A CURIE for what the key means, from an ontology or controlled vocabulary, for example
-          edam:data_1667 (E-value) for both e-value and
+          EDAM:data_1667 (E-value) for both e-value and
           evalue. key keeps the source spelling either way.
         exact_mappings:
           - kb_cdm:attribute_cv_id

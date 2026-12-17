@@ -25,10 +25,12 @@ How to do it:
 - The tool checks only enum `meaning` fields. Mappings and bare URIs must be
   verified separately against the source ontology (OAK/semantic-sql, OLS, or
   the ontology's own published source), confirming the label.
-- Adapter configuration lives in `oak_config.yaml`; prefixes without a
-  working OAK adapter (MIxS, lowercase `edam`) resolve from the hand-verified
-  seed cache in `.linkml-term-validator-cache/` — read that directory's
-  README before adding terms under those prefixes.
+- Adapter configuration lives in `oak_config.yaml`; most prefixes resolve
+  live (note EDAM terms must be written with the uppercase `EDAM:` prefix,
+  which its semantic-sql build answers). MIxS has no working OAK adapter and
+  resolves from the hand-verified seed cache in
+  `.linkml-term-validator-cache/` — read that directory's README before
+  adding MIXS terms.
 - The validator accepts a permissible value as matching when the ontology
   label equals its name, `title`, `description`, or an alias. When a value's
   name deliberately differs from the ontology label, record the exact label
