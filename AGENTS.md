@@ -18,19 +18,23 @@ Validation means two checks for each id:
 
 How to do it:
 
-- Run `just validate-terms`. This runs `linkml-term-validator` over the full
-  schema (via `ber_central_schema_container.yaml`, whose import closure covers
-  every module) and must pass with **zero issues**. CI runs the same check on
-  every PR.
+- Run `just validate-terms`. This runs linkml-term-validator (via
+  `src/ber_central_schema/validate_terms.py`) over the full schema
+  (`ber_central_schema_container.yaml`, whose import closure covers every
+  module) and must pass. CI runs the same check on every PR.
 - The tool checks only enum `meaning` fields. Mappings and bare URIs must be
   verified separately against the source ontology (OAK/semantic-sql, OLS, or
   the ontology's own published source), confirming the label.
-- Adapter configuration lives in `oak_config.yaml`; most prefixes resolve
-  live (note EDAM terms must be written with the uppercase `EDAM:` prefix,
-  which its semantic-sql build answers). MIxS has no working OAK adapter and
-  resolves from the hand-verified seed cache in
-  `.linkml-term-validator-cache/` — read that directory's README before
-  adding MIXS terms.
+- Adapter configuration lives in `oak_config.yaml`; prefixes listed there
+  resolve live (note EDAM terms must be written with the uppercase `EDAM:`
+  prefix, which its semantic-sql build answers). A term under any other
+  prefix fails the run — except **MIXS**, which is on the skip list in
+  `validate_terms.py` because no OAK adapter can read MIxS (a LinkML schema,
+  not OWL; issue #113, upstream INCATools/ontology-access-kit#963). Skipped
+  MIXS terms are reported but NOT validated, so every MIXS id must be
+  verified by hand against `src/mixs/schema/mixs.yaml` in
+  GenomicsStandardsConsortium/mixs (match `slot_uri`/`class_uri`; the label
+  is the `title`) before it goes into a PR.
 - The validator accepts a permissible value as matching when the ontology
   label equals its name, `title`, `description`, or an alias. When a value's
   name deliberately differs from the ontology label, record the exact label

@@ -9,14 +9,11 @@ raised-items:
   uv run python -m ber_central_schema.render_raised_items
 
 # Validate every enum meaning against its source ontology (id resolves, label
-# matches). Required before any PR that touches ontology terms; see AGENTS.md.
+# matches); MIXS terms are skipped pending issue #113. Required before any PR
+# that touches ontology terms; see AGENTS.md.
 [group('model development')]
 validate-terms:
-  uvx linkml-term-validator validate-schema \
-    --strict \
-    --config oak_config.yaml \
-    --cache-dir .linkml-term-validator-cache \
-    {{source_schema_dir}}/ber_central_schema_container.yaml
+  uv run python -m ber_central_schema.validate_terms
 
 # Write a pivot view over free-standing Attribute rows: just attribute-pivot ROWS.yaml VIEW [extra options]
 attribute-pivot rows view *args:

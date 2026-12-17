@@ -1,33 +1,28 @@
-"""The ontology-term guard rail itself: a fabricated or unknown term must fail.
+"""The ontology-term guard rail itself: unvalidatable terms must not pass silently.
 
-`just validate-terms` (and the validate-terms CI job) runs linkml-term-validator
-in strict mode with the repo's oak_config.yaml and seed cache. These tests pin
-the properties that make that check binding, using the same config and cache,
-so a validator or config change that would let a hallucinated id through again
-(as in PR #90) fails here first. They validate tiny throwaway schemas, never
-touch prefixes that have a live adapter, and so never need the network.
+`just validate-terms` (and the validate-terms CI job) runs
+ber_central_schema.validate_terms over the full schema. These tests pin the
+policy that makes it binding: a term under a prefix with no adapter fails
+unless the prefix is on the explicit skip list, and anything the validator
+flags fails. They validate tiny throwaway schemas, never touch a prefix that
+has a live adapter, and so never need the network.
+
+MIXS is the one skipped prefix (issue #113): those terms pass UNVALIDATED,
+which is deliberate and loud, and one test documents exactly that gap.
 """
 
-import shutil
 from pathlib import Path
 
-import pytest
-from linkml_term_validator.models import SeverityLevel, ValidationConfig
-from linkml_term_validator.validator import EnumValidator
+from ber_central_schema.validate_terms import (
+    DEFAULT_OAK_CONFIG,
+    DEFAULT_SCHEMA,
+    SKIPPED_PREFIXES,
+    validate,
+)
 
-REPO_ROOT = Path(__file__).parent.parent
-OAK_CONFIG = REPO_ROOT / "oak_config.yaml"
-CACHE_DIR = REPO_ROOT / ".linkml-term-validator-cache"
 
-
-def validate_enum_value(tmp_path: Path, value_yaml: str) -> list:
-    """Validate a one-enum schema exactly as `just validate-terms` would.
-
-    The repo's seed cache is copied into tmp_path because the validator
-    creates prefix directories inside its cache dir even on lookups.
-    """
-    cache_copy = tmp_path / "cache"
-    shutil.copytree(CACHE_DIR, cache_copy)
+def validate_enum_value(tmp_path: Path, value_yaml: str) -> tuple[bool, str]:
+    """Validate a one-enum schema exactly as `just validate-terms` would."""
     schema = tmp_path / "schema.yaml"
     schema.write_text(
         f"""---
@@ -37,6 +32,7 @@ prefixes:
   linkml: https://w3id.org/linkml/
   MIXS: https://w3id.org/mixs/
   UBERON: http://purl.obolibrary.org/obo/UBERON_
+  FAKE: https://example.org/fake/
 default_range: string
 imports:
   - linkml:types
@@ -46,64 +42,61 @@ enums:
 {value_yaml}
 """
     )
-    validator = EnumValidator(
-        ValidationConfig(
-            strict_mode=True,
-            oak_config_path=OAK_CONFIG,
-            cache_dir=cache_copy,
-        )
-    )
-    result = validator.validate_schema(schema)
-    return [i for i in result.issues if i.severity == SeverityLevel.ERROR]
-
-
-def test_fabricated_term_under_seeded_prefix_fails(tmp_path):
-    """A made-up id under a cache-only prefix (MIxS) is an error."""
-    errors = validate_enum_value(
-        tmp_path,
-        """      probe:
-        meaning: MIXS:9999999
-""",
-    )
-    assert errors, "fabricated MIXS id passed validation"
+    return validate(schema, cache_dir=tmp_path / "cache")
 
 
 def test_unknown_prefix_fails(tmp_path):
-    """A term whose prefix has no adapter and no cache is an error, not a skip."""
-    errors = validate_enum_value(
+    """A term whose prefix has no adapter and no skip-list entry is a failure."""
+    ok, report = validate_enum_value(
         tmp_path,
         """      probe:
         meaning: UBERON:1243234234
 """,
     )
-    assert errors, "term under unconfigured prefix passed validation"
+    assert not ok, "term under unconfigured prefix passed validation"
+    assert "UBERON" in report
 
 
-def test_label_mismatch_fails(tmp_path):
-    """A real id whose label matches nothing on the value is an error."""
-    errors = validate_enum_value(
+def test_mixs_terms_skip_even_fabricated_ids(tmp_path):
+    """MIXS terms pass unvalidated — the deliberate, documented gap (issue #113).
+
+    Even a fabricated id passes, which is why AGENTS.md requires hand
+    verification of every MIXS id in review. The run must still say loudly
+    which terms it skipped.
+    """
+    ok, report = validate_enum_value(
         tmp_path,
-        """      something_unrelated:
-        meaning: MIXS:0010011
+        """      probe:
+        meaning: MIXS:9999999
 """,
     )
-    assert errors, "mislabeled term passed validation"
+    assert ok
+    assert "MIXS:9999999" in report
+    assert "NOT validated" in report
 
 
-def test_verified_term_with_matching_alias_passes(tmp_path):
-    """A seeded id whose label appears on the value validates clean."""
-    errors = validate_enum_value(
+def test_cached_label_mismatch_fails(tmp_path):
+    """A resolvable term whose label matches nothing on the value is a failure."""
+    cache = tmp_path / "cache" / "fake"
+    cache.mkdir(parents=True)
+    (cache / "terms.csv").write_text(
+        "curie,label,retrieved_at\nFAKE:0000001,entirely different label,2026-12-16\n"
+    )
+    ok, report = validate_enum_value(
         tmp_path,
-        """      mag:
-        meaning: MIXS:0010011
-        aliases:
-          - MIMAG
+        """      probe:
+        meaning: FAKE:0000001
 """,
     )
-    assert errors == []
+    assert not ok, "mislabeled term passed validation"
 
 
-@pytest.mark.parametrize("path", [OAK_CONFIG, CACHE_DIR / "mixs" / "terms.csv"])
-def test_guard_rail_inputs_exist(path):
-    """The config and seed cache the CI job depends on are in the repo."""
-    assert path.exists()
+def test_skip_list_is_only_mixs():
+    """Growing the skip list is a policy change; it must be a conscious one."""
+    assert SKIPPED_PREFIXES == {"MIXS"}
+
+
+def test_guard_rail_inputs_exist():
+    """The config and entry point the CI job depends on are in the repo."""
+    assert DEFAULT_OAK_CONFIG.exists()
+    assert DEFAULT_SCHEMA.exists()
