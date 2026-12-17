@@ -2323,7 +2323,7 @@ slots:
   methods:
     name: methods
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/methods
-    description: A dataset-level summary of methods used to collect, process, or analyze
+    description: A high-level summary of methods used to collect, process, or analyze
       the data included in the dataset.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
     close_mappings:
@@ -2334,7 +2334,6 @@ slots:
     domain_of:
     - Dataset
     range: string
-    multivalued: true
   citation:
     name: citation
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/citation
@@ -3455,6 +3454,6 @@ classes:
         - variable_measured
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-17T19:10:00'
+source_file_date: '2026-12-17T19:11:19'
 source_file_size: 1622
 
