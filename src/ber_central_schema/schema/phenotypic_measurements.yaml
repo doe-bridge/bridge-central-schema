@@ -15,6 +15,12 @@ prefixes:
   linkml: https://w3id.org/linkml/
   # PPEO is the OWL rendering of MIAPPE, so ppeo mappings carry MIAPPE names.
   ppeo: http://purl.org/ppeo/PPEO.owl#
+  # Prefixes for the trait term examples.
+  TO: http://purl.obolibrary.org/obo/TO_
+  PO: http://purl.obolibrary.org/obo/PO_
+  PATO: http://purl.obolibrary.org/obo/PATO_
+  CL: http://purl.obolibrary.org/obo/CL_
+  METPO: https://w3id.org/metpo/
 
 default_prefix: bridge_central_schema
 default_range: string
@@ -73,6 +79,22 @@ slots:
       for plants, METPO or OBA for microbes.
     comments:
       - "MIAPPE: trait accession number."
+      - >-
+        A pre-composed term can carry more than its entity and
+        characteristic parts: TO:0000552 (shoot dry weight) states the
+        drying condition, which PO:0009006 (shoot system) plus
+        PATO:0000125 (mass) alone would lose. Prefer trait_term when
+        one exists.
+    examples:
+      - value: TO:0000207
+        description: >-
+          plant height; the post-composed equivalent is PO:0000003
+          (whole plant) + PATO:0000119 (height)
+      - value: TO:0000552
+        description: shoot dry weight
+      - value: METPO:1000306
+        description: temperature range, for a microbial growth
+          temperature range as GOLD reports it
     close_mappings:
       - ppeo:trait
 
@@ -84,6 +106,15 @@ slots:
       a group of plants. Plant Ontology for plants.
     comments:
       - "MIAPPE: trait entity accession number."
+    examples:
+      - value: PO:0009006
+        description: >-
+          shoot system; with PATO:0001323 (area) it states shoot area,
+          which has no pre-composed TO term
+      - value: PO:0025034
+        description: leaf; with PATO:0000122 (length) it states leaf length
+      - value: CL:0000000
+        description: cell; with PATO:0000052 (shape) it states cell shape
 
   trait_characteristic_term:
     range: uriorcurie
@@ -92,3 +123,10 @@ slots:
       separately: size, area, concentration. PATO.
     comments:
       - "MIAPPE: trait characteristic accession number."
+    examples:
+      - value: PATO:0001323
+        description: area
+      - value: PATO:0000122
+        description: length
+      - value: PATO:0000052
+        description: shape
