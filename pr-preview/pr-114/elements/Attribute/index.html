@@ -360,7 +360,7 @@
 <tr>
 <td><a href="../key/">key</a></td>
 <td>1 <br/> <a href="../String/">String</a></td>
-<td>Source-reported attribute name, unnormalized (for example a GFF tag or metada...</td>
+<td>Source-reported attribute name, unnormalized</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -372,7 +372,7 @@
 <tr>
 <td><a href="../attribute_cv_id/">attribute_cv_id</a></td>
 <td>0..1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td>A CURIE for what the key means, from an ontology or controlled vocabulary, fo...</td>
+<td>A CURIE for what the key means, from an ontology or controlled vocabulary</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -577,9 +577,15 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
 <span class="w">  </span><span class="nt">key</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">key</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Source-reported attribute name, unnormalized (for example a GFF tag</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or metadata key).</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Source-reported attribute name, unnormalized.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Key</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Name</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A GFF3 attribute tag, from a Pfam hit in the NMDC annotation file</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">nmdc_wfmgan-11-5xxrm214.2_pfam.gff (tests/data/valid/Attribute-001.yaml).</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">samp_store_temp</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A metadata key, here a MIxS slot name, from NMDC biosample nmdc:bsm-11-03dy0348</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">(tests/data/container/valid/Database-attribute-sample-sheet.yaml).</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Attribute</span>
@@ -602,10 +608,16 @@
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">attribute_cv_id</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">attribute_cv_id</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A CURIE for what the key means, from an ontology or controlled vocabulary,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for example edam:data_1667 (E-value) for both e-value and evalue. key keeps</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the source spelling either way.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A CURIE for what the key means, from an ontology or controlled vocabulary.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Attribute CV ID</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">key keeps the source spelling, so keys spelled differently can share one attribute_cv_id.</span>
+<span class="w">    </span><span class="nt">examples</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">edam:data_1667</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">E-value. NMDC annotation nmdc:wfmgan-11-5xxrm214.2 spells this</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">key e-value on Pfam hits (tests/data/valid/Attribute-002.yaml) and evalue</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">on KO and EC hits (tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml).</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">Both take this CURIE.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kb_cdm:attribute_cv_id</span>
