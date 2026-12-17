@@ -81,7 +81,6 @@ classes:
     is_a: Thing
     mixins:
       - Identified
-      - Measurable
     description: >-
       An entry in the NCBI Taxonomy: the reference identity shared by
       everything classified under it, such as its scientific name, genus
@@ -123,10 +122,13 @@ classes:
         sample kinds, as JGI does for viral samples.
       - >-
         Taxon-level facts, such as an expected genome size or a tolerated
-        pressure range, are Measurements targeting the taxon, not
-        dedicated columns: nmdc:Organism's estimated_size and gc_content,
-        and GOLD's per-organism measurements (Measurement-005), are stated
-        this way.
+        pressure range (nmdc:Organism's estimated_size and gc_content,
+        GOLD's per-organism measurements, Measurement-005), are not
+        modeled yet: this class is deliberately not Measurable, so plain
+        Measurements never point at reference records the way they point
+        at Samples. Whether such facts land as Attribute rows or as a
+        reference-scoped Measurement subclass is an open question from
+        this module's review.
     structured_aliases:
       - literal_form: OrganismTaxon
         predicate: EXACT_SYNONYM
@@ -172,7 +174,6 @@ classes:
     is_a: Thing
     mixins:
       - Identified
-      - Measurable
     description: >-
       A named genetic line of organisms within one taxon, maintained and
       propagated as a unit of genetic identity: a microbial strain or
