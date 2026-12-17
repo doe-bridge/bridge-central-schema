@@ -27,6 +27,8 @@ This is the project description.
 
 `src/ber_central_schema/schema/ber_central_schema.yaml` is the main schema, and every generated artifact for deployment comes from it. `src/ber_central_schema/schema/ber_central_schema_container.yaml` imports the main schema plus `database.yaml`, which defines a `Database` class with one list of records per table (`sample_rows` and `measurement_rows`). The container file is used only by tests, by whole-file examples in `tests/data/container/` and for loading mock data before a real database exists. To remove it, delete `ber_central_schema_container.yaml`, `database.yaml`, `tests/test_database.py` and `tests/data/container/`. The main schema does not change.
 
+The container keeps only the `Database` class out of deployed artifacts. Tables for abstract classes and mixins, such as `Thing`, `Identified` and `Measurable`, are still generated from the main schema until a step before SQL generation makes a copy of the schema without abstract classes and mixins, because turning them off breaks foreign keys in LinkML's gen-sqltables: https://github.com/linkml/linkml/issues/4166
+
 ## Developer Tools
 
 There are several pre-defined command-recipes available.

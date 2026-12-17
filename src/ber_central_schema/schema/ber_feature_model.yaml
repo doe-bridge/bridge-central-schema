@@ -1,7 +1,7 @@
 id: https://w3id.org/ber-data/bridge-central-schema/feature-model
 name: ber-feature-model
 title: BER unified feature model (draft)
-version: 0.1.0-bridge.1
+version: 0.1.0-bridge.2
 description: >-
   Draft LinkML model for genome and metagenome sequence features across BER data sources
   (NMDC, JGI IMG, KBase).
@@ -10,14 +10,17 @@ notes:
     (https://github.com/turbomam/feature-table-corpus/releases/tag/v0.1.0). The evidence and
     decision history behind each element, and the source-specific conversion tooling, stay in
     that repository and are not part of this module.
-  - Derived from v0.1.0, not identical to it, hence the version 0.1.0-bridge.1. This module has
-    no Dataset class. Whole files of contigs and features are Database documents, whose
-    contig_collection_rows, contig_rows and feature_rows lists are in database.yaml, which only
+  - Derived from v0.1.0, not identical to it. The first bridge copy, 0.1.0-bridge.1, differed
+    from v0.1.0 in the following ways, all kept here. This module has no Dataset class. Whole
+    files of contigs and features are Database documents, whose contig_collection_rows,
+    contig_rows and feature_rows lists are in database.yaml, which only
     ber_central_schema_container.yaml imports. The name slot is display_name with alias name, because the central schema
     defines its own name; the Feature class is SequenceFeature
     (https://github.com/doe-bridge/bridge-central-schema/pull/5#issuecomment-6081798384); the EDAM.DATA prefix is edam, with data_ in the local part; and note, dbxref, ontology_term and
     taxonomic_lineage are ordered, with the '.' strand described as not stranded
     (https://github.com/turbomam/feature-table-corpus/pull/172, after v0.1.0).
+  - 0.1.0-bridge.2 adds SequenceFeature.method and MethodEnum, from
+    https://github.com/turbomam/feature-table-corpus/pull/169.
 license: https://creativecommons.org/publicdomain/zero/1.0/
 
 prefixes:
@@ -124,6 +127,7 @@ classes:
       - seqid
       - source
       - feature_type
+      - method
       - start
       - end
       - coordinate_system
@@ -531,6 +535,30 @@ slots:
       - Confirmed 2026-09-18, a real RFAM/INFERNAL ncRNA hit used the generic term misc_feature
         here and put its Rfam covariance model accession in a lowercase model/accession
         attribute pair. The Rfam accession goes in dbxref as a CURIE (rfam:RF02005).
+  method:
+    slot_uri: bridge_central_schema:method
+    title: Method
+    range: MethodEnum
+    description: >-
+      The annotation method or reference database whose search produced this feature, such as
+      Pfam or KEGG Orthology.
+    notes:
+      - Distinct from feature_type, which says what kind of feature the row is (protein_hmm_match
+        for a Pfam hit), from source, which is the tool and version (GFF3 column 2), and from
+        generated_by, which is the run. Set it on evidence hits; leave it unset on gene and RNA
+        calls, where source already names the caller.
+      - feature_id has no required format, which is why method is a separate slot to filter on.
+        The IMG per-method converter in feature-table-corpus forms a hit's feature_id as
+        <source ID>|<method>|<accession> today, and should join the parts with underscores instead,
+        per the feature_id notes. In either form,
+        when method is set on such a hit it equals that middle part, except for TMHMM and SignalP
+        hits, whose feature_id carries the IMG file suffixes tmh and cleavage_sites while method
+        is tmhmm or signalp. Other data, such as tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml, ends hit IDs
+        in source-specific suffixes such as _pfam and _cath, which are not always MethodEnum
+        values (_cath is cath_funfam), so a method taken from a feature_id needs mapping.
+      - Added so one table can hold every method's hits and still be filtered or partitioned by
+        method. Before it, the method was only inside feature_id, and two converters spelled
+        SUPERFAMILY hits differently (supfam and superfamily).
   start:
     slot_uri: bridge_central_schema:start
     exact_mappings:
@@ -766,6 +794,28 @@ enums:
       score:
         description: A tool-specific score of no more specific kind.
         meaning: edam:data_1772
+  MethodEnum:
+    title: Method
+    description: Annotation method or reference database that produced an evidence hit.
+    permissible_values:
+      pfam:
+        description: Pfam protein families, https://www.ebi.ac.uk/interpro/entry/pfam/
+      cog:
+        description: Clusters of Orthologous Genes, https://www.ncbi.nlm.nih.gov/research/cog/
+      tigrfam:
+        description: TIGRFAMs protein families, https://www.ncbi.nlm.nih.gov/genome/annotation_prok/tigrfams/
+      smart:
+        description: SMART protein domains, https://smart.embl.de/
+      supfam:
+        description: SUPERFAMILY structural domain assignments, https://supfam.org/
+      cath_funfam:
+        description: CATH functional families (FunFams), https://www.cathdb.info/
+      ko_ec:
+        description: KEGG Orthology assignments and the EC numbers that come with them, https://www.genome.jp/kegg/ko.html
+      tmhmm:
+        description: TMHMM transmembrane helix predictions.
+      signalp:
+        description: SignalP signal peptide predictions.
   TopologyEnum:
     description: Reference topology used by location validation and distance queries.
     permissible_values:

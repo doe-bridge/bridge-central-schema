@@ -1,5 +1,5 @@
 # IDEaS enzyme assay: substrate conversion (percent) for the same sample.
-# Source: Argonne IDEaS tetrad_v1 Iceberg, sample_parameter id 446.
+# Source: Argonne IDEaS tetrad_v1 Iceberg warehouse (not yet published), sample_parameter id 446.
 observed_property: bridge_property:substrate_conversion
 feature_of_interest: RCT:MAXA
 raw_value: "23.044438657039525"

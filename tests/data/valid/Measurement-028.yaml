@@ -1,5 +1,5 @@
 # IDEaS enzyme assay: product titer measured by LC-MS quantitation.
-# Source: Argonne IDEaS tetrad_v1 Iceberg, sample_parameter id 445.
+# Source: Argonne IDEaS tetrad_v1 Iceberg warehouse (not yet published), sample_parameter id 445.
 observed_property: bridge_property:product_titer
 feature_of_interest: RCT:MAXA
 raw_value: "283.0565683573157"

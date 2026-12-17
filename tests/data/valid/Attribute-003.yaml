@@ -1,0 +1,7 @@
+# A free-standing Attribute row for the East River soil sample in
+# Sample-east-river-soil.yaml. The key and value are that NMDC biosample's
+# ecosystem_type, read on 2026-12-04 from
+# https://api.microbiomedata.org/biosamples/nmdc:bsm-11-kj72y166 .
+feature_of_interest: nmdc:bsm-11-kj72y166
+key: ecosystem_type
+value: Soil
