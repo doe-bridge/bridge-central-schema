@@ -774,6 +774,7 @@ slots:
     from_schema: https://w3id.org/ber-data/bridge-central-schema/core
     close_mappings:
     - nmdc:has_numeric_value
+    - OBI:0001937
     slot_uri: bridge_central_schema:numeric_value
     owner: Attribute
     domain_of:
@@ -1175,6 +1176,8 @@ slots:
       description: A metadata key, here a MIxS slot name, from NMDC biosample nmdc:bsm-11-03dy0348
         (tests/data/container/valid/Database-attribute-sample-sheet.yaml).
     from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
+    related_mappings:
+    - schema:name
     slot_uri: bridge_central_schema:key
     owner: Attribute
     domain_of:
@@ -1189,6 +1192,8 @@ slots:
     comments:
     - GFF3 writes a comma inside an attribute value as %2C. value stores the comma.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
+    close_mappings:
+    - schema:value
     slot_uri: bridge_central_schema:value
     owner: Attribute
     domain_of:
@@ -1210,6 +1215,8 @@ slots:
     from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
     exact_mappings:
     - kb_cdm:attribute_cv_id
+    close_mappings:
+    - schema:propertyID
     slot_uri: bridge_central_schema:attribute_cv_id
     owner: Attribute
     domain_of:
@@ -2343,6 +2350,8 @@ slots:
       description: A metadata key, here a MIxS slot name, from NMDC biosample nmdc:bsm-11-03dy0348
         (tests/data/container/valid/Database-attribute-sample-sheet.yaml).
     from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
+    related_mappings:
+    - schema:name
     is_a: key
     domain: Attribute
     slot_uri: bridge_central_schema:key
@@ -2363,6 +2372,8 @@ slots:
     comments:
     - GFF3 writes a comma inside an attribute value as %2C. value stores the comma.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
+    close_mappings:
+    - schema:value
     is_a: value
     domain: Attribute
     slot_uri: bridge_central_schema:value
@@ -2389,6 +2400,7 @@ slots:
     - kb_cdm:numeric_value
     close_mappings:
     - nmdc:has_numeric_value
+    - OBI:0001937
     is_a: numeric_value
     domain: Attribute
     slot_uri: bridge_central_schema:numeric_value
@@ -2844,6 +2856,10 @@ classes:
     from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
     exact_mappings:
     - bridge_central_schema:Attribute
+    close_mappings:
+    - schema:PropertyValue
+    related_mappings:
+    - nmdc:AttributeValue
     slots:
     - feature_of_interest
     - Attribute_key
@@ -3162,6 +3178,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-17T21:41:37'
+source_file_date: '2026-12-17T22:08:15'
 source_file_size: 1557
 
