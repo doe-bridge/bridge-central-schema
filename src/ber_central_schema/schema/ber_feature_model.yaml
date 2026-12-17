@@ -762,8 +762,7 @@ enums:
         title: Metagenome-Assembled Genome
         description: Sequences assembled from DNA of mixed community and binned.
         meaning: MIXS:0010011
-        # Each alias below is the MIxS label of the meaning; the deliberate
-        # checklist-not-genome-kind mapping is explained in the enum's notes.
+        # Aliases here and below are the MIxS labels of the meanings.
         aliases:
           - MIMAG
       metagenome:

@@ -1,15 +1,7 @@
-# Per-prefix OAK adapters for ontology-term validation (`just validate-terms`,
-# which runs src/ber_central_schema/validate_terms.py).
-#
-# A prefix listed here resolves labels live from that ontology, and any
-# unresolved, obsolete, or mislabeled term under it fails the run. A prefix
-# not listed here fails the run outright — unless it is on the skip list in
-# validate_terms.py (currently MIXS, which no OAK adapter can serve because
-# MIxS is LinkML, not OWL; those terms are reported unvalidated, see issue
-# #113 and INCATools/ontology-access-kit#963).
+# Per-prefix OAK adapters for `just validate-terms`
+# (src/ber_central_schema/validate_terms.py). Terms under prefixes not
+# listed here fail, except prefixes on that module's skip list.
 ontology_adapters:
-  # PECO (Plant Experimental Conditions Ontology) has a semantic-sql build.
   PECO: sqlite:obo:peco
-  # EDAM has one too; it keys terms as uppercase EDAM: CURIEs, which is why
-  # the schema writes EDAM:data_1667, not edam:data_1667.
+  # EDAM's build keys terms as uppercase EDAM: CURIEs.
   EDAM: sqlite:obo:edam

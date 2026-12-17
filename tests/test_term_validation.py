@@ -1,14 +1,7 @@
-"""The ontology-term guard rail itself: unvalidatable terms must not pass silently.
+"""Tests for the validate-terms gate (ber_central_schema.validate_terms).
 
-`just validate-terms` (and the validate-terms CI job) runs
-ber_central_schema.validate_terms over the full schema. These tests pin the
-policy that makes it binding: a term under a prefix with no adapter fails
-unless the prefix is on the explicit skip list, and anything the validator
-flags fails. They validate tiny throwaway schemas, never touch a prefix that
-has a live adapter, and so never need the network.
-
-MIXS is the one skipped prefix (issue #113): those terms pass UNVALIDATED,
-which is deliberate and loud, and one test documents exactly that gap.
+All tests use tiny throwaway schemas and avoid prefixes with live adapters,
+so they never need the network.
 """
 
 from pathlib import Path
@@ -46,7 +39,6 @@ enums:
 
 
 def test_unknown_prefix_fails(tmp_path):
-    """A term whose prefix has no adapter and no skip-list entry is a failure."""
     ok, report = validate_enum_value(
         tmp_path,
         """      probe:
@@ -58,12 +50,7 @@ def test_unknown_prefix_fails(tmp_path):
 
 
 def test_mixs_terms_skip_even_fabricated_ids(tmp_path):
-    """MIXS terms pass unvalidated — the deliberate, documented gap (issue #113).
-
-    Even a fabricated id passes, which is why AGENTS.md requires hand
-    verification of every MIXS id in review. The run must still say loudly
-    which terms it skipped.
-    """
+    """MIXS terms pass unvalidated but must be reported as skipped (issue #113)."""
     ok, report = validate_enum_value(
         tmp_path,
         """      probe:
@@ -76,7 +63,6 @@ def test_mixs_terms_skip_even_fabricated_ids(tmp_path):
 
 
 def test_cached_label_mismatch_fails(tmp_path):
-    """A resolvable term whose label matches nothing on the value is a failure."""
     cache = tmp_path / "cache" / "fake"
     cache.mkdir(parents=True)
     (cache / "terms.csv").write_text(
@@ -92,11 +78,9 @@ def test_cached_label_mismatch_fails(tmp_path):
 
 
 def test_skip_list_is_only_mixs():
-    """Growing the skip list is a policy change; it must be a conscious one."""
     assert SKIPPED_PREFIXES == {"MIXS"}
 
 
 def test_guard_rail_inputs_exist():
-    """The config and entry point the CI job depends on are in the repo."""
     assert DEFAULT_OAK_CONFIG.exists()
     assert DEFAULT_SCHEMA.exists()

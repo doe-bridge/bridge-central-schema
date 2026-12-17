@@ -1,18 +1,12 @@
-"""The ontology-term validation gate behind `just validate-terms` and CI.
+"""Ontology-term validation gate behind `just validate-terms` and CI.
 
-Wraps linkml-term-validator so the policy lives in one place: every enum
-meaning must resolve in its source ontology with a label that matches the
-permissible value, except for prefixes on the explicit skip list, which are
-reported but not validated. Any error, any warning, or any unvalidated term
-under a prefix NOT on the skip list fails the run — so a term under a new
-prefix cannot pass silently; someone has to either wire an adapter into
-oak_config.yaml or consciously extend the skip list.
+Fails on any linkml-term-validator error or warning, and on any term whose
+prefix has no adapter in oak_config.yaml unless the prefix is in
+SKIPPED_PREFIXES. Skipped terms are reported but not validated.
 
-MIXS is skipped because no OAK adapter can read MIxS, which is published as
-a LinkML schema rather than OWL. Every MIXS id therefore has to be verified
-by hand in review until that changes. See
-https://github.com/doe-bridge/bridge-central-schema/issues/113 and the
-upstream request https://github.com/INCATools/ontology-access-kit/issues/963.
+MIXS is skipped: no OAK adapter can read MIxS (a LinkML schema, not OWL).
+See https://github.com/doe-bridge/bridge-central-schema/issues/113 and
+https://github.com/INCATools/ontology-access-kit/issues/963.
 """
 
 import sys
@@ -81,8 +75,8 @@ def validate(
             + ", ".join(sorted(disallowed_prefixes))
         )
         lines.append(
-            "  Add an adapter for the prefix to oak_config.yaml, or (consciously)"
-            " add it to SKIPPED_PREFIXES in validate_terms.py."
+            "  Add an adapter for the prefix to oak_config.yaml, or add it to"
+            " SKIPPED_PREFIXES in validate_terms.py."
         )
 
     ok = not errors and not warnings and not disallowed_prefixes

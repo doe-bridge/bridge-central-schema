@@ -8,9 +8,7 @@
 raised-items:
   uv run python -m ber_central_schema.render_raised_items
 
-# Validate every enum meaning against its source ontology (id resolves, label
-# matches); MIXS terms are skipped pending issue #113. Required before any PR
-# that touches ontology terms; see AGENTS.md.
+# Validate enum meanings against their source ontologies (see AGENTS.md).
 [group('model development')]
 validate-terms:
   uv run python -m ber_central_schema.validate_terms
