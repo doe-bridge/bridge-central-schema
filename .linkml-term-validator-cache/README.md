@@ -14,7 +14,7 @@ id and label yourself against the source: the term's `title` in
 A MIXS term that has no row here fails validation on purpose: that is the
 prompt to go verify it. This directory can be retired entirely once OAK can
 read a LinkML schema as a vocabulary
-(<https://github.com/INCATools/ontology-access-kit> feature request).
+(<https://github.com/INCATools/ontology-access-kit/issues/963>).
 
 Prefixes with a live adapter (for example PECO and EDAM) also write rows
 here as an ordinary cache when the validator runs; those directories are
