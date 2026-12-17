@@ -78,7 +78,9 @@ slots:
     range: string
     description: >-
       The source's text for one value, as a string: not typed or normalized, with any escaping
-      the source format defines decoded (a GFF3 %2C is stored as a comma).
+      the source format defines decoded.
+    comments:
+      - GFF3 writes a comma inside an attribute value as %2C. value stores the comma.
   attribute_cv_id:
     title: Attribute CV ID
     range: uriorcurie
