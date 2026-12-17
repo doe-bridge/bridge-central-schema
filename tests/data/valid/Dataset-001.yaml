@@ -2,8 +2,6 @@
 id: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
 name: Soil survey draft
 description: Unpublished observations from a soil survey.
-associated_studies:
-  - urn:uuid:b8400b98-57d9-4200-99b2-c169e7d437b4
 temporal_coverage_start: '2025-04'
 temporal_coverage_end: '2025-10'
 spatial_coverage:

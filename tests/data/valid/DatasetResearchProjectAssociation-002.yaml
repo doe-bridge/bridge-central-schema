@@ -1,0 +1,3 @@
+# Synthetic example linking Dataset-001.yaml to ResearchProject-synthetic-watershed.yaml.
+dataset: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+research_project: urn:uuid:70ad6f28-95e9-44e6-a37e-ce9d2148ad55

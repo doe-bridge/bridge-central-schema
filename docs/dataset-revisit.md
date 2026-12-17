@@ -14,7 +14,7 @@ list when integrating another schema branch or mapping a new source dataset.
 | ID | Schema element | Current choice | Revisit when | Status | Issue or decision |
 | --- | --- | --- | --- | --- | --- |
 | DS-01 | `dataset.yaml` `essdive` prefix and mappings | Use the provisional ESS-DIVE elements URL for `close_mappings`. | The ESS-DIVE schema has a configured, stable term URL; check whether the mappings should use it. | Open | — |
-| DS-02 | `Dataset.associated_studies` | Store study or project identifiers as `uriorcurie` values. | Align the range and relationship semantics with the existing ResearchProject class in a separate update. | Open | — |
+| DS-02 | Dataset and project associations | Replace `Dataset.associated_studies` with DatasetResearchProjectAssociation rows referencing Dataset and ResearchProject records. | The endpoint ranges and general association semantics are settled. | Resolved | [Dataset and ResearchProject associations](#dataset-and-researchproject-associations) |
 | DS-04 | Local attribution classes | Remove the provisional people and organization classes; use the shared credit model when integrated. | This removal decision is settled; credit integration is tracked by DS-19. | Resolved | [Credit metadata preparation](#credit-metadata-preparation) |
 | DS-05 | Dataset attribution slots | Remove direct creator, contributor, and contact fields in preparation for shared credit metadata. | This removal decision is settled; credit integration is tracked by DS-19. | Resolved | [Credit metadata preparation](#credit-metadata-preparation) |
 | DS-06 | Dataset funder identifiers | Remove direct funder identifiers in favor of future structured credit funding references. | This placement decision is settled; credit integration is tracked by DS-19. | Resolved | [Credit metadata preparation](#credit-metadata-preparation) |
@@ -24,9 +24,9 @@ list when integrating another schema branch or mapping a new source dataset.
 | DS-11 | `Dataset.variable_measured`, `variable_measured_label` | Keep BRIDGE property IDs and unmatched free-text names in separate optional lists; entries are not paired by position. | This approach is similar to Measurements. Do people like it? | Open | — |
 | DS-12 | `Dataset` multivalued slots | Several Dataset slots currently allow multiple values (`multivalued: true`). | Confirm which slots should allow multiple values and whether any need a different cardinality. | Open | — |
 | DS-13 | Dataset contents and files | Dataset currently does not expose its constituent files. | Decide whether to add a separate class linking a dataset ID to a filename, description, and possibly a file ID. Some datasets provide file descriptions; others have informative filenames. | Open | — |
-| DS-14 | Study and Project concepts | `Dataset.associated_studies` allows identifiers for studies or projects without asserting that the concepts are equivalent; ResearchProject now models a funded research initiative. | Confirm how dataset associations relate to ResearchProject and whether a separate study-design concept is needed. | Open | — |
-| DS-15 | ESS-DIVE `Dataset.provider` and BRIDGE Study/Project | No ESS-DIVE provider mapping is assigned to `Dataset.associated_studies`. ESS-DIVE uses one primary DOE project as the dataset publisher. | Check whether that provider role fits the BRIDGE Study/Project concept and `associated_studies`, or needs a separate relationship. | Open | — |
-| DS-16 | ESS-DIVE provider IDs in `Dataset.associated_studies` | ESS-DIVE provider projects should be listed as associated studies, but their stable local IDs are bare identifiers rather than URI/CURIE values; the current ESS-DIVE example omits the provider. | Decide whether to namespace [ESS-DIVE project](https://data.ess-dive.lbl.gov/projects) IDs as URI/CURIE values or map them to BRIDGE Study IDs without implying that they are PIDs, then populate the example. | Open | — |
+| DS-14 | Study and Project concepts | Dataset associations target ResearchProject, a funded research initiative; this does not equate projects with study designs. | Separate study-design modelling is outside this association. | Resolved | [Dataset and ResearchProject associations](#dataset-and-researchproject-associations) |
+| DS-15 | ESS-DIVE `Dataset.provider` and BRIDGE ResearchProject | No ESS-DIVE provider mapping is assigned to DatasetResearchProjectAssociation. ESS-DIVE uses one primary DOE project as the dataset publisher. | Check whether the provider also warrants a general project association or only a publisher relationship in credit metadata. | Open | — |
+| DS-16 | ESS-DIVE provider project IDs | The current ESS-DIVE example has no project association; its provider's stable local ID is a bare identifier. | Decide whether to namespace [ESS-DIVE project](https://data.ess-dive.lbl.gov/projects) IDs or map them to BRIDGE ResearchProject record IDs without implying they are PIDs, then add a source-supported association. | Open | — |
 | DS-17 | Dataset funding and awards | Remove direct funding and award fields; future CreditMetadata funding references will pair a funder with grant details. | This placement decision is settled; credit integration is tracked by DS-19. | Resolved | [Credit metadata preparation](#credit-metadata-preparation) |
 | DS-18 | Dataset licensing | Remove the Dataset license slot and its requirement; future licenses belong in CreditMetadata. | At credit integration, decide whether a license should be required and how license identifiers or options are governed. | Open | [Credit metadata preparation](#credit-metadata-preparation) |
 | DS-19 | `Dataset.has_credit_metadata` | Add only a class TODO for a future slot with range CreditMetadata, matching ResearchProject. | The shared credit model merges; add the slot, restore deferred metadata through it, and reconcile validation requirements. | Open | [Credit metadata preparation](#credit-metadata-preparation) |
@@ -66,7 +66,9 @@ has no explicit Creator role or contributor-order field.
 Keep `temporal_coverage_start` and `temporal_coverage_end` on Dataset even though
 the credit model can express coverage as an event date. Their PartialDateTime
 range comes from the explicit measurements import. Spatial coverage, keywords,
-measured-variable fields, and study associations retain their current shapes.
+and measured-variable fields retain their current shapes. Project links now
+use [DatasetResearchProjectAssociation](#dataset-and-researchproject-associations)
+instead of the old `associated_studies` list and remain outside credit metadata.
 Methods remain a dataset-level summary pending a separate evaluation; no
 structured process relationship is introduced here.
 
@@ -113,7 +115,7 @@ mapping. The `essdive:` prefix is the provisional
 | `persistent_identifier` | No dedicated equivalent | close: `essdive:id` | close: `schema:identifier` | Retained on Dataset; do not substitute the credit record's id. |
 | `citation` | No dedicated equivalent | None declared | None declared | Retained on Dataset; its `slot_uri` is `dcterms:bibliographicCitation`, not `schema:citation`. |
 | `id` | No proposed transfer | None declared | `slot_uri: schema:identifier` (core) | Retained as the Dataset record id; credit records have their own identity. |
-| `associated_studies` | No proposed credit destination | None declared | None declared | Retained on Dataset; ResearchProject alignment remains open. |
+| `associated_studies` | No proposed credit destination | None declared | None declared | Removed from Dataset; each link becomes a DatasetResearchProjectAssociation row referencing the Dataset and ResearchProject record IDs. |
 | `spatial_coverage` | No proposed credit destination | close: `essdive:spatialCoverage` | `slot_uri: schema:spatialCoverage` | Retained on Dataset. |
 | `keywords` | No proposed credit destination | close: `essdive:keywords` | `slot_uri: schema:keywords` | Retained on Dataset. |
 | `variable_measured` | No proposed credit destination | close: `essdive:variableMeasured` | `slot_uri: schema:variableMeasured` | Retained on Dataset as BRIDGE property identifiers. |
@@ -169,3 +171,55 @@ are distinct from its mappings to `dcm:` and other vocabularies.
 - Name, description, and methods correspondences do not move those fields in
   this update. Temporal coverage remains on Dataset, while the dataset PID and
   formatted citation still need dedicated treatment during credit integration.
+
+## Dataset and ResearchProject associations
+
+DatasetResearchProjectAssociation is one flat row per Dataset and ResearchProject
+pair. It has exactly two required, single-valued fields, `dataset` and
+`research_project`, each a non-inlined reference to the corresponding record's
+`id`. A dataset may link to multiple projects and a project to multiple datasets.
+The association is general: it does not assert production, funding, ownership,
+or publication, and it has no relationship-type field or ontology mappings.
+
+This replaces the old `Dataset.associated_studies` list. For each old entry,
+create a ResearchProject record if one does not exist, using source metadata
+to establish its identity, and emit one association row using the Dataset id
+and ResearchProject id. Preserve existing record IDs where they already refer
+to the intended project. Do not substitute a dataset DOI for its BRIDGE record
+id or invent project links for datasets whose source gives no association.
+The migrated synthetic link is:
+
+```yaml
+dataset: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+research_project: urn:uuid:b8400b98-57d9-4200-99b2-c169e7d437b4
+```
+
+ResearchProject's `associated_products` continues to hold external product
+links, including publications, datasets without a BRIDGE Dataset record, and
+software. Links between existing BRIDGE Dataset and ResearchProject records
+belong in the association table. No inverse dataset list is stored on the
+project, so there is only one representation of each internal association.
+
+The class follows the no-id link-row shape of ContributorRoles on the locally
+available `origin/study-umbrella-modelling` branch and ProcessingSampleLink on
+`origin/umbrella-classes-draft`. Unlike the GenotypeVariant association on
+`origin/add-organism-taxon-and-strain`, it does not inherit Thing: current core
+guidance excludes pure join tables from Thing. It also has no Identified mixin,
+schema-level id, name, or description field.
+
+The `dataset_research_project_pair` unique key covers both endpoints. Generated
+SQL adds an integer storage primary key, two required text foreign keys to the
+Dataset and ResearchProject tables, and `UNIQUE (dataset, research_project)`.
+The generated storage key is not a field to supply in association YAML.
+Neither endpoint alone is unique. Record validation checks required fields and
+reference shape; it does not check whether targets exist or a pair appears
+more than once across records. A relational loader must enforce the declared
+foreign keys and uniqueness constraint; these are exercised against the actual
+generated DDL in SQLite with foreign-key enforcement enabled.
+
+The mock Database container has `dataset_rows`, `research_project_rows`, and
+`dataset_research_project_association_rows`. The self-contained synthetic
+example in `tests/data/container/valid/Database-dataset-research-project.yaml`
+uses two datasets, two projects, and three associations to demonstrate both
+directions of the many-to-many relationship. The real ESS-DIVE example gains
+no fabricated project association.
