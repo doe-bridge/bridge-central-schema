@@ -1275,7 +1275,7 @@ slots:
     name: target_id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/target_id
     description: What the hit aligned to, such as a Pfam accession or a reference
-      gene ID, as a CURIE where the source gives an accession (PFAM:PF13358).
+      gene ID, as a CURIE where the source gives an accession (pfam:PF13358).
     title: Target ID
     from_schema: https://w3id.org/ber-data/bridge-central-schema/feature-model
     mappings:
@@ -2143,7 +2143,7 @@ slots:
   product_sources:
     name: product_sources
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/product_sources
-    description: The accessions that justified the product call, as CURIEs, e.g. COG:COG3415.
+    description: The accessions that justified the product call, as CURIEs, e.g. cog.cluster:COG3415.
     title: Product sources
     notes:
     - Sources pack several accessions into one text value (COG3415/COG3335). A converter
@@ -3178,6 +3178,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-18T21:36:53'
+source_file_date: '2026-12-18T22:45:23'
 source_file_size: 1557
 
