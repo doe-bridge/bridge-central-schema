@@ -46,7 +46,7 @@ registered, please open a ticket at Bioregistry.io to request registration.  If 
 registries (possibly with differing syntax or case), we recommend using the bioregistry.io registry as the primary
 source of truth.
 
-Write each prefix as Bioregistry's preferred prefix, with exactly its case. `https://bioregistry.io/api/registry/<prefix>` returns it as `preferred_prefix`. Ontology prefixes keep their OBO Foundry case, such as `GO`, `ENVO` and `NCBITaxon`. Many database prefixes are lower case, such as `gold`, `doi` and `biosample`.
+Write each prefix as Bioregistry's preferred prefix, with exactly its case. `https://bioregistry.io/api/registry/<prefix>` returns it as `preferred_prefix`, and when a record has none, use its `prefix`. That gives ontology prefixes their usual case, such as `GO`, `ENVO` and `NCBITaxon`, and Bioregistry's spelling wins where another registry differs. Many database prefixes are lower case, such as `gold`, `doi` and `biosample`.
 
 Popular choices for identifier registry services include:
 
