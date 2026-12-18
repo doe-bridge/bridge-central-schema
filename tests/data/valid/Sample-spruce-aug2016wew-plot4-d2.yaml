@@ -1,0 +1,16 @@
+# NMDC biosample from the SPRUCE study nmdc:sty-11-33fbta56, collected
+# 2016-08-23, read 2026-12-18 from
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-13-4bfysc34 .
+# id, name and description are copied from that record. It has one level
+# of each of two crossed factors, so applied_treatments lists two ids.
+# The +4.5 level comes from air_temp_regm "+4.5 degrees C above ambient"
+# (other_treatment "below ground heat: +4.5 degrees C above ambient"),
+# and the elevated carbon dioxide level from gaseous_environment
+# "Elevated CO2 Exposure".
+id: nmdc:bsm-13-4bfysc34
+name: Aug2016WEW_Plot4_D2
+description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
+associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+applied_treatments:
+  - example:treatment-spruce-warming-plus-4-5
+  - example:treatment-spruce-co2-elevated

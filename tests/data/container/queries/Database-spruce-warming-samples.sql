@@ -24,7 +24,8 @@ JOIN "Experiment" e ON e."id" = s."associated_experiment"
 ORDER BY s."id";
 
 -- Depth of each sample by warming level, joining the design to an outcome
--- table through the sample.
+-- table through the sample. The filter keeps one factor, so a sample with
+-- two treatments appears once.
 SELECT t."name" AS treatment,
        s."id" AS sample_id,
        m."observed_property",
@@ -34,4 +35,15 @@ FROM "Sample" s
 JOIN "Sample_applied_treatments" sat ON sat."Sample_id" = s."id"
 JOIN "Treatment" t ON t."id" = sat."applied_treatments_id"
 JOIN "Measurement" m ON m."feature_of_interest" = s."id"
+WHERE t."factor_name" = 'temperature_differential'
 ORDER BY t."numeric_value", s."id";
+
+-- Every sample with the number and list of its applied treatments, so a
+-- sample with one level of each of two crossed factors shows two.
+SELECT s."id" AS sample_id,
+       COUNT(sat."applied_treatments_id") AS treatment_count,
+       array_agg(sat."applied_treatments_id" ORDER BY sat."applied_treatments_id") AS treatments
+FROM "Sample" s
+LEFT JOIN "Sample_applied_treatments" sat ON sat."Sample_id" = s."id"
+GROUP BY s."id"
+ORDER BY s."id";

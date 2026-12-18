@@ -1,5 +1,8 @@
 # The SPRUCE whole-ecosystem warming experiment with two of its warming
-# levels and one NMDC biosample from each level. The chain is
+# levels, both levels of its crossed carbon dioxide factor, and three NMDC
+# biosamples. Two June samples have one warming level each. One August
+# sample has a warming level and a carbon dioxide level, so it lists two
+# treatments. The chain is
 # Experiment <- part_of_experiment <- Treatment <- applied_treatments <-
 # Sample, and Measurement and Attribute rows name a sample in
 # feature_of_interest. Both samples were taken at 0.1 m on 2016-06-13, so
@@ -48,13 +51,32 @@ treatment_rows:
     raw_value: "+4.5 C"
     numeric_value: 4.5
     unit: Cel
+  # Treatment-spruce-co2-ambient.yaml
+  - id: example:treatment-spruce-co2-ambient
+    name: Ambient CO2
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+    factor_name: carbon_dioxide
+    factor_type: gaseous_regime
+    is_control: true
+    raw_value: Ambient CO2
+  # Treatment-spruce-co2-elevated.yaml
+  - id: example:treatment-spruce-co2-elevated
+    name: Elevated CO2 Exposure
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+    factor_name: carbon_dioxide
+    factor_type: gaseous_regime
+    raw_value: Elevated CO2 Exposure
 
 # NMDC records the warming level of each SPRUCE biosample in two fields,
 # air_temp_regm and other_treatment. For the samples below they read
 # "+0 degrees C above ambient" and "below ground heat: +0 degrees C above
 # ambient" on nmdc:bsm-13-w3sk3718, and "+4.5 degrees C above ambient" and
 # "below ground heat: +4.5 degrees C above ambient" on nmdc:bsm-13-bgefg837.
-# applied_treatments carries that level as a Treatment id.
+# On the August samples NMDC also records the carbon dioxide level in
+# gaseous_environment. nmdc:bsm-13-4bfysc34 has "+4.5 degrees C above
+# ambient" in air_temp_regm and "Elevated CO2 Exposure" in
+# gaseous_environment. applied_treatments carries each level as a
+# Treatment id, one per factor.
 sample_rows:
   # Sample-spruce-june2016wew-6-10.yaml
   # https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-13-w3sk3718
@@ -72,6 +94,15 @@ sample_rows:
     associated_experiment: example:experiment-spruce-whole-ecosystem-warming
     applied_treatments:
       - example:treatment-spruce-warming-plus-4-5
+  # Sample-spruce-aug2016wew-plot4-d2.yaml
+  # https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-13-4bfysc34
+  - id: nmdc:bsm-13-4bfysc34
+    name: Aug2016WEW_Plot4_D2
+    description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
+    associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+    applied_treatments:
+      - example:treatment-spruce-warming-plus-4-5
+      - example:treatment-spruce-co2-elevated
 
 measurement_rows:
   # Measurement-031.yaml, the depth of nmdc:bsm-13-w3sk3718
@@ -92,6 +123,15 @@ measurement_rows:
     source_system: ber_registry:schema-nmdc-schema
     source_record_id: nmdc:bsm-13-bgefg837
     source_field: depth
+  # Measurement-033.yaml, the depth of nmdc:bsm-13-4bfysc34
+  - observed_property: bridge_property:depth
+    feature_of_interest: nmdc:bsm-13-4bfysc34
+    raw_value: "0.1"
+    numeric_value: 0.1
+    unit: m
+    source_system: ber_registry:schema-nmdc-schema
+    source_record_id: nmdc:bsm-13-4bfysc34
+    source_field: depth
 
 attribute_rows:
   # Attribute-004.yaml, the collection date of nmdc:bsm-13-w3sk3718
@@ -102,3 +142,8 @@ attribute_rows:
   - feature_of_interest: nmdc:bsm-13-bgefg837
     key: collection_date
     value: "2016-06-13"
+  # Attribute-006.yaml, the collection date of nmdc:bsm-13-4bfysc34 as the
+  # source writes it
+  - feature_of_interest: nmdc:bsm-13-4bfysc34
+    key: collection_date
+    value: "2016-08-23 00:00:00"
