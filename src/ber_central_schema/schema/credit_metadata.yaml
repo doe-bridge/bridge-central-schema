@@ -15,6 +15,7 @@ prefixes:
   dcm: https://kbase.github.io/credit_engine/
   OBI: "http://purl.obolibrary.org/obo/OBI_"
   ror: 'https://bioregistry.io/ror:'
+  doi: 'https://bioregistry.io/doi:'
   EFO: "http://www.ebi.ac.uk/efo/EFO_"
   orcid: "https://orcid.org/"
   DataCite: http://purl.org/spar/datacite/
