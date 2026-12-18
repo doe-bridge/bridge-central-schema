@@ -21,13 +21,27 @@ DANGLING_DERIVED_FROM = (
     "derived_from names a sample that is not in the file, so its Sample_derived_from row "
     "breaks the foreign key to Sample"
 )
+# Examples with rows the database refuses for a reason in the example itself: the reason, and
+# each refused row as (table, the id it fails on). Any other refusal, or a missing one, fails.
 REFUSED_FOR_A_REASON_IN_THE_EXAMPLE = {
-    "Database-attribute-sample-sheet.yaml": DANGLING_DERIVED_FROM,
-    "Database-sample-processing.yaml": DANGLING_DERIVED_FROM,
+    "Database-attribute-sample-sheet.yaml": (
+        DANGLING_DERIVED_FROM,
+        [
+            ("Sample_derived_from", "nmdc:bsm-11-ny2ak907"),
+            ("Sample_derived_from", "nmdc:bsm-11-s1dqva16"),
+            ("Sample_derived_from", "nmdc:bsm-11-w8tdk409"),
+        ],
+    ),
+    "Database-sample-processing.yaml": (DANGLING_DERIVED_FROM, [("Sample_derived_from", "nmdc:bsm-11-kj72y166")]),
     "Database-credit-grow-and-blue-hole.yaml": (
-        "two credit records cite the same award DOI, and PermanentID is keyed by the identifier alone"
+        "two credit records cite the same award DOI, and PermanentID is keyed by the identifier alone",
+        [("PermanentID", "doi:10.46936/10.25585/60001289")],
     ),
 }
+
+
+def refused_key(refusal):
+    return refusal.table, refusal.row.get("derived_from_id", refusal.row.get("id"))
 
 
 @pytest.fixture(scope="module")
@@ -49,19 +63,15 @@ def test_tables_follow_their_foreign_keys(container_loader):
                 assert order.index(target) < order.index(table.name), (table.name, target)
 
 
-@pytest.mark.parametrize(
-    "path",
-    [
-        pytest.param(p, marks=pytest.mark.xfail(strict=True, reason=REFUSED_FOR_A_REASON_IN_THE_EXAMPLE[p.name]))
-        if p.name in REFUSED_FOR_A_REASON_IN_THE_EXAMPLE
-        else p
-        for p in sorted((CONTAINER / "valid").glob("*.yaml"))
-    ],
-    ids=lambda p: p.name,
-)
+@pytest.mark.parametrize("path", sorted((CONTAINER / "valid").glob("*.yaml")), ids=lambda p: p.name)
 def test_valid_container_example_loads_without_refused_rows(container_loader, path):
     _, plan = load(container_loader, path)
-    assert [str(r) for r in plan.refused] == []
+    if path.name not in REFUSED_FOR_A_REASON_IN_THE_EXAMPLE:
+        assert [str(r) for r in plan.refused] == []
+        return
+    reason, expected = REFUSED_FOR_A_REASON_IN_THE_EXAMPLE[path.name]
+    assert sorted(refused_key(r) for r in plan.refused) == sorted(expected), [str(r) for r in plan.refused]
+    pytest.xfail(reason)
 
 
 def test_pivot_view_runs_on_the_loaded_attribute_table(container_loader):
@@ -114,3 +124,9 @@ def test_cli_writes_results_as_tsv_files(tmp_path):
     refused = (results / "refused.tsv").read_text().splitlines()
     assert refused[0] == "table\terror\trow"
     assert len(refused) == 1 + 3
+
+
+def test_pivot_view_name_that_needs_quoting(container_loader):
+    con, _ = load(container_loader, SAMPLE_SHEET)
+    columns, rows = loader.pivot_sample_sheet(con, SAMPLE_SHEET, "sample-sheet")
+    assert columns[0] == "sample_id" and len(rows) == 2

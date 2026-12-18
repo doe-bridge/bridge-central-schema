@@ -279,9 +279,10 @@ def run_queries(con: duckdb.DuckDBPyConnection, sql: str) -> list[tuple[str, lis
 
 def pivot_sample_sheet(con: duckdb.DuckDBPyConnection, example: Path, view: str) -> tuple[list[str], list[tuple]]:
     """Create the attribute_pivot_view view over the loaded Attribute table and return its rows."""
-    sql, _ = pivot.pivot_view_sql(pivot.read_rows(example), view, table='"Attribute"', dialect="duckdb")
+    quoted = pivot.quote_identifier(view)
+    sql, _ = pivot.pivot_view_sql(pivot.read_rows(example), quoted, table='"Attribute"', dialect="duckdb")
     con.execute(sql)
-    cursor = con.execute(f"SELECT * FROM {pivot.quote_identifier(view)} ORDER BY sample_id")
+    cursor = con.execute(f"SELECT * FROM {quoted} ORDER BY sample_id")
     return [d[0] for d in cursor.description], cursor.fetchall()
 
 
