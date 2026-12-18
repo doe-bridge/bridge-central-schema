@@ -1,0 +1,163 @@
+id: https://w3id.org/ber-data/bridge-central-schema/dataset
+name: dataset
+title: BRIDGE Dataset Module
+description: >-
+  Metadata for an identifiable collection of related data and metadata.
+  A dataset may be unpublished or published, and may relate to multiple
+  research projects.
+license: Apache-2.0
+version: 0.5.0
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  bridge_property: https://w3id.org/ber-data/bridge-property/
+  schema: http://schema.org/
+  dcterms: http://purl.org/dc/terms/
+  essdive: https://ess-dive.github.io/essdive-linkml-schemas/elements/
+
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - core
+  - measurements
+
+classes:
+
+  Dataset:
+    is_a: Thing
+    mixins:
+      - Identified
+    class_uri: schema:Dataset
+    description: >-
+      An identifiable collection of related data and metadata that can be
+      shared or cited, whether or not it has been published.
+    close_mappings:
+      - essdive:Dataset
+    slots:
+      - name
+      - description
+      - persistent_identifier
+      - temporal_coverage_start
+      - temporal_coverage_end
+      - spatial_coverage
+      - keywords
+      - variable_measured_label
+      - methods
+      - citation
+    slot_usage:
+      name:
+        required: true
+        description: A human-readable title for the dataset.
+        close_mappings:
+          - essdive:name
+      description:
+        recommended: true
+        close_mappings:
+          - essdive:description
+    comments:
+      - >-
+        The inherited id identifies the BRIDGE dataset record. A published
+        dataset's persistent identifier is separate because it need not
+        identify the BRIDGE record.
+      - >-
+        The ESS-DIVE mapping denotes a similar dataset metadata profile, not
+        identical validation requirements. ESS-DIVE's required deposit fields
+        are not enforced here; this class requires an id and a dataset name.
+      - >-
+        Attribution, funding, licenses, publication dates, related works, and
+        landing and access URLs are deferred to shared credit metadata. Until
+        that model is integrated, Dataset has no slots for those values.
+      - >-
+        The dataset's own persistent identifier and formatted citation remain
+        here because the credit metadata draft has no dedicated equivalents.
+        Temporal coverage remains here independently of credit lifecycle dates.
+      - >-
+        Associations with ResearchProject records are stored separately in
+        DatasetResearchProjectAssociation rows, one per dataset and project pair.
+      - >-
+        Identified measured variables are stored separately in
+        DatasetVariableMeasuredAssociation rows, one per dataset and property
+        pair. variable_measured_label retains unmatched free-text names.
+    todos:
+      - >-
+        Add a has_credit_metadata slot (range CreditMetadata) once the credit
+        metadata modelling on study-umbrella-modelling is merged in.
+      - >-
+        Make the spatial_coverage slot have a range of PhysicalFeature once
+        the physical feature modeling on physical-feature-location is merged in.
+      - >-
+        Evaluate whether the dataset-level methods summary should remain here,
+        be represented by CreditMetadata resource_descriptions with type
+        methods, or be complemented by structured process provenance.
+      - >-
+        Evaluate whether temporal_coverage_start and temporal_coverage_end can
+        be supported by credit_metadata. There is an event type 'coverage' for
+        event but the Event.date seems to only be able to take a single date.
+
+slots:
+
+  persistent_identifier:
+    range: uriorcurie
+    description: >-
+      A persistent identifier for the published dataset, such as a DOI URL.
+      Distinct from the BRIDGE record id.
+    close_mappings:
+      - schema:identifier
+      - essdive:id
+
+  temporal_coverage_start:
+    range: PartialDateTime
+    description: Earliest time represented by the data, at the source's precision.
+    related_mappings:
+      - schema:startDate
+    close_mappings:
+      - essdive:startDate
+
+  temporal_coverage_end:
+    range: PartialDateTime
+    description: Latest time represented by the data, at the source's precision.
+    related_mappings:
+      - schema:endDate
+    close_mappings:
+      - essdive:endDate
+
+  spatial_coverage:
+    range: uriorcurie
+    multivalued: true
+    minimum_cardinality: 1
+    slot_uri: schema:spatialCoverage
+    description: Physical locations covered by the dataset.
+    close_mappings:
+      - essdive:spatialCoverage
+
+  keywords:
+    multivalued: true
+    slot_uri: schema:keywords
+    description: Terms that support discovery of the dataset.
+    close_mappings:
+      - essdive:keywords
+
+  variable_measured_label:
+    range: string
+    multivalued: true
+    description: >-
+      Names of measured variables as free text, when no BRIDGE property
+      identifier exists. Use DatasetVariableMeasuredAssociation rows whenever
+      an identifier exists.
+    close_mappings:
+      - essdive:variableMeasured
+
+  methods:
+    description: >-
+      A high-level summary of methods used to collect, process, or analyze
+      the data included in the dataset.
+    close_mappings:
+      - schema:measurementTechnique
+      - essdive:measurementTechnique
+
+  citation:
+    range: string
+    slot_uri: dcterms:bibliographicCitation
+    description: A formatted citation for this dataset itself.

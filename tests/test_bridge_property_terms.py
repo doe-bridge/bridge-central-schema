@@ -1,8 +1,10 @@
 """Every bridge_property: ID used in examples or mappings must be defined in the term list."""
 
 import csv
-import re
 from pathlib import Path
+
+import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 TERMS = ROOT / "src" / "ber_central_schema" / "terms" / "bridge_property.tsv"
@@ -17,12 +19,41 @@ def defined_ids():
     return {r["id"] for r in rows}
 
 
+def property_ids(document):
+    """Read scalar property references, including rows nested in a Database."""
+    if isinstance(document, dict):
+        found = {
+            value for key, value in document.items()
+            if key in {"observed_property", "variable_measured"} and isinstance(value, str)
+        }
+        for value in document.values():
+            found.update(property_ids(value))
+        return found
+    if isinstance(document, list):
+        return {identifier for row in document for identifier in property_ids(row)}
+    return set()
+
+
 def test_example_ids_are_defined():
+    defined = defined_ids()
     used = set()
-    for path in DATA_DIR.rglob("*.yaml"):
-        used.update(re.findall(r"observed_property:\s*(bridge_property:\S+)", path.read_text()))
-    assert used, "no observed_property values found, so this check could not fail"
-    assert used - defined_ids() == set()
+    paths = sorted((DATA_DIR / "valid").glob("*.yaml"))
+    paths += sorted((DATA_DIR / "container" / "valid").glob("*.yaml"))
+    for path in paths:
+        identifiers = property_ids(yaml.safe_load(path.read_text()))
+        assert identifiers - defined == set(), f"{path}: undefined property IDs: {identifiers - defined}"
+        used.update(identifiers)
+    assert used, "no property references found, so this check could not fail"
+
+
+@pytest.mark.parametrize("in_container", [False, True])
+def test_membership_check_detects_well_formed_undefined_property(in_container):
+    """A valid CURIE shape alone must not pass the example vocabulary check."""
+    unknown = "bridge_property:undefined_test_property"
+    document = {"dataset": "urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9", "variable_measured": unknown}
+    if in_container:
+        document = {"dataset_variable_measured_association_rows": [document]}
+    assert property_ids(document) - defined_ids() == {unknown}
 
 
 def test_mapping_subjects_are_defined():

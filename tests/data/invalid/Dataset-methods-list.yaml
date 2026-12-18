@@ -1,0 +1,6 @@
+# Synthetic counter-example derived from tests/data/valid/Dataset-002.yaml:
+# methods takes a single text string, not a list, even when the list has one item.
+id: urn:uuid:f1fa4dfe-343a-4e69-9171-63be5879f141
+name: Watershed measurements
+methods:
+  - Continuous sensor monitoring.

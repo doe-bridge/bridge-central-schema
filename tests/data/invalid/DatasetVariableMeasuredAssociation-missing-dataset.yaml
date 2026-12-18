@@ -1,0 +1,3 @@
+# Synthetic counter-example derived from DatasetVariableMeasuredAssociation-001.yaml:
+# the required Dataset reference is missing.
+variable_measured: bridge_property:soil_organic_carbon_content
