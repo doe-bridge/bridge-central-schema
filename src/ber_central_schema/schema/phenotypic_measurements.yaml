@@ -1,0 +1,132 @@
+---
+id: https://w3id.org/ber-data/bridge-central-schema/phenotypic_measurements
+name: phenotypic_measurements
+title: BRIDGE Phenotypic measurements module
+description: >-
+  The PhenotypicMeasurement class: a Measurement of an observable
+  characteristic of an organism, carrying the trait as ontology terms
+  alongside the inherited value, method, target and provenance slots.
+license: Apache-2.0
+see_also:
+  - https://github.com/doe-bridge/bridge-central-schema
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  # PPEO is the OWL rendering of MIAPPE, so ppeo mappings carry MIAPPE names.
+  ppeo: http://purl.org/ppeo/PPEO.owl#
+  # Prefixes for the trait term examples.
+  TO: http://purl.obolibrary.org/obo/TO_
+  PO: http://purl.obolibrary.org/obo/PO_
+  PATO: http://purl.obolibrary.org/obo/PATO_
+  CL: http://purl.obolibrary.org/obo/CL_
+  METPO: https://w3id.org/metpo/
+
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+  - measurements
+
+classes:
+
+  PhenotypicMeasurement:
+    is_a: Measurement
+    description: >-
+      A measurement of an observable characteristic of an organism: a
+      plant's shoot area, an isolate's growth temperature range. The
+      trait is named as ontology terms; the value, method, time, target
+      and provenance slots are inherited from Measurement.
+    comments:
+      - >-
+        Use trait_term when one pre-composed trait term exists: TO or
+        OBA for plants, METPO or OBA for microbes. Use trait_entity_term
+        and trait_characteristic_term when the source reports the entity
+        and the characteristic separately. Do not compose new terms.
+      - >-
+        At least one of trait_term or trait_entity_term must be
+        populated. A record with neither is a plain Measurement.
+      - >-
+        feature_of_interest stays uriorcurie: the target is a Sample for
+        a measured individual, or a strain or organism id for a fact
+        stated about a line, like the GOLD organism records.
+      - >-
+        Community-level sequencing datasets usually have no phenotypic
+        measurements. This class applies when an isolate, a plant or
+        another organism-representing sample was characterized.
+    any_of:
+      - slot_conditions:
+          trait_term:
+            required: true
+      - slot_conditions:
+          trait_entity_term:
+            required: true
+    related_mappings:
+      - ppeo:observed_variable
+    slots:
+      - trait_term
+      - trait_entity_term
+      - trait_characteristic_term
+
+slots:
+
+  trait_term:
+    range: uriorcurie
+    description: >-
+      The trait measured, as one pre-composed ontology term: TO or OBA
+      for plants, METPO or OBA for microbes.
+    comments:
+      - "MIAPPE: trait accession number."
+      - >-
+        A pre-composed term can carry more than its entity and
+        characteristic parts: TO:0000552 (shoot dry weight) states the
+        drying condition, which PO:0009006 (shoot system) plus
+        PATO:0000125 (mass) alone would lose. Prefer trait_term when
+        one exists.
+    examples:
+      - value: TO:0000207
+        description: >-
+          plant height; the post-composed equivalent is PO:0000003
+          (whole plant) + PATO:0000119 (height)
+      - value: TO:0000552
+        description: shoot dry weight
+      - value: METPO:1000306
+        description: temperature range, for a microbial growth
+          temperature range as GOLD reports it
+    close_mappings:
+      - ppeo:trait
+
+  trait_entity_term:
+    range: uriorcurie
+    description: >-
+      The entity the trait is measured on, when the source reports it
+      separately from the characteristic: a plant part, the whole plant,
+      a group of plants. Plant Ontology for plants.
+    comments:
+      - "MIAPPE: trait entity accession number."
+    examples:
+      - value: PO:0009006
+        description: >-
+          shoot system; with PATO:0001323 (area) it states shoot area,
+          which has no pre-composed TO term
+      - value: PO:0025034
+        description: leaf; with PATO:0000122 (length) it states leaf length
+      - value: CL:0000000
+        description: cell; with PATO:0000052 (shape) it states cell shape
+
+  trait_characteristic_term:
+    range: uriorcurie
+    description: >-
+      The characteristic measured, when the source reports it
+      separately: size, area, concentration. PATO.
+    comments:
+      - "MIAPPE: trait characteristic accession number."
+    examples:
+      - value: PATO:0001323
+        description: area
+      - value: PATO:0000122
+        description: length
+      - value: PATO:0000052
+        description: shape

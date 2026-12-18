@@ -31,6 +31,7 @@ INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
 ROWS_SLOT_CLASS = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
+    "phenotypic_measurement_rows": "PhenotypicMeasurement",
     "attribute_rows": "Attribute",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
@@ -43,6 +44,7 @@ ROWS_SLOT_CLASS = {
 ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
+    "phenotypic_measurement_rows": "PhenotypicMeasurement",
     "attribute_rows": "Attribute",
 }
 

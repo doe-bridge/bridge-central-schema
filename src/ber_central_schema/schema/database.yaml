@@ -39,6 +39,7 @@ imports:
   - samples
   - measurements
   - attributes
+  - phenotypic_measurements
   - ber_feature_model
   - process
 
@@ -78,6 +79,7 @@ classes:
     slots:
       - sample_rows
       - measurement_rows
+      - phenotypic_measurement_rows
       - attribute_rows
       - contig_collection_rows
       - contig_rows
@@ -101,6 +103,16 @@ slots:
       flat Measurement record, which becomes one row of the Measurement
       table.
     range: Measurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  phenotypic_measurement_rows:
+    description: >-
+      The PhenotypicMeasurement records in this file or mock database. Each
+      item is one flat PhenotypicMeasurement record, which becomes one row
+      of the PhenotypicMeasurement table.
+    range: PhenotypicMeasurement
     multivalued: true
     inlined: true
     inlined_as_list: true
