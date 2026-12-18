@@ -14,7 +14,7 @@ version: 0.5.0
 prefixes:
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
   linkml: https://w3id.org/linkml/
-  bervo: https://w3id.org/bervo/
+  BERVO: https://w3id.org/bervo/BERVO_
   nmdc: https://w3id.org/nmdc/
   sosa: http://www.w3.org/ns/sosa/
   METPO: https://w3id.org/metpo/
