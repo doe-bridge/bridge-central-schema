@@ -101,42 +101,36 @@ def test_pivot_view_runs_on_the_loaded_attribute_table(container_loader):
 
 def test_pivot_sample_sheet_matches_the_view_built_by_hand(container_loader):
     con, _ = load(container_loader, SAMPLE_SHEET)
-    columns, rows = loader.pivot_sample_sheet(con, SAMPLE_SHEET, "sample_sheet")
+    columns, rows = loader.pivot_sample_sheet(con, SAMPLE_SHEET)
     assert columns[0] == "sample_id"
     assert [row[0] for row in rows] == ["nmdc:bsm-11-03dy0348", "nmdc:bsm-11-kj72y166"]
 
 
-def test_cli_exits_non_zero_on_a_refused_row_unless_allowed(tmp_path):
-    out = tmp_path / "sample-processing.duckdb"
-    assert loader.main([str(SAMPLE_PROCESSING), str(out)]) == 1
-    out.unlink()
-    assert loader.main([str(SAMPLE_PROCESSING), str(out), "--allow-refused"]) == 0
+@pytest.fixture
+def output(tmp_path, monkeypatch):
+    """Run the command line from the repository root with its output in tmp_path."""
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr(loader, "DUCKDB_DIR", tmp_path / "duckdb")
+    monkeypatch.setattr(loader, "RESULTS_DIR", tmp_path / "query-results")
+    return tmp_path
 
 
-def test_cli_writes_results_as_tsv_files(tmp_path):
-    out = tmp_path / "sheet.duckdb"
-    results = tmp_path / "results"
-    args = [str(SAMPLE_SHEET), str(out), "--allow-refused", "--pivot-view", "sample_sheet", "--results-dir", str(results)]
-    assert loader.main(args) == 0
+def test_build_exits_non_zero_on_a_refused_row_unless_allowed(output):
+    assert loader.main(["build", SAMPLE_PROCESSING.stem]) == 1
+    assert loader.main(["build", SAMPLE_PROCESSING.stem, "--allow-refused"]) == 0
+    assert (output / "duckdb" / f"{SAMPLE_PROCESSING.stem}.duckdb").exists()
+
+
+def test_query_needs_the_built_database(output):
+    with pytest.raises(FileNotFoundError):
+        loader.main(["query", SAMPLE_SHEET.stem])
+
+
+def test_query_writes_the_sample_sheet_as_tsv(output):
+    assert loader.main(["build", "--allow-refused", SAMPLE_SHEET.stem]) == 0
+    assert loader.main(["query", SAMPLE_SHEET.stem]) == 0
+    results = output / "query-results" / SAMPLE_SHEET.stem
+    assert sorted(p.name for p in results.iterdir()) == ["sample_sheet.tsv"]
     sheet = (results / "sample_sheet.tsv").read_text().splitlines()
     assert sheet[0].split("\t")[0] == "sample_id"
     assert [line.split("\t")[0] for line in sheet[1:]] == ["nmdc:bsm-11-03dy0348", "nmdc:bsm-11-kj72y166"]
-    refused = (results / "refused.tsv").read_text().splitlines()
-    assert refused[0] == "table\terror\trow"
-    assert len(refused) == 1 + 3
-
-
-def test_pivot_view_name_that_needs_quoting(container_loader):
-    con, _ = load(container_loader, SAMPLE_SHEET)
-    columns, rows = loader.pivot_sample_sheet(con, SAMPLE_SHEET, "sample-sheet")
-    assert columns[0] == "sample_id" and len(rows) == 2
-
-
-def test_cli_with_an_example_name_writes_everything_for_that_example(tmp_path, monkeypatch):
-    monkeypatch.chdir(ROOT)
-    monkeypatch.setattr(loader, "OUTPUT", tmp_path)
-    assert loader.main([SAMPLE_SHEET.stem]) == 0
-    assert (tmp_path / f"{SAMPLE_SHEET.stem}.duckdb").exists()
-    assert sorted(p.name for p in (tmp_path / SAMPLE_SHEET.stem).iterdir()) == ["refused.tsv", "sample_sheet.tsv"]
-    # A second run replaces the first instead of refusing the existing file.
-    assert loader.main([SAMPLE_SHEET.stem]) == 0

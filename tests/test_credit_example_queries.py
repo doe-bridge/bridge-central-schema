@@ -36,6 +36,12 @@ def test_credit_queries_return_the_documented_row_counts(credit):
     assert [len(rows) for _, _, rows in results] == [11, 1, 3, 15, 0]
 
 
-def test_cli_runs_the_credit_queries_when_refused_rows_are_allowed(tmp_path):
-    out = tmp_path / "credit.duckdb"
-    assert loader.main([str(CREDIT), str(out), "--allow-refused", "--query", str(CREDIT_QUERIES)]) == 0
+def test_query_writes_the_credit_query_results_as_tsv(tmp_path, monkeypatch):
+    monkeypatch.chdir(CREDIT.parents[4])
+    monkeypatch.setattr(loader, "DUCKDB_DIR", tmp_path / "duckdb")
+    monkeypatch.setattr(loader, "RESULTS_DIR", tmp_path / "query-results")
+    assert loader.main(["build", CREDIT.stem]) == 1
+    assert loader.main(["query", CREDIT.stem]) == 0
+    results = tmp_path / "query-results" / CREDIT.stem
+    counts = {p.name: len(p.read_text().splitlines()) - 1 for p in results.iterdir()}
+    assert counts == {"query-1.tsv": 11, "query-2.tsv": 1, "query-3.tsv": 3, "query-4.tsv": 15, "query-5.tsv": 0, "sample_sheet.tsv": 1}

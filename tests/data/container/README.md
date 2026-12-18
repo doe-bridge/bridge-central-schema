@@ -28,7 +28,7 @@ The credit metadata classes are being flattened into separate tables. This examp
 
 `tests/data/container/queries/` holds SQL queries over container examples, one file per example, named after it. Each query runs against the tables `gen-sqltables` makes from `src/ber_central_schema/schema/ber_central_schema_container.yaml`, with the example's rows loaded into them, and uses the table and column names `gen-sqltables` writes.
 
-`Database-credit-grow-and-blue-hole.sql` was run on 2026-12-18 in DuckDB 2.0.1. `just example-duckdb Database-credit-grow-and-blue-hole` loads the example into `examples/output/duckdb/Database-credit-grow-and-blue-hole.duckdb` and writes the refused rows and each query's result as TSV files in `examples/output/duckdb/Database-credit-grow-and-blue-hole/`. One row was refused: the JGI award DOI that two credit records cite, because `PermanentID` is keyed by the identifier alone. The queries show:
+`Database-credit-grow-and-blue-hole.sql` was run on 2026-12-18 in DuckDB 2.0.1. `just query-example-duckdb Database-credit-grow-and-blue-hole` builds `examples/output/duckdb/Database-credit-grow-and-blue-hole.duckdb`, reports the rows the database refuses, and writes each query's result to `examples/output/query-results/Database-credit-grow-and-blue-hole/query-1.tsv` and so on. One row was refused: the JGI award DOI that two credit records cite, because `PermanentID` is keyed by the identifier alone. The queries show:
 
 1. who is credited on each credit record, and in which roles (11 rows)
 2. the GROW sample's collection date, from its `Attribute` row (1 row)
