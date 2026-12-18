@@ -1,5 +1,7 @@
 # The GROW surface water sample from the Little Wind River, Wyoming, that the JGI
 # metatranscriptome dataset in Database-credit-grow-and-blue-hole.yaml was sequenced from.
-# Read 2026-12-18 from https://api.microbiomedata.org/nmdcschema/biosample_set/nmdc:bsm-11-je8b1157 .
+# The river and state come from the biosample's description, "Freshwater microbial communities from
+# Little Wind River, Wyoming, USA". Read 2026-12-18 from
+# https://api.microbiomedata.org/nmdcschema/biosample_set/nmdc:bsm-11-je8b1157 .
 id: nmdc:bsm-11-je8b1157
 name: WHONDRS_S19S_0009_SW

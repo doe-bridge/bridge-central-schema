@@ -1,12 +1,12 @@
 # Container examples
 
-Each file in `valid/` and `invalid/` is one `Database` document: lists of records, one list per table, as they would be loaded together. Every sample, measurement and attribute row in a valid file must also exist as a single-record example in `tests/data/valid` (checked by `test_valid_container_rows_are_existing_examples` in `tests/test_database.py`), so each of those records' sources is cited once, in that file's header comment. Other rows cite their sources in the container file's own comments.
+Each file in `tests/data/container/valid/` and `tests/data/container/invalid/` is one `Database` document: lists of records, one list per table, as they would be loaded together. Examples of a single record of one class are in `tests/data/valid/`, `tests/data/invalid/` and `tests/data/problem/`. Every sample, measurement and attribute row in a valid file must also exist as a single-record example in `tests/data/valid` (checked by `test_valid_container_rows_are_existing_examples` in `tests/test_database.py`), so each of those records' sources is cited once, in that file's header comment. Other rows cite their sources in the container file's own comments.
 
 ## One home for each fact
 
-A fact should be stored once, on the record it is about, in the slot meant for it. A copy elsewhere can disagree with the original, and a query has to join across tables to find out which value is right. When a fact has to appear in two places, the data provider is responsible for keeping the copies in step.
+A fact should be stored once, on the record it is about, in the slot meant for it. A copy elsewhere can disagree with the original, and a query has to join across tables to find out which value is right. When a fact has to appear in two places, who keeps the copies in step is not decided yet.
 
-`valid/Database-credit-grow-and-blue-hole.yaml` shows where each kind of fact goes today, and where some facts still sit in a second-best place because the schema has no better one yet.
+`tests/data/container/valid/Database-credit-grow-and-blue-hole.yaml` shows where each kind of fact goes today, and where some facts still sit in a second-best place because the schema has no better one yet.
 
 | fact | where the example puts it | why |
 |---|---|---|
