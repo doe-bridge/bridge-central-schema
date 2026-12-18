@@ -1,6 +1,7 @@
 # ESS-DIVE Sample Example. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-id: 10.58052/IEBWE009X
+id: doi:10.58052/IEBWE009X
 name: BE201907091COP0010
 description: Section of core collected in-between heated plot 1H and unheated control plot 1C from a deep soil warming experiment, outside the zone affected by experimental warming (over three meters away)
-derived_from: doi:10.58052/IEBWE009U
+derived_from:
+  - doi:10.58052/IEBWE009U
 sample_of: ENVO:00005769

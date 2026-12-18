@@ -2,128 +2,130 @@
 
 sample_rows:
 
-# Parent IGSN soil core. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417). 
+# Parent IGSN soil core. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
   - id: doi:10.58052/IEBWE009U
     name: BE201907091COP
     description: Collected in-between heated plot 1H and unheated control plot 1C from a deep soil warming experiment, outside the zone affected by experimental warming (over three meters away)
     sample_of: ENVO:00005769
 
-# Child IGSN, section of soil core. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417). 
-  - id: doi:10.58052/IEBWE009Y
+# Child IGSN, section of soil core. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+  - id: doi:10.58052/IEBWE009X
     name: BE201907091COP0010
     description: Section of core collected in-between heated plot 1H and unheated control plot 1C from a deep soil warming experiment, outside the zone affected by experimental warming (over three meters away)
-    derived_from: doi:10.58052/IEBWE009U
+    derived_from:
+      - doi:10.58052/IEBWE009U
     sample_of: ENVO:00005769
 
 attribute_rows:
 
 # Parent sample core - material. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: material
     value: soil
 # Parent sample core - purpose. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: purpose
     value: Microbiology; Biogeochemistry
 # Parent sample core - local environmental context. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: local_environmental_context
     value: mountain forest soil [ENVO_00005769]; forest soil [ENVO_00002261]; mountain [ENVO:00000081]
 # Parent sample core - biome. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: biome
     value: temperate woodand biome [ENVO_01000221]; temperate coniferous forest biome [ENVO_01000211]
 # Parent sample core - sample type. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: sample_type
     value: Marine and lacustrine samples > Core
 # Parent sample core - collection date/time. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: collection_datetime
-    value: 2019-07-09
+    value: "2019-07-09"
 # Parent sample core - collector name. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: collector_name
     value: Eoin L. Brodie
 # Parent sample core - sample collection method. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: sample_collection_method
     value: Coring
 # Parent sample core - sample collection method description. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: sample_collection_method_description
     value: Collected with a multi-stage corer 5 cm in diameter using a 10 kg hand-held slide-hammer
 # Parent sample core - project. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: project
     value: LBNL Belowground Biogeochemistry SFA
 # Parent sample core - current archive. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: current_archive
     value: Lawrence Berkeley National Laboratory; CA; USA
 # Parent sample core - current archive contact. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009U
+  - feature_of_interest: doi:10.58052/IEBWE009U
     key: current_archive_contact
     value: Eoin L. Brodie; elbrodie@lbl.gov
 
 
 # Child sample - material. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: material
     value: soil
 # Child sample - purpose. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: purpose
     value: Chracterization of enzyme kinetics and temperature sensitivity through the soil profile
 # Child sample - local environmental context. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: local_environmental_context
     value: mountain forest soil [ENVO_00005769]; forest soil [ENVO_00002261]; mountain [ENVO:00000081]
 # Child sample - biome. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: biome
     value: temperate woodand biome [ENVO_01000221]; temperate coniferous forest biome [ENVO_01000211]
 # Child sample - sample type. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: sample_type
     value: Marine and lacustrine samples > Core section
 # Child sample - collection date/time. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: collection_datetime
-    value: 2019-07-09
+    value: "2019-07-09"
+# SESAR reports 0-10 cm below surface for https://doi.org/10.58052/IEBWE009X; converted to metres below.
 # Child sample - depth min. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: core_depth_min
-    value: 0.1
+    value: "0.0"
 # Child sample - depth max. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: core_depth_max
-    value: 0.2
+    value: "0.1"
 # Child sample - depth unit. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: core_depth_unit
     value: M
 # Child sample - collector name. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: collector_name
     value: Eoin L. Brodie
 # Child sample - sample collection method. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: sample_collection_method
     value: Coring
 # Child sample - sample collection method description. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: sample_collection_method_description
     value: Collected with a multi-stage corer 5 cm in diameter using a 10 kg hand-held slide-hammer
 # Child sample - project. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: project
     value: LBNL Belowground Biogeochemistry SFA
 # Child sample - current archive. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: current_archive
     value: Lawrence Berkeley National Laboratory; CA; USA
 # Child sample - current archive contact. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-   - feature_of_interest: doi:10.58052/IEBWE009Y
+  - feature_of_interest: doi:10.58052/IEBWE009X
     key: current_archive_contact
     value: Eoin L. Brodie; elbrodie@lbl.gov
