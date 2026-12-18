@@ -8,8 +8,10 @@ description: >-
   classification shared by everything filed under it; Strain, a named
   genetic line within one taxon;
   Genotype, information about a line's genetic makeup; Variant, one VCF
-  site and alternate allele; GenotypeVariant, a genotype's call of one
-  variant; and VariantMeasurement, a measured fact about a variant. The
+  site and alternate allele; and GenotypeVariant, a genotype's call of
+  one variant. NCBITaxon, Strain and Variant are Measurable, so a
+  measured fact about a taxon, strain or variant is a plain Measurement
+  whose feature_of_interest is that record. The
   material individual is a Sample (samples.yaml), which points at the
   strain or taxon it represents through sample_of.
 license: Apache-2.0
@@ -81,6 +83,7 @@ classes:
     is_a: Thing
     mixins:
       - Identified
+      - Measurable
     description: >-
       An entry in the NCBI Taxonomy: the reference identity shared by
       everything classified under it, such as its scientific name, genus
@@ -123,12 +126,13 @@ classes:
       - >-
         Taxon-level facts, such as an expected genome size or a tolerated
         pressure range (nmdc:Organism's estimated_size and gc_content,
-        GOLD's per-organism measurements, Measurement-005), are not
-        modeled yet: this class is deliberately not Measurable, so plain
-        Measurements never point at reference records the way they point
-        at Samples. Whether such facts land as Attribute rows or as a
-        reference-scoped Measurement subclass is an open question from
-        this module's review.
+        GOLD's per-organism measurements, Measurement-005), are plain
+        Measurements whose feature_of_interest is the taxon: the class is
+        Measurable. A reference-scoped Measurement subclass, which would
+        only have constrained feature_of_interest to a reference record,
+        was judged not enough of an extension to warrant its own table in
+        this first iteration; the same decision removed
+        VariantMeasurement.
     structured_aliases:
       - literal_form: OrganismTaxon
         predicate: EXACT_SYNONYM
@@ -174,6 +178,7 @@ classes:
     is_a: Thing
     mixins:
       - Identified
+      - Measurable
     description: >-
       A named genetic line of organisms within one taxon, maintained and
       propagated as a unit of genetic identity: a microbial strain or
@@ -280,9 +285,8 @@ classes:
       - >-
         Measurements target the thing they describe: an inbreeding
         coefficient or heterozygosity targets the Strain, an allele
-        frequency targets the Variant as a VariantMeasurement, and
-        call-set quality stays with the dataset reference_publication
-        points at.
+        frequency targets the Variant, and call-set quality stays with
+        the dataset reference_publication points at.
       - >-
         Per-locus detail is GenotypeVariant rows. A genotype whose
         variation complement is a whole dataset, such as resequencing
@@ -324,7 +328,10 @@ classes:
       - >-
         Only the site columns of VCF are modeled: CHROM, POS, ID, REF and
         ALT. QUAL, FILTER and INFO describe one call set's evidence about
-        the site and go in VariantMeasurement rows. The id plays VCF's ID
+        the site and go in Measurement rows whose feature_of_interest is
+        the Variant: QUAL as a site-quality row, FILTER as a coded_value
+        row, and each INFO field as its own row. One site can carry rows
+        from many call sets. The id plays VCF's ID
         column: a dbSNP or EVA rs id when one exists, a minted id
         otherwise.
       - >-
@@ -332,8 +339,8 @@ classes:
         to the feature model's Contig and ContigCollection records.
       - >-
         Variant rows are for sites referenced individually: queried
-        loci, characterized mutations, sites carrying
-        VariantMeasurement evidence. A bulk call set, such as hundreds
+        loci, characterized mutations, sites carrying Measurement
+        evidence. A bulk call set, such as hundreds
         of resequenced accessions by millions of sites, stays in its
         VCF or other data file, pointed at by the describing Genotype's
         reference_publication (a dataset class can take that role once
@@ -403,24 +410,6 @@ classes:
       - genotype
       - variant
       - zygosity
-
-  VariantMeasurement:
-    is_a: Measurement
-    description: >-
-      A Measurement whose target is a Variant: one fact a call set,
-      population study or annotation source states about the site, such
-      as an allele frequency, a site quality or a filter status, with the
-      usual Measurement slots for value, unit, method, time and source.
-    comments:
-      - >-
-        VCF's per-site evidence columns go here: QUAL as a site-quality
-        row, FILTER as a coded_value row, and each INFO field as its own
-        row. One site can carry rows from many call sets.
-    slot_usage:
-      feature_of_interest:
-        range: Variant
-        required: true
-        description: The Variant the stated fact is about.
 
 slots:
 

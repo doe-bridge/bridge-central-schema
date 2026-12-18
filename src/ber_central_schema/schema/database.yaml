@@ -19,7 +19,7 @@ comments:
   - >-
     The list slots cover the classes this schema defines whose records can
     be rows of their own: Sample, Measurement, Attribute, NCBITaxon,
-    Strain, Genotype, Variant, GenotypeVariant, VariantMeasurement,
+    Strain, Genotype, Variant, GenotypeVariant,
     ContigCollection, Contig and SequenceFeature. An Attribute row in
     attribute_rows names the record it describes in feature_of_interest.
     FeatureLocation, LocationPart and AlignmentTarget get no list, because
@@ -84,7 +84,6 @@ classes:
       - genotype_rows
       - variant_rows
       - genotype_variant_rows
-      - variant_measurement_rows
       - contig_collection_rows
       - contig_rows
       - feature_rows
@@ -194,16 +193,6 @@ slots:
       is one flat GenotypeVariant association record, which becomes one row
       of the GenotypeVariant table.
     range: GenotypeVariant
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-
-  variant_measurement_rows:
-    description: >-
-      The VariantMeasurement records in this file or mock database. Each
-      item is one flat VariantMeasurement record, which becomes one row of
-      the VariantMeasurement table.
-    range: VariantMeasurement
     multivalued: true
     inlined: true
     inlined_as_list: true
