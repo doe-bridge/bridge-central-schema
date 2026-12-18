@@ -1,0 +1,13 @@
+# The +0 level of the SPRUCE temperature differential factor: enclosure
+# built, heaters installed, no heating. The reference level is a record
+# of its own, so unheated plots point at it rather than at nothing.
+# Derived from Treatment-spruce-warming-plus-4-5.yaml.
+id: example:treatment-spruce-warming-plus-0
+name: "+0 C above ambient"
+part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+factor_name: temperature_differential
+factor_type: soil_temperature_regime
+is_control: true
+raw_value: "+0 C"
+numeric_value: 0
+unit: Cel

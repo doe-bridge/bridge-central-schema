@@ -1,4 +1,8 @@
 # NMDC biosample, https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-kj72y166 .
+# associated_experiment points at the survey it was collected in
+# (Experiment-east-river-soil-survey.yaml). applied_treatments is empty:
+# the survey varied nothing.
 id: nmdc:bsm-11-kj72y166
 name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
 description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+associated_experiment: example:experiment-east-river-2017-soil-survey

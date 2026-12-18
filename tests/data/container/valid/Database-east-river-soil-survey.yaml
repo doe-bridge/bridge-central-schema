@@ -1,8 +1,8 @@
 # An observational survey Experiment with one of its biosamples. The
 # records match tests/data/valid/Experiment-east-river-soil-survey.yaml
-# and Sample-east-river-soil.yaml. There are no treatment or factor
-# records: the survey varied nothing. A later module adds the
-# associated_experiment slot that points a Sample at its Experiment.
+# and Sample-east-river-soil.yaml. The sample points at the survey
+# through associated_experiment. There are no treatment records: the
+# survey varied nothing, so the treatment table is empty.
 experiment_rows:
   - id: example:experiment-east-river-2017-soil-survey
     name: East River watershed bulk soil survey
@@ -20,3 +20,4 @@ sample_rows:
   - id: nmdc:bsm-11-kj72y166
     name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
     description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+    associated_experiment: example:experiment-east-river-2017-soil-survey

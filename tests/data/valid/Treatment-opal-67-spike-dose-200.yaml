@@ -1,0 +1,12 @@
+# From ORNL APPL OPAL study 67 samples/experimental_factor.csv: the
+# spike_dose=200 level of the factor spike_dose (expeFactorType "Chemical
+# administration", levels 0|50|100|200|500|1000). The export says the
+# unit is unconfirmed, so there is a number and no unit.
+# Experiment-opal-67-dose-response.yaml is the experiment.
+id: example:treatment-opal-67-spike-dose-200
+name: spike_dose=200
+part_of_experiment: example:experiment-opal-67
+factor_name: spike_dose
+factor_type: chemical_administration
+raw_value: "200"
+numeric_value: 200

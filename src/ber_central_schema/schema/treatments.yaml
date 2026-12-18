@@ -1,0 +1,270 @@
+---
+id: https://w3id.org/ber-data/bridge-central-schema/treatments
+name: treatments
+title: BRIDGE Treatments module
+description: >-
+  The Treatment class: one level of one experimental factor, as designed.
+  A Sample names the levels applied to it in applied_treatments, and a
+  Measurement about an outcome targets the Sample, so the chain from
+  design to outcome is Experiment, Treatment, Sample, Measurement.
+license: Apache-2.0
+see_also:
+  - https://github.com/doe-bridge/bridge-central-schema
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  schema: http://schema.org/
+  EFO: http://www.ebi.ac.uk/efo/EFO_
+  # PECO succeeds the legacy Plant Environment Ontology (EO) that MIAPPE
+  # Appendix II cites for factor types; the EO numeric id space carried over.
+  PECO: http://purl.obolibrary.org/obo/PECO_
+  MIXS: https://w3id.org/mixs/
+  # PPEO is the OWL rendering of MIAPPE, so ppeo mappings carry MIAPPE names.
+  ppeo: http://purl.org/ppeo/PPEO.owl#
+
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+  - measurements
+  - experiments
+
+classes:
+
+  Treatment:
+    is_a: Thing
+    mixins:
+      - Identified
+    description: >-
+      One level of one experimental factor, as designed: the 200 mg/kg
+      dose group, the unwatered arm, the +4.5 degree enclosure. The
+      factor is the set of records sharing factor_name within one
+      experiment. Samples name their levels in applied_treatments.
+    comments:
+      - >-
+        The control arm is a record with is_control true, never an
+        absent record. A sample with empty applied_treatments is from an
+        observational study; a control sample points at its control
+        level.
+      - >-
+        In a multi-factor design the control group is the set of samples
+        whose every applied treatment has is_control true.
+      - >-
+        Most soil microbiome studies are observational and have no
+        Treatment records. An empty table means nothing was varied; it
+        is not missing data.
+      - >-
+        A value on a Treatment is the designed setting. numeric_value
+        carries an exact dose, minimum_numeric_value and
+        maximum_numeric_value a dose known only as bounds, unit is UCUM,
+        and raw_value keeps the source text. When a source reports the
+        achieved value as measured, record that as a Measurement.
+      - >-
+        The dated act of applying a treatment is a Process record (PR
+        #49). Most plant studies do not record the acts; the Treatment
+        record and the sample's applied_treatments are sufficient.
+      - >-
+        At least one of name or factor_name must be populated: a record
+        must say which level it is or which factor it is a level of.
+    any_of:
+      - slot_conditions:
+          name:
+            required: true
+      - slot_conditions:
+          factor_name:
+            required: true
+    close_mappings:
+      - ppeo:factor_value
+      - PECO:0001001
+    related_mappings:
+      - EFO:0000727
+    aliases:
+      - factor value
+      - factor level
+      - arm
+    slots:
+      - name
+      - description
+      - part_of_experiment
+      - factor_name
+      - factor_type
+      - is_control
+      - raw_value
+      - numeric_value
+      - minimum_numeric_value
+      - maximum_numeric_value
+      - unit
+    slot_usage:
+      name:
+        description: >-
+          The level label as the source writes it: spike_dose=200,
+          unwatered, +4.5 C.
+
+slots:
+
+  part_of_experiment:
+    range: Experiment
+    required: true
+    description: The experiment whose design this level belongs to.
+
+  factor_name:
+    description: >-
+      The varied factor this record is one level of. Records sharing
+      factor_name within one experiment are that factor's levels.
+    comments:
+      - "MIAPPE: experimental factor. In the OPAL export, the design
+        column name (spike_dose)."
+    close_mappings:
+      - ppeo:factor
+
+  factor_type:
+    range: ExperimentalFactorTypeEnum
+    description: The kind of factor, from the MIAPPE Appendix II list.
+    comments:
+      - "MIAPPE: experimental factor type."
+
+  is_control:
+    range: boolean
+    description: >-
+      True for the reference level of a factor: the control arm, the
+      zero dose, the unwarmed plot.
+    close_mappings:
+      - EFO:0001461
+
+enums:
+
+  ExperimentalFactorTypeEnum:
+    description: >-
+      Experimental factor types from MIAPPE Appendix II. Non-exhaustive.
+      MIAPPE cites legacy Plant Environment Ontology (EO) ids; meanings
+      here are the live successors in PECO, or MIxS where PECO retired
+      the term without a replacement.
+    permissible_values:
+      seasonal_environment:
+        title: seasonal environment exposure
+        description: Exposure to given conditions of regional seasons.
+        meaning: PECO:0007027
+        comments:
+          - "MIAPPE cites EO:0007038, which PECO narrowed to autumn
+            season exposure."
+      air_treatment_regime:
+        title: air temperature regimen
+        description: Exposure to wind or air with varying temperature.
+        meaning: MIXS:0000551
+        comments:
+          - "MIAPPE cites EO:0007161 (air temperature exposure),
+            obsolete in PECO with no replacement, so the meaning is the
+            MIxS term."
+      soil_temperature_regime:
+        title: temperature exposure
+        description: Exposure to varying soil temperature.
+        meaning: PECO:0007175
+        comments:
+          - PECO has no soil-specific temperature term.
+      soil_treatment_regime:
+        title: soil environment exposure
+        description: Soil or growth media with varying contents.
+        meaning: PECO:0007049
+      antibiotic_regime:
+        title: antibiotic exposure
+        description: Application of antibiotics.
+        meaning: PECO:0007041
+      chemical_administration:
+        title: chemical exposure
+        description: Application of chemicals.
+        meaning: PECO:0007189
+      biotic_treatment:
+        title: biotic plant exposure
+        description: >-
+          Application of a biotic factor such as a microbe, insect,
+          animal or plant.
+        meaning: PECO:0007357
+      fertilizer_regime:
+        title: plant nutrient exposure
+        description: Application of a fertilizer.
+        meaning: PECO:0007241
+        comments:
+          - "MIAPPE cites EO:0007085 (fertilizer exposure), obsolete in
+            PECO."
+      fungicide_regime:
+        title: fungicide exposure
+        description: Application of a fungicide.
+        meaning: PECO:0007268
+      gaseous_regime:
+        title: gaseous exposure
+        description: Application of a gas or combination of gases.
+        meaning: PECO:0007023
+      gravity:
+        title: gravity exposure
+        description: Presence, absence or modified levels of gravity.
+        meaning: PECO:0007146
+      plant_hormone_regime:
+        title: plant growth hormone exposure
+        description: Application of growth hormones.
+        meaning: PECO:0007165
+      herbicide_regime:
+        title: herbicide exposure
+        description: Application of a herbicide.
+        meaning: PECO:0007183
+      mechanical_treatment:
+        title: mechanical damage exposure
+        description: Application of a mechanical force.
+        meaning: PECO:0007373
+      chemical_regime:
+        title: mineral exposure
+        description: >-
+          Inorganic chemicals, nutriment or organic chemicals as a
+          supplement.
+        meaning: PECO:0007044
+      humidity_regimen:
+        title: humidity exposure
+        description: Exposure to varying humidity.
+        meaning: PECO:0007197
+        comments:
+          - "MIAPPE cites EO:0007359, which in PECO is the generic plant
+            experimental condition."
+      radiation_regime:
+        title: radiation exposure
+        description: >-
+          Exposure to a radiation type, intensity or quantity (light,
+          UV-B, X-ray).
+        meaning: PECO:0007151
+      rainfall_regime:
+        title: rainfall exposure
+        description: Exposure to a given amount of rainfall.
+        meaning: PECO:0007181
+      salt_regime:
+        title: sodium chloride exposure
+        description: Salts as a supplement to growth media.
+        meaning: PECO:0007048
+        comments:
+          - "MIAPPE cites EO:0007185 (salt exposure), obsolete in PECO."
+      watering_regime:
+        title: watering exposure
+        description: Exposure to watering frequencies.
+        meaning: PECO:0007383
+      water_temperature_regime:
+        title: water temperature regimen
+        description: Exposure to water with varying temperature.
+        meaning: MIXS:0000590
+        comments:
+          - "MIAPPE cites EO:0007160 (water temperature exposure),
+            obsolete in PECO with only high- and cold-specific
+            replacements, so the meaning is the MIxS term."
+      standing_water_regime:
+        title: standing water exposure
+        description: Exposure to standing water.
+        meaning: PECO:0007282
+      pesticide_regime:
+        title: pesticide exposure
+        description: Application of a pesticide.
+        meaning: PECO:0007167
+      ph_regime:
+        title: pH exposure
+        description: Exposure to varying pH of the growth media.
+        meaning: PECO:0007171
+      other_perturbation:
+        description: Any other perturbation not covered by the listed types.
