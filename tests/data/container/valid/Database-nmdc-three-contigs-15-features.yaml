@@ -162,7 +162,7 @@ feature_rows:
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
   dbxref:
-  - supfam:51735
+  - supfam:SSF51735
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
