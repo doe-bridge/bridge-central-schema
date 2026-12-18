@@ -193,13 +193,10 @@ person_rows:
     orcid: orcid:0000-0002-1785-2352
     affiliations:
       - bridge_central_schema:org-harbor-branch
-  # credit_engine gives Frank Stewart no ORCID iD. 0000-0002-8139-5176 was found by an ORCID search, read
-  # 2026-12-18. It is the only Frank Stewart record there with these affiliations, Georgia Institute of
-  # Technology Biological Sciences 2011 to 2020 and Montana State University Microbiology from 2020, which
-  # match his affiliations on the paper. The record lists no works.
+  # credit_engine gives Frank Stewart no ORCID iD, and an ORCID search on 2026-12-18 found no record that
+  # lists the paper, so none is given here.
   - id: bridge_central_schema:person-frank-stewart
     name: Frank Stewart
-    orcid: orcid:0000-0002-8139-5176
     affiliations:
       - bridge_central_schema:org-montana-state
       - bridge_central_schema:org-georgia-tech
