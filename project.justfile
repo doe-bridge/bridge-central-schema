@@ -12,10 +12,19 @@ raised-items:
 attribute-pivot rows view *args:
   uv run python -m ber_central_schema.attribute_pivot_view {{rows}} --view {{view}} {{args}}
 
-# Load a container example into a new DuckDB file: just load-example-duckdb Database-credit OUT.duckdb [--allow-refused]
-load-example-duckdb example out *args:
-  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml {{out}} {{args}}
+# Folder the load-example-duckdb recipe writes to. It is under examples/output/, which git ignores.
+example_duckdb_dir := "examples/output/duckdb"
 
-# Load a container example into an in-memory DuckDB and run its queries: just query-example Database-credit-grow-and-blue-hole
+# Load a container example into examples/output/duckdb/EXAMPLE.duckdb, replacing any earlier copy: just load-example-duckdb Database-attribute-sample-sheet [--allow-refused]
+load-example-duckdb example *args:
+  mkdir -p {{example_duckdb_dir}}
+  rm -f {{example_duckdb_dir}}/{{example}}.duckdb
+  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml {{example_duckdb_dir}}/{{example}}.duckdb {{args}}
+
+# Remove examples/output/duckdb/, where load-example-duckdb writes, and nothing else
+clean-example-duckdb:
+  rm -rf {{example_duckdb_dir}}
+
+# Load a container example into an in-memory DuckDB and run its queries, if it has a queries file: just query-example Database-attribute-sample-sheet
 query-example example:
-  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml :memory: --allow-refused --query tests/data/container/queries/{{example}}.sql
+  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml :memory: --allow-refused {{ if path_exists(justfile_directory() / "tests/data/container/queries" / example + ".sql") == "true" { "--query tests/data/container/queries/" + example + ".sql" } else { "" } }}

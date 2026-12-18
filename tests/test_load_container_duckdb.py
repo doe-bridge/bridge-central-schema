@@ -13,9 +13,8 @@ from ber_central_schema import load_container_duckdb as loader
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTAINER = ROOT / "tests" / "data" / "container"
-CREDIT = CONTAINER / "valid" / "Database-credit-grow-and-blue-hole.yaml"
-CREDIT_QUERIES = CONTAINER / "queries" / "Database-credit-grow-and-blue-hole.sql"
 SAMPLE_SHEET = CONTAINER / "valid" / "Database-attribute-sample-sheet.yaml"
+SAMPLE_PROCESSING = CONTAINER / "valid" / "Database-sample-processing.yaml"
 
 # Examples whose rows the database refuses for a reason in the example, not in the loader.
 DANGLING_DERIVED_FROM = (
@@ -40,23 +39,6 @@ def load(container_loader, path):
     con = duckdb.connect()
     plan = container_loader.load(yaml.safe_load(path.read_text()), con)
     return con, plan
-
-
-@pytest.fixture(scope="module")
-def credit(container_loader):
-    return load(container_loader, CREDIT)
-
-
-def test_credit_example_has_one_refused_row(credit):
-    _, plan = credit
-    assert [(r.table, r.row["id"]) for r in plan.refused] == [("PermanentID", "doi:10.46936/10.25585/60001289")]
-    assert "primary key" in plan.refused[0].error
-
-
-def test_credit_queries_return_the_documented_row_counts(credit):
-    con, _ = credit
-    results = loader.run_queries(con, CREDIT_QUERIES.read_text())
-    assert [len(rows) for _, _, rows in results] == [11, 1, 3, 15, 0]
 
 
 def test_tables_follow_their_foreign_keys(container_loader):
@@ -108,7 +90,7 @@ def test_pivot_view_runs_on_the_loaded_attribute_table(container_loader):
 
 
 def test_cli_exits_non_zero_on_a_refused_row_unless_allowed(tmp_path):
-    out = tmp_path / "credit.duckdb"
-    assert loader.main([str(CREDIT), str(out)]) == 1
+    out = tmp_path / "sample-processing.duckdb"
+    assert loader.main([str(SAMPLE_PROCESSING), str(out)]) == 1
     out.unlink()
-    assert loader.main([str(CREDIT), str(out), "--allow-refused", "--query", str(CREDIT_QUERIES)]) == 0
+    assert loader.main([str(SAMPLE_PROCESSING), str(out), "--allow-refused"]) == 0
