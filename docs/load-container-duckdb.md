@@ -8,19 +8,19 @@
 just load-example-duckdb Database-attribute-sample-sheet
 ```
 
-writes `examples/output/duckdb/Database-attribute-sample-sheet.duckdb`, replacing any earlier copy, and prints the number of rows in each table. `examples/output/` is ignored by git. `just clean-example-duckdb` removes `examples/output/duckdb/`.
+writes `examples/output/duckdb/Database-attribute-sample-sheet.duckdb`, replacing any earlier copy, and prints the number of rows in each table. `examples/output/` is ignored by git. The file stays after each of the commands below, so its tables can be queried afterward with duckdb in Python. `just clean-example-duckdb` removes `examples/output/duckdb/`.
 
 ```
 just query-example Database-attribute-sample-sheet
 ```
 
-loads the example into an in-memory DuckDB instead. If `tests/data/container/queries/` has a SQL file with the example's name, it runs those queries and prints their results.
+writes the same file, then, if `tests/data/container/queries/` has a SQL file with the example's name, it runs those queries and prints their results.
 
 ```
 just pivot-example Database-attribute-sample-sheet
 ```
 
-loads the example into an in-memory DuckDB, creates the view from [Sample sheets from Attribute rows](attribute-pivot-view.md) over the loaded `Attribute` table, and prints the sample sheet, one row per sample that has Attribute rows. The loader's `--pivot-view NAME` option does the same with any view name.
+writes the same file, creates the view from [Sample sheets from Attribute rows](attribute-pivot-view.md) over the loaded `Attribute` table, and prints the sample sheet, one row per sample that has Attribute rows. The loader's `--pivot-view NAME` option does the same with any view name.
 
 ## Refused rows
 
