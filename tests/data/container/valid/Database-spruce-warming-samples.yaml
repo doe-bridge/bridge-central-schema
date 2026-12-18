@@ -1,0 +1,104 @@
+# The SPRUCE whole-ecosystem warming experiment with two of its warming
+# levels and one NMDC biosample from each level. The chain is
+# Experiment <- part_of_experiment <- Treatment <- applied_treatments <-
+# Sample, and Measurement and Attribute rows name a sample in
+# feature_of_interest. Both samples were taken at 0.1 m on 2016-06-13, so
+# they differ in warming level and not in depth or date.
+# Each row is a copy of a single-record example in tests/data/valid, named
+# before it, which cites its source. The sample, depth and collection date
+# values come from the NMDC API records linked at the sample rows, read
+# 2026-12-18. The experiment and treatment rows are the existing SPRUCE
+# examples, unchanged.
+# Query file: tests/data/container/queries/Database-spruce-warming-samples.sql
+
+# Experiment-spruce-whole-ecosystem-warming.yaml
+experiment_rows:
+  - id: example:experiment-spruce-whole-ecosystem-warming
+    name: SPRUCE whole-ecosystem warming
+    description: >-
+      Whole-ecosystem warming of a Picea mariana and Sphagnum bog, with
+      peatland microbial communities sampled across the warming levels.
+    part_of_project: nmdc:sty-11-33fbta56
+    design_description: >-
+      Five temperature differentials (+0, +2.25, +4.5, +6.75, +9 degrees C
+      above ambient) applied to air and peat in open enclosures, crossed
+      with ambient or elevated CO2.
+    growth_facility: field, S1 bog, Marcell Experimental Forest, Minnesota
+    start_date: "2015"
+    associated_datasets:
+      - doi:10.25585/1488099
+
+treatment_rows:
+  # Treatment-spruce-warming-plus-0.yaml
+  - id: example:treatment-spruce-warming-plus-0
+    name: "+0 C above ambient"
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+    factor_name: temperature_differential
+    factor_type: soil_temperature_regime
+    is_control: true
+    raw_value: "+0 C"
+    numeric_value: 0
+    unit: Cel
+  # Treatment-spruce-warming-plus-4-5.yaml
+  - id: example:treatment-spruce-warming-plus-4-5
+    name: "+4.5 C above ambient"
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+    factor_name: temperature_differential
+    factor_type: soil_temperature_regime
+    raw_value: "+4.5 C"
+    numeric_value: 4.5
+    unit: Cel
+
+# NMDC records the warming level of each SPRUCE biosample in two fields,
+# air_temp_regm and other_treatment. For the samples below they read
+# "+0 degrees C above ambient" and "below ground heat: +0 degrees C above
+# ambient" on nmdc:bsm-13-w3sk3718, and "+4.5 degrees C above ambient" and
+# "below ground heat: +4.5 degrees C above ambient" on nmdc:bsm-13-bgefg837.
+# applied_treatments carries that level as a Treatment id.
+sample_rows:
+  # Sample-spruce-june2016wew-6-10.yaml
+  # https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-13-w3sk3718
+  - id: nmdc:bsm-13-w3sk3718
+    name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_6_10
+    description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
+    associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+    applied_treatments:
+      - example:treatment-spruce-warming-plus-0
+  # Sample-spruce-june2016wew-4-10.yaml
+  # https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-13-bgefg837
+  - id: nmdc:bsm-13-bgefg837
+    name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_4_10
+    description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
+    associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+    applied_treatments:
+      - example:treatment-spruce-warming-plus-4-5
+
+measurement_rows:
+  # Measurement-031.yaml, the depth of nmdc:bsm-13-w3sk3718
+  - observed_property: bridge_property:depth
+    feature_of_interest: nmdc:bsm-13-w3sk3718
+    raw_value: "0.1"
+    numeric_value: 0.1
+    unit: m
+    source_system: ber_registry:schema-nmdc-schema
+    source_record_id: nmdc:bsm-13-w3sk3718
+    source_field: depth
+  # Measurement-032.yaml, the depth of nmdc:bsm-13-bgefg837
+  - observed_property: bridge_property:depth
+    feature_of_interest: nmdc:bsm-13-bgefg837
+    raw_value: "0.1"
+    numeric_value: 0.1
+    unit: m
+    source_system: ber_registry:schema-nmdc-schema
+    source_record_id: nmdc:bsm-13-bgefg837
+    source_field: depth
+
+attribute_rows:
+  # Attribute-004.yaml, the collection date of nmdc:bsm-13-w3sk3718
+  - feature_of_interest: nmdc:bsm-13-w3sk3718
+    key: collection_date
+    value: "2016-06-13"
+  # Attribute-005.yaml, the collection date of nmdc:bsm-13-bgefg837
+  - feature_of_interest: nmdc:bsm-13-bgefg837
+    key: collection_date
+    value: "2016-06-13"

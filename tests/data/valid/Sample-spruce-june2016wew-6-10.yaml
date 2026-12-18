@@ -1,0 +1,14 @@
+# NMDC biosample from the SPRUCE study nmdc:sty-11-33fbta56, collected
+# 2016-06-13, read 2026-12-18 from
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-13-w3sk3718 .
+# id, name and description are copied from that record.
+# applied_treatments comes from its air_temp_regm value
+# "+0 degrees C above ambient" (other_treatment says
+# "below ground heat: +0 degrees C above ambient"), which is the +0 level
+# in Treatment-spruce-warming-plus-0.yaml.
+id: nmdc:bsm-13-w3sk3718
+name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_6_10
+description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
+associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+applied_treatments:
+  - example:treatment-spruce-warming-plus-0
