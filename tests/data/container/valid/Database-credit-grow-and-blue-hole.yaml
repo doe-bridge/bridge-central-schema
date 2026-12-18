@@ -88,17 +88,22 @@ credit_metadata_rows:
         grant_url: https://www.osti.gov/award-doi-service/biblio/10.46936/10.25585/60001289
         funder: bridge_central_schema:org-doe
     publisher: bridge_central_schema:org-jgi
+    # The credit_engine source writes these four ids as jgi_taxon:3300041981, IMG_AP:1279887,
+    # JGI_GOLD_sample:Gp0503312 and JGI_GOLD_analysis:Ga0451497, and calls Gp0503312 a GOLD sample ID.
+    # Here they use the gold and img.taxon prefixes BRIDGE declares, which follow Bioregistry. NMDC lists
+    # gold:Gp0503312 as the GOLD sequencing project of its sequencing record nmdc:omprc-11-ek9xpz19.
+    # Bioregistry has no prefix for JGI analysis project ids, so IMG_AP stays as the source has it.
     related_identifiers:
-      - id: jgi_taxon:3300041981
+      - id: img.taxon:3300041981
         relationship_type: unknown
-        description: JGI taxon ID
+        description: IMG taxon ID
       - id: IMG_AP:1279887
         relationship_type: is_part_of
         description: JGI aggregation ID
-      - id: JGI_GOLD_sample:Gp0503312
+      - id: gold:Gp0503312
         relationship_type: unknown
-        description: GOLD sample ID
-      - id: JGI_GOLD_analysis:Ga0451497
+        description: GOLD sequencing project ID
+      - id: gold:Ga0451497
         relationship_type: is_part_of
         description: GOLD analysis project ID
       - id: doi:10.46936/10.25585/60001289
