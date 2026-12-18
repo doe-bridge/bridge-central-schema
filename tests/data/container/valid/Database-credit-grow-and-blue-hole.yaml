@@ -92,7 +92,7 @@ credit_metadata_rows:
     # JGI_GOLD_sample:Gp0503312 and JGI_GOLD_analysis:Ga0451497, and calls Gp0503312 a GOLD sample ID.
     # Here they use the gold and img.taxon prefixes BRIDGE declares, which follow Bioregistry. NMDC lists
     # gold:Gp0503312 as the GOLD sequencing project of its sequencing record nmdc:omprc-11-ek9xpz19.
-    # Bioregistry has no prefix for JGI analysis project ids, so IMG_AP stays as the source has it.
+    # Bioregistry has no prefix for these ids, which the source calls a JGI aggregation ID, so IMG_AP stays as the source has it.
     related_identifiers:
       - id: img.taxon:3300041981
         relationship_type: unknown
