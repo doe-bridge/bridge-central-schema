@@ -1,0 +1,27 @@
+# Invalid for one reason: the Club Lake #6 gene from
+# tests/data/container/valid/Database-club-lake-6-img-gene.yaml appears twice in feature_rows.
+# feature_id is unique within one file, and loading with the generated Python rejects the
+# repeated key. linkml-validate alone does not.
+contig_collection_rows:
+- collection_id: img.taxon:3300041587
+  collection_type: metagenome
+  name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
+contig_rows:
+- contig_id: Ga0400286_00001
+  member_of:
+  - img.taxon:3300041587
+feature_rows:
+- feature_id: Ga0400286_00001_100502_101215
+  seqid: Ga0400286_00001
+  coordinate_system: contig
+  start: 100502
+  end: 101215
+  strand: '+'
+  product: branched-chain amino acid transport system ATP-binding protein
+- feature_id: Ga0400286_00001_100502_101215
+  seqid: Ga0400286_00001
+  coordinate_system: contig
+  start: 100502
+  end: 101215
+  strand: '+'
+  product: branched-chain amino acid transport system ATP-binding protein

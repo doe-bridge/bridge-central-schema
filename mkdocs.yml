@@ -63,6 +63,7 @@ nav:
   - Home: index.md
   - Schema: elements/index.md
   - Identifiers: identifiers.md
+  - Sample sheets from Attribute rows: attribute-pivot-view.md
   - About: about.md
 
 exclude_docs: |

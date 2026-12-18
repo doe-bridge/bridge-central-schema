@@ -1,4 +1,4 @@
-# Counter-example: comparator must come from ComparatorEnum, not a symbol.
+# Counter-example derived from tests/data/valid/Measurement-021.yaml: comparator must come from ComparatorEnum, not a symbol.
 observed_property: bridge_property:nitrate_concentration
 raw_value: "<0.01 mg/L"
 numeric_value: 0.01

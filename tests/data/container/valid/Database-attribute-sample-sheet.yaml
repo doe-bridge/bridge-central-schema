@@ -1,0 +1,82 @@
+# The Attribute rows behind docs/attribute-pivot-view.md and tests/test_attribute_pivot_view.py,
+# with the Sample records they describe. Each sample row is a copy of its single-record example in
+# tests/data/valid, named before it. Attribute rows hold only facts that Sample has no slot for:
+# name, description and derived_from are Sample slots, so they are filled on the sample rows and
+# never repeated as Attribute rows. The keys and values come from the NMDC API record for each
+# sample, linked before it below, read 2026-12-17, except the numeric storage temperature, which
+# Measurement-003.yaml gives (key = its source_field, value = its raw_value, numeric_value and the
+# MIxS id in its comment). Each value of a list field is its own row, so alternative_identifiers
+# has three rows on the East River sample and analysis_type has two on the Wyoming sample.
+
+sample_rows:
+  # Sample-east-river-soil.yaml
+  # NMDC biosample, https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-kj72y166 .
+  - id: nmdc:bsm-11-kj72y166
+    name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
+    description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+  # Sample-soil-composite.yaml
+  # NMDC processed sample, the output of Pooling nmdc:poolp-11-0182hr36, which
+  # pooled three soil biosamples from the Santa Rita Experimental Range, Arizona,
+  # collected 2019-08-06.
+  # https://api.microbiomedata.org/nmdcschema/ids/nmdc:procsm-11-et8gxg57
+  - id: nmdc:procsm-11-et8gxg57
+    name: SRER_002-M-20190806-COMP
+    derived_from:
+      - nmdc:bsm-11-ny2ak907
+      - nmdc:bsm-11-s1dqva16
+      - nmdc:bsm-11-w8tdk409
+  # Sample-soil-subsample.yaml
+  # NMDC processed sample, the output of SubSamplingProcess
+  # nmdc:subspr-11-004wpx78 (2 g of soil, taken at EMSL).
+  # https://api.microbiomedata.org/nmdcschema/ids/nmdc:procsm-11-qef5nz09
+  - id: nmdc:procsm-11-qef5nz09
+    name: nmdc:bsm-11-kj72y166_subsample
+    description: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
+    derived_from:
+      - nmdc:bsm-11-kj72y166
+  # Sample-wyoming-soil.yaml
+  # NMDC biosample from the 1000 Soils project, collected 2022-08-09 at site
+  # 22WY010 in Wyoming. Measurement-003.yaml in this folder reports a value on it.
+  # https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-03dy0348
+  - id: nmdc:bsm-11-03dy0348
+    name: 1000 soils - WY10_CoreB_BTM
+  # Sample-club-lake-6.yaml
+  # GOLD biosample Gb0239762, https://gold.jgi.doe.gov/biosample?id=Gb0239762 ,
+  # the sample behind the Club Lake #6 example on
+  # https://github.com/doe-bridge/bridge-central-schema/pull/5#discussion_r4620631680 .
+  - id: gold:Gb0239762
+    name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
+
+attribute_rows:
+  # Sample-east-river-soil.yaml, https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-kj72y166
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: ecosystem_type
+    value: Soil
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: ecosystem_subtype
+    value: Meadow
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: alternative_identifiers
+    value: gold:Gb0191679
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: alternative_identifiers
+    value: gold:Gb0192126
+  - feature_of_interest: nmdc:bsm-11-kj72y166
+    key: alternative_identifiers
+    value: img.taxon:3300042852
+  # Sample-wyoming-soil.yaml, https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-03dy0348
+  - feature_of_interest: nmdc:bsm-11-03dy0348
+    key: ecosystem_type
+    value: Soil
+  - feature_of_interest: nmdc:bsm-11-03dy0348
+    key: analysis_type
+    value: metagenomics
+  - feature_of_interest: nmdc:bsm-11-03dy0348
+    key: analysis_type
+    value: natural organic matter
+  # Measurement-003.yaml, the same sample
+  - feature_of_interest: nmdc:bsm-11-03dy0348
+    key: samp_store_temp
+    value: -80 Celsius
+    attribute_cv_id: MIXS:0000110
+    numeric_value: -80

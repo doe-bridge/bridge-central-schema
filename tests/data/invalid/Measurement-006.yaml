@@ -1,4 +1,4 @@
-# Counter-example: sample_size must be at least 1.
+# Counter-example derived from tests/data/valid/Measurement-007.yaml: sample_size must be at least 1.
 observed_property: bridge_property:cell_length
 numeric_value: 1.87
 statistic: mean

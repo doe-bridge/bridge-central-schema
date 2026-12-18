@@ -4,7 +4,8 @@ name: core
 title: BRIDGE Central Schema core classes
 description: >-
   Root classes and mixins that the BRIDGE domain modules build on: Thing,
-  Identified and Measurable, and the id, name and description slots.
+  Identified and Measurable, and the id, name, description,
+  feature_of_interest and numeric_value slots.
 license: Apache-2.0
 comments:
   - >-
@@ -39,6 +40,8 @@ prefixes:
   sosa: http://www.w3.org/ns/sosa/
   BFO: http://purl.obolibrary.org/obo/BFO_
   dcterms: http://purl.org/dc/terms/
+  nmdc: https://w3id.org/nmdc/
+  OBI: http://purl.obolibrary.org/obo/OBI_
 default_prefix: bridge_central_schema
 default_range: string
 
@@ -141,3 +144,43 @@ slots:
   description:
     slot_uri: schema:description
     description: A human-readable description of a Thing.
+  feature_of_interest:
+    range: uriorcurie
+    description: >-
+      A reference to the thing a record describes. For an Attribute, it is
+      the record that the key and value are about. For a Measurement, it is
+      the target whose property was measured: a sample, an organism, a site
+      or plot, a stream. Only a reference: classes for samples belong to the
+      Samples, Projects, and Processes Modelling Squad, and classes for
+      sites, plots and other landscape features to the Landscape/Physical
+      Features module proposed in the 2026-10-07 BRIDGE DM notes.
+    comments:
+      - >-
+        Defined here rather than in measurements.yaml so that Attribute and
+        Measurement share one definition, and attributes.yaml needs only
+        core, not the Measurement module.
+      - >-
+        sosa:hasFeatureOfInterest links an observation, actuation or
+        sampling to the thing it is about. That fits Measurement exactly,
+        which is the slot's first use. It fits Attribute only loosely,
+        because an Attribute is not an observation.
+      - >-
+        The range stays uriorcurie until
+        https://github.com/doe-bridge/bridge-central-schema/issues/71
+        decides it.
+    exact_mappings:
+      - sosa:hasFeatureOfInterest
+  numeric_value:
+    title: Numeric value
+    range: double
+    description: >-
+      A single number parsed from the source's text: raw_value on a
+      Measurement, value on an Attribute.
+    comments:
+      - >-
+        Defined here rather than in measurements.yaml or attributes.yaml so
+        that Attribute and Measurement share one definition. Before this,
+        each module defined its own numeric_value with the same URI.
+    close_mappings:
+      - nmdc:has_numeric_value
+      - OBI:0001937
