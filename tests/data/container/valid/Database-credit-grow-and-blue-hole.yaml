@@ -1,0 +1,266 @@
+# Three real CreditMetadata records, with the people and organizations they credit, in one Database document.
+#
+# Sources, all public, read 2026-12-15:
+#   - GROW project: NMDC study nmdc:sty-11-5tgfr349, https://api.microbiomedata.org/studies/nmdc:sty-11-5tgfr349
+#   - GROW metatranscriptome dataset: credit_engine sample record JDP_5fa4fb4647675a20c852c60b_dcm.json,
+#     https://github.com/kbase/credit_engine/tree/develop/sample_data/kbase/JDP_5fa4fb4647675a20c852c60b
+#   - Blue Hole metagenome dataset: credit_engine sample record 10.6084_m9.figshare.12644048.v1_dcm.json,
+#     https://github.com/kbase/credit_engine/tree/develop/sample_data/kbase/10.6084_m9.figshare.12644048.v1
+# ORCID iDs were checked against https://pub.orcid.org and ROR IDs against https://api.ror.org.
+# Email addresses in the sources are left out on purpose.
+
+credit_metadata_rows:
+
+  # A project. Its credit comes from the NMDC study record.
+  - id: bridge_central_schema:credit-grow-project
+    resource_type: project
+    titles:
+      - title: "Creating the GROW (Genome Resolved Open Watershed) Database: Leveraging Distributed Research Networks to Understand Watershed Systems"
+        language: en
+    resource_descriptions:
+      - description_text: "Streams and rivers represent key functioning units in Earth's terrestrial system that provide services essential for global energy, food and water security, as well as human recreation. Rivers are responsible for the transport and nutrient processing of terrestrial water and solutes across landscapes with discharge into reservoirs, estuaries, and oceans. Despite these important ecological roles, we know surprisingly little about the microbiomes in river and stream systems. Here, we will address this knowledge gap by sampling over 250 rivers, including the 35 larger rivers in the United States, many of which will be collected over time or across interconnected hydrological units, with a sub-set also receiving metatranscriptomes and metabolome data. To accomplish this breadth and intensity of sampling, we have formed a collaborative 15-member research consortium composed of hydrologists, geochemists, ecologists, and microbiologists. The overarching objective is to genomically resolve the taxonomy, the metabolic potential and expression, and distribution of riverine microorganisms and traits within and across watersheds."
+        description_type: abstract
+    event_dates:
+      - date: "2026-08-26"
+        event: updated
+        event_information: provenance_metadata.mod_date of the NMDC study record
+    funding:
+      - id: bridge_central_schema:funding-de-sc0019746
+        name: BER Genomic Sciences Early Career Research Program
+        description: BER Genomic Sciences Early Career Research Program award DE-SC0019746 to K. Wrighton.
+        grant_id: DE-SC0019746
+        funder: bridge_central_schema:org-doe
+      - id: bridge_central_schema:funding-de-ac05-76rl01830
+        name: River Corridor Hydrobiogeochemistry Science Focus Area
+        description: The U.S. Department of Energy, Office of Science, Office of Biological and Environmental Research (BER) under contract DE-AC05-76RL01830 (PNNL) for the River Corridor Hydrobiogeochemistry Science Focus Area.
+        grant_id: DE-AC05-76RL01830
+        funder: bridge_central_schema:org-doe
+    related_identifiers:
+      - id: nmdc:sty-11-5tgfr349
+        relationship_type: is_identical_to
+        description: NMDC study record for this project.
+      - id: gold:Gs0149396
+        relationship_type: is_identical_to
+        description: GOLD study record for this project.
+      - id: doi:10.46936/10.25585/60001289
+        relationship_type: is_financed_by
+        description: JGI award DOI.
+      - id: doi:10.46936/sarr.proj.2018.50298/60000034
+        relationship_type: is_financed_by
+        description: EMSL award DOI.
+      - id: doi:10.15485/1603775
+        relationship_type: has_part
+        description: ESS-DIVE dataset DOI.
+      - id: doi:10.25982/109073.30/1895615
+        relationship_type: has_part
+        description: KBase dataset DOI.
+      - id: nmdc:sty-11-x4aawf73
+        relationship_type: is_part_of
+        relationship_type_information: NMDC part_of
+      - id: nmdc:sty-11-xcbexm97
+        relationship_type: is_part_of
+        relationship_type_information: NMDC part_of
+    resource_url: https://data.microbiomedata.org/details/study/nmdc:sty-11-5tgfr349
+    content_url:
+      - https://www.pnnl.gov/projects/WHONDRS
+      - https://narrative.kbase.us/#org/grow
+    credit_metadata_source:
+      - source_name: NMDC
+        source_url: https://api.microbiomedata.org/studies/nmdc:sty-11-5tgfr349
+        source_data_updated: "2026-08-26T21:18:52Z"
+        access_timestamp: 1797364890
+    credit_metadata_schema_version: "0.0.8"
+    saved_by: bridge_central_schema:example-curator
+    credit_added_timestamp: 1797364890
+
+  # A JGI dataset from the same project. Both records cite the JGI award DOI 10.46936/10.25585/60001289.
+  # The title and description are copied as the source has them, including "feshwater", "worlds" and "database-".
+  - id: bridge_central_schema:credit-jdp-5fa4fb4647675a20c852c60b
+    resource_type: dataset
+    titles:
+      - title: "Metatranscriptome of feshwater microbial communities from Wyoming, USA - littlewindriver_2019_sw_WHONDRS-S19S_0009 (Metagenome Metatranscriptome)"
+    resource_descriptions:
+      - description_text: "This proposal seeks to create a global census of microbial genomes across 250 of the worlds rivers, from the Amazon to the Mississippi. Our goal is to create a Genome Resolved Open Watershed (GROW) database- which will be an open access resource to advance knowledge of aquatic microbiology for the entire scientific community."
+        description_type: abstract
+    event_dates:
+      - date: "2020-11-05"
+        event: submitted
+    funding:
+      - id: doi:10.46936/10.25585/60001289
+        grant_id: "505780"
+        grant_title: "Creating the GROW (Genome Resolved Open Watershed) Database: Leveraging Distributed Research Networks to Understand Watershed Systems"
+        grant_url: https://www.osti.gov/award-doi-service/biblio/10.46936/10.25585/60001289
+        funder: bridge_central_schema:org-doe
+    publisher: bridge_central_schema:org-jgi
+    related_identifiers:
+      - id: jgi_taxon:3300041981
+        relationship_type: unknown
+        description: JGI taxon ID
+      - id: IMG_AP:1279887
+        relationship_type: is_part_of
+        description: JGI aggregation ID
+      - id: JGI_GOLD_sample:Gp0503312
+        relationship_type: unknown
+        description: GOLD sample ID
+      - id: JGI_GOLD_analysis:Ga0451497
+        relationship_type: is_part_of
+        description: GOLD analysis project ID
+      - id: doi:10.46936/10.25585/60001289
+        relationship_type: is_financed_by
+        description: award doi
+    credit_metadata_source:
+      - source_name: credit_engine sample data
+        source_url: https://github.com/kbase/credit_engine/blob/develop/sample_data/kbase/JDP_5fa4fb4647675a20c852c60b/JDP_5fa4fb4647675a20c852c60b_dcm.json
+        access_timestamp: 1797364890
+    credit_metadata_schema_version: "0.0.4"
+    saved_by: ialarmedalien
+    credit_added_timestamp: 1234567890
+
+  # A figshare dataset with a license, a version, a preprint and a paper.
+  - id: bridge_central_schema:credit-figshare-12644048-v1
+    resource_type: dataset
+    version: v1
+    language: en-US
+    comment:
+      - manually mapped from FigShare
+    titles:
+      - title: "Blue Hole Shotgun Metagenome: May 2019, 106 M."
+        language: en-US
+    resource_descriptions:
+      - description_text: "Shotgun metagenome of the Amberjack Blue Hole water column at 106 m depth sampled in May 2019. Sequencing performed on an Illumina MiSeq with a 2 x 300 bp paired-end protocol."
+        description_type: abstract
+    event_dates:
+      - date: "2019-05"
+        event: collected
+      - date: "2020-07-11"
+        event: available
+    funding:
+      - id: bridge_central_schema:funding-na18oar0110291
+        grant_id: NA18OAR0110291
+        grant_title: "Development of innovative techniques for exploring novel submarine springs on the Gulf of Mexico Outer Continental Shelf"
+        grant_url: https://app.dimensions.ai/details/grant/grant.7615666
+        funder: bridge_central_schema:org-noaa
+    licenses:
+      - license_id: CC-BY-4.0
+        name: Creative Commons Attribution 4.0 International
+        license_url: https://creativecommons.org/licenses/by/4.0/
+    publisher: bridge_central_schema:org-figshare
+    related_identifiers:
+      - id: doi:10.6084/m9.figshare.12644048.v1
+        relationship_type: is_identical_to
+        description: figshare DOI for this dataset.
+      - id: doi:10.1101/2020.10.18.342550
+        relationship_type: has_preprint
+        description: Gulf of Mexico blue hole harbors high levels of novel microbial lineages
+      - id: doi:10.1038/s41396-021-00917-x
+        relationship_type: is_referenced_by
+        description: Gulf of Mexico blue hole harbors high levels of novel microbial lineages
+    resource_url: https://doi.org/10.6084/m9.figshare.12644048.v1
+    credit_metadata_source:
+      - source_name: credit_engine sample data
+        source_url: https://github.com/kbase/credit_engine/blob/develop/sample_data/kbase/10.6084_m9.figshare.12644048.v1/10.6084_m9.figshare.12644048.v1_dcm.json
+        access_timestamp: 1797364890
+    credit_metadata_schema_version: "0.0.4"
+    saved_by: ialarmedalien
+    credit_added_timestamp: 1678829569
+
+person_rows:
+  - id: bridge_central_schema:person-kelly-wrighton
+    name: Kelly Wrighton
+    orcid: orcid:0000-0003-0434-4217
+    affiliations:
+      - bridge_central_schema:org-csu
+  - id: bridge_central_schema:person-rebecca-daly
+    name: Rebecca Daly
+    orcid: orcid:0000-0003-2223-7458
+  - id: bridge_central_schema:person-james-stegen
+    name: James Stegen
+    orcid: orcid:0000-0001-9135-7424
+  - id: bridge_central_schema:person-mikayla-borton
+    name: Mikayla Borton
+    orcid: orcid:0000-0001-8037-4253
+  - id: bridge_central_schema:person-byron-crump
+    name: Byron Crump
+  - id: bridge_central_schema:person-nastassia-patin
+    name: Nastassia Patin
+    orcid: orcid:0000-0001-8522-7682
+    affiliations:
+      - bridge_central_schema:org-georgia-tech
+  # credit_engine spells the given name Jordan. The ORCID record spells it Jordon.
+  - id: bridge_central_schema:person-jordon-beckler
+    name: Jordon Beckler
+    orcid: orcid:0000-0002-1785-2352
+    affiliations:
+      - bridge_central_schema:org-harbor-branch
+  - id: bridge_central_schema:person-frank-stewart
+    name: Frank Stewart
+    affiliations:
+      - bridge_central_schema:org-montana-state
+      - bridge_central_schema:org-georgia-tech
+
+organization_rows:
+  - id: bridge_central_schema:org-csu
+    name: Colorado State University
+    ror: ror:03k1gpj17
+  - id: bridge_central_schema:org-jgi
+    name: Joint Genome Institute
+    ror: ror:04xm1d337
+  - id: bridge_central_schema:org-doe
+    name: United States Department of Energy
+    ror: ror:01bj3aw27
+    description: Crossref Funder ID 10.13039/100000015
+  - id: bridge_central_schema:org-figshare
+    name: Figshare (United Kingdom)
+    ror: ror:041mxqs23
+  - id: bridge_central_schema:org-noaa
+    name: National Oceanic and Atmospheric Administration
+    ror: ror:02z5nhe81
+  - id: bridge_central_schema:org-georgia-tech
+    name: Georgia Institute of Technology
+    ror: ror:01zkghx44
+  - id: bridge_central_schema:org-montana-state
+    name: Montana State University
+    ror: ror:02w0trx84
+  - id: bridge_central_schema:org-harbor-branch
+    name: Harbor Branch Oceanographic Institute
+    ror: ror:05gzqyx59
+
+contributor_role_rows:
+  # GROW project roles, from the NMDC study's has_credit_associations.
+  - applies_to_actor: bridge_central_schema:person-kelly-wrighton
+    applies_to_credit_metadata: bridge_central_schema:credit-grow-project
+    applied_roles:
+      - Principal Investigator
+  - applies_to_actor: bridge_central_schema:person-rebecca-daly
+    applies_to_credit_metadata: bridge_central_schema:credit-grow-project
+    applied_roles:
+      - Principal Investigator
+      - Investigation
+  - applies_to_actor: bridge_central_schema:person-james-stegen
+    applies_to_credit_metadata: bridge_central_schema:credit-grow-project
+    applied_roles:
+      - Principal Investigator
+  - applies_to_actor: bridge_central_schema:person-mikayla-borton
+    applies_to_credit_metadata: bridge_central_schema:credit-grow-project
+    applied_roles:
+      - Principal Investigator
+      - Investigation
+  - applies_to_actor: bridge_central_schema:person-byron-crump
+    applies_to_credit_metadata: bridge_central_schema:credit-grow-project
+    applied_roles:
+      - Principal Investigator
+      - Investigation
+  # The JGI dataset record gives Kelly Wrighton the DataCite roles investigation and project_leader.
+  # CreditEnum has Investigation but nothing for project_leader.
+  - applies_to_actor: bridge_central_schema:person-kelly-wrighton
+    applies_to_credit_metadata: bridge_central_schema:credit-jdp-5fa4fb4647675a20c852c60b
+    applied_roles:
+      - Investigation
+  # The figshare record gives Nastassia Patin the DataCite roles data_curator and contact_person.
+  - applies_to_actor: bridge_central_schema:person-nastassia-patin
+    applies_to_credit_metadata: bridge_central_schema:credit-figshare-12644048-v1
+    applied_roles:
+      - Data curation
+      - Contact Person
+# The figshare record lists Jordon Beckler and Frank Stewart with no roles. applied_roles is required,
+# so they cannot be linked to the record without inventing a role.
