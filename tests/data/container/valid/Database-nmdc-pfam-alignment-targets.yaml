@@ -32,7 +32,7 @@ feature_rows:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   score_type: bit_score
   target:
-    target_id: PFAM:PF13358
+    target_id: pfam:PF13358
     target_start: 2
     target_end: 135
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
@@ -49,7 +49,7 @@ feature_rows:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   score_type: bit_score
   target:
-    target_id: PFAM:PF13592
+    target_id: pfam:PF13592
     target_start: 1
     target_end: 59
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
@@ -66,7 +66,7 @@ feature_rows:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   score_type: bit_score
   target:
-    target_id: PFAM:PF13518
+    target_id: pfam:PF13518
     target_start: 2
     target_end: 51
 attribute_rows:
