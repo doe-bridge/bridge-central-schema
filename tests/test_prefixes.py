@@ -146,3 +146,75 @@ def test_every_class_has_a_type_slot():
         if not any(s.designates_type for s in sv.class_induced_slots(c))
     ]
     assert not untyped
+
+
+CONTAINER_SCHEMA = SCHEMA.parent / "ber_central_schema_container.yaml"
+CONTAINER_DATA_DIR = Path(__file__).parent / "data" / "container" / "valid"
+
+# Declared prefixes with no Bioregistry record. docs/identifiers.md lists each one
+# and says whose spelling and expansion it keeps.
+NOT_IN_BIOREGISTRY = {
+    "gff3",
+    "basalt_schema",
+    "odm2rel",
+    "odm2sft",
+    "bridge_central_schema",
+    "bridge_property",
+    "ber_registry",
+    "kb_cdm",
+    "example",
+}
+
+
+def _container_declared_and_slots():
+    """Declared prefixes and uriorcurie or curie slots of the container schema."""
+    sv = SchemaView(str(CONTAINER_SCHEMA))
+    sv.imports_closure()
+    declared = {p.prefix_prefix for s in sv.schema_map.values() for p in s.prefixes.values()}
+    slots = {
+        slot.name
+        for class_name in sv.all_classes()
+        for slot in sv.class_induced_slots(class_name)
+        if slot.range in {"uriorcurie", "curie"}
+    }
+    return declared, slots
+
+
+def test_container_data_prefixes_are_declared():
+    """Every CURIE in a uriorcurie or curie slot of a valid container example uses a declared prefix."""
+    declared, slots = _container_declared_and_slots()
+    undeclared = set()
+    for path in sorted(CONTAINER_DATA_DIR.glob("*.yaml")):
+        for value in _curie_values(yaml.safe_load(path.read_text()), slots):
+            match = CURIE.match(value)
+            if not match or match.group(2).startswith("//"):
+                continue
+            prefix = match.group(1)
+            if prefix.lower() != URN_SCHEME and prefix not in declared:
+                undeclared.add((path.name, prefix))
+    assert not undeclared, sorted(undeclared)
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="PFAM, COG, KEGG.ORTHOLOGY, CATH, SUPFAM and bervo differ from Bioregistry until "
+    "https://github.com/doe-bridge/bridge-central-schema/pull/128 merges",
+)
+def test_prefixes_follow_bioregistry():
+    """Every prefix a module declares is Bioregistry's preferred prefix, with its case,
+    or is one of the prefixes docs/identifiers.md lists as having no Bioregistry record."""
+    import bioregistry
+
+    wrong = {}
+    for schema in _modules().values():
+        for prefix in schema.prefixes.values():
+            name = prefix.prefix_prefix
+            normalized = bioregistry.normalize_prefix(name)
+            if normalized is None:
+                if name not in NOT_IN_BIOREGISTRY:
+                    wrong[name] = "not in Bioregistry and not listed in docs/identifiers.md"
+                continue
+            preferred = bioregistry.get_preferred_prefix(normalized) or normalized
+            if name != preferred:
+                wrong[name] = preferred
+    assert not wrong, wrong
