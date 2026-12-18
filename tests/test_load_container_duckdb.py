@@ -130,3 +130,13 @@ def test_pivot_view_name_that_needs_quoting(container_loader):
     con, _ = load(container_loader, SAMPLE_SHEET)
     columns, rows = loader.pivot_sample_sheet(con, SAMPLE_SHEET, "sample-sheet")
     assert columns[0] == "sample_id" and len(rows) == 2
+
+
+def test_cli_with_an_example_name_writes_everything_for_that_example(tmp_path, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr(loader, "OUTPUT", tmp_path)
+    assert loader.main([SAMPLE_SHEET.stem]) == 0
+    assert (tmp_path / f"{SAMPLE_SHEET.stem}.duckdb").exists()
+    assert sorted(p.name for p in (tmp_path / SAMPLE_SHEET.stem).iterdir()) == ["refused.tsv", "sample_sheet.tsv"]
+    # A second run replaces the first instead of refusing the existing file.
+    assert loader.main([SAMPLE_SHEET.stem]) == 0

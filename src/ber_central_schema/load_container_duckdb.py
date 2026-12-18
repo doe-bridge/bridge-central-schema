@@ -31,6 +31,7 @@ and the loader exits with status 1 if any row was refused, unless --allow-refuse
 A slot the loader cannot place in any table is reported the same way.
 
 Usage:
+    uv run python -m ber_central_schema.load_container_duckdb EXAMPLE_NAME
     uv run python -m ber_central_schema.load_container_duckdb EXAMPLE.yaml OUT.duckdb \
         [--schema src/ber_central_schema/schema/ber_central_schema_container.yaml] \
         [--query QUERIES.sql] [--pivot-view NAME] [--results-dir DIR] [--allow-refused]
@@ -38,6 +39,8 @@ Usage:
 With --query, each statement in the file is run after loading, and its result and row count
 are printed. With --results-dir, each result is written to DIR as a TSV file instead
 (query-N.tsv, NAME.tsv for the sample sheet), along with refused.tsv for the refused rows.
+Given only an example name, the loader does all of this for that example in
+tests/data/container/valid/ and writes under examples/output/duckdb/, as `just example-duckdb` does.
 """
 
 from __future__ import annotations
@@ -48,6 +51,7 @@ import datetime
 import graphlib
 import json
 import re
+import shutil
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -63,6 +67,11 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 CONTAINER_SCHEMA = Path(__file__).resolve().parent / "schema" / "ber_central_schema_container.yaml"
 CONFIG = ROOT / "config.yaml"
 CONTAINER_CLASS = "Database"
+# Where an example named on the command line is found, and where its output goes. Relative to
+# the folder the loader runs in, which for the just recipes is the repository root.
+EXAMPLES = Path("tests/data/container/valid")
+QUERIES = Path("tests/data/container/queries")
+OUTPUT = Path("examples/output/duckdb")
 
 CREATE_TABLE = re.compile(r'CREATE TABLE "?(\w+)"? \((.*?)\n\);', re.S)
 FOREIGN_KEY = re.compile(r'FOREIGN KEY\(("?)(\w+)\1\) REFERENCES "?(\w+)"? \(("?)(\w+)\4\)')
@@ -314,8 +323,19 @@ def report(columns: list[str], rows: list[tuple], results_dir: Path | None, name
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("example", type=Path, help="a YAML Database document")
-    parser.add_argument("out", help="the DuckDB file to write, which must not exist, or :memory:")
+    parser.add_argument(
+        "example",
+        type=Path,
+        help="a YAML Database document, or the name of one in tests/data/container/valid/ (see --out)",
+    )
+    parser.add_argument(
+        "out",
+        nargs="?",
+        help="the DuckDB file to write, which must not exist, or :memory:. Without it, EXAMPLE is an example "
+        "name and everything is written under examples/output/duckdb/: EXAMPLE.duckdb, and EXAMPLE/ with "
+        "refused.tsv, query-N.tsv when tests/data/container/queries/EXAMPLE.sql exists, and sample_sheet.tsv "
+        "when the example has Attribute rows. Earlier output for that example is replaced.",
+    )
     parser.add_argument("--schema", type=Path, default=CONTAINER_SCHEMA)
     parser.add_argument("--query", type=Path, help="a SQL file to run after loading")
     parser.add_argument(
@@ -331,9 +351,23 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    by_name = args.out is None
+    if by_name:
+        name = args.example.name.removesuffix(".yaml")
+        args.example = EXAMPLES / f"{name}.yaml"
+        args.out = str(OUTPUT / f"{name}.duckdb")
+        args.results_dir = OUTPUT / name
+        Path(args.out).unlink(missing_ok=True)
+        shutil.rmtree(args.results_dir, ignore_errors=True)
+        OUTPUT.mkdir(parents=True, exist_ok=True)
+        if (QUERIES / f"{name}.sql").exists():
+            args.query = QUERIES / f"{name}.sql"
+        args.allow_refused = True
     if args.out != ":memory:" and Path(args.out).exists():
         parser.error(f"{args.out} exists. Remove it first, so the tables start empty.")
     document = yaml.safe_load(args.example.read_text()) or {}
+    if by_name and document.get("attribute_rows"):
+        args.pivot_view = args.pivot_view or "sample_sheet"
     con = duckdb.connect(args.out)
     plan = Loader(args.schema).load(document, con)
 
