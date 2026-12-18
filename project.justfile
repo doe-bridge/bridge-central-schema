@@ -27,3 +27,14 @@ clean-example-duckdb:
 # Remove the query results in examples/output/query-results/ and nothing else
 clean-query-results:
   rm -rf examples/output/query-results
+
+# Run every recipe in this file once and check what each one leaves behind. CI runs this after just test.
+test-recipes:
+  just clean-example-duckdb clean-query-results
+  just query-example-duckdb
+  test -n "$(ls examples/output/duckdb)" && test -n "$(ls examples/output/query-results)"
+  just clean-example-duckdb clean-query-results
+  test ! -e examples/output/duckdb && test ! -e examples/output/query-results
+  just attribute-pivot tests/data/container/valid/Database-attribute-sample-sheet.yaml sample_sheet > /dev/null
+  just raised-items
+  git diff --exit-code docs/measurements-hackathon/raised-items.md
