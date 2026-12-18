@@ -12,10 +12,18 @@ raised-items:
 attribute-pivot rows view *args:
   uv run python -m ber_central_schema.attribute_pivot_view {{rows}} --view {{view}} {{args}}
 
-# Load tests/data/container/valid/EXAMPLE.yaml into examples/output/duckdb/EXAMPLE.duckdb, replacing any earlier copy, and write TSV files to examples/output/duckdb/EXAMPLE/: refused.tsv always, query-N.tsv when tests/data/container/queries/EXAMPLE.sql exists, and sample_sheet.tsv when the example has Attribute rows: just example-duckdb Database-attribute-sample-sheet
-example-duckdb example:
-  uv run python -m ber_central_schema.load_container_duckdb {{example}}
+# Build examples/output/duckdb/EXAMPLE.duckdb from tests/data/container/valid/EXAMPLE.yaml, for every valid container example or the ones named: just build-example-duckdb [EXAMPLE ...]
+build-example-duckdb *examples:
+  uv run python -m ber_central_schema.load_container_duckdb build --allow-refused {{examples}}
 
-# Remove examples/output/duckdb/, where example-duckdb writes, and nothing else
+# Build the DuckDB files, then run tests/data/container/queries/EXAMPLE.sql against each and write the results to examples/output/query-results/EXAMPLE/, for every example with a query file or the ones named: just query-example-duckdb [EXAMPLE ...]
+query-example-duckdb *examples: (build-example-duckdb examples)
+  uv run python -m ber_central_schema.load_container_duckdb query {{examples}}
+
+# Remove the DuckDB files in examples/output/duckdb/ and nothing else
 clean-example-duckdb:
   rm -rf examples/output/duckdb
+
+# Remove the query results in examples/output/query-results/ and nothing else
+clean-query-results:
+  rm -rf examples/output/query-results

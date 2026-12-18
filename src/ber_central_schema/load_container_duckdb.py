@@ -26,21 +26,24 @@ skipping ids the document already gives. Every row is planned before any is inse
 the tables are filled in an order that puts each table after the tables its foreign keys name.
 The Database_id columns are left empty.
 
-Every row the database refuses is reported with its table and the first line of the error,
-and the loader exits with status 1 if any row was refused, unless --allow-refused is given.
+Every row the database refuses is reported with its table and the first line of the error.
 A slot the loader cannot place in any table is reported the same way.
 
-Usage:
-    uv run python -m ber_central_schema.load_container_duckdb EXAMPLE_NAME
-    uv run python -m ber_central_schema.load_container_duckdb EXAMPLE.yaml OUT.duckdb \
-        [--schema src/ber_central_schema/schema/ber_central_schema_container.yaml] \
-        [--query QUERIES.sql] [--pivot-view NAME] [--results-dir DIR] [--allow-refused]
+Usage, from the repository root:
+    uv run python -m ber_central_schema.load_container_duckdb build [EXAMPLE ...]
+    uv run python -m ber_central_schema.load_container_duckdb query [EXAMPLE ...]
 
-With --query, each statement in the file is run after loading, and its result and row count
-are printed. With --results-dir, each result is written to DIR as a TSV file instead
-(query-N.tsv, NAME.tsv for the sample sheet), along with refused.tsv for the refused rows.
-Given only an example name, the loader does all of this for that example in
-tests/data/container/valid/ and writes under examples/output/duckdb/, as `just example-duckdb` does.
+EXAMPLE is the name of a file in tests/data/container/valid/ without .yaml. With no names,
+build takes every file there, and query takes every example that has a query file or
+Attribute rows.
+
+build writes examples/output/duckdb/EXAMPLE.duckdb, replacing any earlier copy, and exits with
+status 1 if any row was refused, unless --allow-refused is given.
+
+query opens examples/output/duckdb/EXAMPLE.duckdb read-only, runs each statement in
+tests/data/container/queries/EXAMPLE.sql, and writes each result to
+examples/output/query-results/EXAMPLE/query-N.tsv. For an example with Attribute rows it also
+writes the sample sheet the attribute pivot view makes, as sample_sheet.tsv.
 """
 
 from __future__ import annotations
@@ -49,7 +52,6 @@ import argparse
 import csv
 import datetime
 import graphlib
-import json
 import re
 import shutil
 import sys
@@ -71,7 +73,8 @@ CONTAINER_CLASS = "Database"
 # the folder the loader runs in, which for the just recipes is the repository root.
 EXAMPLES = Path("tests/data/container/valid")
 QUERIES = Path("tests/data/container/queries")
-OUTPUT = Path("examples/output/duckdb")
+DUCKDB_DIR = Path("examples/output/duckdb")
+RESULTS_DIR = Path("examples/output/query-results")
 
 CREATE_TABLE = re.compile(r'CREATE TABLE "?(\w+)"? \((.*?)\n\);', re.S)
 FOREIGN_KEY = re.compile(r'FOREIGN KEY\(("?)(\w+)\1\) REFERENCES "?(\w+)"? \(("?)(\w+)\4\)')
@@ -286,20 +289,13 @@ def run_queries(con: duckdb.DuckDBPyConnection, sql: str) -> list[tuple[str, lis
     return results
 
 
-def pivot_sample_sheet(con: duckdb.DuckDBPyConnection, example: Path, view: str) -> tuple[list[str], list[tuple]]:
-    """Create the attribute_pivot_view view over the loaded Attribute table and return its rows."""
-    quoted = pivot.quote_identifier(view)
-    sql, _ = pivot.pivot_view_sql(pivot.read_rows(example), quoted, table='"Attribute"', dialect="duckdb")
-    con.execute(sql)
-    cursor = con.execute(f"SELECT * FROM {quoted} ORDER BY sample_id")
+def pivot_sample_sheet(con: duckdb.DuckDBPyConnection, example: Path) -> tuple[list[str], list[tuple]]:
+    """Return the sample sheet that the attribute_pivot_view view makes over the loaded Attribute
+    table. It runs the view's SELECT directly, so it also works on a database opened read-only."""
+    sql, _ = pivot.pivot_view_sql(pivot.read_rows(example), "sample_sheet", table='"Attribute"', dialect="duckdb")
+    select = sql.split(" AS\nSELECT", 1)[1]
+    cursor = con.execute(f"SELECT * FROM (SELECT{select}) ORDER BY sample_id")
     return [d[0] for d in cursor.description], cursor.fetchall()
-
-
-def print_rows(columns: list[str], rows: list[tuple]) -> None:
-    print("\t".join(columns))
-    for row in rows:
-        print("\t".join("" if v is None else str(v) for v in row))
-    print(f"({len(rows)} rows)")
 
 
 def write_tsv(path: Path, columns: list[str], rows: list[tuple]) -> None:
@@ -311,89 +307,70 @@ def write_tsv(path: Path, columns: list[str], rows: list[tuple]) -> None:
         writer.writerows(["" if v is None else v for v in row] for row in rows)
 
 
-def report(columns: list[str], rows: list[tuple], results_dir: Path | None, name: str) -> None:
-    """Write a result to results_dir/name.tsv when results_dir is given, otherwise print it."""
-    if results_dir is None:
-        print_rows(columns, rows)
-        return
-    path = results_dir / f"{name}.tsv"
-    write_tsv(path, columns, rows)
-    print(f"{path} ({len(rows)} rows)")
+def build(example: Path, out: Path, loader: Loader) -> Plan:
+    """Load one example into a new DuckDB file, replacing any earlier copy, and report refusals."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.unlink(missing_ok=True)
+    con = duckdb.connect(str(out))
+    plan = loader.load(yaml.safe_load(example.read_text()) or {}, con)
+    print(f"{out}: {sum(table_counts(con, sorted(plan.tables)).values())} rows, {len(plan.refused)} refused")
+    for refusal in plan.refused:
+        print(f"  {refusal}")
+    con.close()
+    return plan
+
+
+def query(example: Path, database: Path, queries: Path | None, results: Path) -> list[Path]:
+    """Run an example's queries, and its sample sheet if it has Attribute rows, against its
+    DuckDB file, writing each result as a TSV file in results. Returns the files written."""
+    if not database.exists():
+        raise FileNotFoundError(f"{database} does not exist. Build it first.")
+    shutil.rmtree(results, ignore_errors=True)
+    written = []
+    con = duckdb.connect(str(database), read_only=True)
+    if queries is not None and queries.exists():
+        for number, (_, columns, rows) in enumerate(run_queries(con, queries.read_text()), 1):
+            if columns:
+                written.append(results / f"query-{number}.tsv")
+                write_tsv(written[-1], columns, rows)
+    if (yaml.safe_load(example.read_text()) or {}).get("attribute_rows"):
+        written.append(results / "sample_sheet.tsv")
+        write_tsv(written[-1], *pivot_sample_sheet(con, example))
+    con.close()
+    for path in written:
+        print(f"{path}: {sum(1 for _ in path.open()) - 1} rows")
+    return written
+
+
+def has_queries(example: Path) -> bool:
+    """An example has queries to run when it has a query file or Attribute rows for a sample sheet."""
+    return (QUERIES / f"{example.stem}.sql").exists() or bool((yaml.safe_load(example.read_text()) or {}).get("attribute_rows"))
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument(
-        "example",
-        type=Path,
-        help="a YAML Database document, or the name of one in tests/data/container/valid/ (see --out)",
-    )
-    parser.add_argument(
-        "out",
-        nargs="?",
-        help="the DuckDB file to write, which must not exist, or :memory:. Without it, EXAMPLE is an example "
-        "name and everything is written under examples/output/duckdb/: EXAMPLE.duckdb, and EXAMPLE/ with "
-        "refused.tsv, query-N.tsv when tests/data/container/queries/EXAMPLE.sql exists, and sample_sheet.tsv "
-        "when the example has Attribute rows. Earlier output for that example is replaced.",
-    )
-    parser.add_argument("--schema", type=Path, default=CONTAINER_SCHEMA)
-    parser.add_argument("--query", type=Path, help="a SQL file to run after loading")
-    parser.add_argument(
-        "--pivot-view",
-        metavar="NAME",
-        help="after loading, create the attribute_pivot_view sample sheet view NAME over the Attribute table and print it",
-    )
-    parser.add_argument("--allow-refused", action="store_true", help="exit 0 even if rows were refused")
-    parser.add_argument(
-        "--results-dir",
-        type=Path,
-        help="write each query result as query-N.tsv, the sample sheet as NAME.tsv and the refused rows as refused.tsv in this folder, instead of printing them",
-    )
+    parser.add_argument("command", choices=["build", "query"])
+    parser.add_argument("examples", nargs="*", help="example names in tests/data/container/valid/, without .yaml")
+    parser.add_argument("--allow-refused", action="store_true", help="build: exit 0 even if rows were refused")
     args = parser.parse_args(argv)
 
-    by_name = args.out is None
-    if by_name:
-        name = args.example.name.removesuffix(".yaml")
-        args.example = EXAMPLES / f"{name}.yaml"
-        args.out = str(OUTPUT / f"{name}.duckdb")
-        args.results_dir = OUTPUT / name
-        Path(args.out).unlink(missing_ok=True)
-        shutil.rmtree(args.results_dir, ignore_errors=True)
-        OUTPUT.mkdir(parents=True, exist_ok=True)
-        if (QUERIES / f"{name}.sql").exists():
-            args.query = QUERIES / f"{name}.sql"
-        args.allow_refused = True
-    if args.out != ":memory:" and Path(args.out).exists():
-        parser.error(f"{args.out} exists. Remove it first, so the tables start empty.")
-    document = yaml.safe_load(args.example.read_text()) or {}
-    if by_name and document.get("attribute_rows"):
-        args.pivot_view = args.pivot_view or "sample_sheet"
-    con = duckdb.connect(args.out)
-    plan = Loader(args.schema).load(document, con)
+    if args.examples:
+        names = [n.removesuffix(".yaml") for n in args.examples]
+    elif args.command == "build":
+        names = sorted(p.stem for p in EXAMPLES.glob("*.yaml"))
+    else:
+        names = sorted(p.stem for p in EXAMPLES.glob("*.yaml") if has_queries(p))
+    missing = [n for n in names if not (EXAMPLES / f"{n}.yaml").exists()]
+    if missing:
+        parser.error(f"no such example in {EXAMPLES}: {', '.join(missing)}")
 
-    for name, count in table_counts(con, sorted(plan.tables)).items():
-        if count:
-            print(f"{name}\t{count}")
-    print(f"\n{len(plan.refused)} rows refused")
-    for refusal in plan.refused:
-        print(f"  {refusal}")
-    if args.results_dir is not None:
-        write_tsv(
-            args.results_dir / "refused.tsv",
-            ["table", "error", "row"],
-            [(r.table, r.error, json.dumps(r.row, default=str)) for r in plan.refused],
-        )
-
-    if args.query:
-        for number, (statement, columns, rows) in enumerate(run_queries(con, args.query.read_text()), 1):
-            print(f"\n-- query {number}\n{statement}")
-            if columns:
-                report(columns, rows, args.results_dir, f"query-{number}")
-    if args.pivot_view:
-        print(f"\n-- sample sheet view {args.pivot_view}")
-        report(*pivot_sample_sheet(con, args.example, args.pivot_view), args.results_dir, args.pivot_view)
-    con.close()
-    return 1 if plan.refused and not args.allow_refused else 0
+    if args.command == "build":
+        loader = Loader()
+        refused = sum(len(build(EXAMPLES / f"{n}.yaml", DUCKDB_DIR / f"{n}.duckdb", loader).refused) for n in names)
+        return 1 if refused and not args.allow_refused else 0
+    for n in names:
+        query(EXAMPLES / f"{n}.yaml", DUCKDB_DIR / f"{n}.duckdb", QUERIES / f"{n}.sql", RESULTS_DIR / n)
+    return 0
 
 
 if __name__ == "__main__":
