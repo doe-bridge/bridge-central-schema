@@ -461,13 +461,13 @@
 <h2 id="run-it">Run it</h2>
 <div class="highlight"><pre><span></span><code>just load-example-duckdb Database-attribute-sample-sheet
 </code></pre></div>
-<p>writes <code>examples/output/duckdb/Database-attribute-sample-sheet.duckdb</code>, replacing any earlier copy, and prints the number of rows in each table. <code>examples/output/</code> is ignored by git. <code>just clean-example-duckdb</code> removes <code>examples/output/duckdb/</code>.</p>
+<p>writes <code>examples/output/duckdb/Database-attribute-sample-sheet.duckdb</code>, replacing any earlier copy, and prints the number of rows in each table. <code>examples/output/</code> is ignored by git. The file stays after each of the commands below, so its tables can be queried afterward with duckdb in Python. <code>just clean-example-duckdb</code> removes <code>examples/output/duckdb/</code>.</p>
 <div class="highlight"><pre><span></span><code>just query-example Database-attribute-sample-sheet
 </code></pre></div>
-<p>loads the example into an in-memory DuckDB instead. If <code>tests/data/container/queries/</code> has a SQL file with the example's name, it runs those queries and prints their results.</p>
+<p>writes the same file, then, if <code>tests/data/container/queries/</code> has a SQL file with the example's name, it runs those queries and prints their results.</p>
 <div class="highlight"><pre><span></span><code>just pivot-example Database-attribute-sample-sheet
 </code></pre></div>
-<p>loads the example into an in-memory DuckDB, creates the view from <a href="../attribute-pivot-view/">Sample sheets from Attribute rows</a> over the loaded <code>Attribute</code> table, and prints the sample sheet, one row per sample that has Attribute rows. The loader's <code>--pivot-view NAME</code> option does the same with any view name.</p>
+<p>writes the same file, creates the view from <a href="../attribute-pivot-view/">Sample sheets from Attribute rows</a> over the loaded <code>Attribute</code> table, and prints the sample sheet, one row per sample that has Attribute rows. The loader's <code>--pivot-view NAME</code> option does the same with any view name.</p>
 <h2 id="refused-rows">Refused rows</h2>
 <p>Primary and foreign keys are kept, so DuckDB refuses a row that breaks one. The loader reports every refused row with the database's error. <code>load-example-duckdb</code> exits with status 1 when a row was refused, unless <code>--allow-refused</code> is given after the example name. <code>query-example</code> and <code>pivot-example</code> always allow refused rows, so the queries and the view still run.</p>
 <p>Two current examples have refused rows, because a <code>derived_from</code> value names a sample that is not in the file, so the row for that link breaks the foreign key to <code>Sample</code>:</p>
