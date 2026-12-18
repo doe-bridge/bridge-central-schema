@@ -574,7 +574,7 @@
 
 
 <h1 id="bridge-central-schema">BRIDGE Central Schema</h1>
-<p>The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and composes domain modules (currently: core.yaml, measurements.yaml, samples.yaml, attributes.yaml, ber_feature_model.yaml and research_project.yaml).</p>
+<p>The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and composes domain modules (currently: core.yaml, measurements.yaml, samples.yaml, attributes.yaml, ber_feature_model.yaml, research_project.yaml, and physical_features.yaml).</p>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema">https://w3id.org/ber-data/bridge-central-schema</a></p>
 <p>Name: ber-central-schema</p>
 <h2 id="classes">Classes</h2>
@@ -631,6 +631,10 @@
 <td>A Thing that states one value of one property of one target, as reported by a...</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PhysicalFeature/">PhysicalFeature</a></td>
+<td>An identifiable place or environmental feature where a property may be observ...</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Process/">Process</a></td>
 <td>A process within the BRIDGE framework, representing a sequence of actions or ...</td>
 </tr>
@@ -666,6 +670,26 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="additional_details/">additional_details</a></td>
+<td>Additional context about the physical feature</td>
+</tr>
+<tr>
+<td><a href="alt_coordinate_reference_system/">alt_coordinate_reference_system</a></td>
+<td>Reference system for alternate coordinates, as an EPSG URL, WKT, or local</td>
+</tr>
+<tr>
+<td><a href="alt_coordinate_unit/">alt_coordinate_unit</a></td>
+<td>Unit for alternate coordinates</td>
+</tr>
+<tr>
+<td><a href="alt_coordinate_x/">alt_coordinate_x</a></td>
+<td>X coordinate in the alternate reference system</td>
+</tr>
+<tr>
+<td><a href="alt_coordinate_y/">alt_coordinate_y</a></td>
+<td>Y coordinate in the alternate reference system</td>
+</tr>
+<tr>
 <td><a href="associated_products/">associated_products</a></td>
 <td>External link(s) to products associated with the project, such as publication...</td>
 </tr>
@@ -694,6 +718,10 @@
 <td>Native NMDC or source-system identifier for the contig or scaffold</td>
 </tr>
 <tr>
+<td><a href="coordinate_measurement_method/">coordinate_measurement_method</a></td>
+<td>Instrument or method used to determine the coordinates</td>
+</tr>
+<tr>
 <td><a href="coordinate_system/">coordinate_system</a></td>
 <td>Which coordinate space <code>start</code>/<code>end</code> are measured in</td>
 </tr>
@@ -716,6 +744,14 @@
 <tr>
 <td><a href="display_name/">display_name</a></td>
 <td>Human-readable name, not an identifier and not unique: for a contig collectio...</td>
+</tr>
+<tr>
+<td><a href="elevation/">elevation</a></td>
+<td>Ground-surface elevation in meters relative to elevation_datum</td>
+</tr>
+<tr>
+<td><a href="elevation_datum/">elevation_datum</a></td>
+<td>Vertical datum used for elevation</td>
 </tr>
 <tr>
 <td><a href="end/">end</a></td>
@@ -770,6 +806,10 @@
 <td>Source-reported attribute name, unnormalized</td>
 </tr>
 <tr>
+<td><a href="latitude/">latitude</a></td>
+<td>WGS84 latitude in decimal degrees, actual or representative</td>
+</tr>
+<tr>
 <td><a href="length_bp/">length_bp</a></td>
 <td>Contig length in base pairs</td>
 </tr>
@@ -790,8 +830,36 @@
 <td>Explicit location parts; parent links and BED drawing blocks are separate con...</td>
 </tr>
 <tr>
+<td><a href="location_accuracy/">location_accuracy</a></td>
+<td>Source-reported positional accuracy, including its unit</td>
+</tr>
+<tr>
+<td><a href="location_alias/">location_alias</a></td>
+<td>Another name used for the feature</td>
+</tr>
+<tr>
+<td><a href="location_confidence/">location_confidence</a></td>
+<td>Confidence in the reported representative coordinates</td>
+</tr>
+<tr>
+<td><a href="location_coordinates/">location_coordinates</a></td>
+<td>Source-provided text containing a 2D GeoJSON coordinate array for a point, cu...</td>
+</tr>
+<tr>
+<td><a href="location_information_source/">location_information_source</a></td>
+<td>Source of location information that was not directly measured</td>
+</tr>
+<tr>
 <td><a href="location_operator/">location_operator</a></td>
 <td>Whether the parts describe one interval, a joined sequence, or ordered interv...</td>
+</tr>
+<tr>
+<td><a href="location_supplemental_file_name/">location_supplemental_file_name</a></td>
+<td>Source-provided names of files with additional location context, with multipl...</td>
+</tr>
+<tr>
+<td><a href="longitude/">longitude</a></td>
+<td>WGS84 longitude in decimal degrees, actual or representative</td>
 </tr>
 <tr>
 <td><a href="maximum_numeric_value/">maximum_numeric_value</a></td>
@@ -858,6 +926,10 @@
 <td>GFF3 column-9 Parent tag(s)</td>
 </tr>
 <tr>
+<td><a href="parent_physical_feature/">parent_physical_feature</a></td>
+<td>A physical feature at the organizational level above this one, such as the pl...</td>
+</tr>
+<tr>
 <td><a href="part_of/">part_of</a></td>
 <td>The larger initiative, investigation, or campaign this research project is pa...</td>
 </tr>
@@ -868,6 +940,14 @@
 <tr>
 <td><a href="phase/">phase</a></td>
 <td>GFF3 column 8</td>
+</tr>
+<tr>
+<td><a href="physical_feature_shape/">physical_feature_shape</a></td>
+<td>Geometric form that best represents the feature</td>
+</tr>
+<tr>
+<td><a href="physical_feature_type/">physical_feature_type</a></td>
+<td>The kind of feature, such as plot, site, point, transect, or stream reach</td>
 </tr>
 <tr>
 <td><a href="process_category/">process_category</a></td>
@@ -932,6 +1012,10 @@
 <tr>
 <td><a href="source_files/">source_files</a></td>
 <td>Files this record's values were read from</td>
+</tr>
+<tr>
+<td><a href="source_location_id/">source_location_id</a></td>
+<td>Identifier for this location as supplied by the source</td>
 </tr>
 <tr>
 <td><a href="source_record_id/">source_record_id</a></td>
@@ -1026,6 +1110,22 @@
 <td>Whether the value was measured, set as an experimental condition, or assigned...</td>
 </tr>
 <tr>
+<td><a href="vertical_position/">vertical_position</a></td>
+<td>Position in meters relative to vertical_position_reference</td>
+</tr>
+<tr>
+<td><a href="vertical_position_bottom/">vertical_position_bottom</a></td>
+<td>Bottom endpoint of a vertical interval in meters relative to vertical_positio...</td>
+</tr>
+<tr>
+<td><a href="vertical_position_reference/">vertical_position_reference</a></td>
+<td>Reference for vertical_position, vertical_position_bottom, and vertical_posit...</td>
+</tr>
+<tr>
+<td><a href="vertical_position_top/">vertical_position_top</a></td>
+<td>Top endpoint of a vertical interval in meters relative to vertical_position_r...</td>
+</tr>
+<tr>
 <td><a href="was_generated_by/">was_generated_by</a></td>
 <td>The workflow execution (or tool run) that produced this ContigCollection, Con...</td>
 </tr>
@@ -1044,6 +1144,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="AltCoordinateUnitEnum/">AltCoordinateUnitEnum</a></td>
+<td></td>
+</tr>
 <tr>
 <td><a href="ComparatorEnum/">ComparatorEnum</a></td>
 <td>How a reported number relates to the true value</td>
@@ -1065,8 +1169,20 @@
 <td>A set of labels for common processes that involve the transformation of data</td>
 </tr>
 <tr>
+<td><a href="ElevationDatumEnum/">ElevationDatumEnum</a></td>
+<td></td>
+</tr>
+<tr>
 <td><a href="EndpointStatusEnum/">EndpointStatusEnum</a></td>
 <td>Relationship of the true endpoint to the reported position</td>
+</tr>
+<tr>
+<td><a href="FeatureShapeEnum/">FeatureShapeEnum</a></td>
+<td>Geometric shapes adopted from the point, curve, and surface entries in the Op...</td>
+</tr>
+<tr>
+<td><a href="LocationConfidenceEnum/">LocationConfidenceEnum</a></td>
+<td></td>
 </tr>
 <tr>
 <td><a href="LocationOperatorEnum/">LocationOperatorEnum</a></td>
@@ -1107,6 +1223,10 @@
 <tr>
 <td><a href="ValueRoleEnum/">ValueRoleEnum</a></td>
 <td>How a value came to be recorded</td>
+</tr>
+<tr>
+<td><a href="VerticalPositionReferenceEnum/">VerticalPositionReferenceEnum</a></td>
+<td></td>
 </tr>
 </tbody>
 </table>

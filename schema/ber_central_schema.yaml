@@ -1,7 +1,8 @@
 name: ber-central-schema
 description: 'The central BRIDGE schema for harmonized cross-BER data access. Defines
   shared base elements and composes domain modules (currently: core.yaml, measurements.yaml,
-  samples.yaml, attributes.yaml, ber_feature_model.yaml and research_project.yaml).'
+  samples.yaml, attributes.yaml, ber_feature_model.yaml, research_project.yaml, and
+  physical_features.yaml).'
 title: BRIDGE Central Schema
 comments:
 - 'Root classes and mixins (Thing, Identified, Measurable) are in core.yaml. Standards
@@ -18,6 +19,7 @@ imports:
 - core
 - measurements
 - samples
+- physical_features
 - attributes
 - ber_feature_model
 - research_project
@@ -435,6 +437,132 @@ enums:
         text: out_of_range
         description: The source used a sentinel value meaning the reading was outside
           the instrument's range.
+  FeatureShapeEnum:
+    name: FeatureShapeEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/FeatureShapeEnum
+    description: Geometric shapes adopted from the point, curve, and surface entries
+      in the Open Geospatial Consortium Observations, measurements and samples specification
+      (OGC 20-082r4, version 3.0), The OGC codelist also has solid, which could be
+      added if needed;
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    see_also:
+    - https://docs.ogc.org/as/20-082r4/20-082r4.html
+    - https://github.com/ess-dive-workspace/essdive-location-metadata/blob/main/controlled_vocabulary.md
+    permissible_values:
+      point:
+        text: point
+        description: A zero-dimensional point geometry.
+        close_mappings:
+        - odm2sfgt:point
+      curve:
+        text: curve
+        description: A one-dimensional line or curve geometry.
+        close_mappings:
+        - odm2sfgt:lineString
+      surface:
+        text: surface
+        description: A two-dimensional area or surface geometry.
+        close_mappings:
+        - odm2sfgt:polygon
+  LocationConfidenceEnum:
+    name: LocationConfidenceEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/LocationConfidenceEnum
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    permissible_values:
+      high:
+        text: high
+        description: There is high confidence in the location coordinate information
+          provided.
+      low:
+        text: low
+        description: There is low confidence in the location coordinate information
+          provided.
+      unknown:
+        text: unknown
+        description: There is unknown confidence in the location coordinate information
+          provided.
+  AltCoordinateUnitEnum:
+    name: AltCoordinateUnitEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/AltCoordinateUnitEnum
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    permissible_values:
+      meter:
+        text: meter
+        description: meter
+        exact_mappings:
+        - qudt:M
+      feet:
+        text: feet
+        description: feet
+        exact_mappings:
+        - qudt:FT
+      degree:
+        text: degree
+        description: degree
+        exact_mappings:
+        - qudt:DEG
+      other:
+        text: other
+        description: Specialized, uncommon, or local unit.
+  ElevationDatumEnum:
+    name: ElevationDatumEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ElevationDatumEnum
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    see_also:
+    - https://github.com/ess-dive-workspace/essdive-location-metadata/blob/main/controlled_vocabulary.md#elevation_datum
+    permissible_values:
+      EGM96:
+        text: EGM96
+        description: Earth Gravitational Model 1996, a global geopotential model with
+          spherical harmonic coefficients through degree and order 360.
+      MSL:
+        text: MSL
+        description: Mean sea level.
+      NAVD88:
+        text: NAVD88
+        description: North American Vertical Datum of 1988.
+      NGVD29:
+        text: NGVD29
+        description: National Geodetic Vertical Datum of 1929.
+      WGS84:
+        text: WGS84
+        description: Vertical component of the World Geodetic System 1984
+        exact_mappings:
+        - epsg:4979
+      unknown:
+        text: unknown
+        description: The datum used for elevation is not known.
+      other:
+        text: other
+        description: A specialized or uncommon elevation datum.
+  VerticalPositionReferenceEnum:
+    name: VerticalPositionReferenceEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/VerticalPositionReferenceEnum
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    see_also:
+    - https://github.com/ess-dive-workspace/essdive-location-metadata/blob/main/controlled_vocabulary.md#vertical_position_reference
+    permissible_values:
+      ground_surface:
+        text: ground_surface
+        description: The local ground surface.
+      well_casing_top:
+        text: well_casing_top
+        description: The top of the well casing.
+      water_bed:
+        text: water_bed
+        description: The bottom of a water body, such as a lake, river, or stream.
+      water_surface:
+        text: water_surface
+        description: The surface of a water body, such as a lake, river, or stream.
+      mean_sea_level:
+        text: mean_sea_level
+        description: Mean sea level.
+      unknown:
+        text: unknown
+        description: The reference used for vertical position is not known.
+      other:
+        text: other
+        description: A specialized or uncommon vertical position reference.
   ContigCollectionTypeEnum:
     name: ContigCollectionTypeEnum
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/ContigCollectionTypeEnum
@@ -716,6 +844,7 @@ slots:
     owner: Process
     domain_of:
     - Sample
+    - PhysicalFeature
     - ResearchProject
     - Process
     range: string
@@ -730,6 +859,7 @@ slots:
     owner: Process
     domain_of:
     - Sample
+    - PhysicalFeature
     - ResearchProject
     - Process
     range: string
@@ -1163,6 +1293,330 @@ slots:
     - Sample
     range: uriorcurie
     recommended: true
+  source_location_id:
+    name: source_location_id
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/source_location_id
+    description: Identifier for this location as supplied by the source.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:location_id
+    slot_uri: bridge_central_schema:source_location_id
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: string
+  physical_feature_type:
+    name: physical_feature_type
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/physical_feature_type
+    description: The kind of feature, such as plot, site, point, transect, or stream
+      reach. This describes the feature independently of its geometric shape.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    slot_uri: bridge_central_schema:physical_feature_type
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: string
+  physical_feature_shape:
+    name: physical_feature_shape
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/physical_feature_shape
+    description: Geometric form that best represents the feature.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:location_shape
+    slot_uri: bridge_central_schema:physical_feature_shape
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: FeatureShapeEnum
+    recommended: true
+  parent_physical_feature:
+    name: parent_physical_feature
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/parent_physical_feature
+    description: A physical feature at the organizational level above this one, such
+      as the plot containing a point or a larger plot containing a smaller plot.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:parent_location_id
+    slot_uri: bridge_central_schema:parent_physical_feature
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: PhysicalFeature
+  latitude:
+    name: latitude
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/latitude
+    description: WGS84 latitude in decimal degrees, actual or representative.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:latitude
+    slot_uri: bridge_central_schema:latitude
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: double
+    recommended: true
+    minimum_value: -90
+    maximum_value: 90
+  longitude:
+    name: longitude
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/longitude
+    description: WGS84 longitude in decimal degrees, actual or representative.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:longitude
+    slot_uri: bridge_central_schema:longitude
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: double
+    recommended: true
+    minimum_value: -180
+    maximum_value: 180
+  alt_coordinate_x:
+    name: alt_coordinate_x
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/alt_coordinate_x
+    description: X coordinate in the alternate reference system.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:alt_coordinate_x
+    slot_uri: bridge_central_schema:alt_coordinate_x
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: double
+  alt_coordinate_y:
+    name: alt_coordinate_y
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/alt_coordinate_y
+    description: Y coordinate in the alternate reference system.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:alt_coordinate_y
+    slot_uri: bridge_central_schema:alt_coordinate_y
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: double
+  alt_coordinate_reference_system:
+    name: alt_coordinate_reference_system
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/alt_coordinate_reference_system
+    description: Reference system for alternate coordinates, as an EPSG URL, WKT,
+      or local.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:alt_coordinate_reference_system
+    slot_uri: bridge_central_schema:alt_coordinate_reference_system
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: string
+  alt_coordinate_unit:
+    name: alt_coordinate_unit
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/alt_coordinate_unit
+    description: Unit for alternate coordinates.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:alt_coordinate_unit
+    slot_uri: bridge_central_schema:alt_coordinate_unit
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: AltCoordinateUnitEnum
+  location_confidence:
+    name: location_confidence
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/location_confidence
+    description: Confidence in the reported representative coordinates.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:location_confidence
+    slot_uri: bridge_central_schema:location_confidence
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: LocationConfidenceEnum
+  location_coordinates:
+    name: location_coordinates
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/location_coordinates
+    description: Source-provided text containing a 2D GeoJSON coordinate array for
+      a point, curve, or surface, in the same reference system and unit as its representative
+      position.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:location_coordinates
+    slot_uri: bridge_central_schema:location_coordinates
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: string
+    pattern: ^[ \t\r\n]*(?:\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[
+      \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\]|\[[
+      \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*,[
+      \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\](?:[
+      \t\r\n]*,[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[
+      \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\])*[
+      \t\r\n]*\]|\[[ \t\r\n]*\[[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[
+      \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\](?:[
+      \t\r\n]*,[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[
+      \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\])*[
+      \t\r\n]*\](?:[ \t\r\n]*,[ \t\r\n]*\[[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[
+      \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\](?:[
+      \t\r\n]*,[ \t\r\n]*\[[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[
+      \t\r\n]*,[ \t\r\n]*-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\])*[
+      \t\r\n]*\])*[ \t\r\n]*\])[ \t\r\n]*$
+  location_accuracy:
+    name: location_accuracy
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/location_accuracy
+    description: Source-reported positional accuracy, including its unit.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:location_accuracy
+    slot_uri: bridge_central_schema:location_accuracy
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: string
+  elevation:
+    name: elevation
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/elevation
+    description: Ground-surface elevation in meters relative to elevation_datum.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:elevation
+    slot_uri: bridge_central_schema:elevation
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: double
+  elevation_datum:
+    name: elevation_datum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/elevation_datum
+    description: Vertical datum used for elevation.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:elevation_datum
+    slot_uri: bridge_central_schema:elevation_datum
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: ElevationDatumEnum
+  vertical_position:
+    name: vertical_position
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/vertical_position
+    description: Position in meters relative to vertical_position_reference. Negative
+      values are below the reference, positive values are above it, and zero is at
+      the reference.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:vertical_position
+    slot_uri: bridge_central_schema:vertical_position
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: double
+  vertical_position_bottom:
+    name: vertical_position_bottom
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/vertical_position_bottom
+    description: Bottom endpoint of a vertical interval in meters relative to vertical_position_reference.
+      Negative values are below the reference, positive values are above it, and zero
+      is at the reference.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:vertical_position_interval
+    slot_uri: bridge_central_schema:vertical_position_bottom
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: double
+  vertical_position_top:
+    name: vertical_position_top
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/vertical_position_top
+    description: Top endpoint of a vertical interval in meters relative to vertical_position_reference.
+      Negative values are below the reference, positive values are above it, and zero
+      is at the reference.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:vertical_position_interval
+    slot_uri: bridge_central_schema:vertical_position_top
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: double
+  vertical_position_reference:
+    name: vertical_position_reference
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/vertical_position_reference
+    description: Reference for vertical_position, vertical_position_bottom, and vertical_position_top.
+      Required when any of these numeric positions is supplied, including zero. Negative
+      position values are below this reference and positive values are above it.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:vertical_position_reference
+    slot_uri: bridge_central_schema:vertical_position_reference
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: VerticalPositionReferenceEnum
+  location_alias:
+    name: location_alias
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/location_alias
+    description: Another name used for the feature.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:location_alias
+    slot_uri: bridge_central_schema:location_alias
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: string
+  coordinate_measurement_method:
+    name: coordinate_measurement_method
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/coordinate_measurement_method
+    description: Instrument or method used to determine the coordinates.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    aliases:
+    - measurement_method
+    close_mappings:
+    - essdive_location:measurement_method
+    slot_uri: bridge_central_schema:coordinate_measurement_method
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: string
+  location_information_source:
+    name: location_information_source
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/location_information_source
+    description: Source of location information that was not directly measured.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:location_information_source
+    slot_uri: bridge_central_schema:location_information_source
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: string
+  location_supplemental_file_name:
+    name: location_supplemental_file_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/location_supplemental_file_name
+    description: Source-provided names of files with additional location context,
+      with multiple names separated by a semicolon and space.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:location_supplemental_file_name
+    slot_uri: bridge_central_schema:location_supplemental_file_name
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: string
+  additional_details:
+    name: additional_details
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/additional_details
+    description: Additional context about the physical feature.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    close_mappings:
+    - essdive_location:notes
+    slot_uri: bridge_central_schema:additional_details
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    range: string
   key:
     name: key
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/key
@@ -2337,6 +2791,75 @@ slots:
     usage_slot_name: raw_value
     range: string
     recommended: true
+  PhysicalFeature_id:
+    name: PhysicalFeature_id
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/id
+    description: A unique identifier for a Thing. When the data provider does not
+      supply an id, the loader assigns one. That id need not stay the same across
+      loads, but it must be unique within a load so records can be joined.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - identifier
+    - primary key
+    mappings:
+    - schema:identifier
+    close_mappings:
+    - essdive_location:location_id
+    is_a: id
+    domain: PhysicalFeature
+    slot_uri: schema:identifier
+    identifier: true
+    alias: id
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    is_usage_slot: true
+    usage_slot_name: id
+    range: uriorcurie
+    required: true
+  PhysicalFeature_name:
+    name: PhysicalFeature_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
+    description: A human-readable name for a Thing.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - label
+    - title
+    mappings:
+    - schema:name
+    close_mappings:
+    - essdive_location:location_name
+    is_a: name
+    domain: PhysicalFeature
+    slot_uri: schema:name
+    alias: name
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  PhysicalFeature_description:
+    name: PhysicalFeature_description
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/description
+    description: A human-readable description of a Thing.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    mappings:
+    - schema:description
+    close_mappings:
+    - essdive_location:location_description
+    is_a: description
+    domain: PhysicalFeature
+    slot_uri: schema:description
+    alias: description
+    owner: PhysicalFeature
+    domain_of:
+    - PhysicalFeature
+    is_usage_slot: true
+    usage_slot_name: description
+    range: string
+    required: true
   Attribute_key:
     name: Attribute_key
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/key
@@ -2825,6 +3348,261 @@ classes:
     - sample_of
     - id
     class_uri: bridge_central_schema:Sample
+  PhysicalFeature:
+    name: PhysicalFeature
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/PhysicalFeature
+    description: An identifiable place or environmental feature where a property may
+      be observed or measured, or which organizes smaller physical features. A plot,
+      point, stream reach, tower, or modeled location can be a physical feature. A
+      sample, sensor, or organism at a place has its own identity.
+    comments:
+    - Every physical feature requires either latitude and longitude in WGS84 or alternate
+      x and y with their reference system and unit, but not both sets. For a point
+      they locate the feature; for a curve or surface they give a representative point.
+      location_coordinates alone does not satisfy this requirement.
+    - Physical features can be linked into hierarchical relationships using parent_physical_feature
+      to reference a higher-level physical feature.
+    - Data source location IDs may be scoped differently. Ingest constructs a URI
+      or CURIE for id, retains the source value in source_location_id, and resolves
+      parent_location_id to the parent's BRIDGE identifier.
+    - If data source physical feature does not have name, it is recommended to reuse
+      the source_location_id.
+    - LinkML checks that vertical_position_bottom and vertical_position_top are supplied
+      together and are not combined with vertical_position, but does not enforce their
+      numeric order. Any numeric vertical position, including zero, requires vertical_position_reference.
+    - The ESS-DIVE Location Reporting Format linked is version 2.
+    - BASIN-3D's related feature classes and fields are currently defined in Python,
+      not as published LinkML elements with term URIs. The upstream repository is
+      based on Open Geospatial Consortium's Observation and Measurement v2.0 (OGC
+      10-004r3; ISO 19156:2011) and is a conceptual reference for this class. This
+      PhysicalFeatures class has close_mappings to BASIN-3D's Feature > SamplingFeature
+      > SpatialSamplingFeature > MonitoringFeature class with feature_type and feature_shape
+      attributes.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/physical_features
+    see_also:
+    - https://github.com/ess-dive-workspace/essdive-location-metadata/blob/main/term_guide.md
+    - https://github.com/BASIN-3D/basin3d
+    aliases:
+    - location
+    - environmental feature
+    narrow_mappings:
+    - sio:SIO_000019
+    - bfo:BFO_0000029
+    is_a: Thing
+    mixins:
+    - Identified
+    - Measurable
+    slots:
+    - PhysicalFeature_name
+    - PhysicalFeature_description
+    - source_location_id
+    - physical_feature_type
+    - physical_feature_shape
+    - parent_physical_feature
+    - latitude
+    - longitude
+    - alt_coordinate_x
+    - alt_coordinate_y
+    - alt_coordinate_reference_system
+    - alt_coordinate_unit
+    - location_confidence
+    - location_coordinates
+    - location_accuracy
+    - elevation
+    - elevation_datum
+    - vertical_position
+    - vertical_position_bottom
+    - vertical_position_top
+    - vertical_position_reference
+    - location_alias
+    - coordinate_measurement_method
+    - location_information_source
+    - location_supplemental_file_name
+    - additional_details
+    - PhysicalFeature_id
+    slot_usage:
+      id:
+        name: id
+        close_mappings:
+        - essdive_location:location_id
+      name:
+        name: name
+        close_mappings:
+        - essdive_location:location_name
+        required: true
+      description:
+        name: description
+        close_mappings:
+        - essdive_location:location_description
+        required: true
+    class_uri: bridge_central_schema:PhysicalFeature
+    rules:
+    - preconditions:
+        slot_conditions:
+          latitude:
+            name: latitude
+            required: true
+      postconditions:
+        slot_conditions:
+          longitude:
+            name: longitude
+            required: true
+      description: Latitude and longitude must be supplied together.
+    - preconditions:
+        slot_conditions:
+          longitude:
+            name: longitude
+            required: true
+      postconditions:
+        slot_conditions:
+          latitude:
+            name: latitude
+            required: true
+      description: Longitude and latitude must be supplied together.
+    - preconditions:
+        any_of:
+        - slot_conditions:
+            alt_coordinate_x:
+              name: alt_coordinate_x
+              required: true
+        - slot_conditions:
+            alt_coordinate_y:
+              name: alt_coordinate_y
+              required: true
+        - slot_conditions:
+            alt_coordinate_reference_system:
+              name: alt_coordinate_reference_system
+              required: true
+        - slot_conditions:
+            alt_coordinate_unit:
+              name: alt_coordinate_unit
+              required: true
+      postconditions:
+        slot_conditions:
+          alt_coordinate_x:
+            name: alt_coordinate_x
+            required: true
+          alt_coordinate_y:
+            name: alt_coordinate_y
+            required: true
+          alt_coordinate_reference_system:
+            name: alt_coordinate_reference_system
+            required: true
+          alt_coordinate_unit:
+            name: alt_coordinate_unit
+            required: true
+      description: Alternate coordinates must be supplied as a complete group.
+    - preconditions:
+        slot_conditions:
+          elevation:
+            name: elevation
+            required: true
+      postconditions:
+        slot_conditions:
+          elevation_datum:
+            name: elevation_datum
+            required: true
+      description: Elevation requires its datum.
+    - preconditions:
+        any_of:
+        - slot_conditions:
+            vertical_position:
+              name: vertical_position
+              required: true
+        - slot_conditions:
+            vertical_position_bottom:
+              name: vertical_position_bottom
+              required: true
+        - slot_conditions:
+            vertical_position_top:
+              name: vertical_position_top
+              required: true
+      postconditions:
+        slot_conditions:
+          vertical_position_reference:
+            name: vertical_position_reference
+            required: true
+      description: Numeric vertical positions require a reference.
+    - preconditions:
+        slot_conditions:
+          vertical_position_bottom:
+            name: vertical_position_bottom
+            required: true
+      postconditions:
+        slot_conditions:
+          vertical_position_top:
+            name: vertical_position_top
+            required: true
+      description: A vertical interval bottom requires a top.
+    - preconditions:
+        slot_conditions:
+          vertical_position_top:
+            name: vertical_position_top
+            required: true
+      postconditions:
+        slot_conditions:
+          vertical_position_bottom:
+            name: vertical_position_bottom
+            required: true
+      description: A vertical interval top requires a bottom.
+    - preconditions:
+        slot_conditions:
+          location_coordinates:
+            name: location_coordinates
+            required: true
+      postconditions:
+        slot_conditions:
+          physical_feature_shape:
+            name: physical_feature_shape
+            required: true
+      description: Location coordinates require a feature shape.
+    any_of:
+    - slot_conditions:
+        latitude:
+          name: latitude
+          required: true
+    - slot_conditions:
+        longitude:
+          name: longitude
+          required: true
+    - slot_conditions:
+        alt_coordinate_x:
+          name: alt_coordinate_x
+          required: true
+    - slot_conditions:
+        alt_coordinate_y:
+          name: alt_coordinate_y
+          required: true
+    - slot_conditions:
+        alt_coordinate_reference_system:
+          name: alt_coordinate_reference_system
+          required: true
+    - slot_conditions:
+        alt_coordinate_unit:
+          name: alt_coordinate_unit
+          required: true
+    none_of:
+    - slot_conditions:
+        latitude:
+          name: latitude
+          required: true
+        alt_coordinate_x:
+          name: alt_coordinate_x
+          required: true
+    - slot_conditions:
+        vertical_position:
+          name: vertical_position
+          required: true
+        vertical_position_bottom:
+          name: vertical_position_bottom
+          required: true
+    - slot_conditions:
+        vertical_position:
+          name: vertical_position
+          required: true
+        vertical_position_top:
+          name: vertical_position_top
+          required: true
   Attribute:
     name: Attribute
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Attribute
@@ -3178,6 +3956,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-18T23:45:40'
-source_file_size: 1557
+source_file_date: '2026-12-18T23:54:45'
+source_file_size: 1606
 

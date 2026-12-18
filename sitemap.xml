@@ -25,6 +25,10 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/physical_feature-revisit/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/decisions/sample-is-material/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
@@ -34,6 +38,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/AlignmentTarget/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/AltCoordinateUnitEnum/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
@@ -105,11 +113,19 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/ElevationDatumEnum/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/EndpointStatusEnum/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/FeatureLocation/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/FeatureShapeEnum/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
@@ -130,6 +146,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/Jsonpointer/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/LocationConfidenceEnum/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
@@ -178,6 +198,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/PartialDateTime/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/PhysicalFeature/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
@@ -245,6 +269,30 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/VerticalPositionReferenceEnum/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/additional_details/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/alt_coordinate_reference_system/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/alt_coordinate_unit/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/alt_coordinate_x/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/alt_coordinate_y/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/associated_products/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
@@ -277,6 +325,10 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/coordinate_measurement_method/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/coordinate_system/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
@@ -298,6 +350,14 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/display_name/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/elevation/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/elevation_datum/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
@@ -353,6 +413,10 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/latitude/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/length_bp/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
@@ -373,7 +437,35 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/location_accuracy/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/location_alias/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/location_confidence/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/location_coordinates/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/location_information_source/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/location_operator/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/location_supplemental_file_name/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/longitude/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
@@ -441,6 +533,10 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/parent_physical_feature/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/part_of/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
@@ -450,6 +546,14 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/phase/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/physical_feature_shape/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/physical_feature_type/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
@@ -514,6 +618,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/source_files/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/source_location_id/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
@@ -606,6 +714,22 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/value_role/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/vertical_position/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/vertical_position_bottom/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/vertical_position_reference/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/vertical_position_top/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
