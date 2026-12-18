@@ -459,18 +459,36 @@
 <h1 id="load-container-examples-into-duckdb">Load container examples into DuckDB</h1>
 <p><code>ber_central_schema.load_container_duckdb</code> (in <code>src/ber_central_schema/load_container_duckdb.py</code>) loads one container example, a YAML <code>Database</code> document from <code>tests/data/container/valid/</code>, into DuckDB. The tables are the ones <code>gen-sqltables</code> makes from <code>src/ber_central_schema/schema/ber_central_schema_container.yaml</code>, with the sqltable options in <code>config.yaml</code>. No table is named in the code: the loader walks the schema to decide which table each record and value goes to.</p>
 <h2 id="run-it">Run it</h2>
-<div class="highlight"><pre><span></span><code>just example-duckdb Database-attribute-sample-sheet
-</code></pre></div>
-<p>loads <code>tests/data/container/valid/Database-attribute-sample-sheet.yaml</code> into <code>examples/output/duckdb/Database-attribute-sample-sheet.duckdb</code>, prints the number of rows in each table, and writes TSV files to <code>examples/output/duckdb/Database-attribute-sample-sheet/</code>:</p>
-<ul>
-<li><code>refused.tsv</code>, the rows the database refused, always</li>
-<li><code>query-1.tsv</code>, <code>query-2.tsv</code> and so on, one per query, when <code>tests/data/container/queries/</code> has a SQL file with the example's name. No example on main has one yet.</li>
-<li><code>sample_sheet.tsv</code>, when the example has Attribute rows. It is the sample sheet that the view from <a href="../attribute-pivot-view/">Sample sheets from Attribute rows</a> makes over the loaded <code>Attribute</code> table, one row per sample that has Attribute rows.</li>
-</ul>
-<p>Each run replaces that example's earlier output. The database stays afterward, so its tables can be queried with duckdb in Python. <code>examples/output/</code> is ignored by git, and <code>just clean-example-duckdb</code> removes <code>examples/output/duckdb/</code>.</p>
-<p>The loader can also be called directly, with a YAML file and a DuckDB file and the options <code>--query</code>, <code>--pivot-view</code>, <code>--results-dir</code> and <code>--allow-refused</code>. <code>uv run python -m ber_central_schema.load_container_duckdb --help</code> lists them.</p>
+<p>Each recipe takes example names, the file names in <code>tests/data/container/valid/</code> without <code>.yaml</code>. With no names it takes every example.</p>
+<table>
+<thead>
+<tr>
+<th>recipe</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just build-example-duckdb</code></td>
+<td>builds <code>examples/output/duckdb/EXAMPLE.duckdb</code> from <code>tests/data/container/valid/EXAMPLE.yaml</code>, replacing any earlier copy, and prints each file's row count and refused rows</td>
+</tr>
+<tr>
+<td><code>just query-example-duckdb</code></td>
+<td>builds the DuckDB files first, then runs <code>tests/data/container/queries/EXAMPLE.sql</code> against <code>examples/output/duckdb/EXAMPLE.duckdb</code> and writes each result to <code>examples/output/query-results/EXAMPLE/query-1.tsv</code>, <code>query-2.tsv</code> and so on. For an example with Attribute rows it also writes <code>sample_sheet.tsv</code>, the sample sheet the view from <a href="../attribute-pivot-view/">Sample sheets from Attribute rows</a> makes. With no names it takes every example that has a query file or Attribute rows</td>
+</tr>
+<tr>
+<td><code>just clean-example-duckdb</code></td>
+<td>removes <code>examples/output/duckdb/</code></td>
+</tr>
+<tr>
+<td><code>just clean-query-results</code></td>
+<td>removes <code>examples/output/query-results/</code></td>
+</tr>
+</tbody>
+</table>
+<p>A query file goes with the example of the same name. No example on main has one yet. The DuckDB files stay after a run, so their tables can be queried with duckdb in Python. <code>examples/output/</code> is ignored by git.</p>
 <h2 id="refused-rows">Refused rows</h2>
-<p>Primary and foreign keys are kept, so DuckDB refuses a row that breaks one. The loader reports every refused row with the database's error. Called with a YAML file and a DuckDB file, the loader exits with status 1 when a row was refused, unless <code>--allow-refused</code> is given. <code>just example-duckdb</code> always allows refused rows, so the queries and the sample sheet still run, and lists them in <code>refused.tsv</code>.</p>
+<p>Primary and foreign keys are kept, so DuckDB refuses a row that breaks one. The loader reports every refused row with the database's error. <code>uv run python -m ber_central_schema.load_container_duckdb build</code> exits with status 1 when a row was refused, unless <code>--allow-refused</code> is given. <code>just build-example-duckdb</code> gives it, so the other examples are still built and queried.</p>
 <p>Two current examples have refused rows, because a <code>derived_from</code> value names a sample that is not in the file, so the row for that link breaks the foreign key to <code>Sample</code>:</p>
 <ul>
 <li><code>Database-attribute-sample-sheet.yaml</code></li>
