@@ -352,7 +352,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("command", choices=["build", "query"])
     parser.add_argument("examples", nargs="*", help="example names in tests/data/container/valid/, without .yaml")
     parser.add_argument("--allow-refused", action="store_true", help="build: exit 0 even if rows were refused")
-    args = parser.parse_args(argv)
+    # Intermixed, so example names may follow --allow-refused, which Python 3.11 otherwise refuses.
+    args = parser.parse_intermixed_args(argv)
 
     if args.examples:
         names = [n.removesuffix(".yaml") for n in args.examples]
