@@ -1,0 +1,8 @@
+# EMSL Molecular Observation Network (MONet) project page.
+# https://www.emsl.pnnl.gov/monet
+id: jgi.proposal:510110
+name: Molecular Observation Network (MONet)
+description: MONet is an open science initiative developed by the Environmental Molecular Sciences Laboratory that creates a continental-scale database of standardized molecular and microstructural soil data. The network aims to advance the understanding and prediction of microbially and root-driven inputs in soil ecosystems by collecting samples across the United States and providing researchers with high-quality, AI-ready datasets to improve Earth system models and soil research capabilities.
+websites:
+  - https://www.emsl.pnnl.gov/monet
+  - https://sc-data.emsl.pnnl.gov/

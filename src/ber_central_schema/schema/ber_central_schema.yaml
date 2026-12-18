@@ -6,7 +6,7 @@ description: >-
   The central BRIDGE schema for harmonized cross-BER data access. Defines
   shared base elements and composes domain modules (currently:
   core.yaml, measurements.yaml, samples.yaml, attributes.yaml,
-  experiments.yaml, treatments.yaml and ber_feature_model.yaml).
+  experiments.yaml, treatments.yaml, ber_feature_model.yaml and research_project.yaml).
 license: Apache-2.0
 comments:
   - >-
@@ -43,3 +43,5 @@ imports:
   - experiments
   - treatments
   - ber_feature_model
+  - research_project
+  - process
