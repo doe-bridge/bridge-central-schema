@@ -23,3 +23,15 @@ The credit records cite their source in `credit_metadata_source`, with the sourc
 ## When the credit classes change
 
 The credit metadata classes are being flattened into separate tables. This example will be rewritten to match.
+
+## Queries
+
+`tests/data/container/queries/` holds SQL queries over container examples, one file per example, named after it. Each query runs against the tables `gen-sqltables` makes from `src/ber_central_schema/schema/ber_central_schema_container.yaml`, with the example's rows loaded into them, and uses the table and column names `gen-sqltables` writes.
+
+`Database-credit-grow-and-blue-hole.sql` was run on 2026-12-18 in DuckDB 2.0.1. The repo has no loader for these tables yet, so the rows were inserted by a script outside the repo, which reported every row the database refused. One row was refused: the JGI award DOI that two credit records cite, because `PermanentID` is keyed by the identifier alone. The queries show:
+
+1. who is credited on each credit record, and in which roles (11 rows)
+2. the GROW sample's collection date, from its `Attribute` row (1 row)
+3. the dates on credit records, including the Blue Hole collection date (3 rows)
+4. the identifiers each credit record points to (15 rows, not 16, because of the refused DOI)
+5. that no credit record names the GROW sample (0 rows), so a query that starts from the sample cannot find what to cite
