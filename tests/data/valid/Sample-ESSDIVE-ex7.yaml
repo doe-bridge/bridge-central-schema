@@ -1,0 +1,7 @@
+# ESS-DIVE Sample Example. Based on Tasoff et al., 2025 (doi:10.15485/2572883).
+# JGI Gold ID: Gs0118068
+# sample_of refers to the physical_feature_id (i.e., the location_id)
+id: doi:10.58052/IEPMT0018
+name: H1a2
+description: Soil core collected from East River Watershed, Colorado (USA).
+sample_of: ER-MGA1
