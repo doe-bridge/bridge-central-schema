@@ -11,13 +11,6 @@ feature_rows:
   end: 1091
   coordinate_system: contig
   strand: '-'
-  attributes:
-  - key: ID
-    value: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
-  - key: translation_table
-    value: '11'
-  - key: start_type
-    value: ATG
   source: Prodigal v2.6.3_patched
   score: 76.5
   phase: 0
@@ -32,21 +25,6 @@ feature_rows:
   end: 312
   coordinate_system: protein
   strand: .
-  attributes:
-  - key: ID
-    value: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
-  - key: Name
-    value: DDE_3
-  - key: fake_percent_id
-    value: '25.23'
-  - key: alignment_length
-    value: '145'
-  - key: e-value
-    value: '3.4e-28'
-  - key: model_start
-    value: '2'
-  - key: model_end
-    value: '135'
   source: HMMER 3.1b2 (February 2015)
   score: 94.0
   name: DDE_3
@@ -64,21 +42,6 @@ feature_rows:
   end: 154
   coordinate_system: protein
   strand: .
-  attributes:
-  - key: ID
-    value: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
-  - key: Name
-    value: HTH_33
-  - key: fake_percent_id
-    value: '25.23'
-  - key: alignment_length
-    value: '60'
-  - key: e-value
-    value: '3.4e-19'
-  - key: model_start
-    value: '1'
-  - key: model_end
-    value: '59'
   source: HMMER 3.1b2 (February 2015)
   score: 64.0
   name: HTH_33
@@ -96,21 +59,6 @@ feature_rows:
   end: 70
   coordinate_system: protein
   strand: .
-  attributes:
-  - key: ID
-    value: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
-  - key: Name
-    value: HTH_28
-  - key: fake_percent_id
-    value: '25.23'
-  - key: alignment_length
-    value: '54'
-  - key: e-value
-    value: '2.4e-12'
-  - key: model_start
-    value: '2'
-  - key: model_end
-    value: '51'
   source: HMMER 3.1b2 (February 2015)
   score: 42.5
   name: HTH_28
@@ -121,3 +69,76 @@ feature_rows:
     target_id: PFAM:PF13518
     target_start: 2
     target_end: 51
+attribute_rows:
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
+  key: ID
+  value: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
+  key: translation_table
+  value: '11'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
+  key: start_type
+  value: ATG
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: ID
+  value: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: Name
+  value: DDE_3
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: fake_percent_id
+  value: '25.23'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: alignment_length
+  value: '145'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: e-value
+  value: '3.4e-28'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: model_start
+  value: '2'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: model_end
+  value: '135'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: ID
+  value: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: Name
+  value: HTH_33
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: fake_percent_id
+  value: '25.23'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: alignment_length
+  value: '60'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: e-value
+  value: '3.4e-19'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: model_start
+  value: '1'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: model_end
+  value: '59'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: ID
+  value: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: Name
+  value: HTH_28
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: fake_percent_id
+  value: '25.23'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: alignment_length
+  value: '54'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: e-value
+  value: '2.4e-12'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: model_start
+  value: '2'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: model_end
+  value: '51'
