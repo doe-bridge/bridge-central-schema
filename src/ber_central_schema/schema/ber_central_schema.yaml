@@ -35,6 +35,7 @@ prefixes:
   # permissible_value `meaning:` fields (as these are) get referenced in
   # the generated code but never declared, causing a NameError.
   EFO: "http://www.ebi.ac.uk/efo/EFO_"
+  CRO: "http://purl.obolibrary.org/obo/CRO_"
   commonmeta: https://commonmeta.org/
   ror: 'https://bioregistry.io/ror:'
   orcid: "https://orcid.org/"
