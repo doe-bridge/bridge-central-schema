@@ -54,3 +54,6 @@ jobs:
 
       - name: Run test suite
         run: just test
+
+      - name: Run every project recipe
+        run: just test-recipes
