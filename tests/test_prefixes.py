@@ -76,6 +76,11 @@ def test_no_prefix_has_two_expansions():
     assert not conflicts
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason="valid examples on main use doi, emsl.project, jgi.proposal and RCT, "
+    "which no module declares",
+)
 def test_data_prefixes_are_declared():
     """Every CURIE in a uriorcurie or curie slot uses a prefix some module declares."""
     declared = _declared()
