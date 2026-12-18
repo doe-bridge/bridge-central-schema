@@ -260,3 +260,19 @@ contributor_role_rows:
       - Contact Person
 # The figshare record lists Jordon Beckler and Frank Stewart with no roles. applied_roles is required,
 # so they cannot be linked to the record without inventing a role.
+
+# The surface water sample the JGI metatranscriptome dataset above was sequenced from. NMDC's
+# sequencing record nmdc:omprc-11-ek9xpz19 lists this biosample as its input and gold:Gp0503312 as
+# its GOLD sequencing project. Both records read 2026-12-18 from
+# https://api.microbiomedata.org/nmdcschema/biosample_set/nmdc:bsm-11-je8b1157 and
+# https://api.microbiomedata.org/nmdcschema/data_generation_set/nmdc:omprc-11-ek9xpz19 .
+# The sample's collection date belongs to the sample, so it is an Attribute row on this sample,
+# not an event date on the dataset's credit record. See tests/data/container/README.md.
+sample_rows:
+  - id: nmdc:bsm-11-je8b1157
+    name: WHONDRS_S19S_0009_SW
+
+attribute_rows:
+  - feature_of_interest: nmdc:bsm-11-je8b1157
+    key: collection_date
+    value: "2019-07-30"
