@@ -425,19 +425,19 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#slot-characteristics" class="md-nav__link">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Slot Characteristics
+        Examples
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -513,7 +513,7 @@
 
 
 <h1 id="slot-key-key">Slot: Key (key)</h1>
-<p><em>Source-reported attribute name, unnormalized (for example a GFF tag or metadata key).</em></p>
+<p><em>Source-reported attribute name, unnormalized.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/key">bridge_central_schema:key</a></p>
 <!-- no inheritance hierarchy -->
@@ -530,7 +530,7 @@
 <tr>
 <td><a href="../Attribute/">Attribute</a></td>
 <td>One named value attached to a record by a consuming model</td>
-<td>no</td>
+<td>yes</td>
 </tr>
 </tbody>
 </table>
@@ -552,42 +552,21 @@
 <td>Domain Of</td>
 <td><a href="../Attribute/">Attribute</a></td>
 </tr>
-<tr>
-<td>Slot URI</td>
-<td><a href="https://w3id.org/ber-data/bridge-central-schema/key">bridge_central_schema:key</a></td>
-</tr>
-<tr>
-<td>### Cardinality and Requirements</td>
-<td></td>
-</tr>
 </tbody>
 </table>
+<h2 id="examples">Examples</h2>
 <table>
 <thead>
 <tr>
-<th>Property</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Required</td>
-<td>Yes</td>
+<td>Name</td>
 </tr>
-</tbody>
-</table>
-<h3 id="slot-characteristics">Slot Characteristics</h3>
-<table>
-<thead>
 <tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Owner</td>
-<td><a href="../Attribute/">Attribute</a></td>
+<td>samp_store_temp</td>
 </tr>
 </tbody>
 </table>
@@ -613,22 +592,31 @@
 <td>native</td>
 <td>bridge_central_schema:key</td>
 </tr>
+<tr>
+<td>related</td>
+<td>schema:name</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">key</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Source-reported attribute name, unnormalized (for example a GFF tag or</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">metadata key).</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Source-reported attribute name, unnormalized.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Key</span>
+<span class="nt">examples</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Name</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A GFF3 attribute tag, from a Pfam hit in the NMDC annotation file nmdc_wfmgan-11-5xxrm214.2_pfam.gff</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">(tests/data/valid/Attribute-001.yaml).</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">samp_store_temp</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A metadata key, here a MIxS slot name, from NMDC biosample nmdc:bsm-11-03dy0348</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">(tests/data/container/valid/Database-attribute-sample-sheet.yaml).</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
+<span class="nt">related_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema:name</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:key</span>
-<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Attribute</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Attribute</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>

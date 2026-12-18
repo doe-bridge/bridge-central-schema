@@ -761,6 +761,26 @@ slots:
     - Measurement
     - Attribute
     range: uriorcurie
+  numeric_value:
+    name: numeric_value
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/numeric_value
+    description: 'A single number parsed from the source''s text: raw_value on a Measurement,
+      value on an Attribute.'
+    title: Numeric value
+    comments:
+    - Defined here rather than in measurements.yaml or attributes.yaml so that Attribute
+      and Measurement share one definition. Before this, each module defined its own
+      numeric_value with the same URI.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    close_mappings:
+    - nmdc:has_numeric_value
+    - OBI:0001937
+    slot_uri: bridge_central_schema:numeric_value
+    owner: Attribute
+    domain_of:
+    - Measurement
+    - Attribute
+    range: double
   measurement_id:
     name: measurement_id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/measurement_id
@@ -826,18 +846,6 @@ slots:
     domain_of:
     - Measurement
     range: string
-  numeric_value:
-    name: numeric_value
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/numeric_value
-    description: A single number parsed from raw_value.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/measurements
-    close_mappings:
-    - nmdc:has_numeric_value
-    slot_uri: bridge_central_schema:numeric_value
-    owner: Measurement
-    domain_of:
-    - Measurement
-    range: double
   minimum_numeric_value:
     name: minimum_numeric_value
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/minimum_numeric_value
@@ -1155,6 +1163,65 @@ slots:
     - Sample
     range: uriorcurie
     recommended: true
+  key:
+    name: key
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/key
+    description: Source-reported attribute name, unnormalized.
+    title: Key
+    examples:
+    - value: Name
+      description: A GFF3 attribute tag, from a Pfam hit in the NMDC annotation file
+        nmdc_wfmgan-11-5xxrm214.2_pfam.gff (tests/data/valid/Attribute-001.yaml).
+    - value: samp_store_temp
+      description: A metadata key, here a MIxS slot name, from NMDC biosample nmdc:bsm-11-03dy0348
+        (tests/data/container/valid/Database-attribute-sample-sheet.yaml).
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
+    related_mappings:
+    - schema:name
+    slot_uri: bridge_central_schema:key
+    owner: Attribute
+    domain_of:
+    - Attribute
+    range: string
+  value:
+    name: value
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/value
+    description: 'The source''s text for one value, as a string: not typed or normalized,
+      with any escaping the source format defines decoded.'
+    title: Value
+    comments:
+    - GFF3 writes a comma inside an attribute value as %2C. value stores the comma.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
+    close_mappings:
+    - schema:value
+    slot_uri: bridge_central_schema:value
+    owner: Attribute
+    domain_of:
+    - Attribute
+    range: string
+  attribute_cv_id:
+    name: attribute_cv_id
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/attribute_cv_id
+    description: A CURIE for what the key means, from an ontology or controlled vocabulary.
+    title: Attribute CV ID
+    comments:
+    - key keeps the source spelling, so keys spelled differently can share one attribute_cv_id.
+    examples:
+    - value: edam:data_1667
+      description: E-value. NMDC annotation nmdc:wfmgan-11-5xxrm214.2 spells this
+        key e-value on Pfam hits (tests/data/valid/Attribute-002.yaml) and evalue
+        on KO and EC hits (tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml).
+        Both take this CURIE.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
+    exact_mappings:
+    - kb_cdm:attribute_cv_id
+    close_mappings:
+    - schema:propertyID
+    slot_uri: bridge_central_schema:attribute_cv_id
+    owner: Attribute
+    domain_of:
+    - Attribute
+    range: uriorcurie
   topology:
     name: topology
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/topology
@@ -2223,72 +2290,6 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  attribute__key:
-    name: attribute__key
-    description: Source-reported attribute name, unnormalized (for example a GFF tag
-      or metadata key).
-    title: Key
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
-    mappings:
-    - bridge_central_schema:key
-    slot_uri: bridge_central_schema:key
-    alias: key
-    owner: Attribute
-    domain_of:
-    - Attribute
-    range: string
-    required: true
-  attribute__value:
-    name: attribute__value
-    description: 'The source''s text for one value, as a string: not typed or normalized,
-      with any escaping the source format defines decoded (a GFF3 %2C is stored as
-      a comma).'
-    title: Value
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
-    mappings:
-    - bridge_central_schema:value
-    slot_uri: bridge_central_schema:value
-    alias: value
-    owner: Attribute
-    domain_of:
-    - Attribute
-    range: string
-    required: true
-  attribute__attribute_cv_id:
-    name: attribute__attribute_cv_id
-    description: A CURIE for what the key means, from an ontology or controlled vocabulary,
-      for example edam:data_1667 (E-value) for both e-value and evalue. key keeps
-      the source spelling either way.
-    title: Attribute CV ID
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
-    mappings:
-    - bridge_central_schema:attribute_cv_id
-    exact_mappings:
-    - kb_cdm:attribute_cv_id
-    slot_uri: bridge_central_schema:attribute_cv_id
-    alias: attribute_cv_id
-    owner: Attribute
-    domain_of:
-    - Attribute
-    range: uriorcurie
-  attribute__numeric_value:
-    name: attribute__numeric_value
-    description: value read as a number, only for keys known to be numeric. value
-      keeps the source text, so 3.4e-28 and 3.40E-28 stay distinguishable.
-    title: Numeric value
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
-    mappings:
-    - bridge_central_schema:numeric_value
-    exact_mappings:
-    - kb_cdm:numeric_value
-    close_mappings:
-    - nmdc:has_numeric_value
-    slot_uri: bridge_central_schema:numeric_value
-    alias: numeric_value
-    owner: Attribute
-    domain_of:
-    - Attribute
-    range: double
   Measurement_observed_property:
     name: Measurement_observed_property
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/observed_property
@@ -2336,6 +2337,80 @@ slots:
     usage_slot_name: raw_value
     range: string
     recommended: true
+  Attribute_key:
+    name: Attribute_key
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/key
+    description: Source-reported attribute name, unnormalized.
+    title: Key
+    examples:
+    - value: Name
+      description: A GFF3 attribute tag, from a Pfam hit in the NMDC annotation file
+        nmdc_wfmgan-11-5xxrm214.2_pfam.gff (tests/data/valid/Attribute-001.yaml).
+    - value: samp_store_temp
+      description: A metadata key, here a MIxS slot name, from NMDC biosample nmdc:bsm-11-03dy0348
+        (tests/data/container/valid/Database-attribute-sample-sheet.yaml).
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
+    related_mappings:
+    - schema:name
+    is_a: key
+    domain: Attribute
+    slot_uri: bridge_central_schema:key
+    alias: key
+    owner: Attribute
+    domain_of:
+    - Attribute
+    is_usage_slot: true
+    usage_slot_name: key
+    range: string
+    required: true
+  Attribute_value:
+    name: Attribute_value
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/value
+    description: 'The source''s text for one value, as a string: not typed or normalized,
+      with any escaping the source format defines decoded.'
+    title: Value
+    comments:
+    - GFF3 writes a comma inside an attribute value as %2C. value stores the comma.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
+    close_mappings:
+    - schema:value
+    is_a: value
+    domain: Attribute
+    slot_uri: bridge_central_schema:value
+    alias: value
+    owner: Attribute
+    domain_of:
+    - Attribute
+    is_usage_slot: true
+    usage_slot_name: value
+    range: string
+    required: true
+  Attribute_numeric_value:
+    name: Attribute_numeric_value
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/numeric_value
+    description: value read as a number, only for keys known to be numeric. value
+      keeps the source text, so 3.4e-28 and 3.40E-28 stay distinguishable.
+    title: Numeric value
+    comments:
+    - Defined here rather than in measurements.yaml or attributes.yaml so that Attribute
+      and Measurement share one definition. Before this, each module defined its own
+      numeric_value with the same URI.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    exact_mappings:
+    - kb_cdm:numeric_value
+    close_mappings:
+    - nmdc:has_numeric_value
+    - OBI:0001937
+    is_a: numeric_value
+    domain: Attribute
+    slot_uri: bridge_central_schema:numeric_value
+    alias: numeric_value
+    owner: Attribute
+    domain_of:
+    - Attribute
+    is_usage_slot: true
+    usage_slot_name: numeric_value
+    range: double
   ContigCollection_collection_id:
     name: ContigCollection_collection_id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/collection_id
@@ -2773,56 +2848,37 @@ classes:
       A free-standing Attribute row, such as a row of the Attribute table loaded on
       its own, must fill feature_of_interest, or nothing says which record the row
       describes.
-    - This module imports core only for the feature_of_interest slot, so it still
-      has no dependency on the Measurement module.
+    - This module imports core only for the feature_of_interest and numeric_value
+      slots, so it still has no dependency on the Measurement module.
+    - A key should not be the name of a slot on the class of the record that feature_of_interest
+      names. When that class has a slot for the fact, the value goes in the slot,
+      not in an Attribute.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/attributes
     exact_mappings:
     - bridge_central_schema:Attribute
+    close_mappings:
+    - schema:PropertyValue
+    related_mappings:
+    - nmdc:AttributeValue
     slots:
     - feature_of_interest
-    - attribute__key
-    - attribute__value
-    - attribute__attribute_cv_id
-    - attribute__numeric_value
-    attributes:
+    - Attribute_key
+    - Attribute_value
+    - attribute_cv_id
+    - Attribute_numeric_value
+    slot_usage:
       key:
         name: key
-        description: Source-reported attribute name, unnormalized (for example a GFF
-          tag or metadata key).
-        title: Key
-        slot_uri: bridge_central_schema:key
-        range: string
         required: true
       value:
         name: value
-        description: 'The source''s text for one value, as a string: not typed or
-          normalized, with any escaping the source format defines decoded (a GFF3
-          %2C is stored as a comma).'
-        title: Value
-        slot_uri: bridge_central_schema:value
-        range: string
         required: true
-      attribute_cv_id:
-        name: attribute_cv_id
-        description: A CURIE for what the key means, from an ontology or controlled
-          vocabulary, for example edam:data_1667 (E-value) for both e-value and evalue.
-          key keeps the source spelling either way.
-        title: Attribute CV ID
-        exact_mappings:
-        - kb_cdm:attribute_cv_id
-        slot_uri: bridge_central_schema:attribute_cv_id
-        range: uriorcurie
       numeric_value:
         name: numeric_value
         description: value read as a number, only for keys known to be numeric. value
           keeps the source text, so 3.4e-28 and 3.40E-28 stay distinguishable.
-        title: Numeric value
         exact_mappings:
         - kb_cdm:numeric_value
-        close_mappings:
-        - nmdc:has_numeric_value
-        slot_uri: bridge_central_schema:numeric_value
-        range: double
     class_uri: bridge_central_schema:Attribute
   Contig:
     name: Contig
@@ -3122,6 +3178,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-17T18:42:25'
+source_file_date: '2026-12-18T17:24:29'
 source_file_size: 1557
 
