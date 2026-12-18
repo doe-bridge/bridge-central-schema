@@ -252,7 +252,8 @@ contributor_role_rows:
       - Principal Investigator
       - Investigation
   # The JGI dataset record gives Kelly Wrighton the DataCite roles investigation and project_leader.
-  # CreditEnum has Investigation but nothing for project_leader.
+  # CreditEnum has Investigation. Its Principal Investigator has only a related mapping to project_leader,
+  # not an exact one, so this record keeps Investigation alone.
   - applies_to_actor: bridge_central_schema:person-kelly-wrighton
     applies_to_credit_metadata: bridge_central_schema:credit-jdp-5fa4fb4647675a20c852c60b
     applied_roles:
