@@ -34,8 +34,8 @@ The syntax is:
 Examples:
 
 - GO:0008152
-- BIOSAMPLE:SAMEA2397676
-- DOI:10.1038/nbt1156
+- biosample:SAMEA2397676
+- doi:10.1038/nbt1156
 - igsn:IEWDR015U
 
 These prefixed identifiers are also known as CURIEs (Compact URIs). There is
@@ -46,6 +46,8 @@ registered, please open a ticket at Bioregistry.io to request registration.  If 
 registries (possibly with differing syntax or case), we recommend using the bioregistry.io registry as the primary
 source of truth.
 
+Write each prefix as Bioregistry's preferred prefix, with exactly its case. `https://bioregistry.io/api/registry/<prefix>` returns it as `preferred_prefix`. Ontology prefixes keep their OBO Foundry case, such as `GO`, `ENVO` and `NCBITaxon`. Many database prefixes are lower case, such as `gold`, `doi` and `biosample`.
+
 Popular choices for identifier registry services include:
 
 * https://bioregistry.io
@@ -54,7 +56,7 @@ Popular choices for identifier registry services include:
 
 ## Examples
 
-#### 1. INSDC BioSamples (Example CURIE: `BIOSAMPLE:SAMEA2397676`)
+#### 1. INSDC BioSamples (Example CURIE: `biosample:SAMEA2397676`)
 
 | Description        | Registry Entry                                                                                      | Resolvable Link                                             |
 |--------------------|----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
@@ -63,7 +65,7 @@ Popular choices for identifier registry services include:
 | **N2T.net**        |                                                                                              | [http://n2t.net/BIOSAMPLE:SAMEA2397676](http://n2t.net/BIOSAMPLE:SAMEA2397676)                        |
 
 
-#### 2. GOLD identifiers (Example CURIE: `GOLD:Gp0119849`)
+#### 2. GOLD identifiers (Example CURIE: `gold:Gp0119849`)
 
 | Description        | Registry Entry                                                                                         | Resolvable Link                                                    |
 |--------------------|-------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
