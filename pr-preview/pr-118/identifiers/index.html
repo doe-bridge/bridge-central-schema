@@ -533,6 +533,13 @@ registered, please open a ticket at Bioregistry.io to request registration.  If 
 registries (possibly with differing syntax or case), we recommend using the bioregistry.io registry as the primary
 source of truth.</p>
 <p>Write each prefix as Bioregistry's preferred prefix, with exactly its case. <code>https://bioregistry.io/api/registry/&lt;prefix&gt;</code> returns it as <code>preferred_prefix</code>, and when a record has none, use its <code>prefix</code>. That gives ontology prefixes their usual case, such as <code>GO</code>, <code>ENVO</code> and <code>NCBITaxon</code>, and Bioregistry's spelling wins where another registry differs. Many database prefixes are lower case, such as <code>gold</code>, <code>doi</code> and <code>biosample</code>.</p>
+<p>Some prefixes the schema declares have no Bioregistry record. They keep the spelling and expansion of the source that defines them:</p>
+<ul>
+<li><code>gff3</code> names GFF3 columns and attribute tags, which the feature model uses as mapping targets. It follows Biolink Model, which declares the same prefix and expansion. A <code>gff3:</code> IRI opens the GFF3 specification at <a href="https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md">https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md</a>, but not the section for that column or tag.</li>
+<li><code>basalt_schema</code>, <code>odm2rel</code> and <code>odm2sft</code> expand to the BASALT schema documentation and the ODM2 vocabularies. Each resolved when checked on 2026-12-18.</li>
+<li><code>bridge_central_schema</code>, <code>bridge_property</code> and <code>ber_registry</code> are this project's own prefixes, under <a href="https://w3id.org/ber-data/">https://w3id.org/ber-data/</a>, and <code>kb_cdm</code> is the KBase CDM schema's. None of these four resolved when checked on 2026-12-18.</li>
+<li><code>example</code> expands to <a href="https://example.org/">https://example.org/</a> and marks made-up ids in examples. It isn't meant to resolve.</li>
+</ul>
 <p>Popular choices for identifier registry services include:</p>
 <ul>
 <li><a href="https://bioregistry.io">https://bioregistry.io</a></li>
