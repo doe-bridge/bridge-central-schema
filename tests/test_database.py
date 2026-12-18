@@ -119,19 +119,42 @@ def test_database_is_the_only_tree_root_in_the_container(container_view):
     assert [c.name for c in container_view.all_classes().values() if c.tree_root] == ["Database"]
 
 
-def test_every_identified_class_has_a_database_list(container_view):
-    """A class whose records have their own id can be the range of a slot, and
-    gen-sqltables then makes that slot a foreign key. Without a Database list
-    for the class, no container example can hold the rows the key points at."""
+# Identified classes that deliberately have no Database list, each with the
+# reason. Add a class here only when its rows never stand alone in a container
+# example, and remove it when that changes.
+NO_DATABASE_LIST = {}
+
+
+def identified_classes_without_a_list(container_view):
+    """Concrete classes with an identifier slot that no Database list ranges over.
+
+    Abstract classes and mixins are skipped, because they never become rows of
+    their own. Classes with no identifier are skipped, because their records
+    only appear inlined in another record, as FeatureLocation does."""
     listed = {container_view.induced_slot(s, "Database").range for s in container_view.class_slots("Database")}
-    missing = []
+    missing = set()
     for name, cls in container_view.all_classes().items():
         if cls.abstract or cls.mixin or name == "Database":
             continue
         if any(container_view.induced_slot(s, name).identifier for s in container_view.class_slots(name)):
             if name not in listed:
-                missing.append(name)
-    assert missing == [], f"identified classes with no Database list: {sorted(missing)}"
+                missing.add(name)
+    return missing
+
+
+def test_every_identified_class_has_a_database_list(container_view):
+    """A class whose records have their own id can be the range of a slot, and
+    gen-sqltables then makes that slot a foreign key. Without a Database list
+    for the class, no container example can hold the rows the key points at."""
+    missing = identified_classes_without_a_list(container_view) - set(NO_DATABASE_LIST)
+    assert not missing, f"identified classes with no Database list and no listed reason: {sorted(missing)}"
+
+
+def test_no_database_list_exceptions_are_current(container_view):
+    """Each exception names a class that exists and still has no list."""
+    still_needed = identified_classes_without_a_list(container_view)
+    stale = sorted(name for name in NO_DATABASE_LIST if name not in still_needed)
+    assert not stale, f"remove these from NO_DATABASE_LIST: {stale}"
 
 
 def test_database_rows_slots(container_view):
