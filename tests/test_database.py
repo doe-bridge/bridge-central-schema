@@ -36,6 +36,9 @@ ROWS_SLOT_CLASS = {
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
     "mat_process_rows": "MaterialTransformationProcess",
+    "data_generation_rows": "DataGenerationProcess",
+    "data_transformation_rows": "DataTransformationProcess",
+    "research_project_rows": "ResearchProject",
 }
 # The list slots whose rows must each equal a single-record example in
 # tests/data/valid. The feature model examples are whole files that cite their
@@ -114,6 +117,21 @@ def test_main_schema_does_not_import_database(main_view):
 
 def test_database_is_the_only_tree_root_in_the_container(container_view):
     assert [c.name for c in container_view.all_classes().values() if c.tree_root] == ["Database"]
+
+
+def test_every_identified_class_has_a_database_list(container_view):
+    """A class whose records have their own id can be the range of a slot, and
+    gen-sqltables then makes that slot a foreign key. Without a Database list
+    for the class, no container example can hold the rows the key points at."""
+    listed = {container_view.induced_slot(s, "Database").range for s in container_view.class_slots("Database")}
+    missing = []
+    for name, cls in container_view.all_classes().items():
+        if cls.abstract or cls.mixin or name == "Database":
+            continue
+        if any(container_view.induced_slot(s, name).identifier for s in container_view.class_slots(name)):
+            if name not in listed:
+                missing.append(name)
+    assert missing == [], f"identified classes with no Database list: {sorted(missing)}"
 
 
 def test_database_rows_slots(container_view):
