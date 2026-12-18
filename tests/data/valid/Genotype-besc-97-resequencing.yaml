@@ -1,0 +1,17 @@
+# The whole-genome resequencing genotype of the BESC-97 accession
+# (Strain-poplar-besc-97.yaml), one of the 882 resequenced genotypes of the
+# BESC GWAS population
+# (https://www.osti.gov/dataexplorer/biblio/dataset/1411410). The variants
+# were called against the Nisqually-1 reference
+# (Strain-poplar-nisqually-1.yaml), so genomic_background points at that
+# line. Per-locus detail would be GenotypeVariant rows (one is shown in
+# GenotypeVariant-besc-97-chr14-snp.yaml); the full complement is the
+# resequencing dataset itself, which reference_publication points at.
+id: example:genotype-besc-97
+name: BESC-97 resequencing genotype
+description: The genome-wide variant complement of the BESC-97 accession, called against the Nisqually-1 reference.
+genotype_of:
+  - example:strain-besc-97
+genomic_background: example:strain-nisqually-1
+reference_publication:
+  - https://www.osti.gov/dataexplorer/biblio/dataset/1411410

@@ -1,0 +1,8 @@
+# A leaf clipped from plant 1061 (Sample-poplar-plant.yaml): material
+# lineage in derived_from, representation in sample_of.
+id: example:leaf-1061-a
+name: leaf 1061-A
+description: A leaf harvested from plant 1061 for phenotyping.
+derived_from:
+  - example:plant-1061
+sample_of: example:plant-1061

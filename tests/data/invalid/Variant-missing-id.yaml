@@ -1,0 +1,7 @@
+# Derived from Variant-poplar-chr14-snp.yaml with the required id removed,
+# so validation fails for exactly one reason.
+name: Chr14:6906754 G>A
+chromosome: Chr14
+position: 6906754
+reference_allele: G
+alternate_allele: A
