@@ -48,6 +48,13 @@ source of truth.
 
 Write each prefix as Bioregistry's preferred prefix, with exactly its case. `https://bioregistry.io/api/registry/<prefix>` returns it as `preferred_prefix`, and when a record has none, use its `prefix`. That gives ontology prefixes their usual case, such as `GO`, `ENVO` and `NCBITaxon`, and Bioregistry's spelling wins where another registry differs. Many database prefixes are lower case, such as `gold`, `doi` and `biosample`.
 
+Some prefixes the schema declares have no Bioregistry record. They keep the spelling and expansion of the source that defines them:
+
+- `gff3` names GFF3 columns and attribute tags, which the feature model uses as mapping targets. It follows Biolink Model, which declares the same prefix and expansion. A `gff3:` IRI opens the GFF3 specification at https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md, but not the section for that column or tag.
+- `basalt_schema`, `odm2rel` and `odm2sft` expand to the BASALT schema documentation and the ODM2 vocabularies. Each resolved when checked on 2026-12-18.
+- `bridge_central_schema`, `bridge_property` and `ber_registry` are this project's own prefixes, under https://w3id.org/ber-data/, and `kb_cdm` is the KBase CDM schema's. None of these four resolved when checked on 2026-12-18.
+- `example` expands to https://example.org/ and marks made-up ids in examples. It isn't meant to resolve.
+
 Popular choices for identifier registry services include:
 
 * https://bioregistry.io
