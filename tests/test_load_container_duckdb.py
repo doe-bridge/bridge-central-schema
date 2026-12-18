@@ -89,6 +89,13 @@ def test_pivot_view_runs_on_the_loaded_attribute_table(container_loader):
     )
 
 
+def test_pivot_sample_sheet_matches_the_view_built_by_hand(container_loader):
+    con, _ = load(container_loader, SAMPLE_SHEET)
+    columns, rows = loader.pivot_sample_sheet(con, SAMPLE_SHEET, "sample_sheet")
+    assert columns[0] == "sample_id"
+    assert [row[0] for row in rows] == ["nmdc:bsm-11-03dy0348", "nmdc:bsm-11-kj72y166"]
+
+
 def test_cli_exits_non_zero_on_a_refused_row_unless_allowed(tmp_path):
     out = tmp_path / "sample-processing.duckdb"
     assert loader.main([str(SAMPLE_PROCESSING), str(out)]) == 1

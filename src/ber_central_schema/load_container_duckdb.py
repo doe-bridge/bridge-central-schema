@@ -54,6 +54,8 @@ import yaml
 from linkml.generators.sqltablegen import SQLTableGenerator
 from linkml_runtime import SchemaView
 
+from ber_central_schema import attribute_pivot_view as pivot
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 CONTAINER_SCHEMA = Path(__file__).resolve().parent / "schema" / "ber_central_schema_container.yaml"
 CONFIG = ROOT / "config.yaml"
@@ -272,12 +274,32 @@ def run_queries(con: duckdb.DuckDBPyConnection, sql: str) -> list[tuple[str, lis
     return results
 
 
+def pivot_sample_sheet(con: duckdb.DuckDBPyConnection, example: Path, view: str) -> tuple[list[str], list[tuple]]:
+    """Create the attribute_pivot_view view over the loaded Attribute table and return its rows."""
+    sql, _ = pivot.pivot_view_sql(pivot.read_rows(example), view, table='"Attribute"', dialect="duckdb")
+    con.execute(sql)
+    cursor = con.execute(f"SELECT * FROM {pivot.quote_identifier(view)} ORDER BY sample_id")
+    return [d[0] for d in cursor.description], cursor.fetchall()
+
+
+def print_rows(columns: list[str], rows: list[tuple]) -> None:
+    print("\t".join(columns))
+    for row in rows:
+        print("\t".join("" if v is None else str(v) for v in row))
+    print(f"({len(rows)} rows)")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("example", type=Path, help="a YAML Database document")
     parser.add_argument("out", help="the DuckDB file to write, which must not exist, or :memory:")
     parser.add_argument("--schema", type=Path, default=CONTAINER_SCHEMA)
     parser.add_argument("--query", type=Path, help="a SQL file to run after loading")
+    parser.add_argument(
+        "--pivot-view",
+        metavar="NAME",
+        help="after loading, create the attribute_pivot_view sample sheet view NAME over the Attribute table and print it",
+    )
     parser.add_argument("--allow-refused", action="store_true", help="exit 0 even if rows were refused")
     args = parser.parse_args(argv)
 
@@ -298,10 +320,10 @@ def main(argv: list[str] | None = None) -> int:
         for number, (statement, columns, rows) in enumerate(run_queries(con, args.query.read_text()), 1):
             print(f"\n-- query {number}\n{statement}")
             if columns:
-                print("\t".join(columns))
-                for row in rows:
-                    print("\t".join("" if v is None else str(v) for v in row))
-                print(f"({len(rows)} rows)")
+                print_rows(columns, rows)
+    if args.pivot_view:
+        print(f"\n-- sample sheet view {args.pivot_view}")
+        print_rows(*pivot_sample_sheet(con, args.example, args.pivot_view))
     con.close()
     return 1 if plan.refused and not args.allow_refused else 0
 

@@ -28,3 +28,7 @@ clean-example-duckdb:
 # Load a container example into an in-memory DuckDB and run its queries, if it has a queries file: just query-example Database-attribute-sample-sheet
 query-example example:
   uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml :memory: --allow-refused {{ if path_exists(justfile_directory() / "tests/data/container/queries" / example + ".sql") == "true" { "--query tests/data/container/queries/" + example + ".sql" } else { "" } }}
+
+# Load a container example into an in-memory DuckDB and print the sample sheet the attribute pivot view makes from its Attribute rows: just pivot-example Database-attribute-sample-sheet
+pivot-example example:
+  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml :memory: --allow-refused --pivot-view sample_sheet
