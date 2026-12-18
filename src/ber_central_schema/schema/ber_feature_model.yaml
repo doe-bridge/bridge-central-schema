@@ -29,22 +29,22 @@ prefixes:
   kb_cdm: http://kbase.github.io/cdm-schema/linkml/
   MIXS: https://w3id.org/mixs/
   edam: http://edamontology.org/
-  # Data id prefixes. Where nmdc-schema declares a prefix, this module uses nmdc-schema's spelling
-  # and expansion, so CURIEs join with NMDC data (nmdc, NCBITaxon, PFAM, COG, KEGG.ORTHOLOGY, EC, CATH, SUPFAM, prov, img.taxon).
-  # Otherwise it uses Bioregistry's preferred prefix and expansion (https://bioregistry.io).
+  # Data id prefixes use Bioregistry's preferred prefix, with its case (https://bioregistry.io).
+  # nmdc-schema writes pfam, cog.cluster, kegg.orthology, cath and supfam as PFAM, COG, KEGG.ORTHOLOGY,
+  # CATH and SUPFAM, so ids with those prefixes need a prefix rewrite to join with NMDC data.
   # RefSeq accessions use Bioregistry's refseq prefix, whose expansion is NCBI's protein pages.
   # NCBI redirects nucleotide accessions such as NC_001422.1 to the nuccore page (checked 2026-12-04).
   refseq: https://www.ncbi.nlm.nih.gov/protein/
   nmdc: https://w3id.org/nmdc/
   NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
   NCBIGene: https://www.ncbi.nlm.nih.gov/gene/
-  PFAM: "https://bioregistry.io/pfam:"
-  COG: "https://bioregistry.io/cog:"
-  KEGG.ORTHOLOGY: "https://bioregistry.io/kegg.orthology:"
+  pfam: "https://bioregistry.io/pfam:"
+  cog.cluster: "https://bioregistry.io/cog.cluster:"
+  kegg.orthology: "https://bioregistry.io/kegg.orthology:"
   EC: "https://bioregistry.io/eccode:"
   rfam: https://rfam.org/family/
-  CATH: "https://bioregistry.io/cath:"
-  SUPFAM: "https://bioregistry.io/supfam:"
+  cath: "https://bioregistry.io/cath:"
+  supfam: "https://bioregistry.io/supfam:"
   # img.gene and img.taxon expand differently on purpose. nmdc-schema does not declare img.gene,
   # so img.gene uses Bioregistry's uri_format. nmdc-schema declares img.taxon as
   # https://bioregistry.io/img.taxon: (src/schema/nmdc.yaml), so img.taxon ids are the same
@@ -238,7 +238,7 @@ slots:
     slot_uri: bridge_central_schema:target_id
     title: Target ID
     required: true
-    description: What the hit aligned to, such as a Pfam accession or a reference gene ID, as a CURIE where the source gives an accession (PFAM:PF13358).
+    description: What the hit aligned to, such as a Pfam accession or a reference gene ID, as a CURIE where the source gives an accession (pfam:PF13358).
   target_start:
     slot_uri: bridge_central_schema:target_start
     title: Target start
@@ -709,7 +709,7 @@ slots:
     title: Product sources
     multivalued: true
     range: uriorcurie
-    description: The accessions that justified the product call, as CURIEs, e.g. COG:COG3415.
+    description: The accessions that justified the product call, as CURIEs, e.g. cog.cluster:COG3415.
     notes:
       - Sources pack several accessions into one text value (COG3415/COG3335). A converter should
         split them into one CURIE per value. No converter does this yet, see
