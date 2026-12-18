@@ -72,7 +72,7 @@ feature_rows:
   is_selected: true
   product: 3-oxoacyl-[acyl-carrier protein] reductase
   product_sources:
-  - KEGG.ORTHOLOGY:K00059
+  - kegg.orthology:K00059
   translated_sequence: MKRLDNKVAIVTGASKGIGAGIAKAFGAEGAAVVVNYARDHEGAERVVREITGKGGRAIAVQGDVAQRSDAQRLVAEAKKAFGRLDVLVNNAGVFSFAPFEQFSEQEFHRQFNTNVLGMFLMIEAALPAFGAEGGSIINIGSTTSATAYPALSIYVASKSAVNGLTRVLSKEFGPRKIRVNALNPGGTETEGAHAAGVMGAEAKKQIIASTPLGRVGQPEDIARVAVFLASDDAGWLTGEIIFANGGNK
   taxonomic_lineage:
   - Bacteria
@@ -99,7 +99,7 @@ feature_rows:
   ontology_term:
   - EC:1.1.1.100
   dbxref:
-  - KEGG.ORTHOLOGY:K00059
+  - kegg.orthology:K00059
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cog
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -114,7 +114,7 @@ feature_rows:
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
   dbxref:
-  - COG:COG1028
+  - cog.cluster:COG1028
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cath
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -130,7 +130,7 @@ feature_rows:
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
   dbxref:
-  - CATH:3.40.50.720
+  - cath:3.40.50.720
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_pfam
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -146,7 +146,7 @@ feature_rows:
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
   dbxref:
-  - PFAM:PF13561
+  - pfam:PF13561
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -162,7 +162,7 @@ feature_rows:
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
   dbxref:
-  - SUPFAM:51735
+  - supfam:51735
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -183,7 +183,7 @@ feature_rows:
   is_selected: true
   product: RNA-directed DNA polymerase
   product_sources:
-  - KEGG.ORTHOLOGY:K00986
+  - kegg.orthology:K00986
   translated_sequence: MHENRETSEAPAAKHCGRTAGEGSSRTARMYIFEESDSGIIPMNHSNKDGKPYAESEEGRPLIKENTHQPSTYPTQSEKRVSQGLAGVRKAAKDNKEMKFTALLHHLTIDLLRDSFYALKRKAAPGVDGVTWQEYETGLQDRLVDLHSRVHRGAYRAKPSRRVYIEKEDGRQRPLGVAALEDKVVQQAVVTILNQIYEEDFLGFSYGFRPGRSQHQALDALSYALLRKKVNYVLDADIRGFFDNLDKSWLIKFVEHRVADPRILRLIQKWLNAGVMEEGKWSEMKTGT
   taxonomic_lineage:
   - Bacteria
@@ -225,7 +225,7 @@ feature_rows:
   ontology_term:
   - EC:2.7.7.49
   dbxref:
-  - KEGG.ORTHOLOGY:K00986
+  - kegg.orthology:K00986
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_3_65
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
