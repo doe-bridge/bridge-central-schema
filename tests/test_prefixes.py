@@ -195,11 +195,6 @@ def test_container_data_prefixes_are_declared():
     assert not undeclared, sorted(undeclared)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="PFAM, COG, KEGG.ORTHOLOGY, CATH, SUPFAM and bervo differ from Bioregistry until "
-    "https://github.com/doe-bridge/bridge-central-schema/pull/128 merges",
-)
 def test_prefixes_follow_bioregistry():
     """Every prefix a module declares is Bioregistry's preferred prefix, with its case,
     or is one of the prefixes docs/identifiers.md lists as having no Bioregistry record."""
