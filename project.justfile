@@ -11,3 +11,11 @@ raised-items:
 # Write a pivot view over free-standing Attribute rows: just attribute-pivot ROWS.yaml VIEW [extra options]
 attribute-pivot rows view *args:
   uv run python -m ber_central_schema.attribute_pivot_view {{rows}} --view {{view}} {{args}}
+
+# Load a container example into a new DuckDB file: just load-example-duckdb Database-credit OUT.duckdb [--allow-refused]
+load-example-duckdb example out *args:
+  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml {{out}} {{args}}
+
+# Load a container example into an in-memory DuckDB and run its queries: just query-example Database-credit-grow-and-blue-hole
+query-example example:
+  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml :memory: --allow-refused --query tests/data/container/queries/{{example}}.sql
