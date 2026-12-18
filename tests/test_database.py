@@ -196,11 +196,17 @@ def test_main_schema_sql_has_no_dataset_table(main_ddl):
 @pytest.mark.parametrize("path", VALID_CONTAINER_FILES, ids=lambda p: p.name)
 def test_valid_container_rows_are_existing_examples(path):
     """Every row must equal a single-record example in tests/data/valid, so a
-    Database example holds only records whose sources are already cited."""
+    Database example holds only records whose sources are already cited. An
+    Attribute row that names a record in the same file is exempt: that record's
+    row already cites the source."""
     document = yaml.safe_load(path.read_text())
+    record_ids = {r["id"] for r in document.get("sample_rows") or []}
+    record_ids |= {f["feature_id"] for f in document.get("feature_rows") or []}
     for slot, class_name in ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES.items():
         known = [yaml.safe_load(p.read_text()) for p in sorted((DATA / "valid").glob(f"{class_name}-*.yaml"))]
         for row in document.get(slot) or []:
+            if slot == "attribute_rows" and row.get("feature_of_interest") in record_ids:
+                continue
             assert row in known, f"{slot} row is not in tests/data/valid: {row}"
 
 
