@@ -636,7 +636,7 @@ enums:
       of physical materials.
     todos:
     - add more PVs as we learn more about BRIDGE data partners
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     permissible_values:
       extraction:
         text: extraction
@@ -655,7 +655,7 @@ enums:
       of data about physical entities.
     todos:
     - add more PVs as we learn more about BRIDGE data partners
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     permissible_values:
       nucleic_acid_sequencing:
         text: nucleic_acid_sequencing
@@ -670,7 +670,7 @@ enums:
       of data.
     todos:
     - add more PVs as we learn more about BRIDGE data partners
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     permissible_values:
       annotation:
         text: annotation
@@ -2233,7 +2233,7 @@ slots:
     name: protocol_link
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/protocol_link
     description: A link to a document describing the protocol used in the process.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     slot_uri: bridge_central_schema:protocol_link
     owner: MaterialTransformationProcess
     domain_of:
@@ -2243,7 +2243,7 @@ slots:
     name: has_input
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/has_input
     description: The entity input to the process.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     exact_mappings:
     - nmdc:has_input
     slot_uri: bridge_central_schema:has_input
@@ -2256,7 +2256,7 @@ slots:
     name: has_output
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/has_output
     description: The output produced by the process.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     exact_mappings:
     - nmdc:has_output
     slot_uri: bridge_central_schema:has_output
@@ -2270,7 +2270,7 @@ slots:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/process_category
     description: A label representing the type of process if it falls into a commonly
       used category.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     slot_uri: bridge_central_schema:process_category
     owner: Process
     domain_of:
@@ -2281,7 +2281,7 @@ slots:
     name: process_details
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/process_details
     description: Additional details about the process.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     slot_uri: bridge_central_schema:process_details
     owner: Process
     domain_of:
@@ -2562,7 +2562,7 @@ slots:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/process_category
     description: A label representing the type of process if it falls into a commonly
       used category.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     is_a: process_category
     domain: MaterialTransformationProcess
     slot_uri: bridge_central_schema:process_category
@@ -2579,7 +2579,7 @@ slots:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/process_category
     description: A label representing the type of process if it falls into a commonly
       used category.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     is_a: process_category
     domain: DataGenerationProcess
     slot_uri: bridge_central_schema:process_category
@@ -2596,7 +2596,7 @@ slots:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/process_category
     description: A label representing the type of process if it falls into a commonly
       used category.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     is_a: process_category
     domain: DataTransformationProcess
     slot_uri: bridge_central_schema:process_category
@@ -3092,7 +3092,7 @@ classes:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Process
     description: A process within the BRIDGE framework, representing a sequence of
       actions or steps taken to achieve a specific outcome.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     is_a: Thing
     abstract: true
     mixins:
@@ -3110,7 +3110,7 @@ classes:
     name: MaterialTransformationProcess
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/MaterialTransformationProcess
     description: A process that transforms physical entities into other physical entities.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     close_mappings:
     - nmdc:MaterialProcessing
     - basalt_schema:SampleProcessing
@@ -3136,7 +3136,7 @@ classes:
     todos:
     - how does the idea of data generation as a process relate to the Measurement
       class?
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     close_mappings:
     - nmdc:DataGeneration
     - basalt_schema:DataGenerationActivity
@@ -3158,7 +3158,7 @@ classes:
     name: DataTransformationProcess
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/DataTransformationProcess
     description: A process that transforms data.
-    from_schema: https://w3id.org/ber-data/process
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/process
     close_mappings:
     - nmdc:WorkflowExecution
     - basalt_schema:DataProcessingActivity
@@ -3178,6 +3178,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-18T22:45:23'
+source_file_date: '2026-12-18T23:42:31'
 source_file_size: 1557
 
