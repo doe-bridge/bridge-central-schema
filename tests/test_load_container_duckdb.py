@@ -101,3 +101,16 @@ def test_cli_exits_non_zero_on_a_refused_row_unless_allowed(tmp_path):
     assert loader.main([str(SAMPLE_PROCESSING), str(out)]) == 1
     out.unlink()
     assert loader.main([str(SAMPLE_PROCESSING), str(out), "--allow-refused"]) == 0
+
+
+def test_cli_writes_results_as_tsv_files(tmp_path):
+    out = tmp_path / "sheet.duckdb"
+    results = tmp_path / "results"
+    args = [str(SAMPLE_SHEET), str(out), "--allow-refused", "--pivot-view", "sample_sheet", "--results-dir", str(results)]
+    assert loader.main(args) == 0
+    sheet = (results / "sample_sheet.tsv").read_text().splitlines()
+    assert sheet[0].split("\t")[0] == "sample_id"
+    assert [line.split("\t")[0] for line in sheet[1:]] == ["nmdc:bsm-11-03dy0348", "nmdc:bsm-11-kj72y166"]
+    refused = (results / "refused.tsv").read_text().splitlines()
+    assert refused[0] == "table\terror\trow"
+    assert len(refused) == 1 + 3

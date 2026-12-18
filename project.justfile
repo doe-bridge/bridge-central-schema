@@ -12,27 +12,21 @@ raised-items:
 attribute-pivot rows view *args:
   uv run python -m ber_central_schema.attribute_pivot_view {{rows}} --view {{view}} {{args}}
 
-# Folder the load-example-duckdb recipe writes to. It is under examples/output/, which git ignores.
+# Folder the DuckDB recipes write to. It is under examples/output/, which git ignores.
 example_duckdb_dir := "examples/output/duckdb"
 
-# Load a container example into examples/output/duckdb/EXAMPLE.duckdb, replacing any earlier copy: just load-example-duckdb Database-attribute-sample-sheet [--allow-refused]
+# Load a container example into examples/output/duckdb/EXAMPLE.duckdb, replacing any earlier copy, and write its refused rows and any results as TSV files in examples/output/duckdb/EXAMPLE/: just load-example-duckdb Database-attribute-sample-sheet [--allow-refused]
 load-example-duckdb example *args:
   mkdir -p {{example_duckdb_dir}}
-  rm -f {{example_duckdb_dir}}/{{example}}.duckdb
-  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml {{example_duckdb_dir}}/{{example}}.duckdb {{args}}
+  rm -rf {{example_duckdb_dir}}/{{example}}.duckdb {{example_duckdb_dir}}/{{example}}
+  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml {{example_duckdb_dir}}/{{example}}.duckdb --results-dir {{example_duckdb_dir}}/{{example}} {{args}}
 
-# Remove examples/output/duckdb/, where load-example-duckdb writes, and nothing else
+# Remove examples/output/duckdb/, where the DuckDB recipes write their databases and TSV files, and nothing else
 clean-example-duckdb:
   rm -rf {{example_duckdb_dir}}
 
-# Load a container example into examples/output/duckdb/EXAMPLE.duckdb, replacing any earlier copy, and run its queries, if it has a queries file: just query-example Database-attribute-sample-sheet
-query-example example:
-  mkdir -p {{example_duckdb_dir}}
-  rm -f {{example_duckdb_dir}}/{{example}}.duckdb
-  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml {{example_duckdb_dir}}/{{example}}.duckdb --allow-refused {{ if path_exists(justfile_directory() / "tests/data/container/queries" / example + ".sql") == "true" { "--query tests/data/container/queries/" + example + ".sql" } else { "" } }}
+# Load a container example and write the result of each query in tests/data/container/queries/EXAMPLE.sql, if that file exists, as examples/output/duckdb/EXAMPLE/query-N.tsv: just query-example Database-credit-grow-and-blue-hole
+query-example example: (load-example-duckdb example "--allow-refused" if path_exists(justfile_directory() / "tests/data/container/queries" / example + ".sql") == "true" { "--query tests/data/container/queries/" + example + ".sql" } else { "" })
 
-# Load a container example into examples/output/duckdb/EXAMPLE.duckdb, replacing any earlier copy, and print the sample sheet the attribute pivot view makes from its Attribute rows: just pivot-example Database-attribute-sample-sheet
-pivot-example example:
-  mkdir -p {{example_duckdb_dir}}
-  rm -f {{example_duckdb_dir}}/{{example}}.duckdb
-  uv run python -m ber_central_schema.load_container_duckdb tests/data/container/valid/{{example}}.yaml {{example_duckdb_dir}}/{{example}}.duckdb --allow-refused --pivot-view sample_sheet
+# Load a container example and write the sample sheet the attribute pivot view makes from its Attribute rows as examples/output/duckdb/EXAMPLE/sample_sheet.tsv: just pivot-example Database-attribute-sample-sheet
+pivot-example example: (load-example-duckdb example "--allow-refused --pivot-view sample_sheet")

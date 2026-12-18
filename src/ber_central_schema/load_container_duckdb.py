@@ -33,17 +33,20 @@ A slot the loader cannot place in any table is reported the same way.
 Usage:
     uv run python -m ber_central_schema.load_container_duckdb EXAMPLE.yaml OUT.duckdb \
         [--schema src/ber_central_schema/schema/ber_central_schema_container.yaml] \
-        [--query QUERIES.sql] [--allow-refused]
+        [--query QUERIES.sql] [--pivot-view NAME] [--results-dir DIR] [--allow-refused]
 
 With --query, each statement in the file is run after loading, and its result and row count
-are printed.
+are printed. With --results-dir, each result is written to DIR as a TSV file instead
+(query-N.tsv, NAME.tsv for the sample sheet), along with refused.tsv for the refused rows.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime
 import graphlib
+import json
 import re
 import sys
 from dataclasses import dataclass, field
@@ -289,6 +292,25 @@ def print_rows(columns: list[str], rows: list[tuple]) -> None:
     print(f"({len(rows)} rows)")
 
 
+def write_tsv(path: Path, columns: list[str], rows: list[tuple]) -> None:
+    """Write one result as a tab-separated file with a header row. None becomes an empty cell."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        writer.writerow(columns)
+        writer.writerows(["" if v is None else v for v in row] for row in rows)
+
+
+def report(columns: list[str], rows: list[tuple], results_dir: Path | None, name: str) -> None:
+    """Write a result to results_dir/name.tsv when results_dir is given, otherwise print it."""
+    if results_dir is None:
+        print_rows(columns, rows)
+        return
+    path = results_dir / f"{name}.tsv"
+    write_tsv(path, columns, rows)
+    print(f"{path} ({len(rows)} rows)")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("example", type=Path, help="a YAML Database document")
@@ -301,6 +323,11 @@ def main(argv: list[str] | None = None) -> int:
         help="after loading, create the attribute_pivot_view sample sheet view NAME over the Attribute table and print it",
     )
     parser.add_argument("--allow-refused", action="store_true", help="exit 0 even if rows were refused")
+    parser.add_argument(
+        "--results-dir",
+        type=Path,
+        help="write each query result as query-N.tsv, the sample sheet as NAME.tsv and the refused rows as refused.tsv in this folder, instead of printing them",
+    )
     args = parser.parse_args(argv)
 
     if args.out != ":memory:" and Path(args.out).exists():
@@ -315,15 +342,21 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\n{len(plan.refused)} rows refused")
     for refusal in plan.refused:
         print(f"  {refusal}")
+    if args.results_dir is not None:
+        write_tsv(
+            args.results_dir / "refused.tsv",
+            ["table", "error", "row"],
+            [(r.table, r.error, json.dumps(r.row, default=str)) for r in plan.refused],
+        )
 
     if args.query:
         for number, (statement, columns, rows) in enumerate(run_queries(con, args.query.read_text()), 1):
             print(f"\n-- query {number}\n{statement}")
             if columns:
-                print_rows(columns, rows)
+                report(columns, rows, args.results_dir, f"query-{number}")
     if args.pivot_view:
         print(f"\n-- sample sheet view {args.pivot_view}")
-        print_rows(*pivot_sample_sheet(con, args.example, args.pivot_view))
+        report(*pivot_sample_sheet(con, args.example, args.pivot_view), args.results_dir, args.pivot_view)
     con.close()
     return 1 if plan.refused and not args.allow_refused else 0
 

@@ -8,19 +8,21 @@
 just load-example-duckdb Database-attribute-sample-sheet
 ```
 
-writes `examples/output/duckdb/Database-attribute-sample-sheet.duckdb`, replacing any earlier copy, and prints the number of rows in each table. `examples/output/` is ignored by git. The file stays after each of the commands below, so its tables can be queried afterward with duckdb in Python. `just clean-example-duckdb` removes `examples/output/duckdb/`.
+writes `examples/output/duckdb/Database-attribute-sample-sheet.duckdb`, prints the number of rows in each table, and writes the refused rows to `examples/output/duckdb/Database-attribute-sample-sheet/refused.tsv`. Each run replaces that example's database and folder. The database stays after the run, so its tables can be queried afterward with duckdb in Python. `examples/output/` is ignored by git, and `just clean-example-duckdb` removes `examples/output/duckdb/`.
 
 ```
-just query-example Database-attribute-sample-sheet
+just query-example EXAMPLE
 ```
 
-writes the same file, then, if `tests/data/container/queries/` has a SQL file with the example's name, it runs those queries and prints their results.
+does the same load, then runs the queries in `tests/data/container/queries/EXAMPLE.sql`, if that file exists, and writes each result to `examples/output/duckdb/EXAMPLE/query-1.tsv`, `query-2.tsv` and so on. A query file goes with the example of the same name. No example on main has a query file yet.
 
 ```
 just pivot-example Database-attribute-sample-sheet
 ```
 
-writes the same file, creates the view from [Sample sheets from Attribute rows](attribute-pivot-view.md) over the loaded `Attribute` table, and prints the sample sheet, one row per sample that has Attribute rows. The loader's `--pivot-view NAME` option does the same with any view name.
+does the same load, creates the view from [Sample sheets from Attribute rows](attribute-pivot-view.md) over the loaded `Attribute` table, and writes the sample sheet, one row per sample that has Attribute rows, to `examples/output/duckdb/Database-attribute-sample-sheet/sample_sheet.tsv`. The loader's `--pivot-view NAME` option does the same with any view name.
+
+Both recipes call `load-example-duckdb` with extra options, so all three load the same way.
 
 ## Refused rows
 
