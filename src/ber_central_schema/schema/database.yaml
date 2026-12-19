@@ -20,12 +20,12 @@ comments:
     The list slots cover the classes this schema defines whose records can
     be rows of their own: Sample, Measurement, Attribute, ContigCollection,
     Contig, SequenceFeature, CreditMetadata, Person, Organization,
-    ContributorRoles, MaterialTransformationProcess, DataGenerationProcess,
+    SoftwareAgent, ContributorRoles, MaterialTransformationProcess, DataGenerationProcess,
     DataTransformationProcess, ResearchProject and PhysicalFeature.
     An Attribute row in attribute_rows names the record it describes
-    in feature_of_interest. FeatureLocation, LocationPart
-    and AlignmentTarget get no list, because their records only appear inside
-    another record.
+    in feature_of_interest. FeatureLocation, LocationPart,
+    AlignmentTarget, FundingReference and PermanentID get no list, because
+    their records only appear inside another record.
 see_also:
   - https://github.com/doe-bridge/bridge-central-schema/issues/20
 
@@ -74,7 +74,7 @@ classes:
         because with two list slots it saved little: on 2026-12-03 the
         generated SQL and JSON Schema were the same with and without it. A
         mixin slot also passes on only those settings, not descriptions, so
-        each list slot still needs its own. There are now fifteen list slots, so
+        each list slot still needs its own. There are now sixteen list slots, so
         this choice is due to be revisited.
     see_also:
       - https://github.com/doe-bridge/bridge-central-schema/pull/41
@@ -90,6 +90,7 @@ classes:
       - credit_metadata_rows
       - person_rows
       - organization_rows
+      - software_agent_rows
       - contributor_role_rows
       - mat_process_rows
       - data_generation_rows
@@ -182,6 +183,16 @@ slots:
       The Organization records in this file or mock database. Each item is one flat
       Organization record, which becomes one row of the Organization table.
     range: Organization
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  software_agent_rows:
+    description: >-
+      The SoftwareAgent records in this file or mock database. Each item is
+      one flat SoftwareAgent record, which becomes one row of the
+      SoftwareAgent table.
+    range: SoftwareAgent
     multivalued: true
     inlined: true
     inlined_as_list: true

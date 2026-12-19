@@ -35,6 +35,7 @@ ROWS_SLOT_CLASS = {
     "credit_metadata_rows": "CreditMetadata",
     "person_rows": "Person",
     "organization_rows": "Organization",
+    "software_agent_rows": "SoftwareAgent",
     "contributor_role_rows": "ContributorRoles",
     "attribute_rows": "Attribute",
     "contig_collection_rows": "ContigCollection",
@@ -128,7 +129,10 @@ def test_database_is_the_only_tree_root_in_the_container(container_view):
 # Identified classes that deliberately have no Database list, each with the
 # reason. Add a class here only when its rows never stand alone in a container
 # example, and remove it when that changes.
-NO_DATABASE_LIST = {}
+NO_DATABASE_LIST = {
+    "FundingReference": "inlined in the funding slot of CreditMetadata",
+    "PermanentID": "inlined in the related_identifiers slot of CreditMetadata",
+}
 
 
 def identified_classes_without_a_list(container_view):
