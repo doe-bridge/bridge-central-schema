@@ -1,0 +1,23 @@
+# SPRUCE experimental plot 6 in the S1 bog, Marcell Experimental Forest,
+# Minnesota. SPRUCE publishes no identifier for a plot beyond its number, so
+# id is a made-up example id, and source_location_id carries the number.
+# Plot number and enclosure: https://mnspruce.ornl.gov/plots (read
+# 2026-12-18), which lists plot 6 with an enclosure. Its designed warming and
+# carbon dioxide levels are Treatment rows, not values of the plot.
+# latitude and longitude are the 2015 survey position of the plot's central
+# tower (POINT_ID 601, 2015_LATITUDE 47.50506, 2015_LONGITUDE -93.45347) in
+# SPRUCE_PLOT_survey_data_20201103.csv of
+# "SPRUCE S1 Bog and SPRUCE Experiment Location Survey Results, 2015 and
+# 2020", https://doi.org/10.3334/CDIAC/spruce.015 (read 2026-12-18).
+id: example:spruce-plot-6
+name: SPRUCE plot 6
+description: >-
+  Enclosed experimental plot 6 of the SPRUCE experiment in the S1 bog,
+  Marcell Experimental Forest, Minnesota.
+source_location_id: "6"
+physical_feature_type: plot
+physical_feature_shape: surface
+latitude: 47.50506
+longitude: -93.45347
+location_information_source: >-
+  2015 survey, central tower (POINT_ID 601), doi:10.3334/CDIAC/spruce.015

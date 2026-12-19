@@ -47,3 +47,20 @@ FROM "Sample" s
 LEFT JOIN "Sample_applied_treatments" sat ON sat."Sample_id" = s."id"
 GROUP BY s."id"
 ORDER BY s."id";
+
+-- The plot each sample was taken from, and the plot's soil temperature at
+-- 10 cm on the day the sample was collected. substr keeps the date part of
+-- a collection date that the source writes with a time.
+SELECT s."id" AS sample_id,
+       p."id" AS plot_id,
+       p."name" AS plot,
+       a."value" AS collection_date,
+       m."property_label",
+       m."numeric_value",
+       m."unit"
+FROM "Sample" s
+JOIN "PhysicalFeature" p ON p."id" = s."sample_of"
+JOIN "Attribute" a ON a."feature_of_interest" = s."id" AND a."key" = 'collection_date'
+JOIN "Measurement" m ON m."feature_of_interest" = p."id"
+     AND m."observed_time" = substr(a."value", 1, 10)
+ORDER BY s."id";
