@@ -27,10 +27,18 @@ CONTAINER_DATA = DATA / "container"
 VALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "valid").glob("*.yaml"))
 INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
 
-# Each Database list slot and the class of its rows.
+# Each Database list slot and the class whose single-record examples in
+# tests/data/valid its rows must match.
 ROWS_SLOT_CLASS = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
+    "credit_metadata_rows": "CreditMetadata",
+    "person_rows": "Person",
+    "organization_rows": "Organization",
+    "contributor_role_rows": "ContributorRoles",
+    "software_agent_rows": "SoftwareAgent",
+    "funding_reference_rows": "FundingReference",
+    "permanent_id_rows": "PermanentID",
     "attribute_rows": "Attribute",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",

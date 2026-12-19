@@ -1,0 +1,6 @@
+id: bridge-emsl-scientist-id
+name: Dr. EMSL Scientist
+email: emsl.scientist@example.com
+orcid: orcid:0000-1111-2222-3333
+affiliations:
+  - bridge-id-for-emsl
