@@ -129,9 +129,12 @@ def test_database_is_the_only_tree_root_in_the_container(container_view):
 # Identified classes that deliberately have no Database list, each with the
 # reason. Add a class here only when its rows never stand alone in a container
 # example, and remove it when that changes.
+# FundingReference and PermanentID stay nested in CreditMetadata until the
+# credit classes are flattened, which
+# https://github.com/doe-bridge/bridge-central-schema/issues/125 waits on.
 NO_DATABASE_LIST = {
-    "FundingReference": "inlined in the funding slot of CreditMetadata",
-    "PermanentID": "inlined in the related_identifiers slot of CreditMetadata",
+    "FundingReference": "inlined in the funding slot of CreditMetadata until the credit classes are flattened",
+    "PermanentID": "inlined in the related_identifiers slot of CreditMetadata until the credit classes are flattened",
 }
 
 
