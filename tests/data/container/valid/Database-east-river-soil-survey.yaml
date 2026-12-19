@@ -1,0 +1,22 @@
+# An observational survey Experiment with one of its biosamples. The
+# records match tests/data/valid/Experiment-east-river-soil-survey.yaml
+# and Sample-east-river-soil.yaml. There are no treatment or factor
+# records: the survey varied nothing. A later module adds the
+# associated_experiment slot that points a Sample at its Experiment.
+experiment_rows:
+  - id: example:experiment-east-river-2017-soil-survey
+    name: East River watershed bulk soil survey
+    description: >-
+      Bulk soil microbial community sampling across the East River watershed
+      near Crested Butte, Colorado, United States.
+    part_of_project: nmdc:sty-11-dcqce727
+    growth_facility: field, East River watershed, Crested Butte, Colorado
+    start_date: "2017-06-08"
+    associated_datasets:
+      - doi:10.25585/1488224
+      - doi:10.21952/WTR/1573029
+      - doi:10.15485/1577267
+sample_rows:
+  - id: nmdc:bsm-11-kj72y166
+    name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
+    description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States

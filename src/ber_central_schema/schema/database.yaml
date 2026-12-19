@@ -38,6 +38,7 @@ imports:
   - samples
   - measurements
   - attributes
+  - experiments
   - ber_feature_model
   - process
   - research_project
@@ -80,6 +81,7 @@ classes:
       - sample_rows
       - measurement_rows
       - attribute_rows
+      - experiment_rows
       - contig_collection_rows
       - contig_rows
       - feature_rows
@@ -106,6 +108,15 @@ slots:
       flat Measurement record, which becomes one row of the Measurement
       table.
     range: Measurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  experiment_rows:
+    description: >-
+      The Experiment records in this file or mock database. Each item is one
+      flat Experiment record, which becomes one row of the Experiment table.
+    range: Experiment
     multivalued: true
     inlined: true
     inlined_as_list: true

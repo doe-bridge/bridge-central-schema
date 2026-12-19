@@ -32,6 +32,7 @@ ROWS_SLOT_CLASS = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
     "attribute_rows": "Attribute",
+    "experiment_rows": "Experiment",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
@@ -48,6 +49,7 @@ ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
     "attribute_rows": "Attribute",
+    "experiment_rows": "Experiment",
 }
 
 
