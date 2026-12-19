@@ -19,9 +19,11 @@ comments:
   - >-
     The list slots cover the classes this schema defines whose records can
     be rows of their own: Sample, Measurement, Attribute, Experiment,
-    Treatment, ContigCollection, Contig, SequenceFeature and
-    MaterialTransformationProcess. An Attribute row in attribute_rows names
-    the record it describes in feature_of_interest. FeatureLocation, LocationPart
+    Treatment, ContigCollection, Contig, SequenceFeature,
+    MaterialTransformationProcess, DataGenerationProcess,
+    DataTransformationProcess, ResearchProject and PhysicalFeature.
+    An Attribute row in attribute_rows names the record it describes
+    in feature_of_interest. FeatureLocation, LocationPart
     and AlignmentTarget get no list, because their records only appear inside
     another record.
 see_also:
@@ -43,6 +45,8 @@ imports:
   - treatments
   - ber_feature_model
   - process
+  - research_project
+  - physical_features
 
 classes:
 
@@ -71,7 +75,7 @@ classes:
         because with two list slots it saved little: on 2026-12-03 the
         generated SQL and JSON Schema were the same with and without it. A
         mixin slot also passes on only those settings, not descriptions, so
-        each list slot still needs its own. There are now six list slots, so
+        each list slot still needs its own. There are now thirteen list slots, so
         this choice is due to be revisited.
     see_also:
       - https://github.com/doe-bridge/bridge-central-schema/pull/41
@@ -87,6 +91,10 @@ classes:
       - contig_rows
       - feature_rows
       - mat_process_rows
+      - data_generation_rows
+      - data_transformation_rows
+      - research_project_rows
+      - physical_feature_rows
 
 slots:
 
@@ -173,6 +181,42 @@ slots:
       database. Each item is one flat MaterialTransformationProcess record,
       which becomes one row of the MaterialTransformationProcess table.
     range: MaterialTransformationProcess
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  data_generation_rows:
+    description: >-
+      The DataGenerationProcess records in this file or mock database. Each item is one
+      flat DataGenerationProcess record, which becomes one row of the DataGenerationProcess table.
+    range: DataGenerationProcess
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  data_transformation_rows:
+    description: >-
+      The DataTransformationProcess records in this file or mock database. Each item is one
+      flat DataTransformationProcess record, which becomes one row of the DataTransformationProcess table.
+    range: DataTransformationProcess
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  research_project_rows:
+    description: >-
+      The ResearchProject records in this file or mock database. Each item is one
+      flat ResearchProject record, which becomes one row of the ResearchProject table.
+    range: ResearchProject
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  physical_feature_rows:
+    description: >-
+      The PhysicalFeature records in this file or mock database. Each item is one
+      flat PhysicalFeature record, which becomes one row of the PhysicalFeature table.
+    range: PhysicalFeature
     multivalued: true
     inlined: true
     inlined_as_list: true
