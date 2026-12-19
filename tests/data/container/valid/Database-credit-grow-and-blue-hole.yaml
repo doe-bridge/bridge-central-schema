@@ -87,6 +87,7 @@ credit_metadata_rows:
     event_dates:
       - date: "2020-11-05"
         event: submitted
+        event_information: "The JGI Data Portal record's added_date. credit_engine's hand-mapped record calls it submitted, and submitted is kept here."
     funding:
       - id: doi:10.46936/10.25585/60001289
         grant_id: "505780"
