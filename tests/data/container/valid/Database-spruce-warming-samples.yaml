@@ -6,20 +6,21 @@
 # Experiment <- part_of_experiment <- Treatment <- applied_treatments <-
 # Sample -> sample_of -> PhysicalFeature, and Measurement and Attribute
 # rows name a sample or a plot in feature_of_interest. All three samples
-# were taken at 0.1 m. The two collected on 2016-06-13 come from plots 6 and
-# 4 and have different warming levels. The one collected on
-# 2016-08-23 also has a carbon dioxide level, so it carries one treatment from
-# each of two crossed factors.
-# Each sample names the SPRUCE plot it was taken from in sample_of, and
-# each plot is a PhysicalFeature row. Values measured on a sample (depth)
-# and on a plot (daily mean soil temperature at 10 cm on each collection
-# date) are Measurement rows. The designed warming and carbon dioxide levels
-# are Treatment rows, and nothing is measured on the Experiment.
+# were taken at 0.1 m. The two collected on 2016-06-13 differ in warming
+# level. The one collected on 2016-08-23 also has a carbon dioxide level, so
+# it carries one treatment from each of two crossed factors.
+# The August sample names its plot in sample_of, and that plot, SPRUCE plot
+# 4, is a PhysicalFeature row. The June samples have no sample_of, because
+# no source read states their plots. Values measured on a sample (depth)
+# and on the plot (daily mean soil temperature at 10 cm on the August
+# collection date) are Measurement rows. The designed warming and carbon
+# dioxide levels are Treatment rows, and nothing is measured on the
+# Experiment.
 # Each row is a copy of a single-record example in tests/data/valid, named
 # before it, which cites its source. The sample, depth and collection date
 # values come from the NMDC API records linked at the sample rows, read
-# 2026-12-18. The plot positions come from the SPRUCE location survey
-# (https://doi.org/10.3334/CDIAC/spruce.015) and the soil temperatures from
+# 2026-12-18. The plot position comes from the SPRUCE location survey
+# (https://doi.org/10.3334/CDIAC/spruce.015) and the soil temperature from
 # the SPRUCE environmental data summaries
 # (https://doi.org/10.15485/3018646), both read 2026-12-18. The experiment
 # and treatment rows are the existing SPRUCE examples, unchanged.
@@ -78,9 +79,10 @@ treatment_rows:
     factor_type: gaseous_regime
     raw_value: Elevated CO2 Exposure
 
-# The plots the samples were taken from. https://mnspruce.ornl.gov/plots
-# lists plot 6 at +0 with ambient carbon dioxide and plot 4 at +4.5 with
-# elevated carbon dioxide, matching the levels NMDC records on the samples.
+# The plot the August sample was taken from, which its NMDC name
+# Aug2016WEW_Plot4_D2 states. https://mnspruce.ornl.gov/plots lists plot 4
+# at +4.5 with elevated carbon dioxide, matching the levels NMDC records on
+# that sample.
 physical_feature_rows:
   # PhysicalFeature-spruce-plot-4.yaml
   - id: example:spruce-plot-4
@@ -95,19 +97,6 @@ physical_feature_rows:
     longitude: -93.45398
     location_information_source: >-
       2015 survey, central tower (POINT_ID 401), doi:10.3334/CDIAC/spruce.015
-  # PhysicalFeature-spruce-plot-6.yaml
-  - id: example:spruce-plot-6
-    name: SPRUCE plot 6
-    description: >-
-      Enclosed experimental plot 6 of the SPRUCE experiment in the S1 bog,
-      Marcell Experimental Forest, Minnesota.
-    source_location_id: "6"
-    physical_feature_type: plot
-    physical_feature_shape: surface
-    latitude: 47.50506
-    longitude: -93.45347
-    location_information_source: >-
-      2015 survey, central tower (POINT_ID 601), doi:10.3334/CDIAC/spruce.015
 
 # NMDC records the warming level of each SPRUCE biosample in two fields,
 # air_temp_regm and other_treatment. For the samples below they read
@@ -125,7 +114,6 @@ sample_rows:
   - id: nmdc:bsm-13-w3sk3718
     name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_6_10
     description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
-    sample_of: example:spruce-plot-6
     associated_experiment: example:experiment-spruce-whole-ecosystem-warming
     applied_treatments:
       - example:treatment-spruce-warming-plus-0
@@ -134,7 +122,6 @@ sample_rows:
   - id: nmdc:bsm-13-bgefg837
     name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_4_10
     description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
-    sample_of: example:spruce-plot-4
     associated_experiment: example:experiment-spruce-whole-ecosystem-warming
     applied_treatments:
       - example:treatment-spruce-warming-plus-4-5
@@ -178,32 +165,6 @@ measurement_rows:
     source_record_id: nmdc:bsm-13-4bfysc34
     source_field: depth
 
-  # Measurement-034.yaml, soil temperature at 10 cm in plot 6 on the day
-  # nmdc:bsm-13-w3sk3718 was collected
-  - property_label: soil temperature at 10 cm depth
-    feature_of_interest: example:spruce-plot-6
-    raw_value: "9.62"
-    numeric_value: 9.62
-    unit: Cel
-    statistic: mean
-    value_role: measured
-    observed_time: "2016-06-13"
-    source_system: ESS-DIVE
-    source_record_id: doi=doi:10.15485/3018646;file=SPRUCE_EnviroSummary_daily_20251001.csv;Plot=6;Year=2016;DOY=165
-    source_field: TS_neg10cm
-  # Measurement-035.yaml, soil temperature at 10 cm in plot 4 on the day
-  # nmdc:bsm-13-bgefg837 was collected
-  - property_label: soil temperature at 10 cm depth
-    feature_of_interest: example:spruce-plot-4
-    raw_value: "14.92"
-    numeric_value: 14.92
-    unit: Cel
-    statistic: mean
-    value_role: measured
-    observed_time: "2016-06-13"
-    source_system: ESS-DIVE
-    source_record_id: doi=doi:10.15485/3018646;file=SPRUCE_EnviroSummary_daily_20251001.csv;Plot=4;Year=2016;DOY=165
-    source_field: TS_neg10cm
   # Measurement-036.yaml, soil temperature at 10 cm in plot 4 on the day
   # nmdc:bsm-13-4bfysc34 was collected
   - property_label: soil temperature at 10 cm depth

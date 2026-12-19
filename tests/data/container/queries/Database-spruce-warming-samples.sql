@@ -48,9 +48,10 @@ LEFT JOIN "Sample_applied_treatments" sat ON sat."Sample_id" = s."id"
 GROUP BY s."id"
 ORDER BY s."id";
 
--- The plot each sample was taken from, and the plot's soil temperature at
--- 10 cm on the day the sample was collected. substr keeps the date part of
--- a collection date that the source writes with a time.
+-- The plot a sample was taken from, and the plot's soil temperature at
+-- 10 cm on the day the sample was collected. Only the August sample names
+-- its plot, so this returns one row. substr keeps the date part of a
+-- collection date that the source writes with a time.
 SELECT s."id" AS sample_id,
        p."id" AS plot_id,
        p."name" AS plot,

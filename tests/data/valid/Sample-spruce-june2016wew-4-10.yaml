@@ -6,22 +6,11 @@
 # "+4.5 degrees C above ambient" (other_treatment says
 # "below ground heat: +4.5 degrees C above ambient"), which is the +4.5
 # level in Treatment-spruce-warming-plus-4-5.yaml.
-# sample_of is SPRUCE plot 4. The plot number is the first number in the
-# NMDC samp_name June2016WEW_4_10. No source states that naming scheme, so
-# it was checked against sources on 2026-12-18: for all 45 June2016WEW
-# biosamples in nmdc:sty-11-33fbta56, the second number equals the NMDC depth
-# in centimeters, and for the 40 with a warming level in air_temp_regm, the
-# first number is a plot that https://mnspruce.ornl.gov/plots lists with that
-# warming level. The other 5 say "Control" and their first numbers, 7 and
-# 21, are unenclosed ambient plots there. The August samples from the same
-# study name the plot outright (Aug2016WEW_Plot4_D2).
-# https://mnspruce.ornl.gov/plots lists plot 4 as an elevated carbon dioxide
-# plot, but this NMDC record has no gaseous_environment value, so the sample
-# lists only the warming level its record states.
+# No sample_of: no source read states this sample's plot (its NCBI
+# BioSample record SAMN08777000 gives none).
 id: nmdc:bsm-13-bgefg837
 name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_4_10
 description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
-sample_of: example:spruce-plot-4
 associated_experiment: example:experiment-spruce-whole-ecosystem-warming
 applied_treatments:
   - example:treatment-spruce-warming-plus-4-5
