@@ -39,6 +39,7 @@ ROWS_SLOT_CLASS = {
     "data_generation_rows": "DataGenerationProcess",
     "data_transformation_rows": "DataTransformationProcess",
     "research_project_rows": "ResearchProject",
+    "physical_feature_rows": "PhysicalFeature",
 }
 # The list slots whose rows must each equal a single-record example in
 # tests/data/valid. The feature model examples are whole files that cite their
