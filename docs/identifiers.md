@@ -34,8 +34,8 @@ The syntax is:
 Examples:
 
 - GO:0008152
-- BIOSAMPLE:SAMEA2397676
-- DOI:10.1038/nbt1156
+- biosample:SAMEA2397676
+- doi:10.1038/nbt1156
 - igsn:IEWDR015U
 
 These prefixed identifiers are also known as CURIEs (Compact URIs). There is
@@ -46,6 +46,15 @@ registered, please open a ticket at Bioregistry.io to request registration.  If 
 registries (possibly with differing syntax or case), we recommend using the bioregistry.io registry as the primary
 source of truth.
 
+Write each prefix as Bioregistry's preferred prefix, with exactly its case. `https://bioregistry.io/api/registry/<prefix>` returns it as `preferred_prefix`, and when a record has none, use its `prefix`. That gives ontology prefixes their usual case, such as `GO`, `ENVO` and `NCBITaxon`, and Bioregistry's spelling wins where another registry differs. Many database prefixes are lower case, such as `gold`, `doi` and `biosample`.
+
+Some prefixes the schema declares have no Bioregistry record. They keep the spelling and expansion of the source that defines them:
+
+- `gff3` names GFF3 columns and attribute tags, which the feature model uses as mapping targets. It follows Biolink Model, which declares the same prefix and expansion. A `gff3:` IRI opens the GFF3 specification at https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md, but not the section for that column or tag.
+- `basalt_schema`, `odm2rel` and `odm2sft` expand to the BASALT schema documentation and the ODM2 vocabularies. Each resolved when checked on 2026-12-18.
+- `bridge_central_schema`, `bridge_property` and `ber_registry` are this project's own prefixes, under https://w3id.org/ber-data/, and `kb_cdm` is the KBase CDM schema's. None of these four resolved when checked on 2026-12-18.
+- `example` expands to https://example.org/ and marks made-up ids in examples. It isn't meant to resolve.
+
 Popular choices for identifier registry services include:
 
 * https://bioregistry.io
@@ -54,7 +63,7 @@ Popular choices for identifier registry services include:
 
 ## Examples
 
-#### 1. INSDC BioSamples (Example CURIE: `BIOSAMPLE:SAMEA2397676`)
+#### 1. INSDC BioSamples (Example CURIE: `biosample:SAMEA2397676`)
 
 | Description        | Registry Entry                                                                                      | Resolvable Link                                             |
 |--------------------|----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
@@ -63,7 +72,7 @@ Popular choices for identifier registry services include:
 | **N2T.net**        |                                                                                              | [http://n2t.net/BIOSAMPLE:SAMEA2397676](http://n2t.net/BIOSAMPLE:SAMEA2397676)                        |
 
 
-#### 2. GOLD identifiers (Example CURIE: `GOLD:Gp0119849`)
+#### 2. GOLD identifiers (Example CURIE: `gold:Gp0119849`)
 
 | Description        | Registry Entry                                                                                         | Resolvable Link                                                    |
 |--------------------|-------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
