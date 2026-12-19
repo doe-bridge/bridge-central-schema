@@ -9,7 +9,7 @@ license: https://creativecommons.org/publicdomain/zero/1.0/
 prefixes:
   linkml: https://w3id.org/linkml/
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
-  edam: http://edamontology.org/
+  EDAM: http://edamontology.org/
   kb_cdm: http://kbase.github.io/cdm-schema/linkml/
   nmdc: https://w3id.org/nmdc/
   schema: http://schema.org/
@@ -97,7 +97,7 @@ slots:
     comments:
       - key keeps the source spelling, so keys spelled differently can share one attribute_cv_id.
     examples:
-      - value: edam:data_1667
+      - value: EDAM:data_1667
         description: >-
           E-value. NMDC annotation nmdc:wfmgan-11-5xxrm214.2 spells this key e-value on Pfam hits
           (tests/data/valid/Attribute-002.yaml) and evalue on KO and EC hits
