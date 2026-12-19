@@ -5,8 +5,10 @@
 # treatments. The chain is
 # Experiment <- part_of_experiment <- Treatment <- applied_treatments <-
 # Sample, and Measurement and Attribute rows name a sample in
-# feature_of_interest. Both samples were taken at 0.1 m on 2016-06-13, so
-# they differ in warming level and not in depth or date.
+# feature_of_interest. All three samples were taken at 0.1 m. The two
+# collected on 2016-06-13 differ only in warming level. The one collected on
+# 2016-08-23 also has a carbon dioxide level, so it carries one treatment from
+# each of two crossed factors.
 # Each row is a copy of a single-record example in tests/data/valid, named
 # before it, which cites its source. The sample, depth and collection date
 # values come from the NMDC API records linked at the sample rows, read
