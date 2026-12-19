@@ -32,6 +32,7 @@ prefixes:
   # DescriptionType enums use these prefixes in permissible value meanings.
   OBI: "http://purl.obolibrary.org/obo/OBI_"
   EFO: "http://www.ebi.ac.uk/efo/EFO_"
+  CRO: "http://purl.obolibrary.org/obo/CRO_"
   DataCite: http://purl.org/spar/datacite/
   Crossref: https://crossref.org/
   commonmeta: https://commonmeta.org/

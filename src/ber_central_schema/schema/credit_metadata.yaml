@@ -14,6 +14,8 @@ prefixes:
   prov: http://www.w3.org/ns/prov#
   dcm: https://kbase.github.io/credit_engine/
   OBI: "http://purl.obolibrary.org/obo/OBI_"
+  CRO: "http://purl.obolibrary.org/obo/CRO_"
+  loc.relator: https://id.loc.gov/vocabulary/relators/
   ror: 'https://bioregistry.io/ror:'
   doi: 'https://bioregistry.io/doi:'
   EFO: "http://www.ebi.ac.uk/efo/EFO_"
@@ -796,6 +798,39 @@ enums:
         description: The person to contact regarding the study or dataset.
         exact_mappings:
           - dcm:contact_person
+      Contributor:
+        title: Contributor
+        description: >-
+          The person or organization is named as a contributor to the resource, but the source does not say
+          what their role was. Use this value only when the source gives no role. If the source gives a role
+          that matches another value in this enum, use that value instead.
+        meaning: CRO:0000000
+        exact_mappings:
+          - loc.relator:ctb
+        close_mappings:
+          - dcm:other
+          - DataCite:Other
+        related_mappings:
+          - DataCite:ProjectMember
+          - DataCite:RelatedPerson
+        comments:
+          - >-
+            Added because applied_roles is required, so a contributor that a source lists without a role
+            could not be linked to a CreditMetadata record. Requested by the CreditEnum author in
+            https://github.com/doe-bridge/bridge-central-schema/pull/121#discussion_r4984517978
+          - >-
+            CRO:0000000 is the root class of the Contributor Role Ontology, "contributor role", so it covers
+            any contributor role without naming one. The Library of Congress relator ctb, "contributor", says
+            to prefer a more specific role when one is available, which is how this value should be used.
+          - >-
+            DataCite Other and the credit_engine value other are close but not exact. DataCite defines Other
+            as a significant contribution that none of its other values describe, so it implies the role is
+            known. Here the role is not known.
+        see_also:
+          - https://www.ebi.ac.uk/ols4/ontologies/cro/classes?obo_id=CRO:0000000
+          - https://id.loc.gov/vocabulary/relators/ctb
+          - https://datacite-metadata-schema.readthedocs.io/en/latest/appendices/appendix-1/contributorType/
+          - https://schema.org/contributor
     comments:
       - CreditEnums come from https://casrai.org/credit/ and credit_engine
       - We could add more of the values from https://kbase.github.io/credit_engine/ContributorRole/ if that would be helpful

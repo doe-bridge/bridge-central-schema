@@ -193,11 +193,27 @@ person_rows:
     orcid: orcid:0000-0002-1785-2352
     affiliations:
       - bridge_central_schema:org-harbor-branch
+  # credit_engine gives Frank Stewart no ORCID iD, and an ORCID search on 2026-12-18 found no record that
+  # lists the paper, so none is given here.
   - id: bridge_central_schema:person-frank-stewart
     name: Frank Stewart
     affiliations:
       - bridge_central_schema:org-montana-state
       - bridge_central_schema:org-georgia-tech
+  # credit_engine gives Zoe Dietrich no ORCID iD. 0000-0001-8353-3029 was found by an ORCID search, read
+  # 2026-12-18. That record spells the given name Zoë and lists the paper doi:10.1038/s41396-021-00917-x
+  # among its works. The paper gives her affiliation as Bowdoin College, which the ORCID record does not
+  # list, so no affiliation is given here.
+  - id: bridge_central_schema:person-zoe-dietrich
+    name: Zoe Dietrich
+    orcid: orcid:0000-0001-8353-3029
+  # credit_engine and the paper both give this ORCID iD. The ORCID record's credit name is Emily R. Hall
+  # and it lists Mote Marine Laboratory.
+  - id: bridge_central_schema:person-emily-hall
+    name: Emily Hall
+    orcid: orcid:0000-0002-9218-6097
+    affiliations:
+      - bridge_central_schema:org-mote
 
 organization_rows:
   - id: bridge_central_schema:org-csu
@@ -225,6 +241,11 @@ organization_rows:
   - id: bridge_central_schema:org-harbor-branch
     name: Harbor Branch Oceanographic Institute
     ror: ror:05gzqyx59
+  # credit_engine gives this organization the ISNI 0000000121099845, the same ISNI it gives Bowdoin College
+  # and the University of Miami, so that ISNI is left out.
+  - id: bridge_central_schema:org-mote
+    name: Mote Marine Laboratory
+    ror: ror:02rkzhe22
 
 contributor_role_rows:
   # GROW project roles, from the NMDC study's has_credit_associations.
@@ -264,8 +285,25 @@ contributor_role_rows:
     applied_roles:
       - Data curation
       - Contact Person
-# The figshare record lists Jordon Beckler and Frank Stewart with no roles. applied_roles is required,
-# so they cannot be linked to the record without inventing a role.
+  # The figshare record names five contributors. Only Nastassia Patin has roles. Frank Stewart, Jordan
+  # Beckler (Jordon on his ORCID record), Zoe Dietrich and Emily Hall are listed with no roles, so they get
+  # the Contributor value, which means the source names them without saying what they did.
+  - applies_to_actor: bridge_central_schema:person-frank-stewart
+    applies_to_credit_metadata: bridge_central_schema:credit-figshare-12644048-v1
+    applied_roles:
+      - Contributor
+  - applies_to_actor: bridge_central_schema:person-jordon-beckler
+    applies_to_credit_metadata: bridge_central_schema:credit-figshare-12644048-v1
+    applied_roles:
+      - Contributor
+  - applies_to_actor: bridge_central_schema:person-zoe-dietrich
+    applies_to_credit_metadata: bridge_central_schema:credit-figshare-12644048-v1
+    applied_roles:
+      - Contributor
+  - applies_to_actor: bridge_central_schema:person-emily-hall
+    applies_to_credit_metadata: bridge_central_schema:credit-figshare-12644048-v1
+    applied_roles:
+      - Contributor
 
 # The surface water sample the JGI metatranscriptome dataset above was sequenced from. NMDC's
 # sequencing record nmdc:omprc-11-ek9xpz19 lists this biosample as its input and gold:Gp0503312 as
