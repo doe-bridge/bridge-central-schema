@@ -133,6 +133,7 @@ credit_metadata_rows:
     event_dates:
       - date: "2019-05"
         event: collected
+        event_information: "Water column sampled at 106 m depth, from the dataset description. figshare's DataCite record gives no Collected date."
       - date: "2020-07-11"
         event: available
     funding:
