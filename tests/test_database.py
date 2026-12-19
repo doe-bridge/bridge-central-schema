@@ -38,8 +38,6 @@ ROWS_SLOT_CLASS = {
     "software_agent_rows": "SoftwareAgent",
     "contributor_role_rows": "ContributorRoles",
     "software_agent_rows": "SoftwareAgent",
-    "funding_reference_rows": "FundingReference",
-    "permanent_id_rows": "PermanentID",
     "attribute_rows": "Attribute",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
