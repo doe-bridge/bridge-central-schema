@@ -218,34 +218,34 @@ person_rows:
 organization_rows:
   - id: bridge_central_schema:org-csu
     name: Colorado State University
-    ror: ror:03k1gpj17
+    organization_id: ror:03k1gpj17
   - id: bridge_central_schema:org-jgi
     name: Joint Genome Institute
-    ror: ror:04xm1d337
+    organization_id: ror:04xm1d337
   - id: bridge_central_schema:org-doe
     name: United States Department of Energy
-    ror: ror:01bj3aw27
+    organization_id: ror:01bj3aw27
     description: Crossref Funder ID 10.13039/100000015
   - id: bridge_central_schema:org-figshare
     name: Figshare (United Kingdom)
-    ror: ror:041mxqs23
+    organization_id: ror:041mxqs23
   - id: bridge_central_schema:org-noaa
     name: National Oceanic and Atmospheric Administration
-    ror: ror:02z5nhe81
+    organization_id: ror:02z5nhe81
   - id: bridge_central_schema:org-georgia-tech
     name: Georgia Institute of Technology
-    ror: ror:01zkghx44
+    organization_id: ror:01zkghx44
   - id: bridge_central_schema:org-montana-state
     name: Montana State University
-    ror: ror:02w0trx84
+    organization_id: ror:02w0trx84
   - id: bridge_central_schema:org-harbor-branch
     name: Harbor Branch Oceanographic Institute
-    ror: ror:05gzqyx59
+    organization_id: ror:05gzqyx59
   # credit_engine gives this organization the ISNI 0000000121099845, the same ISNI it gives Bowdoin College
   # and the University of Miami, so that ISNI is left out.
   - id: bridge_central_schema:org-mote
     name: Mote Marine Laboratory
-    ror: ror:02rkzhe22
+    organization_id: ror:02rkzhe22
 
 contributor_role_rows:
   # GROW project roles, from the NMDC study's has_credit_associations.

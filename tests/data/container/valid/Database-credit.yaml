@@ -42,7 +42,7 @@ person_rows:
 organization_rows:
   - id: bridge-id-for-emsl
     name: Environmental Molecular Sciences Laboratory
-    ror: ror:04rc0xn13
+    organization_id: ror:04rc0xn13
     description: EMSL the very cool laboratory that's fun to pronounce
 
 contributor_role_rows:
