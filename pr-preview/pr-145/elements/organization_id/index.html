@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/ror/">
+        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/organization_id/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: ror - ber-central-schema</title>
+        <title>Slot: organization_id - ber-central-schema</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-ror" class="md-skip">
+        <a href="#slot-organization_id" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: ror
+              Slot: organization_id
             
           </span>
         </div>
@@ -501,10 +501,10 @@
   
 
 
-<h1 id="slot-ror">Slot: ror</h1>
-<p><em>The Research Organization Registry identifier of the organization.</em></p>
+<h1 id="slot-organization_id">Slot: organization_id</h1>
+<p><em>The Research Organization Registry identifier of the organization,  or a Digital Object Identifier representing the organization.  Use a ROR over a DOI if available.</em></p>
 <div>
-<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/ror">bridge_central_schema:ror</a></p>
+<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/organization_id">bridge_central_schema:organization_id</a></p>
 <!-- no inheritance hierarchy -->
 <h2 id="applicable-classes">Applicable Classes</h2>
 <table>
@@ -541,6 +541,24 @@
 <td>Domain Of</td>
 <td><a href="../Organization/">Organization</a></td>
 </tr>
+<tr>
+<td>### Value Constraints</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regex Pattern</td>
+<td><code>^ror:0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$|^doi:10\.\d{2,9}/.*$</code></td>
+</tr>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -559,11 +577,11 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>bridge_central_schema:ror</td>
+<td>bridge_central_schema:organization_id</td>
 </tr>
 <tr>
 <td>native</td>
-<td>bridge_central_schema:ror</td>
+<td>bridge_central_schema:organization_id</td>
 </tr>
 <tr>
 <td>close</td>
@@ -573,8 +591,10 @@
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ror</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Research Organization Registry identifier of the organization.</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">organization_id</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Research Organization Registry identifier of the organization,  or</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a Digital Object Identifier representing the organization.  Use a ROR over a DOI</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">if available.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">close_mappings</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmdc:ror</span>
@@ -583,6 +603,7 @@
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organization</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
+<span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^ror:0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$|^doi:10\.\d{2,9}/.*$</span>
 </code></pre></div>
 </details>
 </div>

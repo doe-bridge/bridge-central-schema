@@ -2893,19 +2893,22 @@ slots:
     - Person
     range: Organization
     multivalued: true
-  ror:
-    name: ror
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/ror
-    description: The Research Organization Registry identifier of the organization.
+  organization_id:
+    name: organization_id
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/organization_id
+    description: The Research Organization Registry identifier of the organization,  or
+      a Digital Object Identifier representing the organization.  Use a ROR over a
+      DOI if available.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
     close_mappings:
     - nmdc:ror
     - dcm:organization_id
-    slot_uri: bridge_central_schema:ror
+    slot_uri: bridge_central_schema:organization_id
     owner: Organization
     domain_of:
     - Organization
     range: uriorcurie
+    pattern: ^ror:0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$|^doi:10\.\d{2,9}/.*$
   has_credit_metadata:
     name: has_credit_metadata
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/has_credit_metadata
@@ -5682,6 +5685,9 @@ classes:
       names?
     - Currently this inherits id from Actor. Are we minting these IDs? Could we use
       ORCID as primary key or would that be too limiting?
+    comments:
+    - ORCIDs are highly encouraged for unique identification of people but are not
+      required.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/credit_metadata
     close_mappings:
     - nmdc:Person
@@ -5722,7 +5728,7 @@ classes:
     is_a: Actor
     slots:
     - id
-    - ror
+    - organization_id
     - description
     - Organization_name
     slot_usage:
@@ -6284,6 +6290,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-19T01:27:49'
+source_file_date: '2026-12-19T01:30:52'
 source_file_size: 2284
 

@@ -717,6 +717,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/organization_id/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/parent/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -802,10 +806,6 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/resource_url/</loc>
-         <lastmod>2026-12-19</lastmod>
-    </url>
-    <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/ror/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
