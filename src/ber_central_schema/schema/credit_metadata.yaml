@@ -71,6 +71,8 @@ classes:
       - basalt_schema:PersonValue
     related_mappings:
       - dcm:Contributor
+    comments:
+      - ORCIDs are highly encouraged for unique identification of people but are not required.
     todos:
       - pros and cons of one slot for full name vs. separate slots for given and family names?
       - Currently this inherits id from Actor. Are we minting these IDs? Could we use ORCID as primary key or would that be too limiting?
