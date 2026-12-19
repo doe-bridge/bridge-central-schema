@@ -79,7 +79,7 @@ classes:
     is_a: Actor
     description: A social or legal institution, such as a company or consortium.
     slots:
-      - ror
+      - organization_id
       - description
     slot_usage:
       name:
@@ -385,12 +385,16 @@ slots:
       - dcm:affiliations
     close_mappings:
       - nmdc:affiliations
-  ror:
-    description: The Research Organization Registry identifier of the organization.
+  organization_id:
+    description: >-
+      The Research Organization Registry identifier of the organization, 
+      or a Digital Object Identifier representing the organization. 
+      Use a ROR over a DOI if available.
     range: uriorcurie
     close_mappings:
       - nmdc:ror
       - dcm:organization_id
+    pattern: ^ror:0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$|^doi:10\.\d{2,9}/.*$
   has_credit_metadata:
     description: The credit metadata associated with the resource.
     range: CreditMetadata
