@@ -35,7 +35,9 @@ def test_credit_queries_return_the_documented_row_counts(credit):
     results = loader.run_queries(con, CREDIT_QUERIES.read_text())
     # Query 1 has 15 rows: 11 roles on the GROW records and Nastassia Patin, plus one Contributor row
     # each for the four Blue Hole contributors the source lists without roles.
-    assert [len(rows) for _, _, rows in results] == [15, 1, 3, 15, 0]
+    # Query 4 has 17 rows: 10 related identifiers on the GROW project, 4 on the JGI dataset (its fifth,
+    # the JGI award DOI, is refused as a duplicate key) and 3 on the Blue Hole dataset.
+    assert [len(rows) for _, _, rows in results] == [15, 1, 3, 17, 0]
 
 
 def test_query_writes_the_credit_query_results_as_tsv(tmp_path, monkeypatch):
@@ -46,4 +48,4 @@ def test_query_writes_the_credit_query_results_as_tsv(tmp_path, monkeypatch):
     assert loader.main(["query", CREDIT.stem]) == 0
     results = tmp_path / "query-results" / CREDIT.stem
     counts = {p.name: len(p.read_text().splitlines()) - 1 for p in results.iterdir()}
-    assert counts == {"query-1.tsv": 15, "query-2.tsv": 1, "query-3.tsv": 3, "query-4.tsv": 15, "query-5.tsv": 0, "sample_sheet.tsv": 1}
+    assert counts == {"query-1.tsv": 15, "query-2.tsv": 1, "query-3.tsv": 3, "query-4.tsv": 17, "query-5.tsv": 0, "sample_sheet.tsv": 1}

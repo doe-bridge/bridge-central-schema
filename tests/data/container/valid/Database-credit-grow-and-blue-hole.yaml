@@ -44,7 +44,13 @@ credit_metadata_rows:
       - id: doi:10.46936/sarr.proj.2018.50298/60000034
         relationship_type: is_financed_by
         description: EMSL award DOI.
+      - id: doi:10.46936/cpcy.proj.2019.51180/60006718
+        relationship_type: is_financed_by
+        description: EMSL award DOI.
       - id: doi:10.15485/1603775
+        relationship_type: has_part
+        description: ESS-DIVE dataset DOI.
+      - id: doi:10.15485/1729719
         relationship_type: has_part
         description: ESS-DIVE dataset DOI.
       - id: doi:10.25982/109073.30/1895615
