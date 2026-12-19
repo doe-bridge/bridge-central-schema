@@ -1,0 +1,14 @@
+# The ambient level of the SPRUCE carbon dioxide factor, the reference
+# level, so is_control is true as on Treatment-spruce-warming-plus-0.yaml.
+# name and raw_value are the NMDC gaseous_environment value on SPRUCE
+# biosamples collected 2016-08-23, for example
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-13-tax21v72 ,
+# read 2026-12-18. NMDC gives no concentration or unit, so numeric_value
+# and unit are left out.
+id: example:treatment-spruce-co2-ambient
+name: Ambient CO2
+part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+factor_name: carbon_dioxide
+factor_type: gaseous_regime
+is_control: true
+raw_value: Ambient CO2

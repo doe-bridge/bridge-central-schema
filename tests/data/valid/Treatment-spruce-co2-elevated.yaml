@@ -1,0 +1,12 @@
+# The elevated level of the SPRUCE carbon dioxide factor, crossed with the
+# temperature differential factor. name and raw_value are the NMDC
+# gaseous_environment value on SPRUCE biosamples collected 2016-08-23,
+# for example https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-13-4bfysc34 ,
+# read 2026-12-18. NMDC gives no concentration or unit, so numeric_value
+# and unit are left out.
+id: example:treatment-spruce-co2-elevated
+name: Elevated CO2 Exposure
+part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+factor_name: carbon_dioxide
+factor_type: gaseous_regime
+raw_value: Elevated CO2 Exposure
