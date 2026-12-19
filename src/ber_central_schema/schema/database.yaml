@@ -87,6 +87,7 @@ classes:
       - credit_metadata_rows
       - person_rows
       - organization_rows
+      - software_agent_rows
       - contributor_role_rows
       - software_agent_rows
       - funding_reference_rows
@@ -182,6 +183,16 @@ slots:
       The Organization records in this file or mock database. Each item is one flat
       Organization record, which becomes one row of the Organization table.
     range: Organization
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  software_agent_rows:
+    description: >-
+      The SoftwareAgent records in this file or mock database. Each item is
+      one flat SoftwareAgent record, which becomes one row of the
+      SoftwareAgent table.
+    range: SoftwareAgent
     multivalued: true
     inlined: true
     inlined_as_list: true
