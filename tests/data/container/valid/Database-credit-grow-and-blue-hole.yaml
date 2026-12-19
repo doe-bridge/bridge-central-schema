@@ -112,6 +112,8 @@ credit_metadata_rows:
       - id: gold:Ga0451497
         relationship_type: is_part_of
         description: GOLD analysis project ID
+      # credit_engine's record writes relationship_type finances here. This example states the relation
+      # from the dataset's side: the dataset is financed by the award.
       - id: doi:10.46936/10.25585/60001289
         relationship_type: is_financed_by
         description: award doi
