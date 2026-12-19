@@ -2,7 +2,7 @@ name: ber-central-schema
 description: 'The central BRIDGE schema for harmonized cross-BER data access. Defines
   shared base elements and composes domain modules (currently: core.yaml, measurements.yaml,
   samples.yaml, attributes.yaml, experiments.yaml, treatments.yaml, ber_feature_model.yaml,
-  research_project.yaml and physical_features.yaml).'
+  research_project.yaml, and physical_features.yaml).'
 title: BRIDGE Central Schema
 comments:
 - 'Root classes and mixins (Thing, Identified, Measurable) are in core.yaml. Standards
@@ -4418,6 +4418,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-19T01:19:45'
-source_file_size: 1792
+source_file_date: '2026-12-19T01:23:07'
+source_file_size: 1793
 
