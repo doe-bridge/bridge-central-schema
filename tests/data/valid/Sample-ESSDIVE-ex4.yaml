@@ -1,0 +1,5 @@
+# ESS-DIVE Sample Example. Based on Pennington et al., 2023 (doi:10.15485/1960313).
+id: doi:10.58052/IEEXG0001
+name: EC1_K001_WATER_40ML_FILT
+description: Grab surface water sample from Crane Creek, Ohio, United States of America
+sample_of: ENVO:00002042

@@ -1,0 +1,5 @@
+# ESS-DIVE Sample Example. Based on Goldman et al., 2022 (doi:10.15485/1729719).
+id: doi:10.58052/IEWDR012I
+name: S19S_0001_Sediment-D
+description: Riverbed sediment from Fraser River, British Columbia, Canada
+sample_of: ENVO:00002007

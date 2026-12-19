@@ -1,0 +1,6 @@
+# ESS-DIVE Sample Example. Based on Birkeback et al., 2026 (doi:10.15485/3630796).
+# Parent IGSN for this sample is a Site (doi:10.58052/IEJ9B069L).
+id: doi:10.58052/IEJ9B069M
+name: 2025_slANPP_4_1_RHGR_Current_Leaf
+description: Plot 4 Subplot 1 Rhododendron groenlandicum Current Year Leaf Tissue
+sample_of: ENVO:00002268
