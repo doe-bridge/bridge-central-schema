@@ -5168,7 +5168,7 @@ slots:
       the external mappings. The SPRUCE example's temperature differential factor
       carries bridge_property:temperature.
     - 'Recommended rather than required, following the Measurement pattern: the list
-      will not cover every factor, name always carries the factor''s label, and factor_ontology_term
+      will not cover every factor, name always carries the factor''s label, and factor_term
       carries an external term when one can be provided.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
     slot_uri: bridge_central_schema:factor_property
@@ -5178,9 +5178,9 @@ slots:
     range: uriorcurie
     recommended: true
     pattern: ^bridge_property:[a-z0-9_]+$
-  factor_ontology_term:
-    name: factor_ontology_term
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/factor_ontology_term
+  factor_term:
+    name: factor_term
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/factor_term
     description: An external ontology term for the factor, when one can be provided.
     comments:
     - PECO exposure terms fit the factors in the examples; MIxS regimen fields and
@@ -5194,7 +5194,7 @@ slots:
       predicate: EXACT_SYNONYM
       comments:
       - The column name in the relational sketch this module started from.
-    slot_uri: bridge_central_schema:factor_ontology_term
+    slot_uri: bridge_central_schema:factor_term
     owner: ExperimentalFactor
     domain_of:
     - ExperimentalFactor
@@ -7461,12 +7461,17 @@ classes:
       "a factor is a general type or category of treatments", whose levels are the
       treatments.
     - A catalog entry. Each kind of varied thing is named once here, and TreatmentGroupFactorValueAssociation
-      rows point at it, so the ontology term for the factor is recorded once per factor,
-      not once per level.
-    - 'The ontology term is data (factor_ontology_term), not an enum meaning, so adding
-      a factor or correcting a term does not need a schema release. The review of
-      pull request #90 found retired and mismatched EO terms in a factor-type enum;
-      a term recorded as data can be fixed in place.'
+      rows point at it, so the term for the factor is recorded once per factor, not
+      once per level.
+    - A factor must carry factor_property or factor_term, or both. A name alone anchors
+      the factor to no vocabulary, so nothing can be compared across sources. When
+      neither the BRIDGE property list nor an external ontology covers a factor, the
+      property list grows a term, as carbon dioxide concentration was added for the
+      SPRUCE example.
+    - 'The ontology term is data (factor_term), not an enum meaning, so adding a factor
+      or correcting a term does not need a schema release. The review of pull request
+      #90 found retired and mismatched EO terms in a factor-type enum; a term recorded
+      as data can be fixed in place.'
     - What was held constant is not a factor. It is recorded on the process that applied
       it, through protocol_link and process_details.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
@@ -7505,8 +7510,17 @@ classes:
     - name
     - description
     - factor_property
-    - factor_ontology_term
+    - factor_term
     class_uri: bridge_central_schema:ExperimentalFactor
+    any_of:
+    - slot_conditions:
+        factor_property:
+          name: factor_property
+          required: true
+    - slot_conditions:
+        factor_term:
+          name: factor_term
+          required: true
   TreatmentGroup:
     name: TreatmentGroup
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/TreatmentGroup
@@ -7619,6 +7633,6 @@ classes:
         - factor
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-21T23:23:16'
+source_file_date: '2026-12-21T23:28:21'
 source_file_size: 2228
 

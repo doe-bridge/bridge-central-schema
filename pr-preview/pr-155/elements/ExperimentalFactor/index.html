@@ -320,9 +320,9 @@
 
       ExperimentalFactor : description
 
-      ExperimentalFactor : factor_ontology_term
-
       ExperimentalFactor : factor_property
+
+      ExperimentalFactor : factor_term
 
       ExperimentalFactor : id
 
@@ -372,13 +372,26 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../factor_ontology_term/">factor_ontology_term</a></td>
+<td><a href="../factor_term/">factor_term</a></td>
 <td>0..1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
 <td>An external ontology term for the factor, when one can be provided</td>
 <td>direct</td>
 </tr>
 </tbody>
 </table>
+<details>
+<summary>Expressions &amp; Logic</summary>
+#### Any Of
+
+The class must satisfy at least one of:
+- AnonymousClassExpression({
+  'slot_conditions': {'factor_property': SlotDefinition({'name': 'factor_property', 'required': True})}
+})
+- AnonymousClassExpression({
+  'slot_conditions': {'factor_term': SlotDefinition({'name': 'factor_term', 'required': True})}
+})
+
+</details>
 <h2 id="usages">Usages</h2>
 <table>
 <thead>
@@ -402,8 +415,9 @@
 <ul>
 <li>Fertilizer dose and pesticide application are the factors of the greenhouse trial example; temperature differential and carbon dioxide regime are the factors of the SPRUCE example.</li>
 <li>The ISA model defines a factor as "an independent variable manipulated by the experimentalist with the intention to affect biological systems in a way that can be measured by an assay", wording NCIT:C164385 also carries. AGRO adds that "a factor is a general type or category of treatments", whose levels are the treatments.</li>
-<li>A catalog entry. Each kind of varied thing is named once here, and TreatmentGroupFactorValueAssociation rows point at it, so the ontology term for the factor is recorded once per factor, not once per level.</li>
-<li>The ontology term is data (factor_ontology_term), not an enum meaning, so adding a factor or correcting a term does not need a schema release. The review of pull request #90 found retired and mismatched EO terms in a factor-type enum; a term recorded as data can be fixed in place.</li>
+<li>A catalog entry. Each kind of varied thing is named once here, and TreatmentGroupFactorValueAssociation rows point at it, so the term for the factor is recorded once per factor, not once per level.</li>
+<li>A factor must carry factor_property or factor_term, or both. A name alone anchors the factor to no vocabulary, so nothing can be compared across sources. When neither the BRIDGE property list nor an external ontology covers a factor, the property list grows a term, as carbon dioxide concentration was added for the SPRUCE example.</li>
+<li>The ontology term is data (factor_term), not an enum meaning, so adding a factor or correcting a term does not need a schema release. The review of pull request #90 found retired and mismatched EO terms in a factor-type enum; a term recorded as data can be fixed in place.</li>
 <li>What was held constant is not a factor. It is recorded on the process that applied it, through protocol_link and process_details.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -454,12 +468,16 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an assay", wording NCIT:C164385 also carries. AGRO adds that "a factor is a general</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">type or category of treatments", whose levels are the treatments.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A catalog entry. Each kind of varied thing is named once here, and TreatmentGroupFactorValueAssociation</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows point at it, so the ontology term for the factor is recorded once per factor,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not once per level.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">ontology</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">(factor_ontology_term),</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">enum</span><span class="nv"> </span><span class="s">meaning,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">adding</span>
-<span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">factor</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">correcting</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">need</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">release.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">pull</span>
-<span class="w">  </span><span class="s">request</span><span class="nv"> </span><span class="s">#90</span><span class="nv"> </span><span class="s">found</span><span class="nv"> </span><span class="s">retired</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">mismatched</span><span class="nv"> </span><span class="s">EO</span><span class="nv"> </span><span class="s">terms</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">factor-type</span><span class="nv"> </span><span class="s">enum;</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">term</span>
-<span class="w">  </span><span class="s">recorded</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">fixed</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">place.'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows point at it, so the term for the factor is recorded once per factor, not once</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">per level.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A factor must carry factor_property or factor_term, or both. A name alone anchors</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the factor to no vocabulary, so nothing can be compared across sources. When neither</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the BRIDGE property list nor an external ontology covers a factor, the property</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">list grows a term, as carbon dioxide concentration was added for the SPRUCE example.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">ontology</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">(factor_term),</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">enum</span><span class="nv"> </span><span class="s">meaning,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">adding</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">factor</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">correcting</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">need</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">release.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">pull</span><span class="nv"> </span><span class="s">request</span>
+<span class="w">  </span><span class="s">#90</span><span class="nv"> </span><span class="s">found</span><span class="nv"> </span><span class="s">retired</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">mismatched</span><span class="nv"> </span><span class="s">EO</span><span class="nv"> </span><span class="s">terms</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">factor-type</span><span class="nv"> </span><span class="s">enum;</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">recorded</span>
+<span class="w">  </span><span class="s">as</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">fixed</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">place.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">What was held constant is not a factor. It is recorded on the process that applied</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it, through protocol_link and process_details.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
@@ -498,7 +516,16 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_property</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_ontology_term</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_term</span>
+<span class="nt">any_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">slot_conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factor_property</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_property</span>
+<span class="w">      </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">slot_conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factor_term</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_term</span>
+<span class="w">      </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 <h3 id="induced">Induced</h3>
@@ -515,12 +542,16 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an assay", wording NCIT:C164385 also carries. AGRO adds that "a factor is a general</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">type or category of treatments", whose levels are the treatments.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A catalog entry. Each kind of varied thing is named once here, and TreatmentGroupFactorValueAssociation</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows point at it, so the ontology term for the factor is recorded once per factor,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not once per level.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">ontology</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">(factor_ontology_term),</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">enum</span><span class="nv"> </span><span class="s">meaning,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">adding</span>
-<span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">factor</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">correcting</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">need</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">release.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">pull</span>
-<span class="w">  </span><span class="s">request</span><span class="nv"> </span><span class="s">#90</span><span class="nv"> </span><span class="s">found</span><span class="nv"> </span><span class="s">retired</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">mismatched</span><span class="nv"> </span><span class="s">EO</span><span class="nv"> </span><span class="s">terms</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">factor-type</span><span class="nv"> </span><span class="s">enum;</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">term</span>
-<span class="w">  </span><span class="s">recorded</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">fixed</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">place.'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows point at it, so the term for the factor is recorded once per factor, not once</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">per level.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A factor must carry factor_property or factor_term, or both. A name alone anchors</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the factor to no vocabulary, so nothing can be compared across sources. When neither</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the BRIDGE property list nor an external ontology covers a factor, the property</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">list grows a term, as carbon dioxide concentration was added for the SPRUCE example.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">ontology</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">(factor_term),</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">enum</span><span class="nv"> </span><span class="s">meaning,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">adding</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">factor</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">correcting</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">need</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">release.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">pull</span><span class="nv"> </span><span class="s">request</span>
+<span class="w">  </span><span class="s">#90</span><span class="nv"> </span><span class="s">found</span><span class="nv"> </span><span class="s">retired</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">mismatched</span><span class="nv"> </span><span class="s">EO</span><span class="nv"> </span><span class="s">terms</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">factor-type</span><span class="nv"> </span><span class="s">enum;</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">recorded</span>
+<span class="w">  </span><span class="s">as</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">fixed</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">place.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">What was held constant is not a factor. It is recorded on the process that applied</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it, through protocol_link and process_details.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
@@ -634,7 +665,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the external mappings. The SPRUCE example's temperature differential factor</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">carries bridge_property:temperature.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Recommended</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">required,</span><span class="nv"> </span><span class="s">following</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Measurement</span><span class="nv"> </span><span class="s">pattern:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">list</span>
-<span class="w">      </span><span class="s">will</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">cover</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">factor,</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">always</span><span class="nv"> </span><span class="s">carries</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">factor</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">label,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">factor_ontology_term</span>
+<span class="w">      </span><span class="s">will</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">cover</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">factor,</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">always</span><span class="nv"> </span><span class="s">carries</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">factor</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">label,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">factor_term</span>
 <span class="w">      </span><span class="s">carries</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">external</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">provided.'</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -644,8 +675,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
 <span class="w">    </span><span class="nt">recommended</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^bridge_property:[a-z0-9_]+$</span>
-<span class="w">  </span><span class="nt">factor_ontology_term</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_ontology_term</span>
+<span class="w">  </span><span class="nt">factor_term</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_term</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An external ontology term for the factor, when one can be provided.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PECO exposure terms fit the factors in the examples; MIxS regimen fields and</span>
@@ -664,6 +695,15 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExperimentalFactor</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
+<span class="nt">any_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">slot_conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factor_property</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_property</span>
+<span class="w">      </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">slot_conditions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">factor_term</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_term</span>
+<span class="w">      </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>
