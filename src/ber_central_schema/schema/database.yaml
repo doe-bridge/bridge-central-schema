@@ -104,8 +104,6 @@ classes:
       - experimental_factor_rows
       - treatment_group_rows
       - treatment_group_factor_value_association_rows
-      - protocol_rows
-      - protocol_parameter_value_rows
 
 slots:
 
@@ -345,25 +343,6 @@ slots:
       Each item is one flat TreatmentGroupFactorValueAssociation record, which becomes
       one row of the TreatmentGroupFactorValueAssociation table.
     range: TreatmentGroupFactorValueAssociation
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-
-  protocol_rows:
-    description: >-
-      The Protocol records in this file or mock database. Each item is one
-      flat Protocol record, which becomes one row of the Protocol table.
-    range: Protocol
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-
-  protocol_parameter_value_rows:
-    description: >-
-      The ProtocolParameterValue records in this file or mock database.
-      Each item is one flat ProtocolParameterValue record, which becomes
-      one row of the ProtocolParameterValue table.
-    range: ProtocolParameterValue
     multivalued: true
     inlined: true
     inlined_as_list: true

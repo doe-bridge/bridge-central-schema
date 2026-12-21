@@ -8,7 +8,10 @@
 # Three arms of an incomplete two-factor design: both treatments,
 # fertilizer only, and an untreated control. Every group states a value
 # for every factor, so the zeros are stated facts. The held husbandry
-# (temperature, watering, light) is on the protocol, not in any group.
+# (temperature, watering, light) is on the one growth process that
+# covers every plant: the plan behind protocol_link, the stated
+# settings as process_details, repeated in no group. The protocol_link
+# URL is made up, like the rest of the trial.
 experimental_factor_rows:
   - id: example:factor-fertilizer
     name: fertilizer
@@ -53,24 +56,25 @@ treatment_group_factor_value_association_rows:
   - treatment_group: example:group-untreated-control
     factor: example:factor-pesticide
     factor_value: "0"
-protocol_rows:
-  - id: example:protocol-greenhouse-growth
-    name: greenhouse growth protocol
-    description: How every plant in the trial was grown, watered and lit.
-    part_of_experiment: example:experiment-greenhouse-trial
-protocol_parameter_value_rows:
-  - protocol: example:protocol-greenhouse-growth
-    parameter_label: air temperature
-    parameter_value: "25"
-    unit: Cel
-  - protocol: example:protocol-greenhouse-growth
-    parameter_label: watering frequency
-    parameter_value: "2"
-    unit: "/d"
-  - protocol: example:protocol-greenhouse-growth
-    parameter_label: light duration
-    parameter_value: "12"
-    unit: h/d
+mat_process_rows:
+  - id: example:process-greenhouse-growth
+    name: greenhouse growth
+    description: >-
+      Growing every plant of the trial from sowing to final harvest in
+      the greenhouse.
+    protocol_link: https://example.org/protocols/greenhouse-growth-sop
+    has_output:
+      - example:greenhouse-plant-01
+      - example:greenhouse-plant-03
+    process_category:
+      - cultivation
+    process_details:
+      - key: air temperature
+        value: 25 Cel
+      - key: watering frequency
+        value: 2 per day
+      - key: light duration
+        value: 12 h per day
 sample_rows:
   - id: example:greenhouse-plant-01
     name: plant 01

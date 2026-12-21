@@ -1,6 +1,0 @@
-# Values are made up: the greenhouse fertilizer and pesticide trial used
-# to design this module in the 2026-12-21 discussion of issue #141.
-id: example:protocol-greenhouse-growth
-name: greenhouse growth protocol
-description: How every plant in the trial was grown, watered and lit.
-part_of_experiment: example:experiment-greenhouse-trial

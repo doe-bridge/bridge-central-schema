@@ -21,10 +21,11 @@
 # example:group-spruce-plus-4-5-elevated-co2; until one is cited, the two
 # groups stay apart.
 #
-# No protocol rows: no source read states a held husbandry protocol for
-# SPRUCE sampling. Protocol and ProtocolParameterValue are shown in
-# Database-greenhouse-fertilizer-trial.yaml. The extracts carry no
-# treatment_group: they inherit the biosample's group through derived_from.
+# Held conditions ride on the process that applied them (protocol_link
+# and process_details), as Database-greenhouse-fertilizer-trial.yaml
+# shows for husbandry; here no source read states a sampling SOP, so no
+# such row exists. The extracts carry no treatment_group: they inherit
+# the biosample's group through derived_from.
 #
 # Sample and measurement rows are copies of single-record examples in
 # tests/data/valid, named before each, which cite their sources. The

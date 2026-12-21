@@ -4,22 +4,22 @@ name: experimental_design
 title: BRIDGE Experimental Design Module
 description: >-
   The classes that record an experiment's design: the variables it varies
-  (ExperimentalFactor), the arms of the design (TreatmentGroup), the level
-  of each factor in each arm (TreatmentGroupFactorValueAssociation), and the
-  procedures held constant for everything the experiment covers (Protocol
-  and ProtocolParameterValue). A value someone chose lives here; a value
-  someone observed stays a Measurement.
+  (ExperimentalFactor), the arms of the design (TreatmentGroup), and the
+  level of each factor in each arm
+  (TreatmentGroupFactorValueAssociation). A varied chosen value lives
+  here; a value someone observed stays a Measurement; and what was held
+  constant is recorded on the process that applied it, through
+  protocol_link and process_details in the Process module.
 license: Apache-2.0
 comments:
   - >-
     Mocked up 2026-12-21 from the treatment-group modeling discussion
     around issue #141 and pull requests #89 and #90. The classes follow
     the ISA model's split: a factor is only what the experiment varies,
-    and a held condition is a parameter value on a protocol, not a factor
-    value. ISA's names map as Study Factor to ExperimentalFactor, the
-    ISA-API's computed study group to TreatmentGroup, Factor Value to
-    TreatmentGroupFactorValueAssociation, and Protocol Parameter Value to
-    ProtocolParameterValue.
+    never what it held constant. ISA's names map as Study Factor to
+    ExperimentalFactor, the ISA-API's computed study group to
+    TreatmentGroup, and Factor Value to
+    TreatmentGroupFactorValueAssociation.
   - >-
     ISA attaches factor values to each sample row. Here the identical
     combinations are normalized into one TreatmentGroup row that samples
@@ -32,11 +32,20 @@ comments:
     word for both granularities invites misreading.
   - >-
     This module answers issue #141 for chosen values: a varied chosen
-    value is a TreatmentGroupFactorValueAssociation, a held chosen value is a
-    ProtocolParameterValue, and Measurement keeps only observed values.
-    The greenhouse set to 25 Celsius is a ProtocolParameterValue; the
-    greenhouse's logged 26.3 Celsius is a Measurement on the sample or
-    the plot. Experiment does not need the Measurable mixin for either.
+    value is a TreatmentGroupFactorValueAssociation, and Measurement
+    keeps only observed values. A held chosen value, such as a
+    greenhouse set to 25 Celsius, is recorded on the process that
+    applied it: the plan behind protocol_link, and any stated settings
+    as process_details rows on that process. The greenhouse's logged
+    26.3 Celsius stays a Measurement on the sample or the plot.
+    Experiment does not need the Measurable mixin for any of these.
+  - >-
+    No class for held settings is minted until a dataset needs its
+    settings queried rather than read. NMDC's precedent for that day is
+    its Configuration classes (MassSpectrometryConfiguration,
+    ChromatographyConfiguration): typed parameter records shared by many
+    process executions, each pointing at a thin Protocol document
+    record, not parameters inside the protocol itself.
 see_also:
   - https://github.com/doe-bridge/bridge-central-schema/issues/141
   - https://github.com/doe-bridge/bridge-central-schema/pull/89
@@ -77,8 +86,9 @@ classes:
         mismatched EO terms in a factor-type enum; a term recorded as data
         can be fixed in place.
       - >-
-        What was held constant is not a factor. It is a
-        ProtocolParameterValue.
+        What was held constant is not a factor. It is recorded on the
+        process that applied it, through protocol_link and
+        process_details.
     aliases:
       - study factor
       - experimental variable
@@ -158,63 +168,6 @@ classes:
           - treatment_group
           - factor
 
-  Protocol:
-    is_a: Thing
-    mixins:
-      - Identified
-    description: >-
-      A named procedure applied the same way to everything it covers, such
-      as how every plant in a greenhouse trial was grown, watered and lit.
-    comments:
-      - >-
-        Holds what the experiment held constant. The individual settings
-        are ProtocolParameterValue rows, stated once on the protocol
-        rather than repeated in every treatment group.
-      - >-
-        A protocol hangs off its experiment through part_of_experiment,
-        which covers the common case of one husbandry protocol for the
-        whole experiment. A design that varies husbandry by group would
-        need a protocol slot on TreatmentGroup. That slot is not added
-        until a dataset needs it.
-    aliases:
-      - standard operating procedure
-      - growth protocol
-    slots:
-      - id
-      - name
-      - description
-      - part_of_experiment
-
-  ProtocolParameterValue:
-    is_a: Thing
-    description: >-
-      One held setting of a protocol: the parameter's name and the value
-      someone chose, such as an air temperature of 25 Celsius or a light
-      duration of 12 hours per day.
-    comments:
-      - >-
-        A chosen value, what the Information Artifact Ontology calls a
-        setting datum, not an observed one. An instrument's record of what
-        the setting actually was is a Measurement.
-      - >-
-        A row is identified by its protocol and parameter_label together,
-        so it is a Thing without the Identified mixin.
-    aliases:
-      - parameter value
-      - held condition
-      - husbandry setting
-    slots:
-      - protocol
-      - parameter_label
-      - parameter_ontology_term
-      - parameter_value
-      - unit
-    unique_keys:
-      protocol_parameter:
-        unique_key_slots:
-          - protocol
-          - parameter_label
-
 slots:
 
   factor_ontology_term:
@@ -273,33 +226,6 @@ slots:
         One text slot for the mockup. Splitting a parsed number and unit
         from the source text, as Measurement does with raw_value and
         numeric_value, can follow when real data needs it.
-
-  protocol:
-    range: Protocol
-    required: true
-    description: The protocol this setting belongs to.
-
-  parameter_label:
-    required: true
-    description: >-
-      The name of the held parameter, such as air temperature or watering
-      frequency.
-
-  parameter_ontology_term:
-    range: uriorcurie
-    description: >-
-      The ontology term naming the held parameter, when one is known.
-    comments:
-      - >-
-        Verify the term against its source ontology before a pull request,
-        as AGENTS.md asks. This slot is data, so the term validator does
-        not check it.
-
-  parameter_value:
-    required: true
-    description: >-
-      The chosen value of the parameter as the source wrote it, such as
-      25, 2, or 12.
 
   associated_experiment:
     range: uriorcurie
