@@ -1699,9 +1699,9 @@ class Strain(Measurable, Identified, Thing):
                       'The material individuals and portions of a line are Samples '
                       'whose sample_of points at the Strain; a Sample whose line is '
                       'unknown points sample_of at the NCBITaxon. The act that creates '
-                      'a line can be recorded as a Process whose has_input is the '
-                      'parent Strain or source Sample and whose has_output is the new '
-                      'Strain.',
+                      'a line can be recorded as a Process whose has_inputs names the '
+                      'parent Strain or source Sample and whose has_outputs names the '
+                      'new Strain.',
                       'Examples. A microbial isolate: id '
                       'example:strain-shewanella-pv-4, name PV-4, classified_as '
                       'NCBITaxon:359303 (Shewanella loihica), alternative_names [DSM '
@@ -1781,7 +1781,7 @@ class Strain(Measurable, Identified, Thing):
          'comments': ['Single-valued: a strain is classified under one NCBI taxon; '
                       'nmdc:classified_as is multivalued.'],
          'domain_of': ['Strain']} })
-    derived_from_strains: Optional[list[str]] = Field(default=None, description="""The strains this strain was derived from: the pedigree parents of a cross, the background line of an engineered mutant, or the strain an isolate was subcultured from. Named apart from Sample's derived_from, which records material lineage.""", json_schema_extra = { "linkml_meta": {'aliases': ['parent line', 'background', 'pedigree parent'],
+    derived_from_strains: Optional[list[str]] = Field(default=None, description="""The strains this strain was derived from: the pedigree parents of a cross, the background line of an engineered mutant, or the strain an isolate was subcultured from. Named apart from Sample's derived_from_samples, which records material lineage.""", json_schema_extra = { "linkml_meta": {'aliases': ['parent line', 'background', 'pedigree parent'],
          'close_mappings': ['prov:wasDerivedFrom'],
          'domain_of': ['Strain']} })
     alternative_names: Optional[list[str]] = Field(default=None, description="""Other designations the line is known by, such as another collection's strain number or a synonymous cultivar name.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Strain']} })
