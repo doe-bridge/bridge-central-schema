@@ -2731,8 +2731,8 @@ slots:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/derived_from_strains
     description: 'The strains this strain was derived from: the pedigree parents of
       a cross, the background line of an engineered mutant, or the strain an isolate
-      was subcultured from. Named apart from Sample''s derived_from, which records
-      material lineage.'
+      was subcultured from. Named apart from Sample''s derived_from_samples, which
+      records material lineage.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
     aliases:
     - parent line
@@ -6100,8 +6100,9 @@ classes:
       slot.
     - The material individuals and portions of a line are Samples whose sample_of
       points at the Strain; a Sample whose line is unknown points sample_of at the
-      NCBITaxon. The act that creates a line can be recorded as a Process whose has_input
-      is the parent Strain or source Sample and whose has_output is the new Strain.
+      NCBITaxon. The act that creates a line can be recorded as a Process whose has_inputs
+      names the parent Strain or source Sample and whose has_outputs names the new
+      Strain.
     - 'Examples. A microbial isolate: id example:strain-shewanella-pv-4, name PV-4,
       classified_as NCBITaxon:359303 (Shewanella loihica), alternative_names [DSM
       17748], source_accessions [atcc:BAA-1088]. A plant germplasm accession: id example:strain-besc-97,
@@ -7257,6 +7258,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-21T21:13:58'
+source_file_date: '2026-12-21T21:15:36'
 source_file_size: 2204
 
