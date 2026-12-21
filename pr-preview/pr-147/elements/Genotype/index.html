@@ -307,7 +307,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-genotype">Class: Genotype</h1>
-<p><em>Information about the genetic makeup of a line: a genomic background plus the variations known relative to it. A Genotype is a description, not material. The line it describes is a Strain, named by genotype_of; the material individuals are Samples, which point sample_of at the Strain or taxon, never at a Genotype.</em></p>
+<p><em>Information about the genetic makeup of a line: a genomic background plus the variations known relative to it. A Genotype is a description, not material. The line it describes is a Strain, named by genotype_of_strains; the material individuals are Samples, which point sample_of at the Strain or taxon, never at a Genotype.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/Genotype">bridge_central_schema:Genotype</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -331,13 +331,13 @@
 
 
 
-      Genotype : genotype_of
+      Genotype : genotype_of_strains
 
 
 
 
 
-        Genotype --&gt; "*" Strain : genotype_of
+        Genotype --&gt; "*" Strain : genotype_of_strains
         click Strain href "../Strain/"
 
 
@@ -346,7 +346,7 @@
 
       Genotype : name
 
-      Genotype : reference_publication
+      Genotype : reference_publications
 
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
@@ -380,7 +380,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../genotype_of/">genotype_of</a></td>
+<td><a href="../genotype_of_strains/">genotype_of_strains</a></td>
 <td>* <br/> <a href="../Strain/">Strain</a></td>
 <td>The strains whose genetic makeup this genotype describes</td>
 <td>direct</td>
@@ -392,7 +392,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../reference_publication/">reference_publication</a></td>
+<td><a href="../reference_publications/">reference_publications</a></td>
 <td>* <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
 <td>A publication, genome report or database record describing this line, taxon o...</td>
 <td>direct</td>
@@ -418,7 +418,7 @@
 <tbody>
 <tr>
 <td><a href="../GenotypeVariantAssociation/">GenotypeVariantAssociation</a></td>
-<td><a href="../genotype_id/">genotype_id</a></td>
+<td><a href="../genotype/">genotype</a></td>
 <td>range</td>
 <td><a href="./">Genotype</a></td>
 </tr>
@@ -428,9 +428,9 @@
 <ul>
 <li>Revising the known variants makes a new Genotype record; the Strain it describes stays the same record. Strain and Genotype are many-to-many: independently derived lines can carry the same genotype, and one line can have several Genotype records.</li>
 <li>A Strain with no Genotype rows is an uncharacterized line. A genotype reported with no named line is recorded as a minimal Strain (its taxon and nothing more) that the Genotype describes.</li>
-<li>Measurements target the thing they describe: an inbreeding coefficient or heterozygosity targets the Strain, an allele frequency targets the Variant, and call-set quality stays with the dataset reference_publication points at.</li>
-<li>Per-locus detail is GenotypeVariantAssociation rows. A genotype whose variation complement is a whole dataset, such as resequencing variant calls, points reference_publication at the dataset.</li>
-<li>Example: id example:genotype-besc-97, name BESC-97 resequencing genotype, genotype_of [example:strain-besc-97], genomic_background example:strain-nisqually-1, and reference_publication pointing at the resequencing variant dataset; individually referenced calls become GenotypeVariantAssociation rows, the rest stay in the dataset's files.</li>
+<li>Measurements target the thing they describe: an inbreeding coefficient or heterozygosity targets the Strain, an allele frequency targets the Variant, and call-set quality stays with the dataset reference_publications points at.</li>
+<li>Per-locus detail is GenotypeVariantAssociation rows. A genotype whose variation complement is a whole dataset, such as resequencing variant calls, points reference_publications at the dataset.</li>
+<li>Example: id example:genotype-besc-97, name BESC-97 resequencing genotype, genotype_of_strains [example:strain-besc-97], genomic_background example:strain-nisqually-1, and reference_publications pointing at the resequencing variant dataset; individually referenced calls become GenotypeVariantAssociation rows, the rest stay in the dataset's files.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -467,7 +467,7 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Information</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">genetic</span><span class="nv"> </span><span class="s">makeup</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">line:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">genomic</span><span class="nv"> </span><span class="s">background</span>
 <span class="w">  </span><span class="s">plus</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">variations</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">relative</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">it.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">Genotype</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">description,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">material.</span>
-<span class="w">  </span><span class="s">The</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Strain,</span><span class="nv"> </span><span class="s">named</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">genotype_of;</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">material</span><span class="nv"> </span><span class="s">individuals</span>
+<span class="w">  </span><span class="s">The</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Strain,</span><span class="nv"> </span><span class="s">named</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">genotype_of_strains;</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">material</span><span class="nv"> </span><span class="s">individuals</span>
 <span class="w">  </span><span class="s">are</span><span class="nv"> </span><span class="s">Samples,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">point</span><span class="nv"> </span><span class="s">sample_of</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Strain</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">taxon,</span><span class="nv"> </span><span class="s">never</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Genotype.'</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Revising</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">variants</span><span class="nv"> </span><span class="s">makes</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">Genotype</span><span class="nv"> </span><span class="s">record;</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Strain</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">describes</span>
@@ -478,12 +478,12 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the Genotype describes.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Measurements</span><span class="nv"> </span><span class="s">target</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">thing</span><span class="nv"> </span><span class="s">they</span><span class="nv"> </span><span class="s">describe:</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">inbreeding</span><span class="nv"> </span><span class="s">coefficient</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">heterozygosity</span>
 <span class="w">  </span><span class="s">targets</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Strain,</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">allele</span><span class="nv"> </span><span class="s">frequency</span><span class="nv"> </span><span class="s">targets</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Variant,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">call-set</span><span class="nv"> </span><span class="s">quality</span>
-<span class="w">  </span><span class="s">stays</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">reference_publication</span><span class="nv"> </span><span class="s">points</span><span class="nv"> </span><span class="s">at.'</span>
+<span class="w">  </span><span class="s">stays</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">reference_publications</span><span class="nv"> </span><span class="s">points</span><span class="nv"> </span><span class="s">at.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Per-locus detail is GenotypeVariantAssociation rows. A genotype whose variation</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">complement is a whole dataset, such as resequencing variant calls, points reference_publication</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">complement is a whole dataset, such as resequencing variant calls, points reference_publications</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">at the dataset.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Example:</span><span class="nv"> </span><span class="s">id</span><span class="nv"> </span><span class="s">example:genotype-besc-97,</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">BESC-97</span><span class="nv"> </span><span class="s">resequencing</span><span class="nv"> </span><span class="s">genotype,</span><span class="nv"> </span><span class="s">genotype_of</span>
-<span class="w">  </span><span class="s">[example:strain-besc-97],</span><span class="nv"> </span><span class="s">genomic_background</span><span class="nv"> </span><span class="s">example:strain-nisqually-1,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">reference_publication</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Example:</span><span class="nv"> </span><span class="s">id</span><span class="nv"> </span><span class="s">example:genotype-besc-97,</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">BESC-97</span><span class="nv"> </span><span class="s">resequencing</span><span class="nv"> </span><span class="s">genotype,</span><span class="nv"> </span><span class="s">genotype_of_strains</span>
+<span class="w">  </span><span class="s">[example:strain-besc-97],</span><span class="nv"> </span><span class="s">genomic_background</span><span class="nv"> </span><span class="s">example:strain-nisqually-1,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">reference_publications</span>
 <span class="w">  </span><span class="s">pointing</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">resequencing</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">dataset;</span><span class="nv"> </span><span class="s">individually</span><span class="nv"> </span><span class="s">referenced</span><span class="nv"> </span><span class="s">calls</span><span class="nv"> </span><span class="s">become</span>
 <span class="w">  </span><span class="s">GenotypeVariantAssociation</span><span class="nv"> </span><span class="s">rows,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">rest</span><span class="nv"> </span><span class="s">stay</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">dataset</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">files.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
@@ -496,9 +496,9 @@
 <span class="nt">slots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype_of</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype_of_strains</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genomic_background</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publication</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publications</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
@@ -511,7 +511,7 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Information</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">genetic</span><span class="nv"> </span><span class="s">makeup</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">line:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">genomic</span><span class="nv"> </span><span class="s">background</span>
 <span class="w">  </span><span class="s">plus</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">variations</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">relative</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">it.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">Genotype</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">description,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">material.</span>
-<span class="w">  </span><span class="s">The</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Strain,</span><span class="nv"> </span><span class="s">named</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">genotype_of;</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">material</span><span class="nv"> </span><span class="s">individuals</span>
+<span class="w">  </span><span class="s">The</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Strain,</span><span class="nv"> </span><span class="s">named</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">genotype_of_strains;</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">material</span><span class="nv"> </span><span class="s">individuals</span>
 <span class="w">  </span><span class="s">are</span><span class="nv"> </span><span class="s">Samples,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">point</span><span class="nv"> </span><span class="s">sample_of</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Strain</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">taxon,</span><span class="nv"> </span><span class="s">never</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Genotype.'</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Revising</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">variants</span><span class="nv"> </span><span class="s">makes</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">Genotype</span><span class="nv"> </span><span class="s">record;</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Strain</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">describes</span>
@@ -522,12 +522,12 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the Genotype describes.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Measurements</span><span class="nv"> </span><span class="s">target</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">thing</span><span class="nv"> </span><span class="s">they</span><span class="nv"> </span><span class="s">describe:</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">inbreeding</span><span class="nv"> </span><span class="s">coefficient</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">heterozygosity</span>
 <span class="w">  </span><span class="s">targets</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Strain,</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">allele</span><span class="nv"> </span><span class="s">frequency</span><span class="nv"> </span><span class="s">targets</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Variant,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">call-set</span><span class="nv"> </span><span class="s">quality</span>
-<span class="w">  </span><span class="s">stays</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">reference_publication</span><span class="nv"> </span><span class="s">points</span><span class="nv"> </span><span class="s">at.'</span>
+<span class="w">  </span><span class="s">stays</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">reference_publications</span><span class="nv"> </span><span class="s">points</span><span class="nv"> </span><span class="s">at.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Per-locus detail is GenotypeVariantAssociation rows. A genotype whose variation</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">complement is a whole dataset, such as resequencing variant calls, points reference_publication</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">complement is a whole dataset, such as resequencing variant calls, points reference_publications</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">at the dataset.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Example:</span><span class="nv"> </span><span class="s">id</span><span class="nv"> </span><span class="s">example:genotype-besc-97,</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">BESC-97</span><span class="nv"> </span><span class="s">resequencing</span><span class="nv"> </span><span class="s">genotype,</span><span class="nv"> </span><span class="s">genotype_of</span>
-<span class="w">  </span><span class="s">[example:strain-besc-97],</span><span class="nv"> </span><span class="s">genomic_background</span><span class="nv"> </span><span class="s">example:strain-nisqually-1,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">reference_publication</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Example:</span><span class="nv"> </span><span class="s">id</span><span class="nv"> </span><span class="s">example:genotype-besc-97,</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">BESC-97</span><span class="nv"> </span><span class="s">resequencing</span><span class="nv"> </span><span class="s">genotype,</span><span class="nv"> </span><span class="s">genotype_of_strains</span>
+<span class="w">  </span><span class="s">[example:strain-besc-97],</span><span class="nv"> </span><span class="s">genomic_background</span><span class="nv"> </span><span class="s">example:strain-nisqually-1,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">reference_publications</span>
 <span class="w">  </span><span class="s">pointing</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">resequencing</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">dataset;</span><span class="nv"> </span><span class="s">individually</span><span class="nv"> </span><span class="s">referenced</span><span class="nv"> </span><span class="s">calls</span><span class="nv"> </span><span class="s">become</span>
 <span class="w">  </span><span class="s">GenotypeVariantAssociation</span><span class="nv"> </span><span class="s">rows,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">rest</span><span class="nv"> </span><span class="s">stay</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">dataset</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">files.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
@@ -562,6 +562,9 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Variant</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TaxonName</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhysicalFeature</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Actor</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FundingReference</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">License</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ResearchProject</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
@@ -578,11 +581,14 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Variant</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhysicalFeature</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organization</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FundingReference</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PermanentID</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ResearchProject</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">genotype_of</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype_of</span>
+<span class="w">  </span><span class="nt">genotype_of_strains</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype_of_strains</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The strains whose genetic makeup this genotype describes. More than</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">one when independently derived lines carry the same genotype; empty for a designed</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">genotype that no line carries yet.</span>
@@ -608,8 +614,8 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strain</span>
-<span class="w">  </span><span class="nt">reference_publication</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publication</span>
+<span class="w">  </span><span class="nt">reference_publications</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publications</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A publication, genome report or database record describing this line,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">taxon or genotype, as a DOI, PMID or URL, following the MIxS ref_biomaterial</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">pattern.</span>

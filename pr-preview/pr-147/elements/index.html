@@ -603,12 +603,36 @@
 <td>A set of contigs that belong together, such as one isolate genome, one metage...</td>
 </tr>
 <tr>
+<td><a href="ContributorRoles/">ContributorRoles</a></td>
+<td>This class supports binding an Actor (Person, Organization, SoftwareAgent) to...</td>
+</tr>
+<tr>
+<td><a href="CreditMetadata/">CreditMetadata</a></td>
+<td>Credit (citation) metadata for a creditable resource, such as a ResearchProje...</td>
+</tr>
+<tr>
+<td><a href="DataSource/">DataSource</a></td>
+<td>Source of any kind of data</td>
+</tr>
+<tr>
+<td><a href="EventDate/">EventDate</a></td>
+<td>Represents an event in the lifecycle of a resource and the date it occurred o...</td>
+</tr>
+<tr>
 <td><a href="FeatureLocation/">FeatureLocation</a></td>
 <td>Ordered component intervals; authoritative when present, with scalar feature ...</td>
 </tr>
 <tr>
+<td><a href="FundingReference/">FundingReference</a></td>
+<td>A funding source for the creditable resource, including the name of the funde...</td>
+</tr>
+<tr>
 <td><a href="Identified/">Identified</a></td>
 <td>A mixin for classes whose instances each have a required, unique identifier</td>
+</tr>
+<tr>
+<td><a href="License/">License</a></td>
+<td>License or rights information for the resource</td>
 </tr>
 <tr>
 <td><a href="LocationPart/">LocationPart</a></td>
@@ -619,12 +643,40 @@
 <td>A mixin for classes whose instances can be the Thing whose property a measure...</td>
 </tr>
 <tr>
+<td><a href="PermanentID/">PermanentID</a></td>
+<td>Represents a persistent unique identifier for an entity and its relationship ...</td>
+</tr>
+<tr>
+<td><a href="ResourceDescription/">ResourceDescription</a></td>
+<td>Textual information about the resource being represented</td>
+</tr>
+<tr>
+<td><a href="ResourceTitle/">ResourceTitle</a></td>
+<td>Represents the title or name of a resource, the type of that title, and the l...</td>
+</tr>
+<tr>
 <td><a href="SequenceFeature/">SequenceFeature</a></td>
 <td>An annotated sequence interval</td>
 </tr>
 <tr>
 <td><a href="Thing/">Thing</a></td>
 <td>Anything about which the schema records facts in one whole row of its own tab...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Actor/">Actor</a></td>
+<td>An actor that bears responsibility for an activity, for the existence of an e...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Organization/">Organization</a></td>
+<td>A social or legal institution, such as a company or consortium</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Person/">Person</a></td>
+<td>An individual, independent of any study or role they hold on one</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SoftwareAgent/">SoftwareAgent</a></td>
+<td>A computer program which acts on behalf of a user or another program</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Genotype/">Genotype</a></td>
@@ -694,8 +746,16 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="access_timestamp/">access_timestamp</a></td>
+<td>Unix timestamp for when the data was accessed</td>
+</tr>
+<tr>
 <td><a href="additional_details/">additional_details</a></td>
 <td>Additional context about the physical feature</td>
+</tr>
+<tr>
+<td><a href="affiliations/">affiliations</a></td>
+<td>The affiliations of the person</td>
 </tr>
 <tr>
 <td><a href="alt_coordinate_reference_system/">alt_coordinate_reference_system</a></td>
@@ -720,6 +780,18 @@
 <tr>
 <td><a href="alternative_names/">alternative_names</a></td>
 <td>Other designations the line is known by, such as another collection's strain ...</td>
+</tr>
+<tr>
+<td><a href="applied_roles/">applied_roles</a></td>
+<td>The role the actor played in the research project or dataset</td>
+</tr>
+<tr>
+<td><a href="applies_to_actor/">applies_to_actor</a></td>
+<td>The Person, Organization or SoftwareAgent this credit association applies to</td>
+</tr>
+<tr>
+<td><a href="applies_to_credit_metadata/">applies_to_credit_metadata</a></td>
+<td>The CreditMetadata record (e</td>
 </tr>
 <tr>
 <td><a href="associated_products/">associated_products</a></td>
@@ -750,12 +822,20 @@
 <td>What kind of contig collection this is</td>
 </tr>
 <tr>
-<td><a href="common_name/">common_name</a></td>
+<td><a href="comment/">comment</a></td>
+<td>Freeform text providing extra information about this credit metadata</td>
+</tr>
+<tr>
+<td><a href="common_names/">common_names</a></td>
 <td>The common (vernacular) names of the taxon</td>
 </tr>
 <tr>
 <td><a href="comparator/">comparator</a></td>
 <td>How the true value relates to numeric_value, for values reported as above or ...</td>
+</tr>
+<tr>
+<td><a href="content_url/">content_url</a></td>
+<td>The URL of the content of the resource</td>
 </tr>
 <tr>
 <td><a href="contig_id/">contig_id</a></td>
@@ -770,8 +850,24 @@
 <td>Which coordinate space <code>start</code>/<code>end</code> are measured in</td>
 </tr>
 <tr>
+<td><a href="credit_added_timestamp/">credit_added_timestamp</a></td>
+<td>Unix timestamp for the addition of this set of credit metadata</td>
+</tr>
+<tr>
+<td><a href="credit_metadata_schema_version/">credit_metadata_schema_version</a></td>
+<td>The version of the credit metadata schema used</td>
+</tr>
+<tr>
+<td><a href="credit_metadata_source/">credit_metadata_source</a></td>
+<td>Information about where the credit metadata was sourced from</td>
+</tr>
+<tr>
 <td><a href="crosses_origin/">crosses_origin</a></td>
 <td>True only when traversal crosses the origin of a known-length circular refere...</td>
+</tr>
+<tr>
+<td><a href="date/">date</a></td>
+<td>The date associated with the event</td>
 </tr>
 <tr>
 <td><a href="dbxref/">dbxref</a></td>
@@ -782,12 +878,20 @@
 <td>The samples this sample was taken or made from, such as the scoop of mud a si...</td>
 </tr>
 <tr>
-<td><a href="derived_from_strain/">derived_from_strain</a></td>
+<td><a href="derived_from_strains/">derived_from_strains</a></td>
 <td>The strains this strain was derived from: the pedigree parents of a cross, th...</td>
 </tr>
 <tr>
 <td><a href="description/">description</a></td>
 <td>A human-readable description of a Thing</td>
+</tr>
+<tr>
+<td><a href="description_text/">description_text</a></td>
+<td>The text content of the informational element</td>
+</tr>
+<tr>
+<td><a href="description_type/">description_type</a></td>
+<td>The type of text being represented</td>
 </tr>
 <tr>
 <td><a href="display_name/">display_name</a></td>
@@ -802,12 +906,28 @@
 <td>Vertical datum used for elevation</td>
 </tr>
 <tr>
+<td><a href="email/">email</a></td>
+<td>A contactable email address for the person</td>
+</tr>
+<tr>
 <td><a href="end/">end</a></td>
 <td>1-based inclusive end, always &gt;= start; when location is present this is only...</td>
 </tr>
 <tr>
 <td><a href="end_status/">end_status</a></td>
 <td>Exact upper endpoint or a bound before or after the reported coordinate</td>
+</tr>
+<tr>
+<td><a href="event/">event</a></td>
+<td>The nature of the resource-related event that occurred on that date</td>
+</tr>
+<tr>
+<td><a href="event_dates/">event_dates</a></td>
+<td>A list of relevant lifecycle events for the resource</td>
+</tr>
+<tr>
+<td><a href="event_information/">event_information</a></td>
+<td>Free text information about the event or date</td>
 </tr>
 <tr>
 <td><a href="feature_id/">feature_id</a></td>
@@ -822,6 +942,14 @@
 <td>What kind of feature the row is, GFF3 column 3, as a Sequence Ontology term n...</td>
 </tr>
 <tr>
+<td><a href="funder/">funder</a></td>
+<td>The funder for the grant or award</td>
+</tr>
+<tr>
+<td><a href="funding/">funding</a></td>
+<td>Funding sources for the resource</td>
+</tr>
+<tr>
 <td><a href="gap/">gap</a></td>
 <td>The alignment in GFF3 Gap form, a CIGAR-like string of operations and lengths</td>
 </tr>
@@ -830,12 +958,28 @@
 <td>The line relative to which the variations are expressed: the background strai...</td>
 </tr>
 <tr>
-<td><a href="genotype_id/">genotype_id</a></td>
+<td><a href="genotype/">genotype</a></td>
 <td>The Genotype this call belongs to</td>
 </tr>
 <tr>
-<td><a href="genotype_of/">genotype_of</a></td>
+<td><a href="genotype_of_strains/">genotype_of_strains</a></td>
 <td>The strains whose genetic makeup this genotype describes</td>
+</tr>
+<tr>
+<td><a href="grant_id/">grant_id</a></td>
+<td>Code for the grant, assigned by the funder</td>
+</tr>
+<tr>
+<td><a href="grant_title/">grant_title</a></td>
+<td>Title for the grant</td>
+</tr>
+<tr>
+<td><a href="grant_url/">grant_url</a></td>
+<td>URL for the grant</td>
+</tr>
+<tr>
+<td><a href="has_credit_metadata/">has_credit_metadata</a></td>
+<td>The credit metadata associated with the resource</td>
 </tr>
 <tr>
 <td><a href="has_input/">has_input</a></td>
@@ -866,12 +1010,28 @@
 <td>Source-reported attribute name, unnormalized</td>
 </tr>
 <tr>
+<td><a href="language/">language</a></td>
+<td>The primary language of the resource or title, using the appropriate IETF BCP...</td>
+</tr>
+<tr>
 <td><a href="latitude/">latitude</a></td>
 <td>WGS84 latitude in decimal degrees, actual or representative</td>
 </tr>
 <tr>
 <td><a href="length_bp/">length_bp</a></td>
 <td>Contig length in base pairs</td>
+</tr>
+<tr>
+<td><a href="license_id/">license_id</a></td>
+<td>String representing the license, from the SPDX license identifiers (<a href="https://s">https://s</a>...</td>
+</tr>
+<tr>
+<td><a href="license_url/">license_url</a></td>
+<td>URL for the license</td>
+</tr>
+<tr>
+<td><a href="licenses/">licenses</a></td>
+<td>Usage licenses or rights statements for the resource</td>
 </tr>
 <tr>
 <td><a href="lineage_confidence/">lineage_confidence</a></td>
@@ -986,6 +1146,14 @@
 <td>GFF3 Ontology_term values, ontology term CURIEs such as GO:0003677, in source...</td>
 </tr>
 <tr>
+<td><a href="orcid/">orcid</a></td>
+<td>The person's ORCID identifier</td>
+</tr>
+<tr>
+<td><a href="organization_id/">organization_id</a></td>
+<td>The Research Organization Registry identifier of the organization,  or a Digi...</td>
+</tr>
+<tr>
 <td><a href="parent/">parent</a></td>
 <td>GFF3 column-9 Parent tag(s)</td>
 </tr>
@@ -1046,6 +1214,10 @@
 <td>A link to a document describing the protocol used in the process</td>
 </tr>
 <tr>
+<td><a href="publisher/">publisher</a></td>
+<td>The publisher of the resource</td>
+</tr>
+<tr>
 <td><a href="quality_flag/">quality_flag</a></td>
 <td>A flag from the source or from BRIDGE curation, such as needs_review for a va...</td>
 </tr>
@@ -1062,8 +1234,32 @@
 <td>The genome assembly the chromosome name and position refer to, as an accessio...</td>
 </tr>
 <tr>
-<td><a href="reference_publication/">reference_publication</a></td>
+<td><a href="reference_publications/">reference_publications</a></td>
 <td>A publication, genome report or database record describing this line, taxon o...</td>
+</tr>
+<tr>
+<td><a href="related_identifiers/">related_identifiers</a></td>
+<td>Other resolvable persistent unique IDs related to the resource</td>
+</tr>
+<tr>
+<td><a href="relationship_type/">relationship_type</a></td>
+<td>The relationship between the ID and some other entity</td>
+</tr>
+<tr>
+<td><a href="relationship_type_information/">relationship_type_information</a></td>
+<td>Free text further describing the relationship, e</td>
+</tr>
+<tr>
+<td><a href="resource_descriptions/">resource_descriptions</a></td>
+<td>A brief description or abstract for the resource being represented</td>
+</tr>
+<tr>
+<td><a href="resource_type/">resource_type</a></td>
+<td>The broad type of the resource</td>
+</tr>
+<tr>
+<td><a href="resource_url/">resource_url</a></td>
+<td>The URL of the resource</td>
 </tr>
 <tr>
 <td><a href="sample_of/">sample_of</a></td>
@@ -1072,6 +1268,10 @@
 <tr>
 <td><a href="sample_size/">sample_size</a></td>
 <td>How many readings, replicates or individuals a statistic summarizes</td>
+</tr>
+<tr>
+<td><a href="saved_by/">saved_by</a></td>
+<td>PID for the user who added this entry</td>
 </tr>
 <tr>
 <td><a href="score/">score</a></td>
@@ -1094,6 +1294,10 @@
 <td>Identifiers for this line in germplasm repositories or culture collections, s...</td>
 </tr>
 <tr>
+<td><a href="source_data_updated/">source_data_updated</a></td>
+<td>The date when the data source was last updated, if available</td>
+</tr>
+<tr>
 <td><a href="source_field/">source_field</a></td>
 <td>The source field, column or slot the value came from, named as the source nam...</td>
 </tr>
@@ -1106,12 +1310,20 @@
 <td>Identifier for this location as supplied by the source</td>
 </tr>
 <tr>
+<td><a href="source_name/">source_name</a></td>
+<td>Where the data was retrieved from</td>
+</tr>
+<tr>
 <td><a href="source_record_id/">source_record_id</a></td>
 <td>The identifier of the source record the value came from, in the source's own ...</td>
 </tr>
 <tr>
 <td><a href="source_system/">source_system</a></td>
 <td>The system the value came from</td>
+</tr>
+<tr>
+<td><a href="source_url/">source_url</a></td>
+<td>URL from whence data was retrieved</td>
 </tr>
 <tr>
 <td><a href="stable_identifiers/">stable_identifiers</a></td>
@@ -1170,6 +1382,18 @@
 <td>Ranked lineage path, domain to strain, one string per rank</td>
 </tr>
 <tr>
+<td><a href="title/">title</a></td>
+<td>A string used as a title for a resource</td>
+</tr>
+<tr>
+<td><a href="title_type/">title_type</a></td>
+<td>A descriptor for the title for cases where the contents of the 'title' field ...</td>
+</tr>
+<tr>
+<td><a href="titles/">titles</a></td>
+<td>One or more titles for the resource</td>
+</tr>
+<tr>
 <td><a href="topology/">topology</a></td>
 <td>Declared reference topology; circular locations also require length_bp</td>
 </tr>
@@ -1210,8 +1434,12 @@
 <td>Whether the value was measured, set as an experimental condition, or assigned...</td>
 </tr>
 <tr>
-<td><a href="variant_id/">variant_id</a></td>
+<td><a href="variant/">variant</a></td>
 <td>The Variant being called</td>
+</tr>
+<tr>
+<td><a href="version/">version</a></td>
+<td>The version of the resource</td>
 </tr>
 <tr>
 <td><a href="vertical_position/">vertical_position</a></td>
@@ -1269,6 +1497,10 @@
 <td>Which coordinate space a SequenceFeature's start/end are measured in</td>
 </tr>
 <tr>
+<td><a href="CreditEnum/">CreditEnum</a></td>
+<td></td>
+</tr>
+<tr>
 <td><a href="DataGenerationEnum/">DataGenerationEnum</a></td>
 <td>A set of labels for common processes that involve the generation of data abou...</td>
 </tr>
@@ -1277,12 +1509,20 @@
 <td>A set of labels for common processes that involve the transformation of data</td>
 </tr>
 <tr>
+<td><a href="DescriptionType/">DescriptionType</a></td>
+<td>The type of text being represented</td>
+</tr>
+<tr>
 <td><a href="ElevationDatumEnum/">ElevationDatumEnum</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="EndpointStatusEnum/">EndpointStatusEnum</a></td>
 <td>Relationship of the true endpoint to the reported position</td>
+</tr>
+<tr>
+<td><a href="EventType/">EventType</a></td>
+<td>The type of date being represented</td>
 </tr>
 <tr>
 <td><a href="FeatureShapeEnum/">FeatureShapeEnum</a></td>
@@ -1309,6 +1549,14 @@
 <td>Reasons a measurement has no usable value</td>
 </tr>
 <tr>
+<td><a href="ResourceRelationshipType/">ResourceRelationshipType</a></td>
+<td>The relationship between two entities</td>
+</tr>
+<tr>
+<td><a href="ResourceType/">ResourceType</a></td>
+<td>The type of resource being represented</td>
+</tr>
+<tr>
 <td><a href="ScoreTypeEnum/">ScoreTypeEnum</a></td>
 <td>Kind of number in a feature's score column</td>
 </tr>
@@ -1327,6 +1575,10 @@
 <tr>
 <td><a href="TaxonRankEnum/">TaxonRankEnum</a></td>
 <td>The rank vocabulary NCBI uses in the rank field of nodes</td>
+</tr>
+<tr>
+<td><a href="TitleType/">TitleType</a></td>
+<td>The type of title being represented</td>
 </tr>
 <tr>
 <td><a href="TopologyEnum/">TopologyEnum</a></td>

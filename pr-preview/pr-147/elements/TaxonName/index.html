@@ -381,7 +381,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>An association row with no id, like GenotypeVariantAssociation: one row per (taxon, name, name_class) triple, the same key names.dmp uses (#138).</li>
-<li>NCBITaxon keeps name, the scientific name, and common_name for the taxon's own row. TaxonName holds every name class, so synonyms and authorities load without a slot for each class.</li>
+<li>NCBITaxon keeps name, the scientific name, and common_names for the taxon's own row. TaxonName holds every name class, so synonyms and authorities load without a slot for each class.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -418,9 +418,9 @@
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'An</span><span class="nv"> </span><span class="s">association</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">id,</span><span class="nv"> </span><span class="s">like</span><span class="nv"> </span><span class="s">GenotypeVariantAssociation:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">(taxon,</span>
 <span class="w">  </span><span class="s">name,</span><span class="nv"> </span><span class="s">name_class)</span><span class="nv"> </span><span class="s">triple,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">key</span><span class="nv"> </span><span class="s">names.dmp</span><span class="nv"> </span><span class="s">uses</span><span class="nv"> </span><span class="s">(#138).'</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCBITaxon keeps name, the scientific name, and common_name for the taxon's own row.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">TaxonName holds every name class, so synonyms and authorities load without a slot</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for each class.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCBITaxon keeps name, the scientific name, and common_names for the taxon's own</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">row. TaxonName holds every name class, so synonyms and authorities load without</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a slot for each class.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">slots</span><span class="p">:</span>
@@ -444,9 +444,9 @@
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'An</span><span class="nv"> </span><span class="s">association</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">id,</span><span class="nv"> </span><span class="s">like</span><span class="nv"> </span><span class="s">GenotypeVariantAssociation:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">(taxon,</span>
 <span class="w">  </span><span class="s">name,</span><span class="nv"> </span><span class="s">name_class)</span><span class="nv"> </span><span class="s">triple,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">key</span><span class="nv"> </span><span class="s">names.dmp</span><span class="nv"> </span><span class="s">uses</span><span class="nv"> </span><span class="s">(#138).'</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCBITaxon keeps name, the scientific name, and common_name for the taxon's own row.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">TaxonName holds every name class, so synonyms and authorities load without a slot</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for each class.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCBITaxon keeps name, the scientific name, and common_names for the taxon's own</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">row. TaxonName holds every name class, so synonyms and authorities load without</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a slot for each class.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
@@ -483,6 +483,9 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Variant</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TaxonName</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhysicalFeature</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Actor</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FundingReference</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">License</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ResearchProject</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
