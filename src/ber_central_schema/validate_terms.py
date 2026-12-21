@@ -5,6 +5,9 @@ prefix has no adapter in oak_config.yaml unless the prefix is in
 SKIPPED_PREFIXES. Skipped terms are reported but not validated.
 
 MIXS is skipped: no OAK adapter can read MIxS (a LinkML schema, not OWL).
+skos is skipped: SKOS is a W3C vocabulary, not an OBO ontology, so no
+sqlite:obo adapter serves it; the five skos match predicates are verified
+by hand against https://www.w3.org/TR/skos-reference/#mapping.
 See https://github.com/doe-bridge/bridge-central-schema/issues/113 and
 https://github.com/INCATools/ontology-access-kit/issues/963.
 """
@@ -15,7 +18,7 @@ from pathlib import Path
 from linkml_term_validator.models import SeverityLevel, ValidationConfig
 from linkml_term_validator.validator import EnumValidator
 
-SKIPPED_PREFIXES = frozenset({"MIXS"})
+SKIPPED_PREFIXES = frozenset({"MIXS", "skos"})
 
 REPO_ROOT = Path(__file__).parents[2]
 DEFAULT_SCHEMA = (

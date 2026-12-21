@@ -29,6 +29,7 @@ prefixes:
   # ScoreTypeEnum).
   MIXS: https://w3id.org/mixs/
   EDAM: http://edamontology.org/
+  skos: http://www.w3.org/2004/02/skos/core#
   schema: http://schema.org/
 default_prefix: bridge_central_schema
 default_range: string
@@ -43,3 +44,4 @@ imports:
   - ber_feature_model
   - research_project
   - process
+  - cross_references

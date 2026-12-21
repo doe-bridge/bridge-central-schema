@@ -1,0 +1,13 @@
+# A cross-reference in one Database document: the row asserts one
+# correspondence between a BRIDGE-side CURIE and another authority's
+# CURIE, and matches
+# tests/data/valid/CrossReferenceAssociation-shewanella-gtdb.yaml.
+# A taxon with several GTDB counterparts would simply have several rows.
+cross_reference_association_rows:
+  - subject_id: NCBITaxon:22
+    predicate_id: closeMatch
+    object_id: gtdb:g__Shewanella
+    object_label: g__Shewanella
+    object_source: GTDB
+    object_source_version: r226
+    mapping_justification: semapv:ManualMappingCuration

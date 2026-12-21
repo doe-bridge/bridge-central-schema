@@ -77,8 +77,10 @@ def test_cached_label_mismatch_fails(tmp_path):
     assert not ok, "mislabeled term passed validation"
 
 
-def test_skip_list_is_only_mixs():
-    assert SKIPPED_PREFIXES == {"MIXS"}
+def test_skip_list_is_only_hand_verified_prefixes():
+    # Every prefix here must be one no OAK adapter can serve, with its
+    # hand-verification documented in validate_terms.py's docstring.
+    assert SKIPPED_PREFIXES == {"MIXS", "skos"}
 
 
 def test_guard_rail_inputs_exist():
