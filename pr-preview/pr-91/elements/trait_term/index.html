@@ -524,7 +524,7 @@
 
 
 <h1 id="slot-trait_term">Slot: trait_term</h1>
-<p><em>The trait measured, as one pre-composed ontology term: TO or OBA for plants, METPO or OBA for microbes.</em></p>
+<p><em>The trait measured, as one pre-composed ontology term: TO or OBA for plants, METPO or OBA for microbes. Prefer this form whenever a single term exists.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/trait_term">bridge_central_schema:trait_term</a></p>
 <!-- no inheritance hierarchy -->
@@ -587,7 +587,6 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>MIAPPE: trait accession number.</li>
-<li>A pre-composed term can carry more than its entity and characteristic parts: TO:0000552 (shoot dry weight) states the drying condition, which PO:0009006 (shoot system) plus PATO:0000125 (mass) alone would lose. Prefer trait_term when one exists.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -621,12 +620,9 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trait_term</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">trait</span><span class="nv"> </span><span class="s">measured,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">pre-composed</span><span class="nv"> </span><span class="s">ontology</span><span class="nv"> </span><span class="s">term:</span><span class="nv"> </span><span class="s">TO</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">OBA</span><span class="nv"> </span><span class="s">for</span>
-<span class="w">  </span><span class="s">plants,</span><span class="nv"> </span><span class="s">METPO</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">OBA</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">microbes.'</span>
+<span class="w">  </span><span class="s">plants,</span><span class="nv"> </span><span class="s">METPO</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">OBA</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">microbes.</span><span class="nv"> </span><span class="s">Prefer</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">form</span><span class="nv"> </span><span class="s">whenever</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">single</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">exists.'</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'MIAPPE:</span><span class="nv"> </span><span class="s">trait</span><span class="nv"> </span><span class="s">accession</span><span class="nv"> </span><span class="s">number.'</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">pre-composed</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">carry</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">entity</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">characteristic</span><span class="nv"> </span><span class="s">parts:</span><span class="nv"> </span><span class="s">TO:0000552</span>
-<span class="w">  </span><span class="s">(shoot</span><span class="nv"> </span><span class="s">dry</span><span class="nv"> </span><span class="s">weight)</span><span class="nv"> </span><span class="s">states</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">drying</span><span class="nv"> </span><span class="s">condition,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">PO:0009006</span><span class="nv"> </span><span class="s">(shoot</span><span class="nv"> </span><span class="s">system)</span>
-<span class="w">  </span><span class="s">plus</span><span class="nv"> </span><span class="s">PATO:0000125</span><span class="nv"> </span><span class="s">(mass)</span><span class="nv"> </span><span class="s">alone</span><span class="nv"> </span><span class="s">would</span><span class="nv"> </span><span class="s">lose.</span><span class="nv"> </span><span class="s">Prefer</span><span class="nv"> </span><span class="s">trait_term</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">exists.'</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TO:0000207</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">plant height; the post-composed equivalent is PO:0000003 (whole plant)</span>
