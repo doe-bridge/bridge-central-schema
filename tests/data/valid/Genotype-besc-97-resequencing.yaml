@@ -6,12 +6,12 @@
 # (Strain-poplar-nisqually-1.yaml), so genomic_background points at that
 # line. Per-locus detail would be GenotypeVariantAssociation rows (one is shown in
 # GenotypeVariantAssociation-besc-97-chr14-snp.yaml); the full complement is the
-# resequencing dataset itself, which reference_publication points at.
+# resequencing dataset itself, which reference_publications points at.
 id: example:genotype-besc-97
 name: BESC-97 resequencing genotype
 description: The genome-wide variant complement of the BESC-97 accession, called against the Nisqually-1 reference.
-genotype_of:
+genotype_of_strains:
   - example:strain-besc-97
 genomic_background: example:strain-nisqually-1
-reference_publication:
+reference_publications:
   - https://www.osti.gov/dataexplorer/biblio/dataset/1411410

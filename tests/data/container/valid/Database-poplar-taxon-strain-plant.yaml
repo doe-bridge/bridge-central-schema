@@ -1,15 +1,16 @@
 # The organism spine in one Database document: a taxon (classification,
 # never changes), strains (named genetic lines; a new line would be a new
-# row with derived_from_strain), a genotype (information describing a line
-# through genotype_of) with one variant call, and the material plant and
+# row with derived_from_strains), a genotype (information describing a line
+# through genotype_of_strains) with one variant call, and the material plant and
 # leaf as Samples. The records match
 # tests/data/valid/NCBITaxon-populus-trichocarpa.yaml,
 # Strain-poplar-besc-97.yaml, Strain-poplar-nisqually-1.yaml,
 # Genotype-besc-97-resequencing.yaml, Variant-poplar-chr14-snp.yaml,
 # GenotypeVariantAssociation-besc-97-chr14-snp.yaml,
 # TaxonName-populus-trichocarpa-common-name.yaml,
-# TaxonName-populus-trichocarpa-synonym.yaml and
-# Measurement-chr14-snp-allele-frequency.yaml.
+# TaxonName-populus-trichocarpa-synonym.yaml,
+# Measurement-chr14-snp-allele-frequency.yaml and
+# Measurement-populus-trichocarpa-expected-genome-size.yaml.
 ncbi_taxon_rows:
   - id: NCBITaxon:3689
     name: Populus
@@ -17,7 +18,7 @@ ncbi_taxon_rows:
   - id: NCBITaxon:3694
     name: Populus trichocarpa
     taxon_rank: species
-    common_name:
+    common_names:
       - black cottonwood
       - western balsam poplar
     parent_taxon: NCBITaxon:3689
@@ -37,18 +38,18 @@ strain_rows:
     name: Nisqually-1
     description: The clonally propagated Populus trichocarpa individual sequenced for the species reference genome.
     classified_as: NCBITaxon:3694
-    reference_publication:
+    reference_publications:
       - https://doi.org/10.1126/science.1128691
 genotype_rows:
   # The genotype hangs off the strain, not the samples: the plant and leaf
-  # reach it through sample_of -> strain <- genotype_of.
+  # reach it through sample_of -> strain <- genotype_of_strains.
   - id: example:genotype-besc-97
     name: BESC-97 resequencing genotype
     description: The genome-wide variant complement of the BESC-97 accession, called against the Nisqually-1 reference.
-    genotype_of:
+    genotype_of_strains:
       - example:strain-besc-97
     genomic_background: example:strain-nisqually-1
-    reference_publication:
+    reference_publications:
       - https://www.osti.gov/dataexplorer/biblio/dataset/1411410
 variant_rows:
   - id: example:variant-chr14-6906754-g-a
@@ -61,8 +62,8 @@ variant_rows:
 genotype_variant_association_rows:
   # One VCF GT field as an association row: the genotype carries the
   # variant's alternate allele with the stated zygosity.
-  - genotype_id: example:genotype-besc-97
-    variant_id: example:variant-chr14-6906754-g-a
+  - genotype: example:genotype-besc-97
+    variant: example:variant-chr14-6906754-g-a
     zygosity: heterozygous
 measurement_rows:
   # What a call set states about the site itself (here VCF's INFO/AF)
@@ -73,6 +74,19 @@ measurement_rows:
   - observed_property: bridge_property:allele_frequency
     feature_of_interest: example:variant-chr14-6906754-g-a
     numeric_value: 0.41
+  # NCBI's expected genome size for the species targets the NCBITaxon
+  # record, which is Measurable, as in
+  # Measurement-populus-trichocarpa-expected-genome-size.yaml.
+  - observed_property: bridge_property:genome_size
+    feature_of_interest: NCBITaxon:3694
+    raw_value: "3694\t325911000\t488868000\t407389345\t4\tautomatic"
+    numeric_value: 407389345
+    minimum_numeric_value: 325911000
+    maximum_numeric_value: 488868000
+    unit: "{bp}"
+    source_system: NCBI Assembly reports
+    source_record_id: "3694"
+    source_field: expected_ungapped_length
 sample_rows:
   # An individual plant grown from the BESC-97 accession. It represents the
   # genotype, so sample_of points at the Strain; taxon is reached through

@@ -4,7 +4,7 @@
 id: NCBITaxon:3694
 name: Populus trichocarpa
 taxon_rank: species
-common_name:
+common_names:
   - black cottonwood
   - western balsam poplar
 parent_taxon: NCBITaxon:3689

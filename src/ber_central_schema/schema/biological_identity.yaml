@@ -30,14 +30,14 @@ comments:
     about genetic state, and SO:0001060 names a sequence variant.
   - >-
     Breeding, mutagenesis, engineering or isolation creates a new Strain,
-    whose derived_from_strain points at its parents; the NCBITaxon
+    whose derived_from_strains points at its parents; the NCBITaxon
     rows do not change. nmdc-schema's Organism class maps onto
     NCBITaxon plus the strain_name and isolate_name parts of Strain;
     its estimated_size and gc_content become Measurements whose
     feature_of_interest is the taxon or the strain.
   - >-
     A Genotype is information, not material: it describes a Strain
-    through genotype_of, and a Sample's sample_of never points at a
+    through genotype_of_strains, and a Sample's sample_of never points at a
     Genotype. A genotype reported with no named line is recorded as a
     minimal Strain carrying only its taxon, described by that Genotype.
 see_also:
@@ -112,7 +112,7 @@ classes:
       - >-
         Slots mirror what the NCBI taxdump publishes, so rows load from
         it without invented values (#138): id, parent_taxon and
-        taxon_rank come from nodes.dmp, and name and common_name from
+        taxon_rank come from nodes.dmp, and name and common_names from
         names.dmp rows (name classes scientific name, common name and
         genbank common name). Fields NCBI does not publish, such as a
         genus or specific-epithet field, are not slots here.
@@ -136,13 +136,17 @@ classes:
       - >-
         Taxon-level facts, such as an expected genome size or a tolerated
         pressure range (nmdc:Organism's estimated_size and gc_content,
-        GOLD's per-organism measurements, Measurement-005), are plain
+        GOLD's per-organism measurements), are plain
         Measurements whose feature_of_interest is the taxon: the class is
         Measurable. A reference-scoped Measurement subclass, which would
         only have constrained feature_of_interest to a reference record,
         was judged not enough of an extension to warrant its own table in
         this first iteration; the same decision removed
         VariantMeasurement.
+      - >-
+        Measurement-populus-trichocarpa-expected-genome-size.yaml is a
+        Measurement of this kind, with NCBITaxon:3694 as its
+        feature_of_interest.
     structured_aliases:
       - literal_form: OrganismTaxon
         predicate: EXACT_SYNONYM
@@ -159,7 +163,7 @@ classes:
     slots:
       - name
       - taxon_rank
-      - common_name
+      - common_names
       - parent_taxon
     slot_usage:
       name:
@@ -217,7 +221,7 @@ classes:
         [atcc:BAA-1088]. A plant germplasm accession: id
         example:strain-besc-97, name BESC-97, classified_as
         NCBITaxon:3694 (Populus trichocarpa). An engineered derivative
-        of PV-4 would be a new Strain whose derived_from_strain names
+        of PV-4 would be a new Strain whose derived_from_strains names
         example:strain-shewanella-pv-4 and whose classified_as stays
         NCBITaxon:359303. Full records are in tests/data/valid
         (Strain-*.yaml).
@@ -255,10 +259,10 @@ classes:
       - name
       - description
       - classified_as
-      - derived_from_strain
+      - derived_from_strains
       - alternative_names
       - source_accessions
-      - reference_publication
+      - reference_publications
     slot_usage:
       name:
         description: The line's designation, such as PV-4, DSM 17748 or BESC-97.
@@ -276,7 +280,7 @@ classes:
       Information about the genetic makeup of a line: a genomic background
       plus the variations known relative to it. A Genotype is a
       description, not material. The line it describes is a Strain, named
-      by genotype_of; the material individuals are Samples, which point
+      by genotype_of_strains; the material individuals are Samples, which point
       sample_of at the Strain or taxon, never at a Genotype.
     comments:
       - >-
@@ -292,24 +296,24 @@ classes:
         Measurements target the thing they describe: an inbreeding
         coefficient or heterozygosity targets the Strain, an allele
         frequency targets the Variant, and call-set quality stays with
-        the dataset reference_publication points at.
+        the dataset reference_publications points at.
       - >-
         Per-locus detail is GenotypeVariantAssociation rows. A genotype whose
         variation complement is a whole dataset, such as resequencing
-        variant calls, points reference_publication at the dataset.
+        variant calls, points reference_publications at the dataset.
       - >-
         Example: id example:genotype-besc-97, name BESC-97 resequencing
-        genotype, genotype_of [example:strain-besc-97],
+        genotype, genotype_of_strains [example:strain-besc-97],
         genomic_background example:strain-nisqually-1, and
-        reference_publication pointing at the resequencing variant
+        reference_publications pointing at the resequencing variant
         dataset; individually referenced calls become GenotypeVariantAssociation
         rows, the rest stay in the dataset's files.
     slots:
       - name
       - description
-      - genotype_of
+      - genotype_of_strains
       - genomic_background
-      - reference_publication
+      - reference_publications
     slot_usage:
       name:
         description: >-
@@ -349,7 +353,7 @@ classes:
         evidence. A bulk call set, such as hundreds
         of resequenced accessions by millions of sites, stays in its
         VCF or other data file, pointed at by the describing Genotype's
-        reference_publication (a dataset class can take that role once
+        reference_publications (a dataset class can take that role once
         one lands); sites are promoted to rows when something needs to
         query them in place.
       - >-
@@ -403,7 +407,7 @@ classes:
         one row per (taxon, name, name_class) triple, the same key
         names.dmp uses (#138).
       - >-
-        NCBITaxon keeps name, the scientific name, and common_name for
+        NCBITaxon keeps name, the scientific name, and common_names for
         the taxon's own row. TaxonName holds every name class, so
         synonyms and authorities load without a slot for each class.
     slots:
@@ -426,7 +430,7 @@ classes:
     comments:
       - >-
         An association row with no id, like Measurement: one row per
-        (genotype_id, variant_id) pair. zygosity carries VCF's GT field; with
+        (genotype, variant) pair. zygosity carries VCF's GT field; with
         biallelic Variant records, 0/1 is heterozygous and 1/1
         homozygous. An explicit reference call (GT 0/0) gets no row.
       - >-
@@ -439,8 +443,8 @@ classes:
       - allele association
       - GT
     slots:
-      - genotype_id
-      - variant_id
+      - genotype
+      - variant
       - zygosity
 
 slots:
@@ -458,7 +462,7 @@ slots:
       - value: species
       - value: genus
 
-  common_name:
+  common_names:
     description: >-
       The common (vernacular) names of the taxon. Multivalued because
       names.dmp holds one row per name and a taxon can have several:
@@ -493,7 +497,7 @@ slots:
         Single-valued: a strain is classified under one NCBI taxon;
         nmdc:classified_as is multivalued.
 
-  derived_from_strain:
+  derived_from_strains:
     description: >-
       The strains this strain was derived from: the pedigree parents of a
       cross, the background line of an engineered mutant, or the strain an
@@ -521,7 +525,7 @@ slots:
     range: uriorcurie
     multivalued: true
 
-  genotype_of:
+  genotype_of_strains:
     description: >-
       The strains whose genetic makeup this genotype describes. More than
       one when independently derived lines carry the same genotype; empty
@@ -605,12 +609,12 @@ slots:
     range: TaxonNameClassEnum
     required: true
 
-  genotype_id:
+  genotype:
     description: The Genotype this call belongs to.
     range: Genotype
     required: true
 
-  variant_id:
+  variant:
     description: The Variant being called.
     range: Variant
     required: true
@@ -623,7 +627,7 @@ slots:
     close_mappings:
       - GENO:0000608
 
-  reference_publication:
+  reference_publications:
     description: >-
       A publication, genome report or database record describing this
       line, taxon or genotype, as a DOI, PMID or URL, following the MIxS
@@ -777,6 +781,7 @@ enums:
         description: One copy of the alternate allele (GT 0/1).
         meaning: GENO:0000135
       homozygous:
+        description: Two copies of the alternate allele (GT 1/1).
         meaning: GENO:0000136
       hemizygous:
         description: >-
