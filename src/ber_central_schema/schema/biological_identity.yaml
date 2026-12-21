@@ -394,6 +394,32 @@ classes:
       - SO:0001060
       - biolink:SequenceVariant
 
+  TaxonName:
+    is_a: Thing
+    description: >-
+      One name of an NCBITaxon record with its name class, as one row of
+      NCBI's names.dmp: Populus trichocarpa has a scientific name, a
+      synonym, a common name, a genbank common name and two authority
+      names.
+    comments:
+      - >-
+        An association row with no id, like GenotypeVariantAssociation:
+        one row per (taxon, name, name_class) triple, the same key
+        names.dmp uses (#138).
+      - >-
+        NCBITaxon keeps name, the scientific name, and common_names for
+        the taxon's own row. TaxonName holds every name class, so
+        synonyms and authorities load without a slot for each class.
+    slots:
+      - taxon
+      - name
+      - unique_name
+      - name_class
+    slot_usage:
+      name:
+        description: The name as written in the name_txt field of names.dmp.
+        required: true
+
   GenotypeVariantAssociation:
     is_a: Thing
     description: >-
@@ -568,6 +594,21 @@ slots:
       - value: GCA_000002775.3
       - value: Ptrichocarpa_v4_1
 
+  taxon:
+    description: The NCBITaxon record this name belongs to.
+    range: NCBITaxon
+    required: true
+
+  unique_name:
+    description: >-
+      The unique name variant from names.dmp, which NCBI fills only when
+      the name is not unique, such as Bacillus <firmicutes> for the bacterial genus.
+
+  name_class:
+    description: The kind of name, from the name class field of names.dmp.
+    range: TaxonNameClassEnum
+    required: true
+
   genotype:
     description: The Genotype this call belongs to.
     range: Genotype
@@ -707,6 +748,26 @@ enums:
         meaning: TAXRANK:0000025
       varietas:
         meaning: TAXRANK:0000016
+
+  TaxonNameClassEnum:
+    description: >-
+      The name classes NCBI uses in the name class field of names.dmp.
+      The values are the eleven classes present in the names.dmp
+      downloaded 2026-12-21.
+    see_also:
+      - https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_readme.txt
+    permissible_values:
+      acronym: {}
+      authority: {}
+      blast name: {}
+      common name: {}
+      equivalent name: {}
+      genbank common name: {}
+      in-part: {}
+      includes: {}
+      scientific name: {}
+      synonym: {}
+      type material: {}
 
   ZygosityEnum:
     description: >-
