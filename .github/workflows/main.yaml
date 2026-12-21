@@ -54,3 +54,27 @@ jobs:
 
       - name: Run test suite
         run: just test
+
+      - name: Run every project recipe
+        run: just test-recipes
+
+  validate-terms:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # https://github.com/astral-sh/setup-uv
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install project
+        run: uv sync --group dev
+
+      - name: Validate ontology terms (see AGENTS.md)
+        run: uv run python -m ber_central_schema.validate_terms

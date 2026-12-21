@@ -17,16 +17,21 @@ feature_rows:
   score_type: bit_score
   parent:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  attributes:
-  - key: fake_percent_id
-    value: '97.57'
-  - key: alignment_length
-    value: '244'
-  - key: independent_domain_e-value
-    value: '6.4e-85'
-  - key: full_sequence_e-value
-    value: '5.2e-85'
-  - key: full_sequence_bitscore
-    value: '280.6'
   dbxref:
-  - SUPFAM:51735
+  - supfam:SSF51735
+attribute_rows:
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  key: fake_percent_id
+  value: '97.57'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  key: alignment_length
+  value: '244'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  key: independent_domain_e-value
+  value: '6.4e-85'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  key: full_sequence_e-value
+  value: '5.2e-85'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
+  key: full_sequence_bitscore
+  value: '280.6'

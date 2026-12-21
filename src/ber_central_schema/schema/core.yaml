@@ -4,8 +4,8 @@ name: core
 title: BRIDGE Central Schema core classes
 description: >-
   Root classes and mixins that the BRIDGE domain modules build on: Thing,
-  Identified and Measurable, and the id, name, description and
-  feature_of_interest slots.
+  Identified and Measurable, and the id, name, description,
+  feature_of_interest and numeric_value slots.
 license: Apache-2.0
 comments:
   - >-
@@ -40,6 +40,9 @@ prefixes:
   sosa: http://www.w3.org/ns/sosa/
   BFO: http://purl.obolibrary.org/obo/BFO_
   dcterms: http://purl.org/dc/terms/
+  nmdc: https://w3id.org/nmdc/
+  OBI: http://purl.obolibrary.org/obo/OBI_
+  doi: "https://bioregistry.io/doi:"
 default_prefix: bridge_central_schema
 default_range: string
 
@@ -168,3 +171,17 @@ slots:
         decides it.
     exact_mappings:
       - sosa:hasFeatureOfInterest
+  numeric_value:
+    title: Numeric value
+    range: double
+    description: >-
+      A single number parsed from the source's text: raw_value on a
+      Measurement, value on an Attribute.
+    comments:
+      - >-
+        Defined here rather than in measurements.yaml or attributes.yaml so
+        that Attribute and Measurement share one definition. Before this,
+        each module defined its own numeric_value with the same URI.
+    close_mappings:
+      - nmdc:has_numeric_value
+      - OBI:0001937
