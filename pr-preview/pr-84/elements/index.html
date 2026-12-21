@@ -631,7 +631,7 @@
 <td>Information about the genetic makeup of a line: a genomic background plus the...</td>
 </tr>
 <tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GenotypeVariant/">GenotypeVariant</a></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GenotypeVariantAssociation/">GenotypeVariantAssociation</a></td>
 <td>The association between a Genotype and one Variant: the genotype carries the ...</td>
 </tr>
 <tr>
@@ -718,10 +718,6 @@
 <td>Other designations the line is known by, such as another collection's strain ...</td>
 </tr>
 <tr>
-<td><a href="alternative_taxonomy_ids/">alternative_taxonomy_ids</a></td>
-<td>Identifiers for this taxon in taxonomic authorities other than the one the id...</td>
-</tr>
-<tr>
 <td><a href="associated_products/">associated_products</a></td>
 <td>External link(s) to products associated with the project, such as publication...</td>
 </tr>
@@ -751,7 +747,7 @@
 </tr>
 <tr>
 <td><a href="common_name/">common_name</a></td>
-<td>A common (vernacular) name of the taxon, such as black cottonwood</td>
+<td>The common (vernacular) names of the taxon</td>
 </tr>
 <tr>
 <td><a href="comparator/">comparator</a></td>
@@ -830,16 +826,12 @@
 <td>The line relative to which the variations are expressed: the background strai...</td>
 </tr>
 <tr>
-<td><a href="genotype/">genotype</a></td>
+<td><a href="genotype_id/">genotype_id</a></td>
 <td>The Genotype this call belongs to</td>
 </tr>
 <tr>
 <td><a href="genotype_of/">genotype_of</a></td>
 <td>The strains whose genetic makeup this genotype describes</td>
-</tr>
-<tr>
-<td><a href="genus/">genus</a></td>
-<td>The genus the taxon belongs to, as text</td>
 </tr>
 <tr>
 <td><a href="has_input/">has_input</a></td>
@@ -1114,10 +1106,6 @@
 <td>The system the value came from</td>
 </tr>
 <tr>
-<td><a href="specific_epithet/">specific_epithet</a></td>
-<td>The species epithet of the scientific name: trichocarpa in Populus trichocarp...</td>
-</tr>
-<tr>
 <td><a href="stable_identifiers/">stable_identifiers</a></td>
 <td>Identifiers an authority assigns to this feature and keeps across releases, a...</td>
 </tr>
@@ -1163,7 +1151,7 @@
 </tr>
 <tr>
 <td><a href="taxon_rank/">taxon_rank</a></td>
-<td>The rank of the taxon: species, genus, subspecies, variety</td>
+<td>The rank of the taxon, from the fixed vocabulary NCBI uses in the rank field ...</td>
 </tr>
 <tr>
 <td><a href="taxonomic_lineage/">taxonomic_lineage</a></td>
@@ -1206,7 +1194,7 @@
 <td>Whether the value was measured, set as an experimental condition, or assigned...</td>
 </tr>
 <tr>
-<td><a href="variant/">variant</a></td>
+<td><a href="variant_id/">variant_id</a></td>
 <td>The Variant being called</td>
 </tr>
 <tr>
@@ -1315,6 +1303,10 @@
 <tr>
 <td><a href="StrandEnum/">StrandEnum</a></td>
 <td>GFF3 column-7 strand values</td>
+</tr>
+<tr>
+<td><a href="TaxonRankEnum/">TaxonRankEnum</a></td>
+<td>The rank vocabulary NCBI uses in the rank field of nodes</td>
 </tr>
 <tr>
 <td><a href="TopologyEnum/">TopologyEnum</a></td>

@@ -502,7 +502,7 @@
 
 
 <h1 id="slot-common_name">Slot: common_name</h1>
-<p><em>A common (vernacular) name of the taxon, such as black cottonwood.</em></p>
+<p><em>The common (vernacular) names of the taxon. Multivalued because names.dmp holds one row per name and a taxon can have several: Populus trichocarpa has black cottonwood and western balsam poplar. Loads take the common name and genbank common name classes.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/common_name">bridge_central_schema:common_name</a></p>
 <!-- no inheritance hierarchy -->
@@ -541,6 +541,24 @@
 <td>Domain Of</td>
 <td><a href="../NCBITaxon/">NCBITaxon</a></td>
 </tr>
+<tr>
+<td>### Cardinality and Requirements</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multivalued</td>
+<td>Yes</td>
+</tr>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -574,7 +592,10 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">common_name</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A common (vernacular) name of the taxon, such as black cottonwood.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">common</span><span class="nv"> </span><span class="s">(vernacular)</span><span class="nv"> </span><span class="s">names</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">taxon.</span><span class="nv"> </span><span class="s">Multivalued</span><span class="nv"> </span><span class="s">because</span><span class="nv"> </span><span class="s">names.dmp</span>
+<span class="w">  </span><span class="s">holds</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">taxon</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">have</span><span class="nv"> </span><span class="s">several:</span><span class="nv"> </span><span class="s">Populus</span><span class="nv"> </span><span class="s">trichocarpa</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">black</span>
+<span class="w">  </span><span class="s">cottonwood</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">western</span><span class="nv"> </span><span class="s">balsam</span><span class="nv"> </span><span class="s">poplar.</span><span class="nv"> </span><span class="s">Loads</span><span class="nv"> </span><span class="s">take</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">common</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">genbank</span><span class="nv"> </span><span class="s">common</span>
+<span class="w">  </span><span class="s">name</span><span class="nv"> </span><span class="s">classes.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dwc:vernacularName</span>
@@ -582,6 +603,7 @@
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCBITaxon</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>

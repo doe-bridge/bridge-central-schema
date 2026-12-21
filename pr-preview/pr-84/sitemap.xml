@@ -137,7 +137,7 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/GenotypeVariant/</loc>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/GenotypeVariantAssociation/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -257,6 +257,10 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/TaxonRankEnum/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/Thing/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -322,10 +326,6 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/alternative_names/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/alternative_taxonomy_ids/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -441,15 +441,11 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/genotype/</loc>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/genotype_id/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/genotype_of/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/genus/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -725,10 +721,6 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/specific_epithet/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/stable_identifiers/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -817,7 +809,7 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/variant/</loc>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/variant_id/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>

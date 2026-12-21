@@ -5,10 +5,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<link href="https://sierra-moxon.github.io/ber-central-schema/elements/GenotypeVariant/" rel="canonical"/>
+<link href="https://sierra-moxon.github.io/ber-central-schema/elements/GenotypeVariantAssociation/" rel="canonical"/>
 <link href="../../assets/images/favicon.png" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.1" name="generator"/>
-<title>Class: GenotypeVariant - ber-central-schema</title>
+<title>Class: GenotypeVariantAssociation - ber-central-schema</title>
 <link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <script src="../../assets/pymdownx-extras/material-extra-theme-2ek1P7jT.js" type="text/javascript"></script>
 <script src="../../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js" type="text/javascript"></script>
@@ -26,7 +26,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#class-genotypevariant">
+<a class="md-skip" href="#class-genotypevariantassociation">
           Skip to content
         </a>
 </div>
@@ -50,7 +50,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              Class: GenotypeVariant
+              Class: GenotypeVariantAssociation
             
           </span>
 </div>
@@ -306,45 +306,45 @@
 </div>
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
-<h1 id="class-genotypevariant">Class: GenotypeVariant</h1>
-<p><em>The association between a Genotype and one Variant: the genotype carries the variant's alternate allele with the stated zygosity, which is what one VCF GT call records. A genotype's set of GenotypeVariant rows is its variation complement.</em></p>
+<h1 id="class-genotypevariantassociation">Class: GenotypeVariantAssociation</h1>
+<p><em>The association between a Genotype and one Variant: the genotype carries the variant's alternate allele with the stated zygosity, which is what one VCF GT call records. A genotype's set of GenotypeVariantAssociation rows is its variation complement.</em></p>
 <div>
-<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/GenotypeVariant">bridge_central_schema:GenotypeVariant</a></p>
+<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/GenotypeVariantAssociation">bridge_central_schema:GenotypeVariantAssociation</a></p>
 <pre class="mermaid"><code> classDiagram
-    class GenotypeVariant
-    click GenotypeVariant href "../GenotypeVariant/"
-      Thing &lt;|-- GenotypeVariant
+    class GenotypeVariantAssociation
+    click GenotypeVariantAssociation href "../GenotypeVariantAssociation/"
+      Thing &lt;|-- GenotypeVariantAssociation
         click Thing href "../Thing/"
 
-      GenotypeVariant : genotype
+      GenotypeVariantAssociation : genotype_id
 
 
 
 
 
-        GenotypeVariant --&gt; "1" Genotype : genotype
+        GenotypeVariantAssociation --&gt; "1" Genotype : genotype_id
         click Genotype href "../Genotype/"
 
 
 
-      GenotypeVariant : variant
+      GenotypeVariantAssociation : variant_id
 
 
 
 
 
-        GenotypeVariant --&gt; "1" Variant : variant
+        GenotypeVariantAssociation --&gt; "1" Variant : variant_id
         click Variant href "../Variant/"
 
 
 
-      GenotypeVariant : zygosity
+      GenotypeVariantAssociation : zygosity
 
 
 
 
 
-        GenotypeVariant --&gt; "0..1" ZygosityEnum : zygosity
+        GenotypeVariantAssociation --&gt; "0..1" ZygosityEnum : zygosity
         click ZygosityEnum href "../ZygosityEnum/"
 
 
@@ -353,7 +353,7 @@
 <h2 id="inheritance">Inheritance</h2>
 <ul>
 <li><a href="../Thing/">Thing</a><ul>
-<li><strong>GenotypeVariant</strong></li>
+<li><strong>GenotypeVariantAssociation</strong></li>
 </ul>
 </li>
 </ul>
@@ -369,13 +369,13 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../genotype/">genotype</a></td>
+<td><a href="../genotype_id/">genotype_id</a></td>
 <td>1 <br/> <a href="../Genotype/">Genotype</a></td>
 <td>The Genotype this call belongs to</td>
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../variant/">variant</a></td>
+<td><a href="../variant_id/">variant_id</a></td>
 <td>1 <br/> <a href="../Variant/">Variant</a></td>
 <td>The Variant being called</td>
 <td>direct</td>
@@ -396,8 +396,8 @@
 </ul>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>An association row with no id, like Measurement: one row per (genotype, variant) pair. zygosity carries VCF's GT field; with biallelic Variant records, 0/1 is heterozygous and 1/1 homozygous. An explicit reference call (GT 0/0) gets no row.</li>
-<li>Rows scale as genotypes times sites, so the same tiering as Variant applies: a genome-wide GT matrix stays in its call-set file, and GenotypeVariant rows record the calls that are referenced individually.</li>
+<li>An association row with no id, like Measurement: one row per (genotype_id, variant_id) pair. zygosity carries VCF's GT field; with biallelic Variant records, 0/1 is heterozygous and 1/1 homozygous. An explicit reference call (GT 0/0) gets no row.</li>
+<li>Rows scale as genotypes times sites, so the same tiering as Variant applies: a genome-wide GT matrix stays in its call-set file, and GenotypeVariantAssociation rows record the calls that are referenced individually.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -415,11 +415,11 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>bridge_central_schema:GenotypeVariant</td>
+<td>bridge_central_schema:GenotypeVariantAssociation</td>
 </tr>
 <tr>
 <td>native</td>
-<td>bridge_central_schema:GenotypeVariant</td>
+<td>bridge_central_schema:GenotypeVariantAssociation</td>
 </tr>
 </tbody>
 </table>
@@ -427,17 +427,18 @@
 <!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
 <h3 id="direct">Direct</h3>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariant</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariantAssociation</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">association</span><span class="nv"> </span><span class="s">between</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Genotype</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">Variant:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">genotype</span><span class="nv"> </span><span class="s">carries</span>
 <span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">variant</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">alternate</span><span class="nv"> </span><span class="s">allele</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">stated</span><span class="nv"> </span><span class="s">zygosity,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">VCF</span>
-<span class="w">  </span><span class="s">GT</span><span class="nv"> </span><span class="s">call</span><span class="nv"> </span><span class="s">records.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">genotype</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">GenotypeVariant</span><span class="nv"> </span><span class="s">rows</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">variation</span><span class="nv"> </span><span class="s">complement.'</span>
+<span class="w">  </span><span class="s">GT</span><span class="nv"> </span><span class="s">call</span><span class="nv"> </span><span class="s">records.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">genotype</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">GenotypeVariantAssociation</span><span class="nv"> </span><span class="s">rows</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">variation</span>
+<span class="w">  </span><span class="s">complement.'</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'An</span><span class="nv"> </span><span class="s">association</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">id,</span><span class="nv"> </span><span class="s">like</span><span class="nv"> </span><span class="s">Measurement:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">(genotype,</span><span class="nv"> </span><span class="s">variant)</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'An</span><span class="nv"> </span><span class="s">association</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">id,</span><span class="nv"> </span><span class="s">like</span><span class="nv"> </span><span class="s">Measurement:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">(genotype_id,</span><span class="nv"> </span><span class="s">variant_id)</span>
 <span class="w">  </span><span class="s">pair.</span><span class="nv"> </span><span class="s">zygosity</span><span class="nv"> </span><span class="s">carries</span><span class="nv"> </span><span class="s">VCF</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">GT</span><span class="nv"> </span><span class="s">field;</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">biallelic</span><span class="nv"> </span><span class="s">Variant</span><span class="nv"> </span><span class="s">records,</span><span class="nv"> </span><span class="s">0/1</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">heterozygous</span>
 <span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">1/1</span><span class="nv"> </span><span class="s">homozygous.</span><span class="nv"> </span><span class="s">An</span><span class="nv"> </span><span class="s">explicit</span><span class="nv"> </span><span class="s">reference</span><span class="nv"> </span><span class="s">call</span><span class="nv"> </span><span class="s">(GT</span><span class="nv"> </span><span class="s">0/0)</span><span class="nv"> </span><span class="s">gets</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">row.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Rows</span><span class="nv"> </span><span class="s">scale</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">genotypes</span><span class="nv"> </span><span class="s">times</span><span class="nv"> </span><span class="s">sites,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">tiering</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">Variant</span><span class="nv"> </span><span class="s">applies:</span><span class="nv"> </span><span class="s">a</span>
-<span class="w">  </span><span class="s">genome-wide</span><span class="nv"> </span><span class="s">GT</span><span class="nv"> </span><span class="s">matrix</span><span class="nv"> </span><span class="s">stays</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">call-set</span><span class="nv"> </span><span class="s">file,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">GenotypeVariant</span><span class="nv"> </span><span class="s">rows</span><span class="nv"> </span><span class="s">record</span>
-<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">calls</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">referenced</span><span class="nv"> </span><span class="s">individually.'</span>
+<span class="w">  </span><span class="s">genome-wide</span><span class="nv"> </span><span class="s">GT</span><span class="nv"> </span><span class="s">matrix</span><span class="nv"> </span><span class="s">stays</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">call-set</span><span class="nv"> </span><span class="s">file,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">GenotypeVariantAssociation</span>
+<span class="w">  </span><span class="s">rows</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">calls</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">referenced</span><span class="nv"> </span><span class="s">individually.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">aliases</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant call</span>
@@ -445,24 +446,25 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GT</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">slots</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype_id</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant_id</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zygosity</span>
 </code></pre></div>
 </details>
 <h3 id="induced">Induced</h3>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariant</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariantAssociation</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">association</span><span class="nv"> </span><span class="s">between</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Genotype</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">Variant:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">genotype</span><span class="nv"> </span><span class="s">carries</span>
 <span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">variant</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">alternate</span><span class="nv"> </span><span class="s">allele</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">stated</span><span class="nv"> </span><span class="s">zygosity,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">VCF</span>
-<span class="w">  </span><span class="s">GT</span><span class="nv"> </span><span class="s">call</span><span class="nv"> </span><span class="s">records.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">genotype</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">GenotypeVariant</span><span class="nv"> </span><span class="s">rows</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">variation</span><span class="nv"> </span><span class="s">complement.'</span>
+<span class="w">  </span><span class="s">GT</span><span class="nv"> </span><span class="s">call</span><span class="nv"> </span><span class="s">records.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">genotype</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">GenotypeVariantAssociation</span><span class="nv"> </span><span class="s">rows</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">variation</span>
+<span class="w">  </span><span class="s">complement.'</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'An</span><span class="nv"> </span><span class="s">association</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">id,</span><span class="nv"> </span><span class="s">like</span><span class="nv"> </span><span class="s">Measurement:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">(genotype,</span><span class="nv"> </span><span class="s">variant)</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'An</span><span class="nv"> </span><span class="s">association</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">id,</span><span class="nv"> </span><span class="s">like</span><span class="nv"> </span><span class="s">Measurement:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">(genotype_id,</span><span class="nv"> </span><span class="s">variant_id)</span>
 <span class="w">  </span><span class="s">pair.</span><span class="nv"> </span><span class="s">zygosity</span><span class="nv"> </span><span class="s">carries</span><span class="nv"> </span><span class="s">VCF</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">GT</span><span class="nv"> </span><span class="s">field;</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">biallelic</span><span class="nv"> </span><span class="s">Variant</span><span class="nv"> </span><span class="s">records,</span><span class="nv"> </span><span class="s">0/1</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">heterozygous</span>
 <span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">1/1</span><span class="nv"> </span><span class="s">homozygous.</span><span class="nv"> </span><span class="s">An</span><span class="nv"> </span><span class="s">explicit</span><span class="nv"> </span><span class="s">reference</span><span class="nv"> </span><span class="s">call</span><span class="nv"> </span><span class="s">(GT</span><span class="nv"> </span><span class="s">0/0)</span><span class="nv"> </span><span class="s">gets</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">row.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Rows</span><span class="nv"> </span><span class="s">scale</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">genotypes</span><span class="nv"> </span><span class="s">times</span><span class="nv"> </span><span class="s">sites,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">tiering</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">Variant</span><span class="nv"> </span><span class="s">applies:</span><span class="nv"> </span><span class="s">a</span>
-<span class="w">  </span><span class="s">genome-wide</span><span class="nv"> </span><span class="s">GT</span><span class="nv"> </span><span class="s">matrix</span><span class="nv"> </span><span class="s">stays</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">call-set</span><span class="nv"> </span><span class="s">file,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">GenotypeVariant</span><span class="nv"> </span><span class="s">rows</span><span class="nv"> </span><span class="s">record</span>
-<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">calls</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">referenced</span><span class="nv"> </span><span class="s">individually.'</span>
+<span class="w">  </span><span class="s">genome-wide</span><span class="nv"> </span><span class="s">GT</span><span class="nv"> </span><span class="s">matrix</span><span class="nv"> </span><span class="s">stays</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">call-set</span><span class="nv"> </span><span class="s">file,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">GenotypeVariantAssociation</span>
+<span class="w">  </span><span class="s">rows</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">calls</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">referenced</span><span class="nv"> </span><span class="s">individually.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">aliases</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant call</span>
@@ -470,24 +472,24 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GT</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">attributes</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">genotype</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype</span>
+<span class="w">  </span><span class="nt">genotype_id</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype_id</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Genotype this call belongs to.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariant</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariantAssociation</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariant</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariantAssociation</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">variant</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant</span>
+<span class="w">  </span><span class="nt">variant_id</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variant_id</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Variant being called.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariant</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariantAssociation</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariant</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariantAssociation</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Variant</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">zygosity</span><span class="p">:</span>
@@ -498,9 +500,9 @@
 <span class="w">    </span><span class="nt">close_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GENO:0000608</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariant</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariantAssociation</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariant</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariantAssociation</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ZygosityEnum</span>
 </code></pre></div>
 </details>

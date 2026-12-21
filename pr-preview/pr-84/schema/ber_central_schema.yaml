@@ -38,6 +38,9 @@ prefixes:
   EDAM:
     prefix_prefix: EDAM
     prefix_reference: http://edamontology.org/
+  TAXRANK:
+    prefix_prefix: TAXRANK
+    prefix_reference: http://purl.obolibrary.org/obo/TAXRANK_
   schema:
     prefix_prefix: schema
     prefix_reference: http://schema.org/
@@ -436,6 +439,164 @@ enums:
         text: out_of_range
         description: The source used a sentinel value meaning the reading was outside
           the instrument's range.
+  TaxonRankEnum:
+    name: TaxonRankEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/TaxonRankEnum
+    description: The rank vocabulary NCBI uses in the rank field of nodes.dmp.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
+    see_also:
+    - https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_readme.txt
+    permissible_values:
+      acellular root:
+        text: acellular root
+        meaning: TAXRANK:9000001
+      biotype:
+        text: biotype
+        meaning: TAXRANK:0001008
+      cellular root:
+        text: cellular root
+        meaning: TAXRANK:9000002
+      clade:
+        text: clade
+        meaning: TAXRANK:0001004
+      class:
+        text: class
+        meaning: TAXRANK:0000002
+      cohort:
+        text: cohort
+        meaning: TAXRANK:0001010
+      domain:
+        text: domain
+        meaning: TAXRANK:0000037
+      family:
+        text: family
+        meaning: TAXRANK:0000004
+      forma:
+        text: forma
+        meaning: TAXRANK:0000026
+      forma specialis:
+        text: forma specialis
+        meaning: TAXRANK:0001005
+      genotype:
+        text: genotype
+        meaning: TAXRANK:0001007
+      genus:
+        text: genus
+        meaning: TAXRANK:0000005
+      infraclass:
+        text: infraclass
+        meaning: TAXRANK:0000019
+      infraorder:
+        text: infraorder
+        meaning: TAXRANK:0000013
+      isolate:
+        text: isolate
+        meaning: TAXRANK:0001002
+      kingdom:
+        text: kingdom
+        meaning: TAXRANK:0000017
+      morph:
+        text: morph
+        meaning: TAXRANK:0001009
+      no rank:
+        text: no rank
+        meaning: TAXRANK:0000060
+        aliases:
+        - no_rank
+      order:
+        text: order
+        meaning: TAXRANK:0000003
+      parvorder:
+        text: parvorder
+        meaning: TAXRANK:0000021
+      pathogroup:
+        text: pathogroup
+        meaning: TAXRANK:0001011
+      phylum:
+        text: phylum
+        meaning: TAXRANK:0000001
+      realm:
+        text: realm
+        meaning: TAXRANK:0001013
+      section:
+        text: section
+        meaning: TAXRANK:0000030
+      series:
+        text: series
+        meaning: TAXRANK:0000031
+      serogroup:
+        text: serogroup
+        meaning: TAXRANK:0001006
+      serotype:
+        text: serotype
+        meaning: TAXRANK:0001003
+      species:
+        text: species
+        meaning: TAXRANK:0000006
+      species group:
+        text: species group
+        meaning: TAXRANK:0000010
+        aliases:
+        - species_group
+      species subgroup:
+        text: species subgroup
+        meaning: TAXRANK:0000011
+        aliases:
+        - species_subgroup
+      strain:
+        text: strain
+        meaning: TAXRANK:0001001
+      subclass:
+        text: subclass
+        meaning: TAXRANK:0000007
+      subcohort:
+        text: subcohort
+        meaning: TAXRANK:0001012
+      subfamily:
+        text: subfamily
+        meaning: TAXRANK:0000024
+      subgenus:
+        text: subgenus
+        meaning: TAXRANK:0000009
+      subkingdom:
+        text: subkingdom
+        meaning: TAXRANK:0000029
+      suborder:
+        text: suborder
+        meaning: TAXRANK:0000014
+      subphylum:
+        text: subphylum
+        meaning: TAXRANK:0000008
+      subsection:
+        text: subsection
+        meaning: TAXRANK:0000053
+      subspecies:
+        text: subspecies
+        meaning: TAXRANK:0000023
+      subtribe:
+        text: subtribe
+        meaning: TAXRANK:0000028
+      subvariety:
+        text: subvariety
+        meaning: TAXRANK:0000051
+      superclass:
+        text: superclass
+        meaning: TAXRANK:0000015
+      superfamily:
+        text: superfamily
+        meaning: TAXRANK:0000018
+      superorder:
+        text: superorder
+        meaning: TAXRANK:0000020
+      superphylum:
+        text: superphylum
+        meaning: TAXRANK:0000027
+      tribe:
+        text: tribe
+        meaning: TAXRANK:0000025
+      varietas:
+        text: varietas
+        meaning: TAXRANK:0000016
   ZygosityEnum:
     name: ZygosityEnum
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/ZygosityEnum
@@ -901,7 +1062,6 @@ slots:
     owner: Process
     domain_of:
     - Sample
-    - NCBITaxon
     - Strain
     - Genotype
     - Variant
@@ -1339,46 +1499,11 @@ slots:
     - Sample
     range: uriorcurie
     recommended: true
-  genus:
-    name: genus
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/genus
-    description: The genus the taxon belongs to, as text.
-    examples:
-    - value: Populus
-    - value: Shewanella
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
-    exact_mappings:
-    - dwc:genus
-    close_mappings:
-    - nmdc:organism_genus
-    slot_uri: bridge_central_schema:genus
-    owner: NCBITaxon
-    domain_of:
-    - NCBITaxon
-    range: string
-  specific_epithet:
-    name: specific_epithet
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/specific_epithet
-    description: 'The species epithet of the scientific name: trichocarpa in Populus
-      trichocarpa. Use sp. when the taxon has no assigned species name.'
-    examples:
-    - value: trichocarpa
-    - value: loihica
-    - value: sp.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
-    exact_mappings:
-    - dwc:specificEpithet
-    close_mappings:
-    - nmdc:organism_species
-    slot_uri: bridge_central_schema:specific_epithet
-    owner: NCBITaxon
-    domain_of:
-    - NCBITaxon
-    range: string
   taxon_rank:
     name: taxon_rank
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/taxon_rank
-    description: 'The rank of the taxon: species, genus, subspecies, variety.'
+    description: 'The rank of the taxon, from the fixed vocabulary NCBI uses in the
+      rank field of nodes.dmp: species, genus, strain, no rank.'
     examples:
     - value: species
     - value: genus
@@ -1391,11 +1516,14 @@ slots:
     owner: NCBITaxon
     domain_of:
     - NCBITaxon
-    range: string
+    range: TaxonRankEnum
   common_name:
     name: common_name
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/common_name
-    description: A common (vernacular) name of the taxon, such as black cottonwood.
+    description: 'The common (vernacular) names of the taxon. Multivalued because
+      names.dmp holds one row per name and a taxon can have several: Populus trichocarpa
+      has black cottonwood and western balsam poplar. Loads take the common name and
+      genbank common name classes.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
     exact_mappings:
     - dwc:vernacularName
@@ -1404,6 +1532,7 @@ slots:
     domain_of:
     - NCBITaxon
     range: string
+    multivalued: true
   parent_taxon:
     name: parent_taxon
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/parent_taxon
@@ -1419,26 +1548,14 @@ slots:
     domain_of:
     - NCBITaxon
     range: NCBITaxon
-  alternative_taxonomy_ids:
-    name: alternative_taxonomy_ids
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/alternative_taxonomy_ids
-    description: Identifiers for this taxon in taxonomic authorities other than the
-      one the id uses, such as GTDB, LPSN or SeqCode.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
-    slot_uri: bridge_central_schema:alternative_taxonomy_ids
-    owner: NCBITaxon
-    domain_of:
-    - NCBITaxon
-    range: uriorcurie
-    multivalued: true
   classified_as:
     name: classified_as
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/classified_as
     description: 'The taxon this strain belongs to: the classification that does not
       change when the line is bred, mutated or engineered.'
     comments:
-    - 'Single-valued: other authorities'' ids live in the taxon''s alternative_taxonomy_ids.
-      nmdc:classified_as is multivalued.'
+    - 'Single-valued: a strain is classified under one NCBI taxon; nmdc:classified_as
+      is multivalued.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
     close_mappings:
     - nmdc:classified_as
@@ -1598,26 +1715,26 @@ slots:
     domain_of:
     - Variant
     range: string
-  genotype:
-    name: genotype
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/genotype
+  genotype_id:
+    name: genotype_id
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/genotype_id
     description: The Genotype this call belongs to.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
-    slot_uri: bridge_central_schema:genotype
-    owner: GenotypeVariant
+    slot_uri: bridge_central_schema:genotype_id
+    owner: GenotypeVariantAssociation
     domain_of:
-    - GenotypeVariant
+    - GenotypeVariantAssociation
     range: Genotype
     required: true
-  variant:
-    name: variant
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variant
+  variant_id:
+    name: variant_id
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variant_id
     description: The Variant being called.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
-    slot_uri: bridge_central_schema:variant
-    owner: GenotypeVariant
+    slot_uri: bridge_central_schema:variant_id
+    owner: GenotypeVariantAssociation
     domain_of:
-    - GenotypeVariant
+    - GenotypeVariantAssociation
     range: Variant
     required: true
   zygosity:
@@ -1629,9 +1746,9 @@ slots:
     close_mappings:
     - GENO:0000608
     slot_uri: bridge_central_schema:zygosity
-    owner: GenotypeVariant
+    owner: GenotypeVariantAssociation
     domain_of:
-    - GenotypeVariant
+    - GenotypeVariantAssociation
     range: ZygosityEnum
   reference_publication:
     name: reference_publication
@@ -3792,10 +3909,10 @@ classes:
     name: NCBITaxon
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/NCBITaxon
     description: 'An entry in the NCBI Taxonomy: the reference identity shared by
-      everything classified under it, such as its scientific name, genus and specific
-      epithet. It records what does not change when an individual is mutated, bred
-      or modified. Line-level identity is a Strain, and the material individual is
-      a Sample.'
+      everything classified under it, such as its scientific name, rank and common
+      names. It records what does not change when an individual is mutated, bred or
+      modified. Line-level identity is a Strain, and the material individual is a
+      Sample.'
     comments:
     - 'Named NCBITaxon, not Taxon or OrganismTaxon, because the class is at once narrower
       and broader than those names: narrower than a generic Taxon, which can be a
@@ -3807,15 +3924,19 @@ classes:
     - 'Records are reference data: bulk loads from NCBI Taxonomy covering the taxa
       BRIDGE data references, not rows entered one at a time by data stewards, and
       not a mirror of the whole hierarchy.'
+    - 'Slots mirror what the NCBI taxdump publishes, so rows load from it without
+      invented values (#138): id, parent_taxon and taxon_rank come from nodes.dmp,
+      and name and common_name from names.dmp rows (name classes scientific name,
+      common name and genbank common name). Fields NCBI does not publish, such as
+      a genus or specific-epithet field, are not slots here.'
     - The id is the NCBI Taxonomy CURIE, such as NCBITaxon:3694 for Populus trichocarpa,
-      so records join across sources without minting. Ids from other authorities,
-      such as GTDB, LPSN or SeqCode, go in alternative_taxonomy_ids; so do tool-assigned
-      taxon ids on JGI MAG records, once ETL separates the tool name they embed from
-      the id.
+      so records join across sources without minting. A retired id that NCBI has merged
+      away (merged.dmp) is resolved to its current id at load time, not stored. Ids
+      from other authorities, such as GTDB, LPSN, SeqCode or tool-assigned taxon ids
+      on JGI MAG records, are not NCBI fields and are not stored on this class (#138).
     - Ancestor queries, such as every Proteobacteria record with some measured property,
       are served by a taxonomy closure materialized from parent_taxon at load time;
-      that is why there are no per-rank slots such as kingdom or phylum beyond genus
-      and specific_epithet.
+      that is why there are no per-rank slots such as kingdom, phylum or genus.
     - Linking a Sample to a taxon through sample_of is recommended, not required;
       some submission targets require it for particular sample kinds, as JGI does
       for viral samples.
@@ -3855,13 +3976,9 @@ classes:
     - Measurable
     slots:
     - NCBITaxon_name
-    - description
-    - genus
-    - specific_epithet
     - taxon_rank
     - common_name
     - parent_taxon
-    - alternative_taxonomy_ids
     - id
     slot_usage:
       name:
@@ -3965,14 +4082,14 @@ classes:
     - 'Measurements target the thing they describe: an inbreeding coefficient or heterozygosity
       targets the Strain, an allele frequency targets the Variant, and call-set quality
       stays with the dataset reference_publication points at.'
-    - Per-locus detail is GenotypeVariant rows. A genotype whose variation complement
-      is a whole dataset, such as resequencing variant calls, points reference_publication
+    - Per-locus detail is GenotypeVariantAssociation rows. A genotype whose variation
+      complement is a whole dataset, such as resequencing variant calls, points reference_publication
       at the dataset.
     - 'Example: id example:genotype-besc-97, name BESC-97 resequencing genotype, genotype_of
       [example:strain-besc-97], genomic_background example:strain-nisqually-1, and
       reference_publication pointing at the resequencing variant dataset; individually
-      referenced calls become GenotypeVariant rows, the rest stay in the dataset''s
-      files.'
+      referenced calls become GenotypeVariantAssociation rows, the rest stay in the
+      dataset''s files.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
     exact_mappings:
     - GENO:0000536
@@ -4054,21 +4171,21 @@ classes:
         description: A human-readable label for the variant, such as Chr14:6906754
           G>A.
     class_uri: bridge_central_schema:Variant
-  GenotypeVariant:
-    name: GenotypeVariant
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/GenotypeVariant
+  GenotypeVariantAssociation:
+    name: GenotypeVariantAssociation
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/GenotypeVariantAssociation
     description: 'The association between a Genotype and one Variant: the genotype
       carries the variant''s alternate allele with the stated zygosity, which is what
-      one VCF GT call records. A genotype''s set of GenotypeVariant rows is its variation
-      complement.'
+      one VCF GT call records. A genotype''s set of GenotypeVariantAssociation rows
+      is its variation complement.'
     comments:
-    - 'An association row with no id, like Measurement: one row per (genotype, variant)
-      pair. zygosity carries VCF''s GT field; with biallelic Variant records, 0/1
-      is heterozygous and 1/1 homozygous. An explicit reference call (GT 0/0) gets
-      no row.'
+    - 'An association row with no id, like Measurement: one row per (genotype_id,
+      variant_id) pair. zygosity carries VCF''s GT field; with biallelic Variant records,
+      0/1 is heterozygous and 1/1 homozygous. An explicit reference call (GT 0/0)
+      gets no row.'
     - 'Rows scale as genotypes times sites, so the same tiering as Variant applies:
-      a genome-wide GT matrix stays in its call-set file, and GenotypeVariant rows
-      record the calls that are referenced individually.'
+      a genome-wide GT matrix stays in its call-set file, and GenotypeVariantAssociation
+      rows record the calls that are referenced individually.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
     aliases:
     - variant call
@@ -4076,10 +4193,10 @@ classes:
     - GT
     is_a: Thing
     slots:
-    - genotype
-    - variant
+    - genotype_id
+    - variant_id
     - zygosity
-    class_uri: bridge_central_schema:GenotypeVariant
+    class_uri: bridge_central_schema:GenotypeVariantAssociation
   PhysicalFeature:
     name: PhysicalFeature
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/PhysicalFeature
@@ -4688,6 +4805,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-21T16:20:47'
-source_file_size: 1475
+source_file_date: '2026-12-21T17:35:25'
+source_file_size: 1526
 

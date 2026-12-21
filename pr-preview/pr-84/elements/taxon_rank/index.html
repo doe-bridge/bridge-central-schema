@@ -513,7 +513,7 @@
 
 
 <h1 id="slot-taxon_rank">Slot: taxon_rank</h1>
-<p><em>The rank of the taxon: species, genus, subspecies, variety.</em></p>
+<p><em>The rank of the taxon, from the fixed vocabulary NCBI uses in the rank field of nodes.dmp: species, genus, strain, no rank.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/taxon_rank">bridge_central_schema:taxon_rank</a></p>
 <!-- no inheritance hierarchy -->
@@ -546,7 +546,7 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../String/">String</a></td>
+<td><a href="../TaxonRankEnum/">TaxonRankEnum</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
@@ -605,7 +605,8 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxon_rank</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">rank</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">taxon:</span><span class="nv"> </span><span class="s">species,</span><span class="nv"> </span><span class="s">genus,</span><span class="nv"> </span><span class="s">subspecies,</span><span class="nv"> </span><span class="s">variety.'</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">rank</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">taxon,</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">fixed</span><span class="nv"> </span><span class="s">vocabulary</span><span class="nv"> </span><span class="s">NCBI</span><span class="nv"> </span><span class="s">uses</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">rank</span>
+<span class="w">  </span><span class="s">field</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">nodes.dmp:</span><span class="nv"> </span><span class="s">species,</span><span class="nv"> </span><span class="s">genus,</span><span class="nv"> </span><span class="s">strain,</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">rank.'</span>
 <span class="nt">examples</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">species</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genus</span>
@@ -617,7 +618,7 @@
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCBITaxon</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TaxonRankEnum</span>
 </code></pre></div>
 </details>
 </div>

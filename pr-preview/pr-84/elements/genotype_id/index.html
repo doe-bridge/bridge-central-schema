@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/specific_epithet/">
+        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/genotype_id/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: specific_epithet - ber-central-schema</title>
+        <title>Slot: genotype_id - ber-central-schema</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-specific_epithet" class="md-skip">
+        <a href="#slot-genotype_id" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: specific_epithet
+              Slot: genotype_id
             
           </span>
         </div>
@@ -431,17 +431,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#examples" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Examples
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -512,10 +501,10 @@
   
 
 
-<h1 id="slot-specific_epithet">Slot: specific_epithet</h1>
-<p><em>The species epithet of the scientific name: trichocarpa in Populus trichocarpa. Use sp. when the taxon has no assigned species name.</em></p>
+<h1 id="slot-genotype_id">Slot: genotype_id</h1>
+<p><em>The Genotype this call belongs to.</em></p>
 <div>
-<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/specific_epithet">bridge_central_schema:specific_epithet</a></p>
+<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/genotype_id">bridge_central_schema:genotype_id</a></p>
 <!-- no inheritance hierarchy -->
 <h2 id="applicable-classes">Applicable Classes</h2>
 <table>
@@ -528,8 +517,8 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../NCBITaxon/">NCBITaxon</a></td>
-<td>An entry in the NCBI Taxonomy: the reference identity shared by everything cl...</td>
+<td><a href="../GenotypeVariantAssociation/">GenotypeVariantAssociation</a></td>
+<td>The association between a Genotype and one Variant: the genotype carries the ...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -546,30 +535,29 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../String/">String</a></td>
+<td><a href="../Genotype/">Genotype</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../NCBITaxon/">NCBITaxon</a></td>
+<td><a href="../GenotypeVariantAssociation/">GenotypeVariantAssociation</a></td>
+</tr>
+<tr>
+<td>### Cardinality and Requirements</td>
+<td></td>
 </tr>
 </tbody>
 </table>
-<h2 id="examples">Examples</h2>
 <table>
 <thead>
 <tr>
+<th>Property</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>trichocarpa</td>
-</tr>
-<tr>
-<td>loihica</td>
-</tr>
-<tr>
-<td>sp.</td>
+<td>Required</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table>
@@ -589,40 +577,24 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>bridge_central_schema:specific_epithet</td>
+<td>bridge_central_schema:genotype_id</td>
 </tr>
 <tr>
 <td>native</td>
-<td>bridge_central_schema:specific_epithet</td>
-</tr>
-<tr>
-<td>exact</td>
-<td>dwc:specificEpithet</td>
-</tr>
-<tr>
-<td>close</td>
-<td>nmdc:organism_species</td>
+<td>bridge_central_schema:genotype_id</td>
 </tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">specific_epithet</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">species</span><span class="nv"> </span><span class="s">epithet</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">scientific</span><span class="nv"> </span><span class="s">name:</span><span class="nv"> </span><span class="s">trichocarpa</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">Populus</span><span class="nv"> </span><span class="s">trichocarpa.</span>
-<span class="w">  </span><span class="s">Use</span><span class="nv"> </span><span class="s">sp.</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">taxon</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">assigned</span><span class="nv"> </span><span class="s">species</span><span class="nv"> </span><span class="s">name.'</span>
-<span class="nt">examples</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trichocarpa</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loihica</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sp.</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype_id</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Genotype this call belongs to.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">exact_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dwc:specificEpithet</span>
-<span class="nt">close_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmdc:organism_species</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCBITaxon</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GenotypeVariantAssociation</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
+<span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>
