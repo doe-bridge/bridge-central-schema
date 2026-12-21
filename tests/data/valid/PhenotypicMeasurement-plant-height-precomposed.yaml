@@ -1,0 +1,16 @@
+# One of a matched illustrative pair with
+# PhenotypicMeasurement-plant-height-postcomposed.yaml: the same
+# measurement of the same trait, spelled both ways. Here one
+# pre-composed term carries the whole trait: TO:0000207 already means
+# plant height, so trait_term names it alone and the entity and
+# characteristic slots stay empty. Prefer this form whenever a single
+# term exists; it can carry conditions the separate parts lose
+# (TO:0000552, shoot DRY weight, states the drying that PO shoot +
+# PATO mass would not).
+property_label: plant height
+feature_of_interest: example:plant-001
+trait_term: TO:0000207 # plant height
+raw_value: "412.5"
+numeric_value: 412.5
+unit: mm
+observed_time: "2026-05-01"

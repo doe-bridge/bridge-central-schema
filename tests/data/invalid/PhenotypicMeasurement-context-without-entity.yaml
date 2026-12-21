@@ -1,0 +1,11 @@
+# Invalid: trait_entity_context_term without trait_entity_term. The
+# context term only narrows an entity term, so alone it names nothing.
+# trait_term is populated so the any_of trait condition passes and the
+# file fails for exactly one reason (the context-requires-entity rule).
+property_label: plant height
+feature_of_interest: example:plant-001
+trait_term: TO:0000207 # plant height
+trait_entity_context_term: PO:0009047 # stem
+raw_value: "412.5"
+numeric_value: 412.5
+unit: mm

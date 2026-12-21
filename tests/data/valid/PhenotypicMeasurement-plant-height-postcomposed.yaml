@@ -1,0 +1,18 @@
+# One of a matched illustrative pair with
+# PhenotypicMeasurement-plant-height-precomposed.yaml: the same
+# measurement of the same trait, spelled both ways. Here the trait
+# arrives in two terms, the way MIAPPE exports often report it: the
+# entity measured (PO:0000003, whole plant) and the characteristic
+# measured on it (PATO:0000119, height). Post-composed means exactly
+# this: the reader joins the two terms to reconstruct what TO:0000207
+# says in one. Record this form only when the source gives the parts
+# and no pre-composed term exists or the source does not name it;
+# never invent a new combined term.
+property_label: plant height
+feature_of_interest: example:plant-001
+trait_entity_term: PO:0000003 # whole plant
+trait_characteristic_term: PATO:0000119 # height
+raw_value: "412.5"
+numeric_value: 412.5
+unit: mm
+observed_time: "2026-05-01"
