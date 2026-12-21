@@ -1,3 +1,4 @@
+# Values are made up, for illustration.
 # A third plant trait, pre-composed and numeric.
 property_label: leaf length
 feature_of_interest: example:plant-001
