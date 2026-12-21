@@ -3,6 +3,7 @@
 # listed here fail, except prefixes on that module's skip list.
 ontology_adapters:
   GENO: sqlite:obo:geno
+  TAXRANK: sqlite:obo:taxrank
   PECO: sqlite:obo:peco
   # EDAM's build keys terms as uppercase EDAM: CURIEs.
   EDAM: sqlite:obo:edam

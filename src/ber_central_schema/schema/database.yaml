@@ -84,7 +84,7 @@ classes:
       - strain_rows
       - genotype_rows
       - variant_rows
-      - genotype_variant_rows
+      - genotype_variant_association_rows
       - contig_collection_rows
       - contig_rows
       - feature_rows
@@ -192,12 +192,12 @@ slots:
     inlined: true
     inlined_as_list: true
 
-  genotype_variant_rows:
+  genotype_variant_association_rows:
     description: >-
-      The GenotypeVariant records in this file or mock database. Each item
-      is one flat GenotypeVariant association record, which becomes one row
-      of the GenotypeVariant table.
-    range: GenotypeVariant
+      The GenotypeVariantAssociation records in this file or mock database. Each item
+      is one flat association record, which becomes one row of the
+      GenotypeVariantAssociation table.
+    range: GenotypeVariantAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true

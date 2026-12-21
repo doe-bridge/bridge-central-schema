@@ -1,0 +1,4 @@
+# Derived from GenotypeVariantAssociation-besc-97-chr14-snp.yaml with the required
+# variant removed, so validation fails for exactly one reason.
+genotype_id: example:genotype-besc-97
+zygosity: heterozygous

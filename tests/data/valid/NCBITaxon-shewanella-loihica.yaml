@@ -4,6 +4,4 @@
 # (checked via OLS, 2026-12-09).
 id: NCBITaxon:359303
 name: Shewanella loihica
-genus: Shewanella
-specific_epithet: loihica
 taxon_rank: species

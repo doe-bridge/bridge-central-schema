@@ -6,19 +6,18 @@
 # tests/data/valid/NCBITaxon-populus-trichocarpa.yaml,
 # Strain-poplar-besc-97.yaml, Strain-poplar-nisqually-1.yaml,
 # Genotype-besc-97-resequencing.yaml, Variant-poplar-chr14-snp.yaml,
-# GenotypeVariant-besc-97-chr14-snp.yaml and
+# GenotypeVariantAssociation-besc-97-chr14-snp.yaml and
 # Measurement-chr14-snp-allele-frequency.yaml.
 ncbi_taxon_rows:
   - id: NCBITaxon:3689
     name: Populus
-    genus: Populus
     taxon_rank: genus
   - id: NCBITaxon:3694
     name: Populus trichocarpa
-    genus: Populus
-    specific_epithet: trichocarpa
     taxon_rank: species
-    common_name: black cottonwood
+    common_name:
+      - black cottonwood
+      - western balsam poplar
     parent_taxon: NCBITaxon:3689
 strain_rows:
   - id: example:strain-besc-97
@@ -50,11 +49,11 @@ variant_rows:
     reference_allele: G
     alternate_allele: A
     reference_assembly: Ptrichocarpa_v4_1
-genotype_variant_rows:
+genotype_variant_association_rows:
   # One VCF GT field as an association row: the genotype carries the
   # variant's alternate allele with the stated zygosity.
-  - genotype: example:genotype-besc-97
-    variant: example:variant-chr14-6906754-g-a
+  - genotype_id: example:genotype-besc-97
+    variant_id: example:variant-chr14-6906754-g-a
     zygosity: heterozygous
 measurement_rows:
   # What a call set states about the site itself (here VCF's INFO/AF)

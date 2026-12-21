@@ -26,6 +26,7 @@ prefixes:
   # ScoreTypeEnum).
   MIXS: https://w3id.org/mixs/
   EDAM: http://edamontology.org/
+  TAXRANK: http://purl.obolibrary.org/obo/TAXRANK_
   schema: http://schema.org/
 default_prefix: bridge_central_schema
 default_range: string

@@ -36,7 +36,7 @@ ROWS_SLOT_CLASS = {
     "strain_rows": "Strain",
     "genotype_rows": "Genotype",
     "variant_rows": "Variant",
-    "genotype_variant_rows": "GenotypeVariant",
+    "genotype_variant_association_rows": "GenotypeVariantAssociation",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
@@ -57,7 +57,7 @@ ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "strain_rows": "Strain",
     "genotype_rows": "Genotype",
     "variant_rows": "Variant",
-    "genotype_variant_rows": "GenotypeVariant",
+    "genotype_variant_association_rows": "GenotypeVariantAssociation",
 }
 
 
