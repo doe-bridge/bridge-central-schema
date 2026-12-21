@@ -1,10 +1,7 @@
-# Illustrative: a scored phenotype. The characteristic carries the
-# finding (PATO:0001714, increased diameter: wider than the control
-# line, no number), and raw_value holds the source wording.
-property_label: stem xylem vessel diameter
+# qualitative measure of xylem vessels
+property_label: xylem vessel diameter
 feature_of_interest: example:poplar-line-ka50-stem-section-07
 trait_entity_term: PO:0025417 # xylem vessel
 trait_characteristic_term: PATO:0001714 # increased diameter
-raw_value: increased relative to the control line
-value_role: interpreted
+raw_value: xylem vessel diameter increased relative to the control line
 measurement_method: light microscopy of stem cross sections
