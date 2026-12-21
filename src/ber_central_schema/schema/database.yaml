@@ -87,10 +87,8 @@ classes:
       - credit_metadata_rows
       - person_rows
       - organization_rows
-      - contributor_role_rows
       - software_agent_rows
-      - funding_reference_rows
-      - permanent_id_rows
+      - contributor_role_rows
       - mat_process_rows
       - data_generation_rows
       - data_transformation_rows
@@ -186,16 +184,6 @@ slots:
     inlined: true
     inlined_as_list: true
 
-  contributor_role_rows:
-    description: >-
-      The ContributorRole records in this file or mock database. Each item is
-      one flat ContributorRole record, which becomes one row of the
-      ContributorRole table.
-    range: ContributorRoles
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-
   software_agent_rows:
     description: >-
       The SoftwareAgent records in this file or mock database. Each item is
@@ -206,22 +194,12 @@ slots:
     inlined: true
     inlined_as_list: true
 
-  funding_reference_rows:
+  contributor_role_rows:
     description: >-
-      The FundingReference records in this file or mock database. Each item
-      is one flat FundingReference record, which becomes one row of the
-      FundingReference table.
-    range: FundingReference
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-
-  permanent_id_rows:
-    description: >-
-      The PermanentID records in this file or mock database. Each item is
-      one flat PermanentID record, which becomes one row of the PermanentID
-      table.
-    range: PermanentID
+      The ContributorRole records in this file or mock database. Each item is
+      one flat ContributorRole record, which becomes one row of the
+      ContributorRole table.
+    range: ContributorRoles
     multivalued: true
     inlined: true
     inlined_as_list: true
