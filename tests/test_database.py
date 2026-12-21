@@ -55,7 +55,7 @@ ROWS_SLOT_CLASS = {
     "physical_feature_rows": "PhysicalFeature",
     "experimental_factor_rows": "ExperimentalFactor",
     "treatment_group_rows": "TreatmentGroup",
-    "treatment_group_factor_value_rows": "TreatmentGroupFactorValue",
+    "treatment_group_factor_value_association_rows": "TreatmentGroupFactorValueAssociation",
     "protocol_rows": "Protocol",
     "protocol_parameter_value_rows": "ProtocolParameterValue",
 }

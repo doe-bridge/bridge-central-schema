@@ -5,7 +5,7 @@ title: BRIDGE Experimental Design Module
 description: >-
   The classes that record an experiment's design: the variables it varies
   (ExperimentalFactor), the arms of the design (TreatmentGroup), the level
-  of each factor in each arm (TreatmentGroupFactorValue), and the
+  of each factor in each arm (TreatmentGroupFactorValueAssociation), and the
   procedures held constant for everything the experiment covers (Protocol
   and ProtocolParameterValue). A value someone chose lives here; a value
   someone observed stays a Measurement.
@@ -18,7 +18,7 @@ comments:
     and a held condition is a parameter value on a protocol, not a factor
     value. ISA's names map as Study Factor to ExperimentalFactor, the
     ISA-API's computed study group to TreatmentGroup, Factor Value to
-    TreatmentGroupFactorValue, and Protocol Parameter Value to
+    TreatmentGroupFactorValueAssociation, and Protocol Parameter Value to
     ProtocolParameterValue.
   - >-
     ISA attaches factor values to each sample row. Here the identical
@@ -32,7 +32,7 @@ comments:
     word for both granularities invites misreading.
   - >-
     This module answers issue #141 for chosen values: a varied chosen
-    value is a TreatmentGroupFactorValue, a held chosen value is a
+    value is a TreatmentGroupFactorValueAssociation, a held chosen value is a
     ProtocolParameterValue, and Measurement keeps only observed values.
     The greenhouse set to 25 Celsius is a ProtocolParameterValue; the
     greenhouse's logged 26.3 Celsius is a Measurement on the sample or
@@ -68,7 +68,7 @@ classes:
     comments:
       - >-
         A catalog entry. Each kind of varied thing is named once here, and
-        TreatmentGroupFactorValue rows point at it, so the ontology term
+        TreatmentGroupFactorValueAssociation rows point at it, so the ontology term
         for the factor is recorded once per factor, not once per level.
       - >-
         The ontology term is data (factor_ontology_term), not an enum
@@ -100,7 +100,7 @@ classes:
       - >-
         A sample points at exactly one treatment group. A group applies
         as many factors as it needs: a group receiving fertilizer and
-        pesticide is one group with two TreatmentGroupFactorValue rows,
+        pesticide is one group with two TreatmentGroupFactorValueAssociation rows,
         never two groups on one sample.
       - >-
         An observational experiment has no treatment groups, and its
@@ -123,7 +123,7 @@ classes:
       - description
       - part_of_experiment
 
-  TreatmentGroupFactorValue:
+  TreatmentGroupFactorValueAssociation:
     is_a: Thing
     description: >-
       The level of one factor in one treatment group: one ingredient of
@@ -247,7 +247,7 @@ slots:
     range: TreatmentGroup
     description: >-
       The treatment group a record belongs to. For a
-      TreatmentGroupFactorValue, the group whose recipe it itemizes. For a
+      TreatmentGroupFactorValueAssociation, the group whose recipe it itemizes. For a
       Sample, the arm the sample was assigned to.
     comments:
       - >-

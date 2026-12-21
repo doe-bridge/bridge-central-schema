@@ -103,7 +103,7 @@ classes:
       - physical_feature_rows
       - experimental_factor_rows
       - treatment_group_rows
-      - treatment_group_factor_value_rows
+      - treatment_group_factor_value_association_rows
       - protocol_rows
       - protocol_parameter_value_rows
 
@@ -339,12 +339,12 @@ slots:
     inlined: true
     inlined_as_list: true
 
-  treatment_group_factor_value_rows:
+  treatment_group_factor_value_association_rows:
     description: >-
-      The TreatmentGroupFactorValue records in this file or mock database.
-      Each item is one flat TreatmentGroupFactorValue record, which becomes
-      one row of the TreatmentGroupFactorValue table.
-    range: TreatmentGroupFactorValue
+      The TreatmentGroupFactorValueAssociation records in this file or mock database.
+      Each item is one flat TreatmentGroupFactorValueAssociation record, which becomes
+      one row of the TreatmentGroupFactorValueAssociation table.
+    range: TreatmentGroupFactorValueAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true

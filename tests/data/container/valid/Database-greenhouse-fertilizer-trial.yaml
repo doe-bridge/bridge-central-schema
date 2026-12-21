@@ -31,7 +31,7 @@ treatment_group_rows:
     name: untreated control
     description: Plants receiving neither fertilizer nor pesticide.
     part_of_experiment: example:experiment-greenhouse-trial
-treatment_group_factor_value_rows:
+treatment_group_factor_value_association_rows:
   - treatment_group: example:group-fertilizer-and-pesticide
     factor: example:factor-fertilizer
     factor_value: "10"

@@ -69,7 +69,7 @@ treatment_group_rows:
       carbon dioxide.
     part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
 
-treatment_group_factor_value_rows:
+treatment_group_factor_value_association_rows:
   - treatment_group: example:group-spruce-plus-0
     factor: example:factor-spruce-temperature-differential
     factor_value: "+0 degrees C above ambient"
