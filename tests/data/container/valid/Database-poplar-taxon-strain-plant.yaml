@@ -7,6 +7,8 @@
 # Strain-poplar-besc-97.yaml, Strain-poplar-nisqually-1.yaml,
 # Genotype-besc-97-resequencing.yaml, Variant-poplar-chr14-snp.yaml,
 # GenotypeVariantAssociation-besc-97-chr14-snp.yaml,
+# TaxonName-populus-trichocarpa-common-name.yaml,
+# TaxonName-populus-trichocarpa-synonym.yaml,
 # Measurement-chr14-snp-allele-frequency.yaml and
 # Measurement-populus-trichocarpa-expected-genome-size.yaml.
 ncbi_taxon_rows:
@@ -20,6 +22,13 @@ ncbi_taxon_rows:
       - black cottonwood
       - western balsam poplar
     parent_taxon: NCBITaxon:3689
+taxon_name_rows:
+  - taxon: NCBITaxon:3694
+    name: western balsam poplar
+    name_class: common name
+  - taxon: NCBITaxon:3694
+    name: Populus balsamifera subsp. trichocarpa
+    name_class: synonym
 strain_rows:
   - id: example:strain-besc-97
     name: BESC-97
