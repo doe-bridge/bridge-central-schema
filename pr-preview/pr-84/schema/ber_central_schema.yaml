@@ -449,19 +449,13 @@ enums:
         text: heterozygous
         description: One copy of the alternate allele (GT 0/1).
         meaning: GENO:0000135
-      homozygous_alternate:
-        text: homozygous_alternate
-        description: Two copies of the alternate allele (GT 1/1).
+      homozygous:
+        text: homozygous
+        description: Two copies of the alternate allele (GT 1/1). A GenotypeVariant
+          row asserts the genotype carries the variant, so homozygous always means
+          the alternate allele; explicit reference calls (GT 0/0) are not recorded
+          as rows.
         meaning: GENO:0000136
-        aliases:
-        - homozygous
-      homozygous_reference:
-        text: homozygous_reference
-        description: No copy of the alternate allele (GT 0/0), when a call set states
-          reference calls explicitly.
-        meaning: GENO:0000136
-        aliases:
-        - homozygous
       hemizygous:
         text: hemizygous
         description: One allele present where only one can be (GT 1), as at a haploid
@@ -4074,7 +4068,8 @@ classes:
     comments:
     - 'An association row with no id, like Measurement: one row per (genotype, variant)
       pair. zygosity carries VCF''s GT field; with biallelic Variant records, 0/1
-      is heterozygous, 1/1 homozygous_alternate and 0/0 homozygous_reference.'
+      is heterozygous and 1/1 homozygous. An explicit reference call (GT 0/0) gets
+      no row: a row asserts the genotype carries the variant.'
     - 'Rows scale as genotypes times sites, so the same tiering as Variant applies:
       a genome-wide GT matrix stays in its call-set file, and GenotypeVariant rows
       record the calls that are referenced individually.'
@@ -4697,6 +4692,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-21T16:14:24'
+source_file_date: '2026-12-21T16:16:47'
 source_file_size: 1475
 
