@@ -619,6 +619,37 @@ enums:
       varietas:
         text: varietas
         meaning: TAXRANK:0000016
+  TaxonNameClassEnum:
+    name: TaxonNameClassEnum
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/TaxonNameClassEnum
+    description: The name classes NCBI uses in the name class field of names.dmp.
+      The values are the eleven classes present in the names.dmp downloaded 2026-12-21.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
+    see_also:
+    - https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_readme.txt
+    permissible_values:
+      acronym:
+        text: acronym
+      authority:
+        text: authority
+      blast name:
+        text: blast name
+      common name:
+        text: common name
+      equivalent name:
+        text: equivalent name
+      genbank common name:
+        text: genbank common name
+      in-part:
+        text: in-part
+      includes:
+        text: includes
+      scientific name:
+        text: scientific name
+      synonym:
+        text: synonym
+      type material:
+        text: type material
   ZygosityEnum:
     name: ZygosityEnum
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/ZygosityEnum
@@ -2169,6 +2200,7 @@ slots:
     - Strain
     - Genotype
     - Variant
+    - TaxonName
     - PhysicalFeature
     - Actor
     - FundingReference
@@ -2843,6 +2875,39 @@ slots:
     domain_of:
     - Variant
     range: string
+  taxon:
+    name: taxon
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/taxon
+    description: The NCBITaxon record this name belongs to.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
+    slot_uri: bridge_central_schema:taxon
+    owner: TaxonName
+    domain_of:
+    - TaxonName
+    range: NCBITaxon
+    required: true
+  unique_name:
+    name: unique_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/unique_name
+    description: The unique name variant from names.dmp, which NCBI fills only when
+      the name is not unique, such as Bacillus <firmicutes> for the bacterial genus.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
+    slot_uri: bridge_central_schema:unique_name
+    owner: TaxonName
+    domain_of:
+    - TaxonName
+    range: string
+  name_class:
+    name: name_class
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/name_class
+    description: The kind of name, from the name class field of names.dmp.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
+    slot_uri: bridge_central_schema:name_class
+    owner: TaxonName
+    domain_of:
+    - TaxonName
+    range: TaxonNameClassEnum
+    required: true
   genotype:
     name: genotype
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/genotype
@@ -5201,6 +5266,27 @@ slots:
     is_usage_slot: true
     usage_slot_name: name
     range: string
+  TaxonName_name:
+    name: TaxonName_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
+    description: The name as written in the name_txt field of names.dmp.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - label
+    - title
+    mappings:
+    - schema:name
+    is_a: name
+    domain: TaxonName
+    slot_uri: schema:name
+    alias: name
+    owner: TaxonName
+    domain_of:
+    - TaxonName
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
   PhysicalFeature_id:
     name: PhysicalFeature_id
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/id
@@ -6179,6 +6265,31 @@ classes:
         description: A human-readable label for the variant, such as Chr14:6906754
           G>A.
     class_uri: bridge_central_schema:Variant
+  TaxonName:
+    name: TaxonName
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/TaxonName
+    description: 'One name of an NCBITaxon record with its name class, as one row
+      of NCBI''s names.dmp: Populus trichocarpa has a scientific name, a synonym,
+      a common name, a genbank common name and two authority names.'
+    comments:
+    - 'An association row with no id, like GenotypeVariantAssociation: one row per
+      (taxon, name, name_class) triple, the same key names.dmp uses (#138).'
+    - NCBITaxon keeps name, the scientific name, and common_names for the taxon's
+      own row. TaxonName holds every name class, so synonyms and authorities load
+      without a slot for each class.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
+    is_a: Thing
+    slots:
+    - taxon
+    - TaxonName_name
+    - unique_name
+    - name_class
+    slot_usage:
+      name:
+        name: name
+        description: The name as written in the name_txt field of names.dmp.
+        required: true
+    class_uri: bridge_central_schema:TaxonName
   GenotypeVariantAssociation:
     name: GenotypeVariantAssociation
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/GenotypeVariantAssociation
@@ -7145,6 +7256,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-21T20:25:15'
+source_file_date: '2026-12-21T20:47:37'
 source_file_size: 2204
 
