@@ -36,8 +36,8 @@ prefixes:
   MIXS:
     prefix_prefix: MIXS
     prefix_reference: https://w3id.org/mixs/
-  edam:
-    prefix_prefix: edam
+  EDAM:
+    prefix_prefix: EDAM
     prefix_reference: http://edamontology.org/
   schema:
     prefix_prefix: schema
@@ -585,10 +585,14 @@ enums:
         description: Sequences assembled from DNA of mixed community and binned.
         meaning: MIXS:0010011
         title: Metagenome-Assembled Genome
+        aliases:
+        - MIMAG
       metagenome:
         text: metagenome
         description: Sequences assembled from DNA of mixed community.
         meaning: MIXS:0010007
+        aliases:
+        - MIMS
       metatranscriptome:
         text: metatranscriptome
         description: Sequences assembled from RNA of mixed community.
@@ -597,10 +601,14 @@ enums:
         description: Sequences assembled from DNA of single cell.
         meaning: MIXS:0010010
         title: Single Amplified Genome
+        aliases:
+        - Minimum Information About a Single Amplified Genome
       virus:
         text: virus
         description: Sequences assembled from uncultivated virus genome (DNA/RNA).
         meaning: MIXS:0010012
+        aliases:
+        - Minimum Information About an Uncultivated Virus Genome
       marker:
         text: marker
         description: Sequences from targeted region of DNA.
@@ -617,19 +625,22 @@ enums:
         text: bit_score
         description: A score normalised so that scores from different searches compare,
           in bits.
-        meaning: edam:data_2335
+        meaning: EDAM:data_2335
+        title: Bit score
       e_value:
         text: e_value
         description: Expected number of hits at least this good by chance.
-        meaning: edam:data_1667
+        meaning: EDAM:data_1667
+        title: E-value
       p_value:
         text: p_value
         description: Probability of a result at least this extreme by chance.
-        meaning: edam:data_1669
+        meaning: EDAM:data_1669
+        title: P-value
       score:
         text: score
         description: A tool-specific score of no more specific kind.
-        meaning: edam:data_1772
+        meaning: EDAM:data_1772
   MethodEnum:
     name: MethodEnum
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/MethodEnum
@@ -1661,7 +1672,7 @@ slots:
     comments:
     - key keeps the source spelling, so keys spelled differently can share one attribute_cv_id.
     examples:
-    - value: edam:data_1667
+    - value: EDAM:data_1667
       description: E-value. NMDC annotation nmdc:wfmgan-11-5xxrm214.2 spells this
         key e-value on Pfam hits (tests/data/valid/Attribute-002.yaml) and evalue
         on KO and EC hits (tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml).
@@ -3956,6 +3967,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-19T01:08:31'
+source_file_date: '2026-12-21T15:54:11'
 source_file_size: 1606
 
