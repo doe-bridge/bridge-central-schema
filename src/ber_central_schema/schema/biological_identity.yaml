@@ -136,13 +136,17 @@ classes:
       - >-
         Taxon-level facts, such as an expected genome size or a tolerated
         pressure range (nmdc:Organism's estimated_size and gc_content,
-        GOLD's per-organism measurements, Measurement-005), are plain
+        GOLD's per-organism measurements), are plain
         Measurements whose feature_of_interest is the taxon: the class is
         Measurable. A reference-scoped Measurement subclass, which would
         only have constrained feature_of_interest to a reference record,
         was judged not enough of an extension to warrant its own table in
         this first iteration; the same decision removed
         VariantMeasurement.
+      - >-
+        Measurement-populus-trichocarpa-expected-genome-size.yaml is a
+        Measurement of this kind, with NCBITaxon:3694 as its
+        feature_of_interest.
     structured_aliases:
       - literal_form: OrganismTaxon
         predicate: EXACT_SYNONYM

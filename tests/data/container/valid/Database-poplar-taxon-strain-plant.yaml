@@ -6,8 +6,9 @@
 # tests/data/valid/NCBITaxon-populus-trichocarpa.yaml,
 # Strain-poplar-besc-97.yaml, Strain-poplar-nisqually-1.yaml,
 # Genotype-besc-97-resequencing.yaml, Variant-poplar-chr14-snp.yaml,
-# GenotypeVariantAssociation-besc-97-chr14-snp.yaml and
-# Measurement-chr14-snp-allele-frequency.yaml.
+# GenotypeVariantAssociation-besc-97-chr14-snp.yaml,
+# Measurement-chr14-snp-allele-frequency.yaml and
+# Measurement-populus-trichocarpa-expected-genome-size.yaml.
 ncbi_taxon_rows:
   - id: NCBITaxon:3689
     name: Populus
@@ -64,6 +65,19 @@ measurement_rows:
   - observed_property: bridge_property:allele_frequency
     feature_of_interest: example:variant-chr14-6906754-g-a
     numeric_value: 0.41
+  # NCBI's expected genome size for the species targets the NCBITaxon
+  # record, which is Measurable, as in
+  # Measurement-populus-trichocarpa-expected-genome-size.yaml.
+  - observed_property: bridge_property:genome_size
+    feature_of_interest: NCBITaxon:3694
+    raw_value: "3694\t325911000\t488868000\t407389345\t4\tautomatic"
+    numeric_value: 407389345
+    minimum_numeric_value: 325911000
+    maximum_numeric_value: 488868000
+    unit: "{bp}"
+    source_system: NCBI Assembly reports
+    source_record_id: "3694"
+    source_field: expected_ungapped_length
 sample_rows:
   # An individual plant grown from the BESC-97 accession. It represents the
   # genotype, so sample_of points at the Strain; taxon is reached through
