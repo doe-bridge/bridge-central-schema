@@ -12,6 +12,8 @@ prefixes:
   linkml: https://w3id.org/linkml/
   nmdc: https://w3id.org/nmdc/
   basalt_schema: https://emsl-computing.github.io/BASALT-Schema/elements/
+  emsl.project: "https://bioregistry.io/emsl.project:"
+  jgi.proposal: "https://bioregistry.io/jgi.proposal:"
 
 default_prefix: bridge_central_schema
 default_range: string

@@ -625,12 +625,20 @@ enums:
         meaning: GENO:0000135
       homozygous_alternate:
         description: Two copies of the alternate allele (GT 1/1).
+        # GENO's homozygous (its label is the alias) does not distinguish
+        # which allele is doubled; the value name does.
         meaning: GENO:0000136
+        aliases:
+          - homozygous
       homozygous_reference:
         description: >-
           No copy of the alternate allele (GT 0/0), when a call set states
           reference calls explicitly.
+        # GENO's homozygous (its label is the alias) does not distinguish
+        # which allele is doubled; the value name does.
         meaning: GENO:0000136
+        aliases:
+          - homozygous
       hemizygous:
         description: >-
           One allele present where only one can be (GT 1), as at a haploid
@@ -641,3 +649,5 @@ enums:
           The variant is carried but the copy number is not stated (GT ./1
           or unknown).
         meaning: GENO:0000137
+        aliases:
+          - unspecified zygosity

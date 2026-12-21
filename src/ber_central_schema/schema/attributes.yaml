@@ -9,9 +9,10 @@ license: https://creativecommons.org/publicdomain/zero/1.0/
 prefixes:
   linkml: https://w3id.org/linkml/
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
-  edam: http://edamontology.org/
+  EDAM: http://edamontology.org/
   kb_cdm: http://kbase.github.io/cdm-schema/linkml/
   nmdc: https://w3id.org/nmdc/
+  schema: http://schema.org/
 default_prefix: bridge_central_schema
 default_range: string
 imports:
@@ -20,6 +21,10 @@ imports:
 classes:
   Attribute:
     class_uri: bridge_central_schema:Attribute
+    close_mappings:
+      - schema:PropertyValue
+    related_mappings:
+      - nmdc:AttributeValue
     title: Attribute
     description: One named value attached to a record by a consuming model.
     notes:
@@ -36,43 +41,68 @@ classes:
         Attribute listed inside another record does not repeat that record's id. A free-standing
         Attribute row, such as a row of the Attribute table loaded on its own, must fill
         feature_of_interest, or nothing says which record the row describes.
-      - This module imports core only for the feature_of_interest slot, so it still has no
-        dependency on the Measurement module.
+      - This module imports core only for the feature_of_interest and numeric_value slots, so it
+        still has no dependency on the Measurement module.
+      - A key should not be the name of a slot on the class of the record that feature_of_interest
+        names. When that class has a slot for the fact, the value goes in the slot, not in an
+        Attribute.
     slots:
       - feature_of_interest
-    attributes:
+      - key
+      - value
+      - attribute_cv_id
+      - numeric_value
+    slot_usage:
       key:
-        slot_uri: bridge_central_schema:key
-        title: Key
-        range: string
         required: true
-        description: Source-reported attribute name, unnormalized (for example a GFF tag or metadata key).
       value:
-        slot_uri: bridge_central_schema:value
-        title: Value
-        range: string
         required: true
-        description: >-
-          The source's text for one value, as a string: not typed or normalized, with any escaping
-          the source format defines decoded (a GFF3 %2C is stored as a comma).
-      attribute_cv_id:
-        slot_uri: bridge_central_schema:attribute_cv_id
-        title: Attribute CV ID
-        range: uriorcurie
-        description: >-
-          A CURIE for what the key means, from an ontology or controlled vocabulary, for example
-          edam:data_1667 (E-value) for both e-value and
-          evalue. key keeps the source spelling either way.
-        exact_mappings:
-          - kb_cdm:attribute_cv_id
       numeric_value:
-        slot_uri: bridge_central_schema:numeric_value
-        title: Numeric value
-        range: double
         description: >-
           value read as a number, only for keys known to be numeric. value
           keeps the source text, so 3.4e-28 and 3.40E-28 stay distinguishable.
         exact_mappings:
           - kb_cdm:numeric_value
-        close_mappings:
-          - nmdc:has_numeric_value
+
+slots:
+  key:
+    title: Key
+    range: string
+    description: Source-reported attribute name, unnormalized.
+    related_mappings:
+      - schema:name
+    examples:
+      - value: Name
+        description: >-
+          A GFF3 attribute tag, from a Pfam hit in the NMDC annotation file
+          nmdc_wfmgan-11-5xxrm214.2_pfam.gff (tests/data/valid/Attribute-001.yaml).
+      - value: samp_store_temp
+        description: >-
+          A metadata key, here a MIxS slot name, from NMDC biosample nmdc:bsm-11-03dy0348
+          (tests/data/container/valid/Database-attribute-sample-sheet.yaml).
+  value:
+    title: Value
+    range: string
+    description: >-
+      The source's text for one value, as a string: not typed or normalized, with any escaping
+      the source format defines decoded.
+    comments:
+      - GFF3 writes a comma inside an attribute value as %2C. value stores the comma.
+    close_mappings:
+      - schema:value
+  attribute_cv_id:
+    title: Attribute CV ID
+    range: uriorcurie
+    description: A CURIE for what the key means, from an ontology or controlled vocabulary.
+    comments:
+      - key keeps the source spelling, so keys spelled differently can share one attribute_cv_id.
+    examples:
+      - value: EDAM:data_1667
+        description: >-
+          E-value. NMDC annotation nmdc:wfmgan-11-5xxrm214.2 spells this key e-value on Pfam hits
+          (tests/data/valid/Attribute-002.yaml) and evalue on KO and EC hits
+          (tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml). Both take this CURIE.
+    exact_mappings:
+      - kb_cdm:attribute_cv_id
+    close_mappings:
+      - schema:propertyID
