@@ -1,0 +1,8 @@
+# A third plant trait, pre-composed and numeric.
+property_label: leaf length
+feature_of_interest: example:plant-001
+trait_term: TO:0000135 # leaf length
+raw_value: "87.2"
+numeric_value: 87.2
+unit: mm
+observed_time: "2026-05-01"

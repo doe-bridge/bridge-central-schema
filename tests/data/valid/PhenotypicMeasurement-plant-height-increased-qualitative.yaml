@@ -1,0 +1,9 @@
+# The qualitative third of the plant height set: the same trait as the
+# pre- and postcomposed examples, scored against a control instead of
+# measured. The finding is the value, so it goes in coded_value.
+property_label: plant height
+feature_of_interest: example:plant-001
+trait_term: TO:0000207 # plant height
+raw_value: increased relative to the control line
+coded_value: PATO:0000570 # increased height
+value_role: interpreted

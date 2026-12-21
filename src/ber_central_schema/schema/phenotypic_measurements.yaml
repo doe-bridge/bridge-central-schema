@@ -73,6 +73,8 @@ slots:
           (whole plant) + PATO:0000119 (height)
       - value: TO:0000552
         description: shoot dry weight
+      - value: TO:0000135
+        description: leaf length
       - value: METPO:1000306
         description: temperature range, for a microbial growth
           temperature range as GOLD reports it
