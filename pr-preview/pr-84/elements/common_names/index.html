@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/reference_publication/">
+        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/common_names/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: reference_publication - ber-central-schema</title>
+        <title>Slot: common_names - ber-central-schema</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-reference_publication" class="md-skip">
+        <a href="#slot-common_names" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: reference_publication
+              Slot: common_names
             
           </span>
         </div>
@@ -501,10 +501,10 @@
   
 
 
-<h1 id="slot-reference_publication">Slot: reference_publication</h1>
-<p><em>A publication, genome report or database record describing this line, taxon or genotype, as a DOI, PMID or URL, following the MIxS ref_biomaterial pattern.</em></p>
+<h1 id="slot-common_names">Slot: common_names</h1>
+<p><em>The common (vernacular) names of the taxon. Multivalued because names.dmp holds one row per name and a taxon can have several: Populus trichocarpa has black cottonwood and western balsam poplar. Loads take the common name and genbank common name classes.</em></p>
 <div>
-<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/reference_publication">bridge_central_schema:reference_publication</a></p>
+<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/common_names">bridge_central_schema:common_names</a></p>
 <!-- no inheritance hierarchy -->
 <h2 id="applicable-classes">Applicable Classes</h2>
 <table>
@@ -517,13 +517,8 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../Strain/">Strain</a></td>
-<td>A named genetic line of organisms within one taxon, maintained and propagated...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Genotype/">Genotype</a></td>
-<td>Information about the genetic makeup of a line: a genomic background plus the...</td>
+<td><a href="../NCBITaxon/">NCBITaxon</a></td>
+<td>An entry in the NCBI Taxonomy: the reference identity shared by everything cl...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -540,11 +535,11 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../Uriorcurie/">Uriorcurie</a></td>
+<td><a href="../String/">String</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Strain/">Strain</a>, <a href="../Genotype/">Genotype</a></td>
+<td><a href="../NCBITaxon/">NCBITaxon</a></td>
 </tr>
 <tr>
 <td>### Cardinality and Requirements</td>
@@ -582,32 +577,32 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>bridge_central_schema:reference_publication</td>
+<td>bridge_central_schema:common_names</td>
 </tr>
 <tr>
 <td>native</td>
-<td>bridge_central_schema:reference_publication</td>
+<td>bridge_central_schema:common_names</td>
 </tr>
 <tr>
-<td>close</td>
-<td>nmdc:ref_biomaterial, MIXS:0000025</td>
+<td>exact</td>
+<td>dwc:vernacularName</td>
 </tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publication</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A publication, genome report or database record describing this line,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">taxon or genotype, as a DOI, PMID or URL, following the MIxS ref_biomaterial pattern.</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">common_names</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">common</span><span class="nv"> </span><span class="s">(vernacular)</span><span class="nv"> </span><span class="s">names</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">taxon.</span><span class="nv"> </span><span class="s">Multivalued</span><span class="nv"> </span><span class="s">because</span><span class="nv"> </span><span class="s">names.dmp</span>
+<span class="w">  </span><span class="s">holds</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">row</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">taxon</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">have</span><span class="nv"> </span><span class="s">several:</span><span class="nv"> </span><span class="s">Populus</span><span class="nv"> </span><span class="s">trichocarpa</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">black</span>
+<span class="w">  </span><span class="s">cottonwood</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">western</span><span class="nv"> </span><span class="s">balsam</span><span class="nv"> </span><span class="s">poplar.</span><span class="nv"> </span><span class="s">Loads</span><span class="nv"> </span><span class="s">take</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">common</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">genbank</span><span class="nv"> </span><span class="s">common</span>
+<span class="w">  </span><span class="s">name</span><span class="nv"> </span><span class="s">classes.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">close_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmdc:ref_biomaterial</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIXS:0000025</span>
+<span class="nt">exact_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dwc:vernacularName</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strain</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCBITaxon</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>

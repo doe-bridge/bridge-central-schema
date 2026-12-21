@@ -333,13 +333,13 @@
 
 
 
-      Strain : derived_from_strain
+      Strain : derived_from_strains
 
 
 
 
 
-        Strain --&gt; "*" Strain : derived_from_strain
+        Strain --&gt; "*" Strain : derived_from_strains
         click Strain href "../Strain/"
 
 
@@ -350,7 +350,7 @@
 
       Strain : name
 
-      Strain : reference_publication
+      Strain : reference_publications
 
       Strain : source_accessions
 
@@ -392,7 +392,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../derived_from_strain/">derived_from_strain</a></td>
+<td><a href="../derived_from_strains/">derived_from_strains</a></td>
 <td>* <br/> <a href="./">Strain</a></td>
 <td>The strains this strain was derived from: the pedigree parents of a cross, th...</td>
 <td>direct</td>
@@ -410,7 +410,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../reference_publication/">reference_publication</a></td>
+<td><a href="../reference_publications/">reference_publications</a></td>
 <td>* <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
 <td>A publication, genome report or database record describing this line, taxon o...</td>
 <td>direct</td>
@@ -436,13 +436,13 @@
 <tbody>
 <tr>
 <td><a href="./">Strain</a></td>
-<td><a href="../derived_from_strain/">derived_from_strain</a></td>
+<td><a href="../derived_from_strains/">derived_from_strains</a></td>
 <td>range</td>
 <td><a href="./">Strain</a></td>
 </tr>
 <tr>
 <td><a href="../Genotype/">Genotype</a></td>
-<td><a href="../genotype_of/">genotype_of</a></td>
+<td><a href="../genotype_of_strains/">genotype_of_strains</a></td>
 <td>range</td>
 <td><a href="./">Strain</a></td>
 </tr>
@@ -459,7 +459,7 @@
 <li>GENO:0000112 defines a strain or breed as organisms "bred or experimentally manipulated with the goal of being genetically identical". This class also takes lines maintained and named without being isogenic: a heterogeneous landrace accession is a Strain.</li>
 <li>An isolate (the lineage from one isolation event, possibly not yet designated) and a strain (the named, propagated identity) share this class; an isolate's name goes in name or alternative_names, where nmdc-schema uses a separate isolate_name slot.</li>
 <li>The material individuals and portions of a line are Samples whose sample_of points at the Strain; a Sample whose line is unknown points sample_of at the NCBITaxon. The act that creates a line can be recorded as a Process whose has_input is the parent Strain or source Sample and whose has_output is the new Strain.</li>
-<li>Examples. A microbial isolate: id example:strain-shewanella-pv-4, name PV-4, classified_as NCBITaxon:359303 (Shewanella loihica), alternative_names [DSM 17748], source_accessions [atcc:BAA-1088]. A plant germplasm accession: id example:strain-besc-97, name BESC-97, classified_as NCBITaxon:3694 (Populus trichocarpa). An engineered derivative of PV-4 would be a new Strain whose derived_from_strain names example:strain-shewanella-pv-4 and whose classified_as stays NCBITaxon:359303. Full records are in tests/data/valid (Strain-*.yaml).</li>
+<li>Examples. A microbial isolate: id example:strain-shewanella-pv-4, name PV-4, classified_as NCBITaxon:359303 (Shewanella loihica), alternative_names [DSM 17748], source_accessions [atcc:BAA-1088]. A plant germplasm accession: id example:strain-besc-97, name BESC-97, classified_as NCBITaxon:3694 (Populus trichocarpa). An engineered derivative of PV-4 would be a new Strain whose derived_from_strains names example:strain-shewanella-pv-4 and whose classified_as stays NCBITaxon:359303. Full records are in tests/data/valid (Strain-*.yaml).</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -518,7 +518,7 @@
 <span class="w">  </span><span class="s">NCBITaxon:359303</span><span class="nv"> </span><span class="s">(Shewanella</span><span class="nv"> </span><span class="s">loihica),</span><span class="nv"> </span><span class="s">alternative_names</span><span class="nv"> </span><span class="s">[DSM</span><span class="nv"> </span><span class="s">17748],</span><span class="nv"> </span><span class="s">source_accessions</span>
 <span class="w">  </span><span class="s">[atcc:BAA-1088].</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">plant</span><span class="nv"> </span><span class="s">germplasm</span><span class="nv"> </span><span class="s">accession:</span><span class="nv"> </span><span class="s">id</span><span class="nv"> </span><span class="s">example:strain-besc-97,</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">BESC-97,</span>
 <span class="w">  </span><span class="s">classified_as</span><span class="nv"> </span><span class="s">NCBITaxon:3694</span><span class="nv"> </span><span class="s">(Populus</span><span class="nv"> </span><span class="s">trichocarpa).</span><span class="nv"> </span><span class="s">An</span><span class="nv"> </span><span class="s">engineered</span><span class="nv"> </span><span class="s">derivative</span><span class="nv"> </span><span class="s">of</span>
-<span class="w">  </span><span class="s">PV-4</span><span class="nv"> </span><span class="s">would</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">Strain</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">derived_from_strain</span><span class="nv"> </span><span class="s">names</span><span class="nv"> </span><span class="s">example:strain-shewanella-pv-4</span>
+<span class="w">  </span><span class="s">PV-4</span><span class="nv"> </span><span class="s">would</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">Strain</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">derived_from_strains</span><span class="nv"> </span><span class="s">names</span><span class="nv"> </span><span class="s">example:strain-shewanella-pv-4</span>
 <span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">classified_as</span><span class="nv"> </span><span class="s">stays</span><span class="nv"> </span><span class="s">NCBITaxon:359303.</span><span class="nv"> </span><span class="s">Full</span><span class="nv"> </span><span class="s">records</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">tests/data/valid</span>
 <span class="w">  </span><span class="s">(Strain-*.yaml).'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
@@ -561,10 +561,10 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classified_as</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived_from_strain</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived_from_strains</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alternative_names</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_accessions</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publication</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publications</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
@@ -594,7 +594,7 @@
 <span class="w">  </span><span class="s">NCBITaxon:359303</span><span class="nv"> </span><span class="s">(Shewanella</span><span class="nv"> </span><span class="s">loihica),</span><span class="nv"> </span><span class="s">alternative_names</span><span class="nv"> </span><span class="s">[DSM</span><span class="nv"> </span><span class="s">17748],</span><span class="nv"> </span><span class="s">source_accessions</span>
 <span class="w">  </span><span class="s">[atcc:BAA-1088].</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">plant</span><span class="nv"> </span><span class="s">germplasm</span><span class="nv"> </span><span class="s">accession:</span><span class="nv"> </span><span class="s">id</span><span class="nv"> </span><span class="s">example:strain-besc-97,</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">BESC-97,</span>
 <span class="w">  </span><span class="s">classified_as</span><span class="nv"> </span><span class="s">NCBITaxon:3694</span><span class="nv"> </span><span class="s">(Populus</span><span class="nv"> </span><span class="s">trichocarpa).</span><span class="nv"> </span><span class="s">An</span><span class="nv"> </span><span class="s">engineered</span><span class="nv"> </span><span class="s">derivative</span><span class="nv"> </span><span class="s">of</span>
-<span class="w">  </span><span class="s">PV-4</span><span class="nv"> </span><span class="s">would</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">Strain</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">derived_from_strain</span><span class="nv"> </span><span class="s">names</span><span class="nv"> </span><span class="s">example:strain-shewanella-pv-4</span>
+<span class="w">  </span><span class="s">PV-4</span><span class="nv"> </span><span class="s">would</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">Strain</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">derived_from_strains</span><span class="nv"> </span><span class="s">names</span><span class="nv"> </span><span class="s">example:strain-shewanella-pv-4</span>
 <span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">classified_as</span><span class="nv"> </span><span class="s">stays</span><span class="nv"> </span><span class="s">NCBITaxon:359303.</span><span class="nv"> </span><span class="s">Full</span><span class="nv"> </span><span class="s">records</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">tests/data/valid</span>
 <span class="w">  </span><span class="s">(Strain-*.yaml).'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
@@ -697,8 +697,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strain</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCBITaxon</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">derived_from_strain</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived_from_strain</span>
+<span class="w">  </span><span class="nt">derived_from_strains</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived_from_strains</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">strains</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">strain</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">derived</span><span class="nv"> </span><span class="s">from:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">pedigree</span><span class="nv"> </span><span class="s">parents</span><span class="nv"> </span><span class="s">of</span>
 <span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">cross,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">background</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">engineered</span><span class="nv"> </span><span class="s">mutant,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">strain</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">isolate</span>
 <span class="w">      </span><span class="s">was</span><span class="nv"> </span><span class="s">subcultured</span><span class="nv"> </span><span class="s">from.</span><span class="nv"> </span><span class="s">Named</span><span class="nv"> </span><span class="s">apart</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">Sample</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">derived_from,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">records</span>
@@ -738,8 +738,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strain</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">reference_publication</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publication</span>
+<span class="w">  </span><span class="nt">reference_publications</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_publications</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A publication, genome report or database record describing this line,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">taxon or genotype, as a DOI, PMID or URL, following the MIxS ref_biomaterial</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">pattern.</span>

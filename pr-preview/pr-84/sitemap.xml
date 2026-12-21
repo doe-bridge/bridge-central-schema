@@ -461,7 +461,7 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/common_name/</loc>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/common_names/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -513,7 +513,7 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/derived_from_strain/</loc>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/derived_from_strains/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -597,7 +597,7 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/genotype_of/</loc>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/genotype_of_strains/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -865,7 +865,7 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/reference_publication/</loc>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/reference_publications/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>

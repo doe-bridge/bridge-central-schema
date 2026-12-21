@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/derived_from_strain/">
+        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/genotype_of_strains/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: derived_from_strain - ber-central-schema</title>
+        <title>Slot: genotype_of_strains - ber-central-schema</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-derived_from_strain" class="md-skip">
+        <a href="#slot-genotype_of_strains" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: derived_from_strain
+              Slot: genotype_of_strains
             
           </span>
         </div>
@@ -431,17 +431,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#aliases" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Aliases
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -512,10 +501,10 @@
   
 
 
-<h1 id="slot-derived_from_strain">Slot: derived_from_strain</h1>
-<p><em>The strains this strain was derived from: the pedigree parents of a cross, the background line of an engineered mutant, or the strain an isolate was subcultured from. Named apart from Sample's derived_from, which records material lineage.</em></p>
+<h1 id="slot-genotype_of_strains">Slot: genotype_of_strains</h1>
+<p><em>The strains whose genetic makeup this genotype describes. More than one when independently derived lines carry the same genotype; empty for a designed genotype that no line carries yet.</em></p>
 <div>
-<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/derived_from_strain">bridge_central_schema:derived_from_strain</a></p>
+<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/genotype_of_strains">bridge_central_schema:genotype_of_strains</a></p>
 <!-- no inheritance hierarchy -->
 <h2 id="applicable-classes">Applicable Classes</h2>
 <table>
@@ -528,8 +517,8 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../Strain/">Strain</a></td>
-<td>A named genetic line of organisms within one taxon, maintained and propagated...</td>
+<td><a href="../Genotype/">Genotype</a></td>
+<td>Information about the genetic makeup of a line: a genomic background plus the...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -550,7 +539,7 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Strain/">Strain</a></td>
+<td><a href="../Genotype/">Genotype</a></td>
 </tr>
 <tr>
 <td>### Cardinality and Requirements</td>
@@ -572,12 +561,6 @@
 </tr>
 </tbody>
 </table>
-<h2 id="aliases">Aliases</h2>
-<ul>
-<li>parent line</li>
-<li>background</li>
-<li>pedigree parent</li>
-</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -594,35 +577,24 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>bridge_central_schema:derived_from_strain</td>
+<td>bridge_central_schema:genotype_of_strains</td>
 </tr>
 <tr>
 <td>native</td>
-<td>bridge_central_schema:derived_from_strain</td>
-</tr>
-<tr>
-<td>close</td>
-<td>prov:wasDerivedFrom</td>
+<td>bridge_central_schema:genotype_of_strains</td>
 </tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived_from_strain</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">strains</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">strain</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">derived</span><span class="nv"> </span><span class="s">from:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">pedigree</span><span class="nv"> </span><span class="s">parents</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span>
-<span class="w">  </span><span class="s">cross,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">background</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">engineered</span><span class="nv"> </span><span class="s">mutant,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">strain</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">isolate</span><span class="nv"> </span><span class="s">was</span>
-<span class="w">  </span><span class="s">subcultured</span><span class="nv"> </span><span class="s">from.</span><span class="nv"> </span><span class="s">Named</span><span class="nv"> </span><span class="s">apart</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">Sample</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">derived_from,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">records</span><span class="nv"> </span><span class="s">material</span>
-<span class="w">  </span><span class="s">lineage.'</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">genotype_of_strains</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The strains whose genetic makeup this genotype describes. More than one</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">when independently derived lines carry the same genotype; empty for a designed genotype</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that no line carries yet.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">aliases</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parent line</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">background</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pedigree parent</span>
-<span class="nt">close_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prov:wasDerivedFrom</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strain</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Genotype</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strain</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>

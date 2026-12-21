@@ -2645,9 +2645,9 @@ slots:
     domain_of:
     - NCBITaxon
     range: TaxonRankEnum
-  common_name:
-    name: common_name
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/common_name
+  common_names:
+    name: common_names
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/common_names
     description: 'The common (vernacular) names of the taxon. Multivalued because
       names.dmp holds one row per name and a taxon can have several: Populus trichocarpa
       has black cottonwood and western balsam poplar. Loads take the common name and
@@ -2655,7 +2655,7 @@ slots:
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
     exact_mappings:
     - dwc:vernacularName
-    slot_uri: bridge_central_schema:common_name
+    slot_uri: bridge_central_schema:common_names
     owner: NCBITaxon
     domain_of:
     - NCBITaxon
@@ -2694,9 +2694,9 @@ slots:
     - Strain
     range: NCBITaxon
     required: true
-  derived_from_strain:
-    name: derived_from_strain
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/derived_from_strain
+  derived_from_strains:
+    name: derived_from_strains
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/derived_from_strains
     description: 'The strains this strain was derived from: the pedigree parents of
       a cross, the background line of an engineered mutant, or the strain an isolate
       was subcultured from. Named apart from Sample''s derived_from, which records
@@ -2708,7 +2708,7 @@ slots:
     - pedigree parent
     close_mappings:
     - prov:wasDerivedFrom
-    slot_uri: bridge_central_schema:derived_from_strain
+    slot_uri: bridge_central_schema:derived_from_strains
     owner: Strain
     domain_of:
     - Strain
@@ -2738,14 +2738,14 @@ slots:
     - Strain
     range: uriorcurie
     multivalued: true
-  genotype_of:
-    name: genotype_of
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/genotype_of
+  genotype_of_strains:
+    name: genotype_of_strains
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/genotype_of_strains
     description: The strains whose genetic makeup this genotype describes. More than
       one when independently derived lines carry the same genotype; empty for a designed
       genotype that no line carries yet.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
-    slot_uri: bridge_central_schema:genotype_of
+    slot_uri: bridge_central_schema:genotype_of_strains
     owner: Genotype
     domain_of:
     - Genotype
@@ -2878,9 +2878,9 @@ slots:
     domain_of:
     - GenotypeVariantAssociation
     range: ZygosityEnum
-  reference_publication:
-    name: reference_publication
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/reference_publication
+  reference_publications:
+    name: reference_publications
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/reference_publications
     description: A publication, genome report or database record describing this line,
       taxon or genotype, as a DOI, PMID or URL, following the MIxS ref_biomaterial
       pattern.
@@ -2888,7 +2888,7 @@ slots:
     close_mappings:
     - nmdc:ref_biomaterial
     - MIXS:0000025
-    slot_uri: bridge_central_schema:reference_publication
+    slot_uri: bridge_central_schema:reference_publications
     owner: Genotype
     domain_of:
     - Strain
@@ -5931,7 +5931,7 @@ classes:
       not a mirror of the whole hierarchy.'
     - 'Slots mirror what the NCBI taxdump publishes, so rows load from it without
       invented values (#138): id, parent_taxon and taxon_rank come from nodes.dmp,
-      and name and common_name from names.dmp rows (name classes scientific name,
+      and name and common_names from names.dmp rows (name classes scientific name,
       common name and genbank common name). Fields NCBI does not publish, such as
       a genus or specific-epithet field, are not slots here.'
     - The id is the NCBI Taxonomy CURIE, such as NCBITaxon:3694 for Populus trichocarpa,
@@ -5982,7 +5982,7 @@ classes:
     slots:
     - NCBITaxon_name
     - taxon_rank
-    - common_name
+    - common_names
     - parent_taxon
     - id
     slot_usage:
@@ -6017,7 +6017,7 @@ classes:
       classified_as NCBITaxon:359303 (Shewanella loihica), alternative_names [DSM
       17748], source_accessions [atcc:BAA-1088]. A plant germplasm accession: id example:strain-besc-97,
       name BESC-97, classified_as NCBITaxon:3694 (Populus trichocarpa). An engineered
-      derivative of PV-4 would be a new Strain whose derived_from_strain names example:strain-shewanella-pv-4
+      derivative of PV-4 would be a new Strain whose derived_from_strains names example:strain-shewanella-pv-4
       and whose classified_as stays NCBITaxon:359303. Full records are in tests/data/valid
       (Strain-*.yaml).'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
@@ -6060,10 +6060,10 @@ classes:
     - Strain_name
     - description
     - classified_as
-    - derived_from_strain
+    - derived_from_strains
     - alternative_names
     - source_accessions
-    - reference_publication
+    - reference_publications
     - id
     slot_usage:
       name:
@@ -6075,8 +6075,9 @@ classes:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Genotype
     description: 'Information about the genetic makeup of a line: a genomic background
       plus the variations known relative to it. A Genotype is a description, not material.
-      The line it describes is a Strain, named by genotype_of; the material individuals
-      are Samples, which point sample_of at the Strain or taxon, never at a Genotype.'
+      The line it describes is a Strain, named by genotype_of_strains; the material
+      individuals are Samples, which point sample_of at the Strain or taxon, never
+      at a Genotype.'
     comments:
     - 'Revising the known variants makes a new Genotype record; the Strain it describes
       stays the same record. Strain and Genotype are many-to-many: independently derived
@@ -6086,13 +6087,13 @@ classes:
       that the Genotype describes.
     - 'Measurements target the thing they describe: an inbreeding coefficient or heterozygosity
       targets the Strain, an allele frequency targets the Variant, and call-set quality
-      stays with the dataset reference_publication points at.'
+      stays with the dataset reference_publications points at.'
     - Per-locus detail is GenotypeVariantAssociation rows. A genotype whose variation
-      complement is a whole dataset, such as resequencing variant calls, points reference_publication
+      complement is a whole dataset, such as resequencing variant calls, points reference_publications
       at the dataset.
-    - 'Example: id example:genotype-besc-97, name BESC-97 resequencing genotype, genotype_of
+    - 'Example: id example:genotype-besc-97, name BESC-97 resequencing genotype, genotype_of_strains
       [example:strain-besc-97], genomic_background example:strain-nisqually-1, and
-      reference_publication pointing at the resequencing variant dataset; individually
+      reference_publications pointing at the resequencing variant dataset; individually
       referenced calls become GenotypeVariantAssociation rows, the rest stay in the
       dataset''s files.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/biological_identity
@@ -6105,9 +6106,9 @@ classes:
     slots:
     - Genotype_name
     - description
-    - genotype_of
+    - genotype_of_strains
     - genomic_background
-    - reference_publication
+    - reference_publications
     - id
     slot_usage:
       name:
@@ -6134,7 +6135,7 @@ classes:
     - 'Variant rows are for sites referenced individually: queried loci, characterized
       mutations, sites carrying Measurement evidence. A bulk call set, such as hundreds
       of resequenced accessions by millions of sites, stays in its VCF or other data
-      file, pointed at by the describing Genotype''s reference_publication (a dataset
+      file, pointed at by the describing Genotype''s reference_publications (a dataset
       class can take that role once one lands); sites are promoted to rows when something
       needs to query them in place.'
     - 'A Variant states only what a VCF data line can: one alternate allele at one
@@ -7142,6 +7143,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-21T19:25:49'
+source_file_date: '2026-12-21T19:39:39'
 source_file_size: 2204
 
