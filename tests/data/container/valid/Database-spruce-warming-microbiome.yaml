@@ -39,7 +39,9 @@
 # survey (https://doi.org/10.3334/CDIAC/spruce.015, read 2026-12-18).
 # PECO:0007175 was verified 2026-12-21 against sqlite:obo:peco, label
 # "temperature exposure". No current PECO term was found for a carbon
-# dioxide regime, so that factor has no factor_ontology_term.
+# dioxide regime, so that factor carries only its bridge property term,
+# carbon dioxide concentration, added to terms/bridge_property.tsv for
+# this example.
 
 experimental_factor_rows:
   - id: example:factor-spruce-temperature-differential
@@ -48,10 +50,11 @@ experimental_factor_rows:
       Degrees Celsius above ambient applied to air and peat in an open
       enclosure.
     factor_property: bridge_property:temperature
-    factor_ontology_term: PECO:0007175
+    factor_term: PECO:0007175
   - id: example:factor-spruce-carbon-dioxide
     name: carbon dioxide regime
     description: Ambient or elevated carbon dioxide in the enclosure air.
+    factor_property: bridge_property:carbon_dioxide_concentration
 
 treatment_group_rows:
   - id: example:group-spruce-plus-0

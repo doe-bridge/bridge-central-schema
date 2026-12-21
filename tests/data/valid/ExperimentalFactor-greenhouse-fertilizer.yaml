@@ -5,4 +5,4 @@
 id: example:factor-fertilizer
 name: fertilizer
 description: NPK fertilizer added to the potting soil.
-factor_ontology_term: PECO:0007241
+factor_term: PECO:0007241

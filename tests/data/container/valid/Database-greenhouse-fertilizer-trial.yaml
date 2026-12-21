@@ -16,11 +16,11 @@ experimental_factor_rows:
   - id: example:factor-fertilizer
     name: fertilizer
     description: NPK fertilizer added to the potting soil.
-    factor_ontology_term: PECO:0007241
+    factor_term: PECO:0007241
   - id: example:factor-pesticide
     name: pesticide
     description: Pesticide sprayed on the leaves.
-    factor_ontology_term: PECO:0007167
+    factor_term: PECO:0007167
 treatment_group_rows:
   - id: example:group-fertilizer-and-pesticide
     name: fertilizer + pesticide

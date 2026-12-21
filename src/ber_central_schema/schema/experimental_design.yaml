@@ -99,10 +99,17 @@ classes:
         treatments.
       - >-
         A catalog entry. Each kind of varied thing is named once here, and
-        TreatmentGroupFactorValueAssociation rows point at it, so the ontology term
+        TreatmentGroupFactorValueAssociation rows point at it, so the term
         for the factor is recorded once per factor, not once per level.
       - >-
-        The ontology term is data (factor_ontology_term), not an enum
+        A factor must carry factor_property or factor_term, or both. A
+        name alone anchors the factor to no vocabulary, so nothing can
+        be compared across sources. When neither the BRIDGE property
+        list nor an external ontology covers a factor, the property
+        list grows a term, as carbon dioxide concentration was added
+        for the SPRUCE example.
+      - >-
+        The ontology term is data (factor_term), not an enum
         meaning, so adding a factor or correcting a term does not need a
         schema release. The review of pull request #90 found retired and
         mismatched EO terms in a factor-type enum; a term recorded as data
@@ -140,7 +147,14 @@ classes:
       - name
       - description
       - factor_property
-      - factor_ontology_term
+      - factor_term
+    any_of:
+      - slot_conditions:
+          factor_property:
+            required: true
+      - slot_conditions:
+          factor_term:
+            required: true
     close_mappings:
       - EFO:0000001
       - OBI:0000750
@@ -288,10 +302,10 @@ slots:
       - >-
         Recommended rather than required, following the Measurement
         pattern: the list will not cover every factor, name always
-        carries the factor's label, and factor_ontology_term carries an
+        carries the factor's label, and factor_term carries an
         external term when one can be provided.
 
-  factor_ontology_term:
+  factor_term:
     range: uriorcurie
     description: >-
       An external ontology term for the factor, when one can be
