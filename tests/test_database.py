@@ -53,6 +53,11 @@ ROWS_SLOT_CLASS = {
     "data_transformation_rows": "DataTransformationProcess",
     "research_project_rows": "ResearchProject",
     "physical_feature_rows": "PhysicalFeature",
+    "experimental_factor_rows": "ExperimentalFactor",
+    "treatment_group_rows": "TreatmentGroup",
+    "treatment_group_factor_value_rows": "TreatmentGroupFactorValue",
+    "protocol_rows": "Protocol",
+    "protocol_parameter_value_rows": "ProtocolParameterValue",
 }
 # The list slots whose rows must each equal a single-record example in
 # tests/data/valid. The feature model examples are whole files that cite their

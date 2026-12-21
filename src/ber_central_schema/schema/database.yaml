@@ -43,6 +43,7 @@ imports:
   - process
   - research_project
   - physical_features
+  - experimental_design
 
 classes:
 
@@ -100,6 +101,11 @@ classes:
       - data_transformation_rows
       - research_project_rows
       - physical_feature_rows
+      - experimental_factor_rows
+      - treatment_group_rows
+      - treatment_group_factor_value_rows
+      - protocol_rows
+      - protocol_parameter_value_rows
 
 slots:
 
@@ -309,6 +315,55 @@ slots:
       The PhysicalFeature records in this file or mock database. Each item is one
       flat PhysicalFeature record, which becomes one row of the PhysicalFeature table.
     range: PhysicalFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  experimental_factor_rows:
+    description: >-
+      The ExperimentalFactor records in this file or mock database. Each
+      item is one flat ExperimentalFactor record, which becomes one row of
+      the ExperimentalFactor table.
+    range: ExperimentalFactor
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  treatment_group_rows:
+    description: >-
+      The TreatmentGroup records in this file or mock database. Each item
+      is one flat TreatmentGroup record, which becomes one row of the
+      TreatmentGroup table.
+    range: TreatmentGroup
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  treatment_group_factor_value_rows:
+    description: >-
+      The TreatmentGroupFactorValue records in this file or mock database.
+      Each item is one flat TreatmentGroupFactorValue record, which becomes
+      one row of the TreatmentGroupFactorValue table.
+    range: TreatmentGroupFactorValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  protocol_rows:
+    description: >-
+      The Protocol records in this file or mock database. Each item is one
+      flat Protocol record, which becomes one row of the Protocol table.
+    range: Protocol
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  protocol_parameter_value_rows:
+    description: >-
+      The ProtocolParameterValue records in this file or mock database.
+      Each item is one flat ProtocolParameterValue record, which becomes
+      one row of the ProtocolParameterValue table.
+    range: ProtocolParameterValue
     multivalued: true
     inlined: true
     inlined_as_list: true

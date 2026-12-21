@@ -1,0 +1,6 @@
+# Values are made up: the greenhouse fertilizer and pesticide trial used
+# to design this module in the 2026-12-21 discussion of issue #141.
+protocol: example:protocol-greenhouse-growth
+parameter_label: air temperature
+parameter_value: "25"
+unit: Cel

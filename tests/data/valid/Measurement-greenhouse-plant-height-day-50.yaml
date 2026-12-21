@@ -1,0 +1,8 @@
+# Values are made up: the greenhouse fertilizer and pesticide trial used
+# to design this module in the 2026-12-21 discussion of issue #141.
+property_label: plant height
+feature_of_interest: example:greenhouse-plant-01
+raw_value: "41"
+numeric_value: 41
+unit: cm
+observed_time: "2026-04-20"

@@ -1,0 +1,95 @@
+# Values are made up: the greenhouse fertilizer and pesticide trial used
+# to design the experimental_design module in the 2026-12-21 discussion of
+# issue #141. The sample and measurement rows repeat
+# tests/data/valid/Sample-greenhouse-plant-01.yaml,
+# Sample-greenhouse-plant-03.yaml and the two
+# Measurement-greenhouse-plant-height files. PECO terms verified
+# 2026-12-21 against sqlite:obo:peco.
+# Three arms of an incomplete two-factor design: both treatments,
+# fertilizer only, and an untreated control. Every group states a value
+# for every factor, so the zeros are stated facts. The held husbandry
+# (temperature, watering, light) is on the protocol, not in any group.
+experimental_factor_rows:
+  - id: example:factor-fertilizer
+    name: fertilizer
+    description: NPK fertilizer added to the potting soil.
+    factor_ontology_term: PECO:0007241
+  - id: example:factor-pesticide
+    name: pesticide
+    description: Pesticide sprayed on the leaves.
+    factor_ontology_term: PECO:0007167
+treatment_group_rows:
+  - id: example:group-fertilizer-and-pesticide
+    name: fertilizer + pesticide
+    description: Plants receiving both fertilizer and pesticide.
+    part_of_experiment: example:experiment-greenhouse-trial
+  - id: example:group-fertilizer-only
+    name: fertilizer only
+    description: Plants receiving fertilizer and no pesticide.
+    part_of_experiment: example:experiment-greenhouse-trial
+  - id: example:group-untreated-control
+    name: untreated control
+    description: Plants receiving neither fertilizer nor pesticide.
+    part_of_experiment: example:experiment-greenhouse-trial
+treatment_group_factor_value_rows:
+  - treatment_group: example:group-fertilizer-and-pesticide
+    factor: example:factor-fertilizer
+    factor_value: "10"
+    unit: g
+  - treatment_group: example:group-fertilizer-and-pesticide
+    factor: example:factor-pesticide
+    factor_value: "5"
+    unit: mL/L
+  - treatment_group: example:group-fertilizer-only
+    factor: example:factor-fertilizer
+    factor_value: "10"
+    unit: g
+  - treatment_group: example:group-fertilizer-only
+    factor: example:factor-pesticide
+    factor_value: "0"
+  - treatment_group: example:group-untreated-control
+    factor: example:factor-fertilizer
+    factor_value: "0"
+  - treatment_group: example:group-untreated-control
+    factor: example:factor-pesticide
+    factor_value: "0"
+protocol_rows:
+  - id: example:protocol-greenhouse-growth
+    name: greenhouse growth protocol
+    description: How every plant in the trial was grown, watered and lit.
+    part_of_experiment: example:experiment-greenhouse-trial
+protocol_parameter_value_rows:
+  - protocol: example:protocol-greenhouse-growth
+    parameter_label: air temperature
+    parameter_value: "25"
+    unit: Cel
+  - protocol: example:protocol-greenhouse-growth
+    parameter_label: watering frequency
+    parameter_value: "2"
+    unit: "/d"
+  - protocol: example:protocol-greenhouse-growth
+    parameter_label: light duration
+    parameter_value: "12"
+    unit: h/d
+sample_rows:
+  - id: example:greenhouse-plant-01
+    name: plant 01
+    associated_experiment: example:experiment-greenhouse-trial
+    treatment_group: example:group-fertilizer-and-pesticide
+  - id: example:greenhouse-plant-03
+    name: plant 03
+    associated_experiment: example:experiment-greenhouse-trial
+    treatment_group: example:group-untreated-control
+measurement_rows:
+  - property_label: plant height
+    feature_of_interest: example:greenhouse-plant-01
+    raw_value: "14"
+    numeric_value: 14
+    unit: cm
+    observed_time: "2026-03-13"
+  - property_label: plant height
+    feature_of_interest: example:greenhouse-plant-01
+    raw_value: "41"
+    numeric_value: 41
+    unit: cm
+    observed_time: "2026-04-20"

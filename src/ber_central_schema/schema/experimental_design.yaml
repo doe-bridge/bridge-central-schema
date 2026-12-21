@@ -1,0 +1,314 @@
+---
+id: https://w3id.org/ber-data/bridge-central-schema/experimental_design
+name: experimental_design
+title: BRIDGE Experimental Design Module
+description: >-
+  The classes that record an experiment's design: the variables it varies
+  (ExperimentalFactor), the arms of the design (TreatmentGroup), the level
+  of each factor in each arm (TreatmentGroupFactorValue), and the
+  procedures held constant for everything the experiment covers (Protocol
+  and ProtocolParameterValue). A value someone chose lives here; a value
+  someone observed stays a Measurement.
+license: Apache-2.0
+comments:
+  - >-
+    Mocked up 2026-12-21 from the treatment-group modeling discussion
+    around issue #141 and pull requests #89 and #90. The classes follow
+    the ISA model's split: a factor is only what the experiment varies,
+    and a held condition is a parameter value on a protocol, not a factor
+    value. ISA's names map as Study Factor to ExperimentalFactor, the
+    ISA-API's computed study group to TreatmentGroup, Factor Value to
+    TreatmentGroupFactorValue, and Protocol Parameter Value to
+    ProtocolParameterValue.
+  - >-
+    ISA attaches factor values to each sample row. Here the identical
+    combinations are normalized into one TreatmentGroup row that samples
+    point at, so a design is stated once however many samples share it.
+  - >-
+    The word condition is not used in class names. In lab usage, growth
+    conditions are individual parameters, such as a temperature or a light
+    regimen, while in the relational sketch this module started from,
+    EXPERIMENT_CONDITION meant the whole bundle of factor levels. The same
+    word for both granularities invites misreading.
+  - >-
+    This module answers issue #141 for chosen values: a varied chosen
+    value is a TreatmentGroupFactorValue, a held chosen value is a
+    ProtocolParameterValue, and Measurement keeps only observed values.
+    The greenhouse set to 25 Celsius is a ProtocolParameterValue; the
+    greenhouse's logged 26.3 Celsius is a Measurement on the sample or
+    the plot. Experiment does not need the Measurable mixin for either.
+see_also:
+  - https://github.com/doe-bridge/bridge-central-schema/issues/141
+  - https://github.com/doe-bridge/bridge-central-schema/pull/89
+  - https://github.com/doe-bridge/bridge-central-schema/pull/90
+  - https://isa-specs.readthedocs.io/en/latest/isamodel.html
+  - http://purl.obolibrary.org/obo/IAO_0000140
+  - http://purl.obolibrary.org/obo/IAO_0000109
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+  - measurements
+
+classes:
+
+  ExperimentalFactor:
+    is_a: Thing
+    mixins:
+      - Identified
+    description: >-
+      A variable an experiment deliberately varies across its treatment
+      groups, such as fertilizer dose or pesticide application.
+    comments:
+      - >-
+        A catalog entry. Each kind of varied thing is named once here, and
+        TreatmentGroupFactorValue rows point at it, so the ontology term
+        for the factor is recorded once per factor, not once per level.
+      - >-
+        The ontology term is data (factor_ontology_term), not an enum
+        meaning, so adding a factor or correcting a term does not need a
+        schema release. The review of pull request #90 found retired and
+        mismatched EO terms in a factor-type enum; a term recorded as data
+        can be fixed in place.
+      - >-
+        What was held constant is not a factor. It is a
+        ProtocolParameterValue.
+    aliases:
+      - study factor
+      - experimental variable
+      - independent variable
+    slots:
+      - id
+      - name
+      - description
+      - factor_ontology_term
+
+  TreatmentGroup:
+    is_a: Thing
+    mixins:
+      - Identified
+    description: >-
+      One arm of an experiment's design: the complete combination of
+      factor levels that a set of samples shares.
+    comments:
+      - >-
+        A sample points at exactly one treatment group. A group applies
+        as many factors as it needs: a group receiving fertilizer and
+        pesticide is one group with two TreatmentGroupFactorValue rows,
+        never two groups on one sample.
+      - >-
+        An observational experiment has no treatment groups, and its
+        samples leave treatment_group empty. Sample membership in the
+        experiment is associated_experiment, so no catch-all group is
+        minted.
+      - >-
+        A full crossing of two two-level factors is four groups. A design
+        that ran only three of those cells states three groups. The table
+        records which cells were run, and does not require the crossing
+        to be complete.
+    aliases:
+      - study group
+      - arm
+      - treatment combination
+      - design cell
+    slots:
+      - id
+      - name
+      - description
+      - part_of_experiment
+
+  TreatmentGroupFactorValue:
+    is_a: Thing
+    description: >-
+      The level of one factor in one treatment group: one ingredient of
+      the group's recipe, such as fertilizer at 10 grams of NPK or
+      pesticide at 0.
+    comments:
+      - >-
+        A group states a value for every factor of its experiment,
+        including the zeros. Pesticide 0 on the control group is a stated
+        fact, not a missing row, so a pivot of this table gives the full
+        design matrix with no gaps. The schema cannot enforce that
+        completeness; a container query can.
+      - >-
+        A row is identified by its treatment group and factor together,
+        so it is a Thing without the Identified mixin, like Measurement.
+    aliases:
+      - factor value
+      - factor level
+    slots:
+      - treatment_group
+      - factor
+      - factor_value
+      - unit
+    slot_usage:
+      treatment_group:
+        required: true
+      factor:
+        required: true
+    unique_keys:
+      treatment_group_factor:
+        unique_key_slots:
+          - treatment_group
+          - factor
+
+  Protocol:
+    is_a: Thing
+    mixins:
+      - Identified
+    description: >-
+      A named procedure applied the same way to everything it covers, such
+      as how every plant in a greenhouse trial was grown, watered and lit.
+    comments:
+      - >-
+        Holds what the experiment held constant. The individual settings
+        are ProtocolParameterValue rows, stated once on the protocol
+        rather than repeated in every treatment group.
+      - >-
+        A protocol hangs off its experiment through part_of_experiment,
+        which covers the common case of one husbandry protocol for the
+        whole experiment. A design that varies husbandry by group would
+        need a protocol slot on TreatmentGroup. That slot is not added
+        until a dataset needs it.
+    aliases:
+      - standard operating procedure
+      - growth protocol
+    slots:
+      - id
+      - name
+      - description
+      - part_of_experiment
+
+  ProtocolParameterValue:
+    is_a: Thing
+    description: >-
+      One held setting of a protocol: the parameter's name and the value
+      someone chose, such as an air temperature of 25 Celsius or a light
+      duration of 12 hours per day.
+    comments:
+      - >-
+        A chosen value, what the Information Artifact Ontology calls a
+        setting datum, not an observed one. An instrument's record of what
+        the setting actually was is a Measurement.
+      - >-
+        A row is identified by its protocol and parameter_label together,
+        so it is a Thing without the Identified mixin.
+    aliases:
+      - parameter value
+      - held condition
+      - husbandry setting
+    slots:
+      - protocol
+      - parameter_label
+      - parameter_ontology_term
+      - parameter_value
+      - unit
+    unique_keys:
+      protocol_parameter:
+        unique_key_slots:
+          - protocol
+          - parameter_label
+
+slots:
+
+  factor_ontology_term:
+    range: uriorcurie
+    description: >-
+      The ontology term naming what kind of factor this is, such as a PECO
+      exposure term.
+    comments:
+      - >-
+        Verify the term against its source ontology before a pull request,
+        as AGENTS.md asks. This slot is data, so the term validator does
+        not check it.
+    aliases:
+      - ontology iri
+
+  part_of_experiment:
+    range: uriorcurie
+    required: true
+    description: The Experiment this record belongs to.
+    comments:
+      - >-
+        Range stays uriorcurie until the experiments module in pull
+        request #89 merges, following the cross-module edge pattern there.
+      - >-
+        Sources that do not collect information at the experiment grain
+        have no rows in these tables, rather than rows with the slot
+        empty.
+
+  treatment_group:
+    range: TreatmentGroup
+    description: >-
+      The treatment group a record belongs to. For a
+      TreatmentGroupFactorValue, the group whose recipe it itemizes. For a
+      Sample, the arm the sample was assigned to.
+    comments:
+      - >-
+        Optional on Sample: samples in an observational experiment have
+        none. When a sample has one, the group's part_of_experiment must
+        name the sample's associated_experiment. A container query checks
+        that, because the schema cannot.
+    aliases:
+      - assigned group
+      - arm
+
+  factor:
+    range: ExperimentalFactor
+    description: The factor whose level this record states.
+
+  factor_value:
+    required: true
+    description: >-
+      The level of the factor as the source wrote it, such as 10 g NPK,
+      0, or none.
+    comments:
+      - >-
+        One text slot for the mockup. Splitting a parsed number and unit
+        from the source text, as Measurement does with raw_value and
+        numeric_value, can follow when real data needs it.
+
+  protocol:
+    range: Protocol
+    required: true
+    description: The protocol this setting belongs to.
+
+  parameter_label:
+    required: true
+    description: >-
+      The name of the held parameter, such as air temperature or watering
+      frequency.
+
+  parameter_ontology_term:
+    range: uriorcurie
+    description: >-
+      The ontology term naming the held parameter, when one is known.
+    comments:
+      - >-
+        Verify the term against its source ontology before a pull request,
+        as AGENTS.md asks. This slot is data, so the term validator does
+        not check it.
+
+  parameter_value:
+    required: true
+    description: >-
+      The chosen value of the parameter as the source wrote it, such as
+      25, 2, or 12.
+
+  associated_experiment:
+    range: uriorcurie
+    description: The Experiment this sample belongs to.
+    comments:
+      - >-
+        The membership edge. Every sample in an experiment's scope carries
+        it, whether or not the sample was assigned to a treatment group,
+        so observational samples connect to their experiment directly.
+      - >-
+        Range stays uriorcurie until the experiments module in pull
+        request #89 merges, following the cross-module edge pattern there.
