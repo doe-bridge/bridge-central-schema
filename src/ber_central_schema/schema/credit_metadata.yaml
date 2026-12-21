@@ -811,6 +811,10 @@ enums:
           what their role was. Use this value only when the source gives no role. If the source gives a role
           that matches another value in this enum, use that value instead.
         meaning: CRO:0000000
+        aliases:
+          # The exact CRO label, so `just validate-terms` can match the
+          # deliberately shorter value name (see AGENTS.md).
+          - contributor role
         exact_mappings:
           - loc.relator:ctb
         close_mappings:

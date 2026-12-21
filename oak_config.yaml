@@ -5,3 +5,7 @@ ontology_adapters:
   PECO: sqlite:obo:peco
   # EDAM's build keys terms as uppercase EDAM: CURIEs.
   EDAM: sqlite:obo:edam
+  # credit_metadata.yaml enum meanings (merged from main in #48).
+  OBI: sqlite:obo:obi
+  EFO: sqlite:obo:efo
+  CRO: sqlite:obo:cro
