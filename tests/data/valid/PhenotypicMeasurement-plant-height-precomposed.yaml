@@ -1,6 +1,4 @@
-# The pre-composed half of a matched pair with
-# PhenotypicMeasurement-plant-height-postcomposed.yaml: the same
-# measurement, trait stated as one term.
+# The pre-composed trait stated as one term.
 property_label: plant height
 feature_of_interest: example:plant-001
 trait_term: TO:0000207 # plant height
