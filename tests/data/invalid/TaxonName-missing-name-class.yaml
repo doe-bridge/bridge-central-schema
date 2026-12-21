@@ -1,0 +1,4 @@
+# Derived from TaxonName-populus-trichocarpa-common-name.yaml with the
+# required name_class removed, so validation fails for exactly one reason.
+taxon: NCBITaxon:3694
+name: western balsam poplar
