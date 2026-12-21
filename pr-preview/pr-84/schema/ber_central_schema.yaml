@@ -451,7 +451,6 @@ enums:
         meaning: GENO:0000135
       homozygous:
         text: homozygous
-        description: Two copies of the alternate allele (GT 1/1).
         meaning: GENO:0000136
       hemizygous:
         text: hemizygous
@@ -4689,6 +4688,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-21T16:17:48'
+source_file_date: '2026-12-21T16:20:47'
 source_file_size: 1475
 
