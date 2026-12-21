@@ -1,0 +1,9 @@
+# A free-standing Attribute row for the SPRUCE sample in
+# Sample-spruce-aug2016wew-plot4-d2.yaml. The key and value are that NMDC
+# biosample's collection_date (has_raw_value), kept as the source writes
+# it, read on 2026-12-18 from
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-13-4bfysc34 .
+# Sample has no slot for a collection date, so it is an Attribute.
+feature_of_interest: nmdc:bsm-13-4bfysc34
+key: collection_date
+value: "2016-08-23 00:00:00"
