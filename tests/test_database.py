@@ -27,15 +27,31 @@ CONTAINER_DATA = DATA / "container"
 VALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "valid").glob("*.yaml"))
 INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
 
-# Each Database list slot and the class of its rows.
+# Each Database list slot and the class whose single-record examples in
+# tests/data/valid its rows must match.
 ROWS_SLOT_CLASS = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
+    "credit_metadata_rows": "CreditMetadata",
+    "person_rows": "Person",
+    "organization_rows": "Organization",
+    "software_agent_rows": "SoftwareAgent",
+    "contributor_role_rows": "ContributorRoles",
+    "software_agent_rows": "SoftwareAgent",
     "attribute_rows": "Attribute",
+    "ncbi_taxon_rows": "NCBITaxon",
+    "strain_rows": "Strain",
+    "genotype_rows": "Genotype",
+    "variant_rows": "Variant",
+    "genotype_variant_association_rows": "GenotypeVariantAssociation",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
     "mat_process_rows": "MaterialTransformationProcess",
+    "data_generation_rows": "DataGenerationProcess",
+    "data_transformation_rows": "DataTransformationProcess",
+    "research_project_rows": "ResearchProject",
+    "physical_feature_rows": "PhysicalFeature",
 }
 # The list slots whose rows must each equal a single-record example in
 # tests/data/valid. The feature model examples are whole files that cite their
@@ -44,6 +60,11 @@ ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
     "attribute_rows": "Attribute",
+    "ncbi_taxon_rows": "NCBITaxon",
+    "strain_rows": "Strain",
+    "genotype_rows": "Genotype",
+    "variant_rows": "Variant",
+    "genotype_variant_association_rows": "GenotypeVariantAssociation",
 }
 
 
@@ -114,6 +135,50 @@ def test_main_schema_does_not_import_database(main_view):
 
 def test_database_is_the_only_tree_root_in_the_container(container_view):
     assert [c.name for c in container_view.all_classes().values() if c.tree_root] == ["Database"]
+
+
+# Identified classes that deliberately have no Database list, each with the
+# reason. Add a class here only when its rows never stand alone in a container
+# example, and remove it when that changes.
+# FundingReference and PermanentID stay nested in CreditMetadata until the
+# credit classes are flattened, which
+# https://github.com/doe-bridge/bridge-central-schema/issues/125 waits on.
+NO_DATABASE_LIST = {
+    "FundingReference": "inlined in the funding slot of CreditMetadata until the credit classes are flattened",
+    "PermanentID": "inlined in the related_identifiers slot of CreditMetadata until the credit classes are flattened",
+}
+
+
+def identified_classes_without_a_list(container_view):
+    """Concrete classes with an identifier slot that no Database list ranges over.
+
+    Abstract classes and mixins are skipped, because they never become rows of
+    their own. Classes with no identifier are skipped, because their records
+    only appear inlined in another record, as FeatureLocation does."""
+    listed = {container_view.induced_slot(s, "Database").range for s in container_view.class_slots("Database")}
+    missing = set()
+    for name, cls in container_view.all_classes().items():
+        if cls.abstract or cls.mixin or name == "Database":
+            continue
+        if any(container_view.induced_slot(s, name).identifier for s in container_view.class_slots(name)):
+            if name not in listed:
+                missing.add(name)
+    return missing
+
+
+def test_every_identified_class_has_a_database_list(container_view):
+    """A class whose records have their own id can be the range of a slot, and
+    gen-sqltables then makes that slot a foreign key. Without a Database list
+    for the class, no container example can hold the rows the key points at."""
+    missing = identified_classes_without_a_list(container_view) - set(NO_DATABASE_LIST)
+    assert not missing, f"identified classes with no Database list and no listed reason: {sorted(missing)}"
+
+
+def test_no_database_list_exceptions_are_current(container_view):
+    """Each exception names a class that exists and still has no list."""
+    still_needed = identified_classes_without_a_list(container_view)
+    stale = sorted(name for name in NO_DATABASE_LIST if name not in still_needed)
+    assert not stale, f"remove these from NO_DATABASE_LIST: {stale}"
 
 
 def test_database_rows_slots(container_view):

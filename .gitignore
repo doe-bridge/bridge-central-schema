@@ -142,3 +142,6 @@ dmypy.json
 .idea
 # Local vscode editor config
 .vscode
+
+# linkml-term-validator's refreshable label caches (just validate-terms).
+.linkml-term-validator-cache/
