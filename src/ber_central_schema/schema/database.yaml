@@ -20,7 +20,8 @@ comments:
     The list slots cover the classes this schema defines whose records can
     be rows of their own: Sample, Measurement, Attribute, NCBITaxon,
     Strain, Genotype, Variant, GenotypeVariant,
-    ContigCollection, Contig and SequenceFeature. An Attribute row in
+    ContigCollection, Contig, SequenceFeature and
+    MaterialTransformationProcess. An Attribute row in
     attribute_rows names the record it describes in feature_of_interest.
     FeatureLocation, LocationPart and AlignmentTarget get no list, because
     their records only appear inside another record.
