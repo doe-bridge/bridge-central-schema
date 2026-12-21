@@ -40,6 +40,7 @@ imports:
   - attributes
   - experiments
   - ber_feature_model
+  - credit_metadata
   - process
   - research_project
   - physical_features
@@ -82,9 +83,20 @@ classes:
       - measurement_rows
       - attribute_rows
       - experiment_rows
+      - ncbi_taxon_rows
+      - taxon_name_rows
+      - strain_rows
+      - genotype_rows
+      - variant_rows
+      - genotype_variant_association_rows
       - contig_collection_rows
       - contig_rows
       - feature_rows
+      - credit_metadata_rows
+      - person_rows
+      - organization_rows
+      - software_agent_rows
+      - contributor_role_rows
       - mat_process_rows
       - data_generation_rows
       - data_transformation_rows
@@ -157,6 +169,111 @@ slots:
       one SequenceFeature record, which becomes one row of the SequenceFeature
       table.
     range: SequenceFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  ncbi_taxon_rows:
+    description: >-
+      The NCBITaxon records in this file or mock database. Each item is
+      one flat NCBITaxon record, which becomes one row of the
+      NCBITaxon table.
+    range: NCBITaxon
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  credit_metadata_rows:
+    description: >-
+      The CreditMetadata records in this file or mock database. Each item is
+      one flat CreditMetadata record, which becomes one row of the
+      CreditMetadata table.
+    range: CreditMetadata
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  taxon_name_rows:
+    description: >-
+      The TaxonName records in this file or mock database. Each item is
+      one flat association record, which becomes one row of the
+      TaxonName table.
+    range: TaxonName
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  strain_rows:
+    description: >-
+      The Strain records in this file or mock database. Each item is one flat
+      Strain record, which becomes one row of the Strain table.
+    range: Strain
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  person_rows:
+    description: >-
+      The Person records in this file or mock database. Each item is one flat
+      Person record, which becomes one row of the Person table.
+    range: Person
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  genotype_rows:
+    description: >-
+      The Genotype records in this file or mock database. Each item is one
+      flat Genotype record, which becomes one row of the Genotype table.
+    range: Genotype
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  organization_rows:
+    description: >-
+      The Organization records in this file or mock database. Each item is one flat
+      Organization record, which becomes one row of the Organization table.
+    range: Organization
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  variant_rows:
+    description: >-
+      The Variant records in this file or mock database. Each item is one
+      flat Variant record, which becomes one row of the Variant table.
+    range: Variant
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  software_agent_rows:
+    description: >-
+      The SoftwareAgent records in this file or mock database. Each item is
+      one flat SoftwareAgent record, which becomes one row of the
+      SoftwareAgent table.
+    range: SoftwareAgent
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  genotype_variant_association_rows:
+    description: >-
+      The GenotypeVariantAssociation records in this file or mock database. Each item
+      is one flat association record, which becomes one row of the
+      GenotypeVariantAssociation table.
+    range: GenotypeVariantAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  contributor_role_rows:
+    description: >-
+      The ContributorRole records in this file or mock database. Each item is
+      one flat ContributorRole record, which becomes one row of the
+      ContributorRole table.
+    range: ContributorRoles
     multivalued: true
     inlined: true
     inlined_as_list: true

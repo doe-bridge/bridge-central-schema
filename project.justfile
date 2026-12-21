@@ -8,6 +8,11 @@
 raised-items:
   uv run python -m ber_central_schema.render_raised_items
 
+# Validate enum meanings against their source ontologies (see AGENTS.md).
+[group('model development')]
+validate-terms:
+  uv run python -m ber_central_schema.validate_terms
+
 # Write a pivot view over free-standing Attribute rows: just attribute-pivot ROWS.yaml VIEW [extra options]
 attribute-pivot rows view *args:
   uv run python -m ber_central_schema.attribute_pivot_view {{rows}} --view {{view}} {{args}}

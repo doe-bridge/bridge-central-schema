@@ -1,0 +1,6 @@
+# A free-standing Attribute row for the sample in Sample-grow-little-wind-river-surface-water.yaml.
+# The key and value are that NMDC biosample's collection_date, read 2026-12-18 from
+# https://api.microbiomedata.org/nmdcschema/biosample_set/nmdc:bsm-11-je8b1157 .
+feature_of_interest: nmdc:bsm-11-je8b1157
+key: collection_date
+value: "2019-07-30"

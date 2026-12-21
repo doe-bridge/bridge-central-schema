@@ -1,0 +1,10 @@
+# One names.dmp row for the bacterial genus Bacillus (tax_id 1386), from the
+# NCBI taxdump https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
+# downloaded 2026-12-21. The row reads:
+# 1386 | Bacillus | Bacillus <firmicutes> | scientific name |
+# NCBI fills the unique name because the stick insect genus Bacillus
+# (tax_id 55087) has the same name.
+taxon: NCBITaxon:1386
+name: Bacillus
+unique_name: Bacillus <firmicutes>
+name_class: scientific name
