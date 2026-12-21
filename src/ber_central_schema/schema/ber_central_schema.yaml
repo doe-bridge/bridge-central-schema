@@ -4,10 +4,7 @@ name: ber-central-schema
 title: BRIDGE Central Schema
 description: >-
   The central BRIDGE schema for harmonized cross-BER data access. Defines
-  shared base elements and composes domain modules (currently:
-  core.yaml, measurements.yaml, samples.yaml, biological_identity.yaml,
-  attributes.yaml, ber_feature_model.yaml, research_project.yaml,
-  process.yaml, and physical_features.yaml).
+  shared base elements and imports domain modules.
 license: Apache-2.0
 comments:
   - >-
