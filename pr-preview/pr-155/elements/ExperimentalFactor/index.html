@@ -229,15 +229,6 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#aliases">
-<span class="md-ellipsis">
-      
-        Aliases
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
 <a class="md-nav__link" href="#comments">
 <span class="md-ellipsis">
       
@@ -316,7 +307,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-experimentalfactor">Class: ExperimentalFactor</h1>
-<p><em>A variable an experiment deliberately varies across its treatment groups, such as fertilizer dose or pesticide application.</em></p>
+<p><em>An independent variable that an experiment deliberately varies across its treatment groups, with the intention of affecting what the experiment measures.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/ExperimentalFactor">bridge_central_schema:ExperimentalFactor</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -330,6 +321,8 @@
       ExperimentalFactor : description
 
       ExperimentalFactor : factor_ontology_term
+
+      ExperimentalFactor : factor_property
 
       ExperimentalFactor : id
 
@@ -373,9 +366,15 @@
 <td>direct</td>
 </tr>
 <tr>
+<td><a href="../factor_property/">factor_property</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
+<td>The BRIDGE property this factor varies, as a term from the BRIDGE property li...</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../factor_ontology_term/">factor_ontology_term</a></td>
 <td>0..1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td>The ontology term naming what kind of factor this is, such as a PECO exposure...</td>
+<td>An external ontology term for the factor, when one can be provided</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -399,14 +398,10 @@
 </tr>
 </tbody>
 </table>
-<h2 id="aliases">Aliases</h2>
-<ul>
-<li>study factor</li>
-<li>experimental variable</li>
-<li>independent variable</li>
-</ul>
 <h2 id="comments">Comments</h2>
 <ul>
+<li>Fertilizer dose and pesticide application are the factors of the greenhouse trial example; temperature differential and carbon dioxide regime are the factors of the SPRUCE example.</li>
+<li>The ISA model defines a factor as "an independent variable manipulated by the experimentalist with the intention to affect biological systems in a way that can be measured by an assay", wording NCIT:C164385 also carries. AGRO adds that "a factor is a general type or category of treatments", whose levels are the treatments.</li>
 <li>A catalog entry. Each kind of varied thing is named once here, and TreatmentGroupFactorValueAssociation rows point at it, so the ontology term for the factor is recorded once per factor, not once per level.</li>
 <li>The ontology term is data (factor_ontology_term), not an enum meaning, so adding a factor or correcting a term does not need a schema release. The review of pull request #90 found retired and mismatched EO terms in a factor-type enum; a term recorded as data can be fixed in place.</li>
 <li>What was held constant is not a factor. It is recorded on the process that applied it, through protocol_link and process_details.</li>
@@ -433,6 +428,14 @@
 <td>native</td>
 <td>bridge_central_schema:ExperimentalFactor</td>
 </tr>
+<tr>
+<td>related</td>
+<td>MIXS:0000008</td>
+</tr>
+<tr>
+<td>close</td>
+<td>EFO:0000001, OBI:0000750, NCIT:C164385, AGRO:00000341</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -440,9 +443,16 @@
 <h3 id="direct">Direct</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExperimentalFactor</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A variable an experiment deliberately varies across its treatment groups,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">such as fertilizer dose or pesticide application.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An independent variable that an experiment deliberately varies across</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its treatment groups, with the intention of affecting what the experiment measures.</span>
 <span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fertilizer dose and pesticide application are the factors of the greenhouse trial</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">example; temperature differential and carbon dioxide regime are the factors of the</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">SPRUCE example.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ISA model defines a factor as "an independent variable manipulated by the experimentalist</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">with the intention to affect biological systems in a way that can be measured by</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an assay", wording NCIT:C164385 also carries. AGRO adds that "a factor is a general</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">type or category of treatments", whose levels are the treatments.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A catalog entry. Each kind of varied thing is named once here, and TreatmentGroupFactorValueAssociation</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows point at it, so the ontology term for the factor is recorded once per factor,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not once per level.</span>
@@ -453,10 +463,33 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">What was held constant is not a factor. It is recorded on the process that applied</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it, through protocol_link and process_details.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">aliases</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study factor</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">experimental variable</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">independent variable</span>
+<span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">experimental factor</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The label of the close mappings EFO:0000001 and AGRO:00000341, of the related</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">mapping MIXS:0000008, and of NCIT:C164385 in title case.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EFO:0000001</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study factor</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ISA model's name for this content.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://isa-specs.readthedocs.io/en/latest/isamodel.html</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">experimental variable</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">independent variable</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BROAD_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Broader, because not every independent variable is deliberately varied by an experiment.</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">OBI's close mapping is labelled study design independent variable.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0000750</span>
+<span class="nt">close_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EFO:0000001</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0000750</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C164385</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AGRO:00000341</span>
+<span class="nt">related_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIXS:0000008</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">mixins</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified</span>
@@ -464,15 +497,23 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_property</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_ontology_term</span>
 </code></pre></div>
 </details>
 <h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExperimentalFactor</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A variable an experiment deliberately varies across its treatment groups,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">such as fertilizer dose or pesticide application.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An independent variable that an experiment deliberately varies across</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its treatment groups, with the intention of affecting what the experiment measures.</span>
 <span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fertilizer dose and pesticide application are the factors of the greenhouse trial</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">example; temperature differential and carbon dioxide regime are the factors of the</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">SPRUCE example.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ISA model defines a factor as "an independent variable manipulated by the experimentalist</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">with the intention to affect biological systems in a way that can be measured by</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an assay", wording NCIT:C164385 also carries. AGRO adds that "a factor is a general</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">type or category of treatments", whose levels are the treatments.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A catalog entry. Each kind of varied thing is named once here, and TreatmentGroupFactorValueAssociation</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows point at it, so the ontology term for the factor is recorded once per factor,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not once per level.</span>
@@ -483,10 +524,33 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">What was held constant is not a factor. It is recorded on the process that applied</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it, through protocol_link and process_details.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">aliases</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study factor</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">experimental variable</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">independent variable</span>
+<span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">experimental factor</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The label of the close mappings EFO:0000001 and AGRO:00000341, of the related</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">mapping MIXS:0000008, and of NCIT:C164385 in title case.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EFO:0000001</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study factor</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ISA model's name for this content.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://isa-specs.readthedocs.io/en/latest/isamodel.html</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">experimental variable</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">independent variable</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BROAD_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Broader, because not every independent variable is deliberately varied by an experiment.</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">OBI's close mapping is labelled study design independent variable.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0000750</span>
+<span class="nt">close_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EFO:0000001</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0000750</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C164385</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AGRO:00000341</span>
+<span class="nt">related_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIXS:0000008</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">mixins</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified</span>
@@ -559,16 +623,42 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TreatmentGroup</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">  </span><span class="nt">factor_property</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_property</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The BRIDGE property this factor varies, as a term from the BRIDGE</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property list.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The same controlled vocabulary observed_property draws from, so a factor and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a measurement of the same quantity share one term. terms/bridge_property.tsv</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">holds the ids, labels and definitions, and mappings/observed_property.sssom.tsv</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the external mappings. The SPRUCE example's temperature differential factor</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">carries bridge_property:temperature.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Recommended</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">required,</span><span class="nv"> </span><span class="s">following</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Measurement</span><span class="nv"> </span><span class="s">pattern:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">list</span>
+<span class="w">      </span><span class="s">will</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">cover</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">factor,</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">always</span><span class="nv"> </span><span class="s">carries</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">factor</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">label,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">factor_ontology_term</span>
+<span class="w">      </span><span class="s">carries</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">external</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">provided.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExperimentalFactor</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExperimentalFactor</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
+<span class="w">    </span><span class="nt">recommended</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^bridge_property:[a-z0-9_]+$</span>
 <span class="w">  </span><span class="nt">factor_ontology_term</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_ontology_term</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ontology term naming what kind of factor this is, such as a PECO</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">exposure term.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An external ontology term for the factor, when one can be provided.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PECO exposure terms fit the factors in the examples; MIxS regimen fields and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">EFO terms fit factors PECO does not cover. The SPRUCE example's carbon dioxide</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">factor has none, because no current PECO term was found for it.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Verify the term against its source ontology before a pull request, as AGENTS.md</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">asks. This slot is data, so the term validator does not check it.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="w">    </span><span class="nt">aliases</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ontology iri</span>
+<span class="w">    </span><span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ontology iri</span>
+<span class="w">      </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">      </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The column name in the relational sketch this module started from.</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExperimentalFactor</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>

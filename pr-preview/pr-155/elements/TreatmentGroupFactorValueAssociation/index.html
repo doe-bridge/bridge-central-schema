@@ -242,15 +242,6 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#aliases">
-<span class="md-ellipsis">
-      
-        Aliases
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
 <a class="md-nav__link" href="#comments">
 <span class="md-ellipsis">
       
@@ -329,7 +320,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-treatmentgroupfactorvalueassociation">Class: TreatmentGroupFactorValueAssociation</h1>
-<p><em>The level of one factor in one treatment group: one ingredient of the group's recipe, such as fertilizer at 10 grams of NPK or pesticide at 0.</em></p>
+<p><em>The level one factor takes in one treatment group.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/TreatmentGroupFactorValueAssociation">bridge_central_schema:TreatmentGroupFactorValueAssociation</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -398,7 +389,7 @@
 <tr>
 <td><a href="../factor_value/">factor_value</a></td>
 <td>1 <br/> <a href="../String/">String</a></td>
-<td>The level of the factor as the source wrote it, such as 10 g NPK, 0, or none</td>
+<td>The level of the factor as the source wrote it</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -412,14 +403,11 @@
 <h2 id="unique-keys">Unique Keys</h2>
 <h3 id="treatment_group_factor">treatment_group_factor</h3>
 <p><strong>Unique key slots:</strong> treatment_group, factor</p>
-<h2 id="aliases">Aliases</h2>
-<ul>
-<li>factor value</li>
-<li>factor level</li>
-</ul>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>A group states a value for every factor of its experiment, including the zeros. Pesticide 0 on the control group is a stated fact, not a missing row, so a pivot of this table gives the full design matrix with no gaps. The schema cannot enforce that completeness; a container query can.</li>
+<li>Fertilizer at 10 grams of NPK and pesticide at 5 millilitres per litre are the two rows of the greenhouse example's combined group: one ingredient of the group's recipe per row.</li>
+<li>A group states a value for every factor of its experiment, including the zeros. Pesticide 0 on the control group is a stated fact, not a missing row, so a pivot of this table gives the full design matrix with no gaps. The schema cannot enforce that completeness; a container query can. The convention holds only when the design is fully known: a source that states no level for a factor gets no row, because unknown is not zero.</li>
+<li>STATO defines a factor level as a data item "which corresponds to one of the values assumed by a factor or independent variable manipulated and set by the experimentalist". ISA records the same content as Factor Value columns repeated on every sample row; here the identical combinations are stated once per group.</li>
 <li>A row is identified by its treatment group and factor together, so it is a Thing without the Identified mixin, like Measurement.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -444,6 +432,10 @@
 <td>native</td>
 <td>bridge_central_schema:TreatmentGroupFactorValueAssociation</td>
 </tr>
+<tr>
+<td>close</td>
+<td>STATO:0000265</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -451,19 +443,37 @@
 <h3 id="direct">Direct</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TreatmentGroupFactorValueAssociation</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">factor</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">treatment</span><span class="nv"> </span><span class="s">group:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">ingredient</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span>
-<span class="w">  </span><span class="s">group</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">recipe,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">fertilizer</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">10</span><span class="nv"> </span><span class="s">grams</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">NPK</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">pesticide</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">0.'</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The level one factor takes in one treatment group.</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A group states a value for every factor of its experiment, including the zeros.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Pesticide 0 on the control group is a stated fact, not a missing row, so a pivot</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of this table gives the full design matrix with no gaps. The schema cannot enforce</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that completeness; a container query can.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Fertilizer</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">10</span><span class="nv"> </span><span class="s">grams</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">NPK</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">pesticide</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">5</span><span class="nv"> </span><span class="s">millilitres</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">litre</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">  </span><span class="s">two</span><span class="nv"> </span><span class="s">rows</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">greenhouse</span><span class="nv"> </span><span class="s">example</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">combined</span><span class="nv"> </span><span class="s">group:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">ingredient</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">group</span><span class="se">''</span><span class="s">s</span>
+<span class="w">  </span><span class="s">recipe</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">row.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">states</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">factor</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">experiment,</span><span class="nv"> </span><span class="s">including</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">zeros.</span>
+<span class="w">  </span><span class="s">Pesticide</span><span class="nv"> </span><span class="s">0</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">control</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">stated</span><span class="nv"> </span><span class="s">fact,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">missing</span><span class="nv"> </span><span class="s">row,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">pivot</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">table</span><span class="nv"> </span><span class="s">gives</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">full</span><span class="nv"> </span><span class="s">design</span><span class="nv"> </span><span class="s">matrix</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">gaps.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">cannot</span><span class="nv"> </span><span class="s">enforce</span>
+<span class="w">  </span><span class="s">that</span><span class="nv"> </span><span class="s">completeness;</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">container</span><span class="nv"> </span><span class="s">query</span><span class="nv"> </span><span class="s">can.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">convention</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">design</span>
+<span class="w">  </span><span class="s">is</span><span class="nv"> </span><span class="s">fully</span><span class="nv"> </span><span class="s">known:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">states</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">factor</span><span class="nv"> </span><span class="s">gets</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">row,</span><span class="nv"> </span><span class="s">because</span>
+<span class="w">  </span><span class="s">unknown</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">zero.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">STATO defines a factor level as a data item "which corresponds to one of the values</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">assumed by a factor or independent variable manipulated and set by the experimentalist".</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">ISA records the same content as Factor Value columns repeated on every sample row;</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">here the identical combinations are stated once per group.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A row is identified by its treatment group and factor together, so it is a Thing</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">without the Identified mixin, like Measurement.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">aliases</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor value</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor level</span>
+<span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor level</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The label of the close mapping STATO:0000265.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">STATO:0000265</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor value</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ISA model's name for this content.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://isa-specs.readthedocs.io/en/latest/isamodel.html</span>
+<span class="nt">close_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">STATO:0000265</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">slots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">treatment_group</span>
@@ -488,19 +498,37 @@
 <h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TreatmentGroupFactorValueAssociation</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">factor</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">treatment</span><span class="nv"> </span><span class="s">group:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">ingredient</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span>
-<span class="w">  </span><span class="s">group</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">recipe,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">fertilizer</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">10</span><span class="nv"> </span><span class="s">grams</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">NPK</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">pesticide</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">0.'</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The level one factor takes in one treatment group.</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A group states a value for every factor of its experiment, including the zeros.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Pesticide 0 on the control group is a stated fact, not a missing row, so a pivot</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of this table gives the full design matrix with no gaps. The schema cannot enforce</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that completeness; a container query can.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Fertilizer</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">10</span><span class="nv"> </span><span class="s">grams</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">NPK</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">pesticide</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">5</span><span class="nv"> </span><span class="s">millilitres</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">litre</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">  </span><span class="s">two</span><span class="nv"> </span><span class="s">rows</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">greenhouse</span><span class="nv"> </span><span class="s">example</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">combined</span><span class="nv"> </span><span class="s">group:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">ingredient</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">group</span><span class="se">''</span><span class="s">s</span>
+<span class="w">  </span><span class="s">recipe</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">row.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">states</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">factor</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">experiment,</span><span class="nv"> </span><span class="s">including</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">zeros.</span>
+<span class="w">  </span><span class="s">Pesticide</span><span class="nv"> </span><span class="s">0</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">control</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">stated</span><span class="nv"> </span><span class="s">fact,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">missing</span><span class="nv"> </span><span class="s">row,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">pivot</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">table</span><span class="nv"> </span><span class="s">gives</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">full</span><span class="nv"> </span><span class="s">design</span><span class="nv"> </span><span class="s">matrix</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">gaps.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">cannot</span><span class="nv"> </span><span class="s">enforce</span>
+<span class="w">  </span><span class="s">that</span><span class="nv"> </span><span class="s">completeness;</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">container</span><span class="nv"> </span><span class="s">query</span><span class="nv"> </span><span class="s">can.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">convention</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">design</span>
+<span class="w">  </span><span class="s">is</span><span class="nv"> </span><span class="s">fully</span><span class="nv"> </span><span class="s">known:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">states</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">factor</span><span class="nv"> </span><span class="s">gets</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">row,</span><span class="nv"> </span><span class="s">because</span>
+<span class="w">  </span><span class="s">unknown</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">zero.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">STATO defines a factor level as a data item "which corresponds to one of the values</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">assumed by a factor or independent variable manipulated and set by the experimentalist".</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">ISA records the same content as Factor Value columns repeated on every sample row;</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">here the identical combinations are stated once per group.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A row is identified by its treatment group and factor together, so it is a Thing</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">without the Identified mixin, like Measurement.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">aliases</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor value</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor level</span>
+<span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor level</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The label of the close mapping STATO:0000265.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">STATO:0000265</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor value</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ISA model's name for this content.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://isa-specs.readthedocs.io/en/latest/isamodel.html</span>
+<span class="nt">close_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">STATO:0000265</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">treatment_group</span><span class="p">:</span>
@@ -520,9 +548,11 @@
 <span class="w">      </span><span class="s">a</span><span class="nv"> </span><span class="s">sample</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">one,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">group</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">part_of_experiment</span><span class="nv"> </span><span class="s">must</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">sample</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">associated_experiment.</span>
 <span class="w">      </span><span class="s">A</span><span class="nv"> </span><span class="s">container</span><span class="nv"> </span><span class="s">query</span><span class="nv"> </span><span class="s">checks</span><span class="nv"> </span><span class="s">that,</span><span class="nv"> </span><span class="s">because</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">cannot.'</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="w">    </span><span class="nt">aliases</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assigned group</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
+<span class="w">    </span><span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assigned group</span>
+<span class="w">      </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
+<span class="w">      </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TreatmentGroupFactorValueAssociation</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -542,9 +572,10 @@
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">factor_value</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_value</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The level of the factor as the source wrote it, such as 10 g NPK,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">0, or none.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The level of the factor as the source wrote it.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10, 0, none and Elevated CO2 Exposure are factor values in the examples, each</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as its source wrote it.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One text slot for the mockup. Splitting a parsed number and unit from the source</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">text, as Measurement does with raw_value and numeric_value, can follow when</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">real data needs it.</span>

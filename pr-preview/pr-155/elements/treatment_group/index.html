@@ -431,17 +431,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#aliases" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Aliases
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#comments" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -545,7 +534,7 @@
 </tr>
 <tr>
 <td><a href="../TreatmentGroupFactorValueAssociation/">TreatmentGroupFactorValueAssociation</a></td>
-<td>The level of one factor in one treatment group: one ingredient of the group's...</td>
+<td>The level one factor takes in one treatment group</td>
 <td>yes</td>
 </tr>
 </tbody>
@@ -570,11 +559,6 @@
 </tr>
 </tbody>
 </table>
-<h2 id="aliases">Aliases</h2>
-<ul>
-<li>assigned group</li>
-<li>arm</li>
-</ul>
 <h2 id="comments">Comments</h2>
 <ul>
 <li>Optional on Sample: samples in an observational experiment have none. When a sample has one, the group's part_of_experiment must name the sample's associated_experiment. A container query checks that, because the schema cannot.</li>
@@ -614,9 +598,11 @@
 <span class="w">  </span><span class="s">has</span><span class="nv"> </span><span class="s">one,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">group</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">part_of_experiment</span><span class="nv"> </span><span class="s">must</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">sample</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">associated_experiment.</span>
 <span class="w">  </span><span class="s">A</span><span class="nv"> </span><span class="s">container</span><span class="nv"> </span><span class="s">query</span><span class="nv"> </span><span class="s">checks</span><span class="nv"> </span><span class="s">that,</span><span class="nv"> </span><span class="s">because</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">cannot.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">aliases</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assigned group</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
+<span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assigned group</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>

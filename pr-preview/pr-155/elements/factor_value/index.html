@@ -513,7 +513,7 @@
 
 
 <h1 id="slot-factor_value">Slot: factor_value</h1>
-<p><em>The level of the factor as the source wrote it, such as 10 g NPK, 0, or none.</em></p>
+<p><em>The level of the factor as the source wrote it.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/factor_value">bridge_central_schema:factor_value</a></p>
 <!-- no inheritance hierarchy -->
@@ -529,7 +529,7 @@
 <tbody>
 <tr>
 <td><a href="../TreatmentGroupFactorValueAssociation/">TreatmentGroupFactorValueAssociation</a></td>
-<td>The level of one factor in one treatment group: one ingredient of the group's...</td>
+<td>The level one factor takes in one treatment group</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -574,6 +574,7 @@
 </table>
 <h2 id="comments">Comments</h2>
 <ul>
+<li>10, 0, none and Elevated CO2 Exposure are factor values in the examples, each as its source wrote it.</li>
 <li>One text slot for the mockup. Splitting a parsed number and unit from the source text, as Measurement does with raw_value and numeric_value, can follow when real data needs it.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -603,9 +604,10 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_value</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The level of the factor as the source wrote it, such as 10 g NPK, 0,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or none.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The level of the factor as the source wrote it.</span>
 <span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10, 0, none and Elevated CO2 Exposure are factor values in the examples, each as</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its source wrote it.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One text slot for the mockup. Splitting a parsed number and unit from the source</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">text, as Measurement does with raw_value and numeric_value, can follow when real</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">data needs it.</span>

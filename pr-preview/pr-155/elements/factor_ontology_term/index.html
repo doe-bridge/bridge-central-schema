@@ -431,17 +431,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#aliases" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Aliases
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#comments" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -524,7 +513,7 @@
 
 
 <h1 id="slot-factor_ontology_term">Slot: factor_ontology_term</h1>
-<p><em>The ontology term naming what kind of factor this is, such as a PECO exposure term.</em></p>
+<p><em>An external ontology term for the factor, when one can be provided.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/factor_ontology_term">bridge_central_schema:factor_ontology_term</a></p>
 <!-- no inheritance hierarchy -->
@@ -540,7 +529,7 @@
 <tbody>
 <tr>
 <td><a href="../ExperimentalFactor/">ExperimentalFactor</a></td>
-<td>A variable an experiment deliberately varies across its treatment groups, suc...</td>
+<td>An independent variable that an experiment deliberately varies across its tre...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -565,12 +554,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="aliases">Aliases</h2>
-<ul>
-<li>ontology iri</li>
-</ul>
 <h2 id="comments">Comments</h2>
 <ul>
+<li>PECO exposure terms fit the factors in the examples; MIxS regimen fields and EFO terms fit factors PECO does not cover. The SPRUCE example's carbon dioxide factor has none, because no current PECO term was found for it.</li>
 <li>Verify the term against its source ontology before a pull request, as AGENTS.md asks. This slot is data, so the term validator does not check it.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -600,14 +586,19 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">factor_ontology_term</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ontology term naming what kind of factor this is, such as a PECO</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">exposure term.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An external ontology term for the factor, when one can be provided.</span>
 <span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PECO exposure terms fit the factors in the examples; MIxS regimen fields and EFO</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">terms fit factors PECO does not cover. The SPRUCE example's carbon dioxide factor</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">has none, because no current PECO term was found for it.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Verify the term against its source ontology before a pull request, as AGENTS.md</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">asks. This slot is data, so the term validator does not check it.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">aliases</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ontology iri</span>
+<span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ontology iri</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The column name in the relational sketch this module started from.</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExperimentalFactor</span>

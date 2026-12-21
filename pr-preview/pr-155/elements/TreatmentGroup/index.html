@@ -229,15 +229,6 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#aliases">
-<span class="md-ellipsis">
-      
-        Aliases
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
 <a class="md-nav__link" href="#comments">
 <span class="md-ellipsis">
       
@@ -405,18 +396,12 @@
 </tr>
 </tbody>
 </table>
-<h2 id="aliases">Aliases</h2>
-<ul>
-<li>study group</li>
-<li>arm</li>
-<li>treatment combination</li>
-<li>design cell</li>
-</ul>
 <h2 id="comments">Comments</h2>
 <ul>
 <li>A sample points at exactly one treatment group. A group applies as many factors as it needs: a group receiving fertilizer and pesticide is one group with two TreatmentGroupFactorValueAssociation rows, never two groups on one sample.</li>
 <li>An observational experiment has no treatment groups, and its samples leave treatment_group empty. Sample membership in the experiment is associated_experiment, so no catch-all group is minted.</li>
 <li>A full crossing of two two-level factors is four groups. A design that ran only three of those cells states three groups. The table records which cells were run, and does not require the crossing to be complete.</li>
+<li>NCIT:C161322 and SIO:000403 define a treatment group as the population that receives the intervention. Here the class is the planned combination that samples point at, so the nearest term is NCIT's Study Arm, "a planned pathway assigned to the subject, usually referred to by a name that reflects one or more treatments". The population readings are related mappings.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -440,6 +425,14 @@
 <td>native</td>
 <td>bridge_central_schema:TreatmentGroup</td>
 </tr>
+<tr>
+<td>related</td>
+<td>NCIT:C161322, SIO:000403</td>
+</tr>
+<tr>
+<td>close</td>
+<td>NCIT:C174447</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -459,12 +452,38 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A full crossing of two two-level factors is four groups. A design that ran only</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">three of those cells states three groups. The table records which cells were run,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and does not require the crossing to be complete.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C161322 and SIO:000403 define a treatment group as the population that receives</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the intervention. Here the class is the planned combination that samples point at,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">so the nearest term is NCIT's Study Arm, "a planned pathway assigned to the subject,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">usually referred to by a name that reflects one or more treatments". The population</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">readings are related mappings.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">aliases</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study group</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">treatment combination</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">design cell</span>
+<span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study arm</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The label of the close mapping NCIT:C174447, in lower case.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C174447</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study group</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RELATED_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The label of the related mapping SIO:000403, which reads the group as the population</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">of subjects rather than the planned combination. The ISA-API uses the same words</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">for the groups it computes from factor values.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SIO:000403</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">treatment combination</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The design-of-experiments name for a cell of the design.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">design cell</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="nt">close_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C174447</span>
+<span class="nt">related_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C161322</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SIO:000403</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">mixins</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified</span>
@@ -490,12 +509,38 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A full crossing of two two-level factors is four groups. A design that ran only</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">three of those cells states three groups. The table records which cells were run,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and does not require the crossing to be complete.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C161322 and SIO:000403 define a treatment group as the population that receives</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the intervention. Here the class is the planned combination that samples point at,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">so the nearest term is NCIT's Study Arm, "a planned pathway assigned to the subject,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">usually referred to by a name that reflects one or more treatments". The population</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">readings are related mappings.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
-<span class="nt">aliases</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study group</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">treatment combination</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">design cell</span>
+<span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study arm</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The label of the close mapping NCIT:C174447, in lower case.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C174447</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">study group</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RELATED_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The label of the related mapping SIO:000403, which reads the group as the population</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">of subjects rather than the planned combination. The ISA-API uses the same words</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">for the groups it computes from factor values.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SIO:000403</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">treatment combination</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The design-of-experiments name for a cell of the design.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">design cell</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="nt">close_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C174447</span>
+<span class="nt">related_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C161322</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SIO:000403</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">mixins</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified</span>

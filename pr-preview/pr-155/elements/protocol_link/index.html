@@ -513,7 +513,7 @@
 
 
 <h1 id="slot-protocol_link">Slot: protocol_link</h1>
-<p><em>A link to a document describing the protocol used in the process: a paper, a protocols.io entry, a lab SOP, or for a workflow execution the workflow definition it ran.</em></p>
+<p><em>A link to a document describing the protocol used in the process.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/protocol_link">bridge_central_schema:protocol_link</a></p>
 <!-- no inheritance hierarchy -->
@@ -571,6 +571,7 @@
 </table>
 <h2 id="comments">Comments</h2>
 <ul>
+<li>A paper, a protocols.io entry, a lab standard operating procedure, or, for a workflow execution, the workflow definition it ran.</li>
 <li>Defined on Process rather than one subclass, because data generation runs and workflow executions follow plans too, not only material transformations.</li>
 <li>A fact written in the plan, the same for every execution, lives behind this link or as process_details on one process that covers them all, such as the growth process of a greenhouse trial. A fact true of one execution is process_details on that execution. What the experiment varied is never either: it is a TreatmentGroupFactorValueAssociation in the experimental design module.</li>
 </ul>
@@ -601,10 +602,10 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">protocol_link</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">link</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">document</span><span class="nv"> </span><span class="s">describing</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">protocol</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">process:</span><span class="nv"> </span><span class="s">a</span>
-<span class="w">  </span><span class="s">paper,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">protocols.io</span><span class="nv"> </span><span class="s">entry,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">lab</span><span class="nv"> </span><span class="s">SOP,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">workflow</span><span class="nv"> </span><span class="s">execution</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">workflow</span>
-<span class="w">  </span><span class="s">definition</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">ran.'</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A link to a document describing the protocol used in the process.</span>
 <span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A paper, a protocols.io entry, a lab standard operating procedure, or, for a workflow</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">execution, the workflow definition it ran.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Defined on Process rather than one subclass, because data generation runs and workflow</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">executions follow plans too, not only material transformations.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">fact</span><span class="nv"> </span><span class="s">written</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">plan,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">execution,</span><span class="nv"> </span><span class="s">lives</span><span class="nv"> </span><span class="s">behind</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">link</span>
