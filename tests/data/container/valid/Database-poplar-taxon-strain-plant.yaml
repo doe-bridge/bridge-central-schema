@@ -52,8 +52,8 @@ variant_rows:
 genotype_variant_association_rows:
   # One VCF GT field as an association row: the genotype carries the
   # variant's alternate allele with the stated zygosity.
-  - genotype_id: example:genotype-besc-97
-    variant_id: example:variant-chr14-6906754-g-a
+  - genotype: example:genotype-besc-97
+    variant: example:variant-chr14-6906754-g-a
     zygosity: heterozygous
 measurement_rows:
   # What a call set states about the site itself (here VCF's INFO/AF)
