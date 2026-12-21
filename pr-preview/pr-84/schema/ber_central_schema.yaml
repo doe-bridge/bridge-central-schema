@@ -453,11 +453,15 @@ enums:
         text: homozygous_alternate
         description: Two copies of the alternate allele (GT 1/1).
         meaning: GENO:0000136
+        aliases:
+        - homozygous
       homozygous_reference:
         text: homozygous_reference
         description: No copy of the alternate allele (GT 0/0), when a call set states
           reference calls explicitly.
         meaning: GENO:0000136
+        aliases:
+        - homozygous
       hemizygous:
         text: hemizygous
         description: One allele present where only one can be (GT 1), as at a haploid
@@ -468,6 +472,8 @@ enums:
         description: The variant is carried but the copy number is not stated (GT
           ./1 or unknown).
         meaning: GENO:0000137
+        aliases:
+        - unspecified zygosity
   FeatureShapeEnum:
     name: FeatureShapeEnum
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/FeatureShapeEnum
@@ -4691,6 +4697,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-21T16:06:07'
+source_file_date: '2026-12-21T16:14:24'
 source_file_size: 1475
 
