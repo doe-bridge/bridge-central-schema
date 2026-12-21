@@ -82,6 +82,7 @@ classes:
       - measurement_rows
       - attribute_rows
       - ncbi_taxon_rows
+      - taxon_name_rows
       - strain_rows
       - genotype_rows
       - variant_rows
@@ -177,6 +178,16 @@ slots:
       one flat CreditMetadata record, which becomes one row of the
       CreditMetadata table.
     range: CreditMetadata
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  taxon_name_rows:
+    description: >-
+      The TaxonName records in this file or mock database. Each item is
+      one flat association record, which becomes one row of the
+      TaxonName table.
+    range: TaxonName
     multivalued: true
     inlined: true
     inlined_as_list: true
