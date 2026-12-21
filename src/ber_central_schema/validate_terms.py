@@ -7,6 +7,13 @@ SKIPPED_PREFIXES. Skipped terms are reported but not validated.
 MIXS is skipped: no OAK adapter can read MIxS (a LinkML schema, not OWL).
 See https://github.com/doe-bridge/bridge-central-schema/issues/113 and
 https://github.com/INCATools/ontology-access-kit/issues/963.
+
+DataCite, Crossref, commonmeta and schema (schema.org) are skipped:
+credit_metadata.yaml grounds its enums in these metadata vocabularies,
+which are term lists without an OWL release OAK can read. Verify a
+skipped term by hand against the vocabulary's own published source
+(DataCite Metadata Schema, Crossref metadata docs, commonmeta.org,
+schema.org) before it goes into a PR, as AGENTS.md says for MIXS.
 """
 
 import sys
@@ -15,7 +22,7 @@ from pathlib import Path
 from linkml_term_validator.models import SeverityLevel, ValidationConfig
 from linkml_term_validator.validator import EnumValidator
 
-SKIPPED_PREFIXES = frozenset({"MIXS"})
+SKIPPED_PREFIXES = frozenset({"MIXS", "DataCite", "Crossref", "commonmeta", "schema"})
 
 REPO_ROOT = Path(__file__).parents[2]
 DEFAULT_SCHEMA = (

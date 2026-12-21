@@ -1,0 +1,8 @@
+# An individual plant grown from the BESC-97 Populus trichocarpa genotype
+# (Strain-poplar-besc-97.yaml). It represents the genotype, so sample_of
+# points at the Strain; its taxon is reached through the strain's
+# classified_as.
+id: example:plant-1061
+name: plant 1061
+description: One greenhouse-grown Populus trichocarpa plant of genotype BESC-97.
+sample_of: example:strain-besc-97
