@@ -16,7 +16,7 @@ bridge_property:nitrate_concentration	nitrate concentration	Amount of nitrate pe
 bridge_property:ph	pH	Acidity or alkalinity of a sample on the pH scale.
 bridge_property:pressure	pressure	Force per unit area, such as the pressure at which an organism grows or a sample was collected.
 bridge_property:product_titer	product titer	Concentration of a reaction product formed by an enzyme assay, expressed as mass per unit volume.
-bridge_property:shoot_area	projected shoot area	Area of a plant shoot as seen in a two-dimensional image.
+bridge_property:projected_shoot_area	projected shoot area	Area of a plant shoot as seen in a two-dimensional image.
 bridge_property:salinity	salinity	Concentration of dissolved salts in water or another medium.
 bridge_property:sample_storage_temperature	sample storage temperature	Temperature at which a sample was stored before analysis.
 bridge_property:soil_organic_carbon_content	soil organic carbon content	Organic carbon per unit mass of soil.
