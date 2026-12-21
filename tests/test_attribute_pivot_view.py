@@ -2,7 +2,7 @@
 Attribute rows, by creating it in an in-memory DuckDB. No network.
 
 The rows are the attribute_rows of tests/data/container/valid/Database-attribute-sample-sheet.yaml,
-which come from records already in tests/data/valid. The Attribute table here has the columns gen-sqltables makes for Attribute.
+which come from the NMDC API records of samples already in tests/data/valid. The Attribute table here has the columns gen-sqltables makes for Attribute.
 """
 
 import json
@@ -18,11 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ROWS = ROOT / "tests" / "data" / "container" / "valid" / "Database-attribute-sample-sheet.yaml"
 
 SAMPLES = [
-    "gold:Gb0239762",
     "nmdc:bsm-11-03dy0348",
     "nmdc:bsm-11-kj72y166",
-    "nmdc:procsm-11-et8gxg57",
-    "nmdc:procsm-11-qef5nz09",
 ]
 
 
@@ -51,7 +48,7 @@ def connection(rows, generated):
         ],
     )
     # A row about a sample outside these rows, which the view must leave out.
-    con.execute("INSERT INTO attribute VALUES (999, 'nmdc:bsm-11-other', 'name', 'other study', NULL, NULL)")
+    con.execute("INSERT INTO attribute VALUES (999, 'nmdc:bsm-11-other', 'ecosystem_type', 'Marine', NULL, NULL)")
     con.execute(generated[0])
     return con
 
@@ -69,29 +66,37 @@ def test_one_row_per_sample(connection):
 
 def test_one_column_per_key(connection):
     columns, _ = sheet(connection)
-    assert columns == ["sample_id", "name", "description", "ecosystem_type", "derived_from", "samp_store_temp"]
+    assert columns == [
+        "sample_id",
+        "ecosystem_type",
+        "ecosystem_subtype",
+        "alternative_identifiers",
+        "analysis_type",
+        "samp_store_temp",
+    ]
 
 
 def test_numeric_key_is_a_number_column(connection):
     types = dict(connection.execute("SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'sample_sheet'").fetchall())
     assert types["samp_store_temp"] == "DOUBLE"
-    assert types["name"] == "VARCHAR"
+    assert types["ecosystem_type"] == "VARCHAR"
     _, records = sheet(connection)
     by_sample = {r["sample_id"]: r for r in records}
     assert by_sample["nmdc:bsm-11-03dy0348"]["samp_store_temp"] == -80.0
-    assert by_sample["gold:Gb0239762"]["samp_store_temp"] is None
+    assert by_sample["nmdc:bsm-11-kj72y166"]["samp_store_temp"] is None
 
 
 def test_key_with_several_values_is_reported_not_collapsed(connection, generated):
     sql, repeated = generated
-    assert repeated == ["derived_from"]
-    assert "derived_from" in sql.splitlines()[1]
+    assert repeated == ["alternative_identifiers", "analysis_type"]
+    assert "alternative_identifiers" in sql.splitlines()[1]
     _, records = sheet(connection)
     by_sample = {r["sample_id"]: r for r in records}
-    assert by_sample["nmdc:procsm-11-et8gxg57"]["derived_from"] == (
-        "nmdc:bsm-11-ny2ak907 | nmdc:bsm-11-s1dqva16 | nmdc:bsm-11-w8tdk409"
+    assert by_sample["nmdc:bsm-11-kj72y166"]["alternative_identifiers"] == (
+        "gold:Gb0191679 | gold:Gb0192126 | img.taxon:3300042852"
     )
-    assert by_sample["nmdc:procsm-11-qef5nz09"]["derived_from"] == "nmdc:bsm-11-kj72y166"
+    assert by_sample["nmdc:bsm-11-03dy0348"]["analysis_type"] == "metagenomics | natural organic matter"
+    assert by_sample["nmdc:bsm-11-03dy0348"]["alternative_identifiers"] is None
 
 
 def test_trino_sql_differs_only_in_how_repeated_values_are_joined(rows, generated):
@@ -99,8 +104,8 @@ def test_trino_sql_differs_only_in_how_repeated_values_are_joined(rows, generate
     differing = [
         (d, t) for d, t in zip(generated[0].splitlines(), trino_sql.splitlines()) if d != t
     ]
-    assert len(differing) == 1
-    assert "array_join(array_agg(a.value ORDER BY a.id)" in differing[0][1]
+    assert len(differing) == 2
+    assert all("array_join(array_agg(a.value ORDER BY a.id)" in t for _, t in differing)
 
 
 def test_nmdc_biosample_becomes_rows_without_network():

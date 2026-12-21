@@ -24,8 +24,8 @@ feature_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_proteins.faa
   product: transposase
   product_sources:
-  - COG:COG3415
-  - COG:COG3335
+  - cog.cluster:COG3415
+  - cog.cluster:COG3335
   translated_sequence: MRQNDARQLSHDMLEDMRRRAVTAVQEGQSPEAVGKAFGLNRTTIYDWLAQYRRGGWGALKAKPLAGRPPKLNGKQMKWIYNTVTQKNPLQMKFEFALWTRAMVAKLIKDKFGIRLATNSVGRLLAQLGITPQRPLYQALERDPSLVKKWLKTEFPKIKKAAETLGADIYFGDAAHIRSDHHAGRTWGKKGETPIVVTTGARHGMSLLSAITSKGHMRFMIKEKGGVNSDVFIEFLKRLLVGAKRPVFLIVDRGPAHISKKTKAFVATLGSRLKLFYLPAYSPDRNPDELVWKHLKADTVGRMVTTSKADFKSKVVSSMRSLQKTPEKIRSFFQKPSLQYAA
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
   seqid: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
@@ -43,21 +43,8 @@ feature_rows:
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_pfam.gff
-  attributes:
-  - key: Name
-    value: DDE_3
-  - key: fake_percent_id
-    value: '25.23'
-  - key: alignment_length
-    value: '145'
-  - key: e-value
-    value: '3.4e-28'
-  - key: model_start
-    value: '2'
-  - key: model_end
-    value: '135'
   target:
-    target_id: PFAM:PF13358
+    target_id: pfam:PF13358
     target_start: 2
     target_end: 135
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
@@ -74,21 +61,8 @@ feature_rows:
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_pfam.gff
-  attributes:
-  - key: Name
-    value: HTH_33
-  - key: fake_percent_id
-    value: '25.23'
-  - key: alignment_length
-    value: '60'
-  - key: e-value
-    value: '3.4e-19'
-  - key: model_start
-    value: '1'
-  - key: model_end
-    value: '59'
   target:
-    target_id: PFAM:PF13592
+    target_id: pfam:PF13592
     target_start: 1
     target_end: 59
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
@@ -105,20 +79,62 @@ feature_rows:
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_pfam.gff
-  attributes:
-  - key: Name
-    value: HTH_28
-  - key: fake_percent_id
-    value: '25.23'
-  - key: alignment_length
-    value: '54'
-  - key: e-value
-    value: '2.4e-12'
-  - key: model_start
-    value: '2'
-  - key: model_end
-    value: '51'
   target:
-    target_id: PFAM:PF13518
+    target_id: pfam:PF13518
     target_start: 2
     target_end: 51
+attribute_rows:
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: Name
+  value: DDE_3
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: fake_percent_id
+  value: '25.23'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: alignment_length
+  value: '145'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: e-value
+  value: '3.4e-28'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: model_start
+  value: '2'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_168_312
+  key: model_end
+  value: '135'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: Name
+  value: HTH_33
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: fake_percent_id
+  value: '25.23'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: alignment_length
+  value: '60'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: e-value
+  value: '3.4e-19'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: model_start
+  value: '1'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_95_154
+  key: model_end
+  value: '59'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: Name
+  value: HTH_28
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: fake_percent_id
+  value: '25.23'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: alignment_length
+  value: '54'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: e-value
+  value: '2.4e-12'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: model_start
+  value: '2'
+- feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091_17_70
+  key: model_end
+  value: '51'
