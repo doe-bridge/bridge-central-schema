@@ -65,6 +65,7 @@ prefixes:
   nmdc: https://w3id.org/nmdc/
   MIXS: https://w3id.org/mixs/
   prov: http://www.w3.org/ns/prov#
+  atcc: "https://bioregistry.io/atcc:"
   # Id authority for NCBITaxon records, spelled and expanded as
   # nmdc-schema does (rule 6 of docs/identifiers.md). The class below
   # shares the name; its own class_uri stays in bridge_central_schema.
