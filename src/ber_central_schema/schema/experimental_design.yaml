@@ -57,6 +57,16 @@ see_also:
 prefixes:
   bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
   linkml: https://w3id.org/linkml/
+  # Mapping prefixes. Every mapped id below was read on OLS 2026-12-21
+  # and its label and definition checked against the class, as AGENTS.md
+  # asks for ids the term validator does not cover.
+  EFO: "http://www.ebi.ac.uk/efo/EFO_"
+  OBI: http://purl.obolibrary.org/obo/OBI_
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  AGRO: http://purl.obolibrary.org/obo/AGRO_
+  STATO: http://purl.obolibrary.org/obo/STATO_
+  SIO: http://semanticscience.org/resource/SIO_
+  MIXS: https://w3id.org/mixs/
 default_prefix: bridge_central_schema
 default_range: string
 
@@ -72,9 +82,21 @@ classes:
     mixins:
       - Identified
     description: >-
-      A variable an experiment deliberately varies across its treatment
-      groups, such as fertilizer dose or pesticide application.
+      An independent variable that an experiment deliberately varies
+      across its treatment groups, with the intention of affecting what
+      the experiment measures.
     comments:
+      - >-
+        Fertilizer dose and pesticide application are the factors of the
+        greenhouse trial example; temperature differential and carbon
+        dioxide regime are the factors of the SPRUCE example.
+      - >-
+        The ISA model defines a factor as "an independent variable
+        manipulated by the experimentalist with the intention to affect
+        biological systems in a way that can be measured by an assay",
+        wording NCIT:C164385 also carries. AGRO adds that "a factor is a
+        general type or category of treatments", whose levels are the
+        treatments.
       - >-
         A catalog entry. Each kind of varied thing is named once here, and
         TreatmentGroupFactorValueAssociation rows point at it, so the ontology term
@@ -89,15 +111,43 @@ classes:
         What was held constant is not a factor. It is recorded on the
         process that applied it, through protocol_link and
         process_details.
-    aliases:
-      - study factor
-      - experimental variable
-      - independent variable
+    structured_aliases:
+      - literal_form: experimental factor
+        predicate: EXACT_SYNONYM
+        source: EFO:0000001
+        comments:
+          - >-
+            The label of the close mappings EFO:0000001 and
+            AGRO:00000341, of the related mapping MIXS:0000008, and of
+            NCIT:C164385 in title case.
+      - literal_form: study factor
+        predicate: EXACT_SYNONYM
+        source: https://isa-specs.readthedocs.io/en/latest/isamodel.html
+        comments:
+          - The ISA model's name for this content.
+      - literal_form: experimental variable
+        predicate: EXACT_SYNONYM
+      - literal_form: independent variable
+        predicate: BROAD_SYNONYM
+        source: OBI:0000750
+        comments:
+          - >-
+            Broader, because not every independent variable is
+            deliberately varied by an experiment. OBI's close mapping is
+            labelled study design independent variable.
     slots:
       - id
       - name
       - description
+      - factor_property
       - factor_ontology_term
+    close_mappings:
+      - EFO:0000001
+      - OBI:0000750
+      - NCIT:C164385
+      - AGRO:00000341
+    related_mappings:
+      - MIXS:0000008
 
   TreatmentGroup:
     is_a: Thing
@@ -122,36 +172,84 @@ classes:
         that ran only three of those cells states three groups. The table
         records which cells were run, and does not require the crossing
         to be complete.
-    aliases:
-      - study group
-      - arm
-      - treatment combination
-      - design cell
+      - >-
+        NCIT:C161322 and SIO:000403 define a treatment group as the
+        population that receives the intervention. Here the class is the
+        planned combination that samples point at, so the nearest term is
+        NCIT's Study Arm, "a planned pathway assigned to the subject,
+        usually referred to by a name that reflects one or more
+        treatments". The population readings are related mappings.
+    structured_aliases:
+      - literal_form: study arm
+        predicate: EXACT_SYNONYM
+        source: NCIT:C174447
+        comments:
+          - The label of the close mapping NCIT:C174447, in lower case.
+      - literal_form: arm
+        predicate: EXACT_SYNONYM
+      - literal_form: study group
+        predicate: RELATED_SYNONYM
+        source: SIO:000403
+        comments:
+          - >-
+            The label of the related mapping SIO:000403, which reads the
+            group as the population of subjects rather than the planned
+            combination. The ISA-API uses the same words for the groups
+            it computes from factor values.
+      - literal_form: treatment combination
+        predicate: EXACT_SYNONYM
+        comments:
+          - The design-of-experiments name for a cell of the design.
+      - literal_form: design cell
+        predicate: EXACT_SYNONYM
     slots:
       - id
       - name
       - description
       - part_of_experiment
+    close_mappings:
+      - NCIT:C174447
+    related_mappings:
+      - NCIT:C161322
+      - SIO:000403
 
   TreatmentGroupFactorValueAssociation:
     is_a: Thing
     description: >-
-      The level of one factor in one treatment group: one ingredient of
-      the group's recipe, such as fertilizer at 10 grams of NPK or
-      pesticide at 0.
+      The level one factor takes in one treatment group.
     comments:
+      - >-
+        Fertilizer at 10 grams of NPK and pesticide at 5 millilitres per
+        litre are the two rows of the greenhouse example's combined
+        group: one ingredient of the group's recipe per row.
       - >-
         A group states a value for every factor of its experiment,
         including the zeros. Pesticide 0 on the control group is a stated
         fact, not a missing row, so a pivot of this table gives the full
         design matrix with no gaps. The schema cannot enforce that
-        completeness; a container query can.
+        completeness; a container query can. The convention holds only
+        when the design is fully known: a source that states no level
+        for a factor gets no row, because unknown is not zero.
+      - >-
+        STATO defines a factor level as a data item "which corresponds
+        to one of the values assumed by a factor or independent variable
+        manipulated and set by the experimentalist". ISA records the
+        same content as Factor Value columns repeated on every sample
+        row; here the identical combinations are stated once per group.
       - >-
         A row is identified by its treatment group and factor together,
         so it is a Thing without the Identified mixin, like Measurement.
-    aliases:
-      - factor value
-      - factor level
+    structured_aliases:
+      - literal_form: factor level
+        predicate: EXACT_SYNONYM
+        source: STATO:0000265
+        comments:
+          - The label of the close mapping STATO:0000265.
+      - literal_form: factor value
+        predicate: EXACT_SYNONYM
+        source: https://isa-specs.readthedocs.io/en/latest/isamodel.html
+        comments:
+          - The ISA model's name for this content.
     slots:
       - treatment_group
       - factor
@@ -167,21 +265,52 @@ classes:
         unique_key_slots:
           - treatment_group
           - factor
+    close_mappings:
+      - STATO:0000265
 
 slots:
+
+  factor_property:
+    range: uriorcurie
+    recommended: true
+    pattern: "^bridge_property:[a-z0-9_]+$"
+    description: >-
+      The BRIDGE property this factor varies, as a term from the BRIDGE
+      property list.
+    comments:
+      - >-
+        The same controlled vocabulary observed_property draws from, so
+        a factor and a measurement of the same quantity share one term.
+        terms/bridge_property.tsv holds the ids, labels and definitions,
+        and mappings/observed_property.sssom.tsv the external mappings.
+        The SPRUCE example's temperature differential factor carries
+        bridge_property:temperature.
+      - >-
+        Recommended rather than required, following the Measurement
+        pattern: the list will not cover every factor, name always
+        carries the factor's label, and factor_ontology_term carries an
+        external term when one can be provided.
 
   factor_ontology_term:
     range: uriorcurie
     description: >-
-      The ontology term naming what kind of factor this is, such as a PECO
-      exposure term.
+      An external ontology term for the factor, when one can be
+      provided.
     comments:
+      - >-
+        PECO exposure terms fit the factors in the examples; MIxS
+        regimen fields and EFO terms fit factors PECO does not cover.
+        The SPRUCE example's carbon dioxide factor has none, because no
+        current PECO term was found for it.
       - >-
         Verify the term against its source ontology before a pull request,
         as AGENTS.md asks. This slot is data, so the term validator does
         not check it.
-    aliases:
-      - ontology iri
+    structured_aliases:
+      - literal_form: ontology iri
+        predicate: EXACT_SYNONYM
+        comments:
+          - The column name in the relational sketch this module started from.
 
   part_of_experiment:
     range: uriorcurie
@@ -208,9 +337,11 @@ slots:
         none. When a sample has one, the group's part_of_experiment must
         name the sample's associated_experiment. A container query checks
         that, because the schema cannot.
-    aliases:
-      - assigned group
-      - arm
+    structured_aliases:
+      - literal_form: assigned group
+        predicate: EXACT_SYNONYM
+      - literal_form: arm
+        predicate: EXACT_SYNONYM
 
   factor:
     range: ExperimentalFactor
@@ -219,9 +350,11 @@ slots:
   factor_value:
     required: true
     description: >-
-      The level of the factor as the source wrote it, such as 10 g NPK,
-      0, or none.
+      The level of the factor as the source wrote it.
     comments:
+      - >-
+        10, 0, none and Elevated CO2 Exposure are factor values in the
+        examples, each as its source wrote it.
       - >-
         One text slot for the mockup. Splitting a parsed number and unit
         from the source text, as Measurement does with raw_value and

@@ -47,6 +47,7 @@ experimental_factor_rows:
     description: >-
       Degrees Celsius above ambient applied to air and peat in an open
       enclosure.
+    factor_property: bridge_property:temperature
     factor_ontology_term: PECO:0007175
   - id: example:factor-spruce-carbon-dioxide
     name: carbon dioxide regime

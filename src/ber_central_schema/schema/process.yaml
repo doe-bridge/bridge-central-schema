@@ -81,11 +81,13 @@ classes:
 slots:
   protocol_link:
     description: >-
-      A link to a document describing the protocol used in the process:
-      a paper, a protocols.io entry, a lab SOP, or for a workflow
-      execution the workflow definition it ran.
+      A link to a document describing the protocol used in the process.
     range: uriorcurie
     comments:
+      - >-
+        A paper, a protocols.io entry, a lab standard operating
+        procedure, or, for a workflow execution, the workflow definition
+        it ran.
       - >-
         Defined on Process rather than one subclass, because data
         generation runs and workflow executions follow plans too, not
