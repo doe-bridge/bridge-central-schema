@@ -58,12 +58,12 @@ genotype_variant_association_rows:
 measurement_rows:
   # What a call set states about the site itself (here VCF's INFO/AF)
   # targets the Variant, not the genotype or the samples; Variant is
-  # Measurable, so this is a plain Measurement row.
+  # Measurable, so this is a plain Measurement row. The value is
+  # illustrative, so raw_value and source_field are left out, as in
+  # Measurement-chr14-snp-allele-frequency.yaml.
   - observed_property: bridge_property:allele_frequency
     feature_of_interest: example:variant-chr14-6906754-g-a
-    raw_value: "AF=0.41"
     numeric_value: 0.41
-    source_field: INFO/AF
 sample_rows:
   # An individual plant grown from the BESC-97 accession. It represents the
   # genotype, so sample_of points at the Strain; taxon is reached through
