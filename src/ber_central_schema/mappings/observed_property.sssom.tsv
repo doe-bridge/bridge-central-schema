@@ -35,6 +35,7 @@ bridge_property:total_carbon	total carbon	skos:exactMatch	MIXS:0000525	total car
 bridge_property:cell_length	cell length	skos:exactMatch	BERVO:0004403	Cell length	semapv:ManualMappingCuration	
 bridge_property:cell_length	cell length	skos:closeMatch	METPO:1000881	cell length	semapv:ManualMappingCuration	
 bridge_property:cell_width	cell width	skos:exactMatch	BERVO:0004404	Cell width	semapv:ManualMappingCuration	
+bridge_property:genome_size	genome size	skos:closeMatch	MIXS:0000024	estimated genome size	semapv:ManualMappingCuration	MIxS estimated_genome_size is the size estimated before sequencing. Checked against MIxS main at 536af18e9 (2026-11-10).
 bridge_property:growth_temperature	growth temperature	skos:exactMatch	BERVO:0004405	Growth temperature	semapv:ManualMappingCuration	
 bridge_property:growth_temperature	growth temperature	skos:closeMatch	METPO:2000701	has growth temperature value	semapv:ManualMappingCuration	METPO models this as a data property, not a class.
 bridge_property:microbial_biomass_carbon	microbial biomass carbon	skos:narrowMatch	BERVO:0001899	Soil microbial biomass carbon	semapv:ManualMappingCuration	BERVO term is limited to soil; this property also covers sediment.

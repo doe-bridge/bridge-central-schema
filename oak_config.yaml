@@ -2,6 +2,12 @@
 # (src/ber_central_schema/validate_terms.py). Terms under prefixes not
 # listed here fail, except prefixes on that module's skip list.
 ontology_adapters:
+  GENO: sqlite:obo:geno
+  TAXRANK: sqlite:obo:taxrank
   PECO: sqlite:obo:peco
   # EDAM's build keys terms as uppercase EDAM: CURIEs.
   EDAM: sqlite:obo:edam
+  # credit_metadata.yaml enum meanings (merged from main in #48).
+  OBI: sqlite:obo:obi
+  EFO: sqlite:obo:efo
+  CRO: sqlite:obo:cro

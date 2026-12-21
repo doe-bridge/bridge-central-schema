@@ -26,6 +26,7 @@ prefixes:
   # ScoreTypeEnum).
   MIXS: https://w3id.org/mixs/
   EDAM: http://edamontology.org/
+  TAXRANK: http://purl.obolibrary.org/obo/TAXRANK_
   schema: http://schema.org/
   # Declared here (not just in credit_metadata.yaml) as a workaround: pythongen only
   # scans class_uri/slot_uri/mappings for which prefixes to emit as
@@ -47,6 +48,7 @@ imports:
   - core
   - measurements
   - samples
+  - biological_identity
   - physical_features
   - attributes
   - phenotypic_measurements

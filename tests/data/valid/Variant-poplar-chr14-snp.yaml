@@ -1,0 +1,12 @@
+# One biallelic SNP in VCF site terms (CHROM, POS, ID, REF, ALT) on the
+# Populus trichocarpa v4.1 assembly. Derived from
+# Genotype-besc-97-resequencing.yaml: it shows the shape of one site from
+# that genotype's resequencing variant calls, with illustrative
+# coordinates, not a row copied from the published call set.
+id: example:variant-chr14-6906754-g-a
+name: Chr14:6906754 G>A
+chromosome: Chr14
+position: 6906754
+reference_allele: G
+alternate_allele: A
+reference_assembly: Ptrichocarpa_v4_1

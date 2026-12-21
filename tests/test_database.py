@@ -40,6 +40,11 @@ ROWS_SLOT_CLASS = {
     "contributor_role_rows": "ContributorRoles",
     "software_agent_rows": "SoftwareAgent",
     "attribute_rows": "Attribute",
+    "ncbi_taxon_rows": "NCBITaxon",
+    "strain_rows": "Strain",
+    "genotype_rows": "Genotype",
+    "variant_rows": "Variant",
+    "genotype_variant_association_rows": "GenotypeVariantAssociation",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
@@ -57,6 +62,11 @@ ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "measurement_rows": "Measurement",
     "phenotypic_measurement_rows": "PhenotypicMeasurement",
     "attribute_rows": "Attribute",
+    "ncbi_taxon_rows": "NCBITaxon",
+    "strain_rows": "Strain",
+    "genotype_rows": "Genotype",
+    "variant_rows": "Variant",
+    "genotype_variant_association_rows": "GenotypeVariantAssociation",
 }
 
 

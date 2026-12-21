@@ -28,13 +28,20 @@ How to do it:
 - Adapter configuration lives in `oak_config.yaml`; prefixes listed there
   resolve live (note EDAM terms must be written with the uppercase `EDAM:`
   prefix, which its semantic-sql build answers). A term under any other
-  prefix fails the run — except **MIXS**, which is on the skip list in
-  `validate_terms.py` because no OAK adapter can read MIxS (a LinkML schema,
-  not OWL; issue #113, upstream INCATools/ontology-access-kit#963). Skipped
-  MIXS terms are reported but NOT validated, so every MIXS id must be
-  verified by hand against `src/mixs/schema/mixs.yaml` in
-  GenomicsStandardsConsortium/mixs (match `slot_uri`/`class_uri`; the label
-  is the `title`) before it goes into a PR.
+  prefix fails the run — except the prefixes on the skip list in
+  `validate_terms.py`, which are reported but NOT validated, so every
+  skipped id must be verified by hand before it goes into a PR:
+  - **MIXS**, because no OAK adapter can read MIxS (a LinkML schema, not
+    OWL; issue #113, upstream INCATools/ontology-access-kit#963). Verify
+    against `src/mixs/schema/mixs.yaml` in
+    GenomicsStandardsConsortium/mixs (match `slot_uri`/`class_uri`; the
+    label is the `title`).
+  - **DataCite**, **Crossref**, **commonmeta** and **schema**
+    (schema.org), the metadata vocabularies grounding
+    `credit_metadata.yaml`'s enums, which publish term lists with no OWL
+    release OAK can read. Verify against each vocabulary's own published
+    source (the DataCite Metadata Schema, Crossref's metadata docs,
+    commonmeta.org, schema.org).
 - The validator accepts a permissible value as matching when the ontology
   label equals its name, `title`, `description`, or an alias. When a value's
   name deliberately differs from the ontology label, record the exact label
