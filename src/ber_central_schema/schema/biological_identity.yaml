@@ -400,7 +400,7 @@ classes:
     comments:
       - >-
         An association row with no id, like Measurement: one row per
-        (genotype_id, variant_id) pair. zygosity carries VCF's GT field; with
+        (genotype, variant) pair. zygosity carries VCF's GT field; with
         biallelic Variant records, 0/1 is heterozygous and 1/1
         homozygous. An explicit reference call (GT 0/0) gets no row.
       - >-
@@ -413,8 +413,8 @@ classes:
       - allele association
       - GT
     slots:
-      - genotype_id
-      - variant_id
+      - genotype
+      - variant
       - zygosity
 
 slots:
