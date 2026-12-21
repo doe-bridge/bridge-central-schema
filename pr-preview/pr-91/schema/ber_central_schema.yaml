@@ -1736,6 +1736,31 @@ slots:
     domain_of:
     - PhenotypicMeasurement
     range: uriorcurie
+  trait_entity_context_term:
+    name: trait_entity_context_term
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/trait_entity_context_term
+    description: 'The larger structure the trait entity is part of, stated when the
+      entity itself has no single term: xylem vessel (trait_entity_term) in the stem
+      (this slot). Plant Ontology for plants.'
+    comments:
+    - Only populated alongside trait_entity_term, never alone; a rule on PhenotypicMeasurement
+      enforces this.
+    - "Check the ontology before composing an entity from two terms. Many parts are\
+      \ already one term \u2014 leaf trichome is PO:0006504 \u2014 and a part that\
+      \ is one term goes in trait_entity_term with this slot empty."
+    - MIAPPE has no equivalent field; this follows entity post-composition practice
+      in EQ phenotype annotation, where an entity term is narrowed by the structure
+      it is part of.
+    examples:
+    - value: PO:0009047
+      description: stem; with PO:0025417 (xylem vessel) as the entity it states the
+        stem's xylem vessels, which no single PO term names
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/phenotypic_measurements
+    slot_uri: bridge_central_schema:trait_entity_context_term
+    owner: PhenotypicMeasurement
+    domain_of:
+    - PhenotypicMeasurement
+    range: uriorcurie
   trait_characteristic_term:
     name: trait_characteristic_term
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/trait_characteristic_term
@@ -1743,6 +1768,12 @@ slots:
       size, area, concentration. PATO.'
     comments:
     - 'MIAPPE: trait characteristic accession number.'
+    - 'For a scored phenotype the characteristic can carry the finding itself: PATO
+      pre-composes directional qualities, so a line whose vessels were scored only
+      as wider than its control takes PATO:0001714 (increased diameter), and a deviation
+      scored with no direction takes PATO:0000460 (abnormal). A measured number takes
+      the plain quality (PATO:0001334, diameter) and puts the number in the value
+      slots.'
     examples:
     - value: PATO:0001323
       description: area
@@ -1750,6 +1781,12 @@ slots:
       description: length
     - value: PATO:0000052
       description: shape
+    - value: PATO:0001714
+      description: increased diameter, for a phenotype scored only as wider than the
+        reference line
+    - value: PATO:0000460
+      description: abnormal, for a phenotype scored only as deviating from the reference
+        line, with no direction
     from_schema: https://w3id.org/ber-data/bridge-central-schema/phenotypic_measurements
     slot_uri: bridge_central_schema:trait_characteristic_term
     owner: PhenotypicMeasurement
@@ -3746,12 +3783,25 @@ classes:
       as ontology terms; the value, method, time, target and provenance slots are
       inherited from Measurement.'
     comments:
-    - 'Use trait_term when one pre-composed trait term exists: TO or OBA for plants,
-      METPO or OBA for microbes. Use trait_entity_term and trait_characteristic_term
-      when the source reports the entity and the characteristic separately. Do not
-      compose new terms.'
+    - "The trait takes one, two or three ontology terms, and the forms say the same\
+      \ thing at different granularity. One term (pre-composed): a single term names\
+      \ the whole trait, so trait_term carries it alone \u2014 TO:0000207 is plant\
+      \ height. Two terms (post-composed): no single term names the trait, so the\
+      \ reader joins the entity measured with the characteristic measured on it \u2014\
+      \ PO:0000003 (whole plant) + PATO:0000119 (height) reconstructs what TO:0000207\
+      \ says in one term. Three terms: the entity itself has no single term either,\
+      \ so it takes an entity plus the structure it is part of \u2014 PO:0025417 (xylem\
+      \ vessel) + PO:0009047 (stem) + PATO:0001334 (diameter) states stem xylem vessel\
+      \ diameter. Always use the most pre-composed form the ontologies offer, and\
+      \ never compose new terms when one term exists: TO or OBA for plants, METPO\
+      \ or OBA for microbes."
     - At least one of trait_term or trait_entity_term must be populated. A record
       with neither is a plain Measurement.
+    - The matched example files PhenotypicMeasurement-plant-height-precomposed.yaml
+      and PhenotypicMeasurement-plant-height-postcomposed.yaml in tests/data/valid
+      record the same measurement of the same trait in the one-term and two-term forms,
+      and PhenotypicMeasurement-stem-xylem-vessel-increased-diameter.yaml shows the
+      three-term form on a scored phenotype.
     - 'feature_of_interest stays uriorcurie: the target is a Sample for a measured
       individual, or a strain or organism id for a fact stated about a line, like
       the GOLD organism records.'
@@ -3793,8 +3843,22 @@ classes:
     - quality_flag
     - trait_term
     - trait_entity_term
+    - trait_entity_context_term
     - trait_characteristic_term
     class_uri: bridge_central_schema:PhenotypicMeasurement
+    rules:
+    - preconditions:
+        slot_conditions:
+          trait_entity_context_term:
+            name: trait_entity_context_term
+            value_presence: PRESENT
+      postconditions:
+        slot_conditions:
+          trait_entity_term:
+            name: trait_entity_term
+            required: true
+      description: trait_entity_context_term narrows trait_entity_term, so it cannot
+        appear without it.
     any_of:
     - slot_conditions:
         trait_term:
@@ -4102,6 +4166,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-21T17:44:33'
+source_file_date: '2026-12-21T17:59:59'
 source_file_size: 1480
 
