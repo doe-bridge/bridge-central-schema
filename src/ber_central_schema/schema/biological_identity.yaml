@@ -397,8 +397,9 @@ classes:
       - >-
         An association row with no id, like Measurement: one row per
         (genotype, variant) pair. zygosity carries VCF's GT field; with
-        biallelic Variant records, 0/1 is heterozygous, 1/1
-        homozygous_alternate and 0/0 homozygous_reference.
+        biallelic Variant records, 0/1 is heterozygous and 1/1
+        homozygous. An explicit reference call (GT 0/0) gets no row: a
+        row asserts the genotype carries the variant.
       - >-
         Rows scale as genotypes times sites, so the same tiering as
         Variant applies: a genome-wide GT matrix stays in its call-set
@@ -625,22 +626,13 @@ enums:
       heterozygous:
         description: One copy of the alternate allele (GT 0/1).
         meaning: GENO:0000135
-      homozygous_alternate:
-        description: Two copies of the alternate allele (GT 1/1).
-        # GENO's homozygous (its label is the alias) does not distinguish
-        # which allele is doubled; the value name does.
-        meaning: GENO:0000136
-        aliases:
-          - homozygous
-      homozygous_reference:
+      homozygous:
         description: >-
-          No copy of the alternate allele (GT 0/0), when a call set states
-          reference calls explicitly.
-        # GENO's homozygous (its label is the alias) does not distinguish
-        # which allele is doubled; the value name does.
+          Two copies of the alternate allele (GT 1/1). A GenotypeVariant
+          row asserts the genotype carries the variant, so homozygous
+          always means the alternate allele; explicit reference calls
+          (GT 0/0) are not recorded as rows.
         meaning: GENO:0000136
-        aliases:
-          - homozygous
       hemizygous:
         description: >-
           One allele present where only one can be (GT 1), as at a haploid
