@@ -564,12 +564,12 @@ slots:
       - value: GCA_000002775.3
       - value: Ptrichocarpa_v4_1
 
-  genotype_id:
+  genotype:
     description: The Genotype this call belongs to.
     range: Genotype
     required: true
 
-  variant_id:
+  variant:
     description: The Variant being called.
     range: Variant
     required: true
