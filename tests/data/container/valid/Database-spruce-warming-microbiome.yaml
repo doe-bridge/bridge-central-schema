@@ -1,0 +1,247 @@
+# The SPRUCE whole-ecosystem warming experiment on the experimental design
+# module, with the full process chain for one biosample: peat to solvent
+# fractions to mass spectra to assigned molecular formulas. The chain is
+# experiment <- part_of_experiment <- TreatmentGroup <- treatment_group <-
+# Sample <- derived_from <- Sample (extract), and the processes link the
+# material rows by id: MaterialTransformationProcess (extraction) has_input
+# the biosample and has_output the extracts, DataGenerationProcess (mass
+# spectrometry) has_input an extract and has_output a data object, and
+# DataTransformationProcess (molecular formula assignment) has_input that
+# data object. The design classes say what each sample was assigned to;
+# the process classes say what happened to it afterwards.
+#
+# The treatment groups state only the factor levels their source records
+# state. NMDC records a carbon dioxide level only on the August sample, so
+# only its group carries a carbon dioxide factor value: unknown is not
+# zero, and the stated-zeros convention of
+# Database-greenhouse-fertilizer-trial.yaml applies only when the design
+# is fully known. A plot-level source read (https://mnspruce.ornl.gov/plots
+# lists each plot's warming and carbon dioxide levels) would complete the
+# June groups and merge example:group-spruce-plus-4-5 into
+# example:group-spruce-plus-4-5-elevated-co2; until one is cited, the two
+# groups stay apart.
+#
+# No protocol rows: no source read states a held husbandry protocol for
+# SPRUCE sampling. Protocol and ProtocolParameterValue are shown in
+# Database-greenhouse-fertilizer-trial.yaml. The extracts carry no
+# treatment_group: they inherit the biosample's group through derived_from.
+#
+# Sample and measurement rows are copies of single-record examples in
+# tests/data/valid, named before each, which cite their sources. The
+# factor, group and process rows cite theirs here: the warming and carbon
+# dioxide levels come from the NMDC biosample records read 2026-12-18 and
+# named at the sample rows; the extraction, mass spectrometry and NOM
+# analysis rows are copied from the NMDC API, read 2026-12-21, at
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:extrp-11-hftyh662 ,
+# .../nmdc:omprc-13-4wkf0639 and .../nmdc:wfnom-13-jr6ae044.2 . The plot
+# row repeats PhysicalFeature-spruce-plot-4 values from the SPRUCE location
+# survey (https://doi.org/10.3334/CDIAC/spruce.015, read 2026-12-18).
+# PECO:0007175 was verified 2026-12-21 against sqlite:obo:peco, label
+# "temperature exposure". No current PECO term was found for a carbon
+# dioxide regime, so that factor has no factor_ontology_term.
+
+experimental_factor_rows:
+  - id: example:factor-spruce-temperature-differential
+    name: temperature differential
+    description: >-
+      Degrees Celsius above ambient applied to air and peat in an open
+      enclosure.
+    factor_ontology_term: PECO:0007175
+  - id: example:factor-spruce-carbon-dioxide
+    name: carbon dioxide regime
+    description: Ambient or elevated carbon dioxide in the enclosure air.
+
+treatment_group_rows:
+  - id: example:group-spruce-plus-0
+    name: "+0 C above ambient"
+    description: >-
+      Samples whose source states only the +0 warming level.
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+  - id: example:group-spruce-plus-4-5
+    name: "+4.5 C above ambient"
+    description: >-
+      Samples whose source states only the +4.5 warming level.
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+  - id: example:group-spruce-plus-4-5-elevated-co2
+    name: "+4.5 C above ambient, elevated CO2"
+    description: >-
+      Samples whose source states the +4.5 warming level and elevated
+      carbon dioxide.
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
+
+treatment_group_factor_value_rows:
+  - treatment_group: example:group-spruce-plus-0
+    factor: example:factor-spruce-temperature-differential
+    factor_value: "+0 degrees C above ambient"
+  - treatment_group: example:group-spruce-plus-4-5
+    factor: example:factor-spruce-temperature-differential
+    factor_value: "+4.5 degrees C above ambient"
+  - treatment_group: example:group-spruce-plus-4-5-elevated-co2
+    factor: example:factor-spruce-temperature-differential
+    factor_value: "+4.5 degrees C above ambient"
+  - treatment_group: example:group-spruce-plus-4-5-elevated-co2
+    factor: example:factor-spruce-carbon-dioxide
+    factor_value: Elevated CO2 Exposure
+
+physical_feature_rows:
+  - id: example:spruce-plot-4
+    name: SPRUCE plot 4
+    description: >-
+      Enclosed experimental plot 4 of the SPRUCE experiment in the S1 bog,
+      Marcell Experimental Forest, Minnesota.
+    source_location_id: "4"
+    physical_feature_type: plot
+    physical_feature_shape: surface
+    latitude: 47.50519
+    longitude: -93.45398
+    location_information_source: >-
+      2015 survey, central tower (POINT_ID 401), doi:10.3334/CDIAC/spruce.015
+
+sample_rows:
+  # Sample-spruce-june2016wew-6-10.yaml
+  - id: nmdc:bsm-13-w3sk3718
+    name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_6_10
+    description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
+    associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+    treatment_group: example:group-spruce-plus-0
+  # Sample-spruce-june2016wew-4-10.yaml
+  - id: nmdc:bsm-13-bgefg837
+    name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_4_10
+    description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
+    associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+    treatment_group: example:group-spruce-plus-4-5
+  # Sample-spruce-aug2016wew-plot4-d2.yaml
+  - id: nmdc:bsm-13-4bfysc34
+    name: Aug2016WEW_Plot4_D2
+    description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
+    sample_of: example:spruce-plot-4
+    associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+    treatment_group: example:group-spruce-plus-4-5-elevated-co2
+  # Sample-spruce-nom-methanol-fraction.yaml
+  - id: nmdc:procsm-11-brrees57
+    name: nmdc:bsm-13-4bfysc34_NOM_methanol
+    description: NOM from methanol layer of extraction of nmdc:bsm-13-4bfysc34
+    derived_from:
+      - nmdc:bsm-13-4bfysc34
+  # Sample-spruce-nom-chloroform-fraction.yaml
+  - id: nmdc:procsm-11-q6jt8n34
+    name: nmdc:bsm-13-4bfysc34_NOM_chloroform
+    description: NOM from chloroform layer of extraction of nmdc:bsm-13-4bfysc34
+    derived_from:
+      - nmdc:bsm-13-4bfysc34
+
+mat_process_rows:
+  - id: nmdc:extrp-11-hftyh662
+    name: Methanol-chloroform extraction for NOM
+    description: Extraction of nmdc:bsm-13-4bfysc34
+    has_input:
+      - nmdc:bsm-13-4bfysc34
+    has_output:
+      - nmdc:procsm-11-brrees57
+      - nmdc:procsm-11-q6jt8n34
+    process_category:
+      - extraction
+    process_details:
+      - key: solvent
+        value: methanol
+      - key: solvent
+        value: chloroform
+      - key: extraction target
+        value: natural organic matter
+      - key: processing institution
+        value: EMSL
+
+data_generation_rows:
+  - id: nmdc:omprc-13-4wkf0639
+    name: Rachael_21T_04-15A_M_14Mar17_leopard_Infuse
+    description: High resolution MS spectra only
+    has_input:
+      - nmdc:procsm-11-brrees57
+    has_output:
+      - nmdc:dobj-13-xx781m34
+    process_category:
+      - mass_spectrometry
+    process_details:
+      - key: instrument used
+        value: nmdc:inst-14-nstrhv39
+      - key: analyte category
+        value: nom
+      - key: processing institution
+        value: EMSL
+
+data_transformation_rows:
+  - id: nmdc:wfnom-13-jr6ae044.2
+    name: NOM Analysis for Rachael_21T_04-15A_M_14Mar17_leopard_Infuse.raw
+    description: >-
+      Processing of raw DI FT-ICR MS data for natural organic matter
+      identification
+    has_input:
+      - nmdc:dobj-11-vntztj19
+      - nmdc:dobj-13-xx781m34
+    has_output:
+      - nmdc:dobj-11-4bdd4c40
+      - nmdc:dobj-11-r5c51r16
+    process_category:
+      - molecular_formula_assignment
+    process_details:
+      - key: workflow
+        value: https://github.com/microbiomedata/enviroMS/blob/master/wdl/di_fticr_ms.wdl
+      - key: processing institution
+        value: NMDC
+
+measurement_rows:
+  # Measurement-031.yaml, the depth of nmdc:bsm-13-w3sk3718
+  - observed_property: bridge_property:depth
+    feature_of_interest: nmdc:bsm-13-w3sk3718
+    raw_value: "0.1"
+    numeric_value: 0.1
+    unit: m
+    source_system: ber_registry:schema-nmdc-schema
+    source_record_id: nmdc:bsm-13-w3sk3718
+    source_field: depth
+  # Measurement-032.yaml, the depth of nmdc:bsm-13-bgefg837
+  - observed_property: bridge_property:depth
+    feature_of_interest: nmdc:bsm-13-bgefg837
+    raw_value: "0.1"
+    numeric_value: 0.1
+    unit: m
+    source_system: ber_registry:schema-nmdc-schema
+    source_record_id: nmdc:bsm-13-bgefg837
+    source_field: depth
+  # Measurement-033.yaml, the depth of nmdc:bsm-13-4bfysc34
+  - observed_property: bridge_property:depth
+    feature_of_interest: nmdc:bsm-13-4bfysc34
+    raw_value: "0.1"
+    numeric_value: 0.1
+    unit: m
+    source_system: ber_registry:schema-nmdc-schema
+    source_record_id: nmdc:bsm-13-4bfysc34
+    source_field: depth
+  # Measurement-036.yaml, soil temperature at 10 cm in plot 4 on the day
+  # nmdc:bsm-13-4bfysc34 was collected: an observed value on the plot,
+  # kept apart from the designed +4.5 setting, which is a factor value on
+  # the sample's treatment group.
+  - property_label: soil temperature at 10 cm depth
+    feature_of_interest: example:spruce-plot-4
+    raw_value: "19.77"
+    numeric_value: 19.77
+    unit: Cel
+    statistic: mean
+    value_role: measured
+    observed_time: "2016-08-23"
+    source_system: ESS-DIVE
+    source_record_id: doi=doi:10.15485/3018646;file=SPRUCE_EnviroSummary_daily_20251001.csv;Plot=4;Year=2016;DOY=236
+    source_field: TS_neg10cm
+
+attribute_rows:
+  # Collection dates as NMDC writes them, from the biosample records named
+  # at the sample rows.
+  - feature_of_interest: nmdc:bsm-13-w3sk3718
+    key: collection_date
+    value: "2016-06-13"
+  - feature_of_interest: nmdc:bsm-13-bgefg837
+    key: collection_date
+    value: "2016-06-13"
+  - feature_of_interest: nmdc:bsm-13-4bfysc34
+    key: collection_date
+    value: "2016-08-23 00:00:00"
