@@ -1,0 +1,7 @@
+# One names.dmp row for Populus trichocarpa (tax_id 3694), from the NCBI
+# taxdump https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
+# downloaded 2026-12-21. The row reads:
+# 3694 | Populus balsamifera subsp. trichocarpa | | synonym |
+taxon: NCBITaxon:3694
+name: Populus balsamifera subsp. trichocarpa
+name_class: synonym
