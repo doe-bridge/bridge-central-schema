@@ -1,5 +1,3 @@
-# The post-composed half of a matched pair with
-# PhenotypicMeasurement-plant-height-precomposed.yaml: the same
 # measurement, trait stated as entity + characteristic.
 property_label: plant height
 feature_of_interest: example:plant-001
