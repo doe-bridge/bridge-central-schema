@@ -9,7 +9,7 @@ contig_collection_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgas-11-19jh9v28.1/nmdc_wfmgas-11-19jh9v28.1_contigs.fna
 contig_rows:
 - contig_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1
-  member_of:
+  member_of_contig_collections:
   - nmdc:wfmgas-11-19jh9v28.1
   translation_table: 11
   lineage_was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -19,13 +19,13 @@ contig_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_scaffold_lineage.tsv
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_gene_phylogeny.tsv
   length_bp: 1754
-  taxonomic_lineage:
+  taxonomic_lineage_names:
   - Bacteria
   - Pseudomonadota
   lineage_confidence: 0.667
   lineage_gene_count: 3
 - contig_id: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1
-  member_of:
+  member_of_contig_collections:
   - nmdc:wfmgas-11-19jh9v28.1
   translation_table: 11
   lineage_was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -35,7 +35,7 @@ contig_rows:
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_scaffold_lineage.tsv
   - https://data.microbiomedata.org/data/nmdc:omprc-11-2t8ft192/nmdc:wfmgan-11-5xxrm214.2/nmdc_wfmgan-11-5xxrm214.2_gene_phylogeny.tsv
   length_bp: 1624
-  taxonomic_lineage:
+  taxonomic_lineage_names:
   - Bacteria
   - Acidobacteriota
   - Terriglobia
@@ -44,7 +44,7 @@ contig_rows:
   lineage_confidence: 1.0
   lineage_gene_count: 2
 - contig_id: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1
-  member_of:
+  member_of_contig_collections:
   - nmdc:wfmgas-11-19jh9v28.1
   was_generated_by: nmdc:wfmgas-11-19jh9v28.1
   source_files:
@@ -74,7 +74,7 @@ feature_rows:
   product_sources:
   - kegg.orthology:K00059
   translated_sequence: MKRLDNKVAIVTGASKGIGAGIAKAFGAEGAAVVVNYARDHEGAERVVREITGKGGRAIAVQGDVAQRSDAQRLVAEAKKAFGRLDVLVNNAGVFSFAPFEQFSEQEFHRQFNTNVLGMFLMIEAALPAFGAEGGSIINIGSTTSATAYPALSIYVASKSAVNGLTRVLSKEFGPRKIRVNALNPGGTETEGAHAAGVMGAEAKKQIIASTPLGRVGQPEDIARVAVFLASDDAGWLTGEIIFANGGNK
-  taxonomic_lineage:
+  taxonomic_lineage_names:
   - Bacteria
   - Pseudomonadota
   - Alphaproteobacteria
@@ -94,11 +94,11 @@ feature_rows:
   end: 249
   coordinate_system: protein
   score: 518
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  ontology_term:
+  ontology_terms:
   - EC:1.1.1.100
-  dbxref:
+  dbxrefs:
   - kegg.orthology:K00059
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cog
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -111,9 +111,9 @@ feature_rows:
   coordinate_system: protein
   score: 239.1
   score_type: bit_score
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  dbxref:
+  dbxrefs:
   - cog.cluster:COG1028
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_cath
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -127,9 +127,9 @@ feature_rows:
   coordinate_system: protein
   score: 290.3
   score_type: bit_score
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  dbxref:
+  dbxrefs:
   - cath:3.40.50.720
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_pfam
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -143,9 +143,9 @@ feature_rows:
   coordinate_system: protein
   score: 220.8
   score_type: bit_score
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  dbxref:
+  dbxrefs:
   - pfam:PF13561
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -159,9 +159,9 @@ feature_rows:
   coordinate_system: protein
   score: 280.3
   score_type: bit_score
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  dbxref:
+  dbxrefs:
   - supfam:SSF51735
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -185,7 +185,7 @@ feature_rows:
   product_sources:
   - kegg.orthology:K00986
   translated_sequence: MHENRETSEAPAAKHCGRTAGEGSSRTARMYIFEESDSGIIPMNHSNKDGKPYAESEEGRPLIKENTHQPSTYPTQSEKRVSQGLAGVRKAAKDNKEMKFTALLHHLTIDLLRDSFYALKRKAAPGVDGVTWQEYETGLQDRLVDLHSRVHRGAYRAKPSRRVYIEKEDGRQRPLGVAALEDKVVQQAVVTILNQIYEEDFLGFSYGFRPGRSQHQALDALSYALLRKKVNYVLDADIRGFFDNLDKSWLIKFVEHRVADPRILRLIQKWLNAGVMEEGKWSEMKTGT
-  taxonomic_lineage:
+  taxonomic_lineage_names:
   - Bacteria
   - Acidobacteriota
   - Terriglobia
@@ -220,11 +220,11 @@ feature_rows:
   end: 288
   coordinate_system: protein
   score: 532
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_2_c1_3_866
-  ontology_term:
+  ontology_terms:
   - EC:2.7.7.49
-  dbxref:
+  dbxrefs:
   - kegg.orthology:K00986
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_3_65
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -253,9 +253,9 @@ feature_rows:
   coordinate_system: contig
   score: 170.0
   strand: '-'
-  dbxref:
+  dbxrefs:
   - rfam:RF02005
-  note:
+  notes:
   - Group II catalytic intron D1-D4-6
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -279,7 +279,7 @@ feature_rows:
   end: 95
   coordinate_system: contig
   strand: .
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183_DR2
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -292,7 +292,7 @@ feature_rows:
   end: 137
   coordinate_system: contig
   strand: .
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
 - feature_id: nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183_DR3
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
@@ -305,7 +305,7 @@ feature_rows:
   end: 183
   coordinate_system: contig
   strand: .
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_344_c1_76_183
 attribute_rows:
 - feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853

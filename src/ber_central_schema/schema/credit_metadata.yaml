@@ -123,7 +123,7 @@ classes:
         Identified mixin's 'id' slot instead of a separate slot here.
       - >-
         credit_engine's 'Metadata' class (credit_metadata_schema_version,
-        credit_metadata_source, saved_by, timestamp) has been flattened
+        credit_metadata_sources, saved_by, timestamp) has been flattened
         into this class rather than kept as a nested 'meta' object, per
         request.
       - >-
@@ -140,11 +140,11 @@ classes:
         close_mappings:
           - dcm:identifier
     slots:
-      - comment
-      - content_url
+      - comments
+      - content_urls
       - event_dates
       - resource_descriptions
-      - funding
+      - funding_references
       - language
       - licenses
       - publisher
@@ -154,7 +154,7 @@ classes:
       - titles
       - version
       - credit_metadata_schema_version
-      - credit_metadata_source
+      - credit_metadata_sources
       - saved_by
       - credit_added_timestamp
     # any_of:
@@ -170,7 +170,7 @@ classes:
     description: Source of any kind of data.
     comments:
       - >-
-        Added to support CreditMetadata.credit_metadata_source now that
+        Added to support CreditMetadata.credit_metadata_sources now that
         credit_engine's Metadata class has been flattened into
         CreditMetadata; not one of the classes explicitly stubbed above.
     exact_mappings:
@@ -404,7 +404,7 @@ slots:
   ##########################################################
   # Slots for the credit-engine-derived classes above
 
-  comment:
+  comments:
     slot_uri: schema:comment
     description: Freeform text providing extra information about this credit metadata.
     multivalued: true
@@ -412,9 +412,9 @@ slots:
       - dcm:comment
     todos:
       - are we going to have an "other details" or "notes" slot elsewhere in the schema that could be reused?
-      - would like to find a name less close to "comments" metaslot
-  content_url:
-    description: The URL of the content of the resource.
+      - the plural name (per CONTRIBUTING.md) now matches the "comments" metaslot exactly; find a different name if that causes confusion
+  content_urls:
+    description: The URLs of the content of the resource.
     comments:
       - One or more URLs pointing to the actual content of the resource — e.g., direct download links to the data files themselves, as opposed to a page about the resource.
     multivalued: true
@@ -440,7 +440,7 @@ slots:
     inlined_as_list: true
     exact_mappings:
       - dcm:descriptions
-  funding:
+  funding_references:
     slot_uri: schema:funding
     description: Funding sources for the resource.
     multivalued: true
@@ -532,7 +532,7 @@ slots:
       - dcm:credit_metadata_schema_version
     todos:
       - more relevant if we are importing the whole dcm schema. otherwise it should really be the version of bridge-central-schema
-  credit_metadata_source:
+  credit_metadata_sources:
     description: Information about where the credit metadata was sourced from.
     multivalued: true
     range: DataSource
@@ -902,7 +902,7 @@ enums:
         description: Statement about ethical approval or ethical considerations for the work.
       funding_statement:
         meaning: Crossref:funding
-        description: Free text statement of the funding received for the work. Use 'funding' for structured funding information.
+        description: Free text statement of the funding received for the work. Use 'funding_references' for structured funding information.
       versioning_statement:
         meaning: Crossref:versioning
         description: Statement describing the version of the resource and how it differs from other versions.

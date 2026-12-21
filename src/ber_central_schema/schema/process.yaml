@@ -36,9 +36,9 @@ classes:
     slots:
       - name
       - description
-      - has_input
-      - has_output
-      - process_category
+      - has_inputs
+      - has_outputs
+      - process_categories
       - process_details
 
   # from squad meeting - "3 subclasses with common process type enums"
@@ -49,7 +49,7 @@ classes:
     slots:
       - protocol_link
     slot_usage:
-      process_category:
+      process_categories:
         range: MaterialProcessingEnum
     close_mappings:
       - nmdc:MaterialProcessing
@@ -60,7 +60,7 @@ classes:
     description: >-
       A process that generates data about physical entities.
     slot_usage:
-      process_category:
+      process_categories:
         range: DataGenerationEnum
     close_mappings:
       - nmdc:DataGeneration
@@ -73,7 +73,7 @@ classes:
     description: >-
       A process that transforms data.
     slot_usage:
-      process_category:
+      process_categories:
         range: DataTransformationEnum
     close_mappings:
       - nmdc:WorkflowExecution
@@ -85,25 +85,25 @@ slots:
       A link to a document describing the protocol used in the process.
     range: uriorcurie
 
-  has_input:
+  has_inputs:
     description: >-
-      The entity input to the process.
+      The entities input to the process.
     range: uriorcurie
     multivalued: true
     exact_mappings:
       - nmdc:has_input
 
-  has_output:
+  has_outputs:
     description: >-
-      The output produced by the process.
+      The outputs produced by the process.
     range: uriorcurie
     multivalued: true
     exact_mappings:
       - nmdc:has_output
 
-  process_category:
+  process_categories:
     description: >-
-      A label representing the type of process if it falls into a commonly used category.
+      Labels representing the type of process if it falls into commonly used categories.
     range: string
     multivalued: true
 

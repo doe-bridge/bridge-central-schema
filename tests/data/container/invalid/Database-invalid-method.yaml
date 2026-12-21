@@ -15,9 +15,9 @@ feature_rows:
   coordinate_system: protein
   score: 280.3
   score_type: bit_score
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853
-  dbxref:
+  dbxrefs:
   - supfam:SSF51735
 attribute_rows:
 - feature_of_interest: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_supfam
