@@ -1,18 +1,9 @@
-# Illustrative: a scored phenotype that takes three ontology terms.
-# Two terms describe the plant part, because "xylem vessel of the stem"
-# has no single PO term: the entity (PO:0025417, xylem vessel) plus the
-# structure it is part of (PO:0009047, stem). The third term is the
-# PATO characteristic, and here it also carries the finding: the source
-# scored the transgenic line's vessels only as wider than its control
-# line, no number, so the characteristic is PATO:0001714 (increased
-# diameter) and the value slots hold the source wording. A deviation
-# scored with no direction would take PATO:0000460 (abnormal); a
-# measured number would take the plain quality PATO:0001334 (diameter)
-# with the number in numeric_value.
+# Illustrative: a scored phenotype. The characteristic carries the
+# finding (PATO:0001714, increased diameter: wider than the control
+# line, no number), and raw_value holds the source wording.
 property_label: stem xylem vessel diameter
 feature_of_interest: example:poplar-line-ka50-stem-section-07
 trait_entity_term: PO:0025417 # xylem vessel
-trait_entity_context_term: PO:0009047 # stem
 trait_characteristic_term: PATO:0001714 # increased diameter
 raw_value: increased relative to the control line
 value_role: interpreted

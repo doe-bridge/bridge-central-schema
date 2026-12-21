@@ -1,8 +1,6 @@
-# Invalid: neither trait_term nor trait_entity_term is populated, so
-# the record names no trait. Derived from
+# Invalid: neither trait_term nor trait_entity_term is populated.
 # PhenotypicMeasurement-gold-growth-temperature-range.yaml with
-# trait_term removed and nothing else changed, so it fails for exactly
-# one reason (the any_of condition).
+# trait_term removed, so it fails for exactly one reason.
 observed_property: bridge_property:growth_temperature
 feature_of_interest: gold:Go0011324
 raw_value: 30-37

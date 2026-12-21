@@ -37,43 +37,11 @@ classes:
     description: >-
       A measurement of an observable characteristic of an organism: a
       plant's shoot area, an isolate's growth temperature range. The
-      trait is named as ontology terms; the value, method, time, target
-      and provenance slots are inherited from Measurement.
-    comments:
-      - >-
-        The trait takes one, two or three ontology terms, and the forms
-        say the same thing at different granularity. One term
-        (pre-composed): a single term names the whole trait, so
-        trait_term carries it alone — TO:0000207 is plant height.
-        Two terms (post-composed): no single term names the trait, so
-        the reader joins the entity measured with the characteristic
-        measured on it — PO:0000003 (whole plant) + PATO:0000119
-        (height) reconstructs what TO:0000207 says in one term. Three
-        terms: the entity itself has no single term either, so it takes
-        an entity plus the structure it is part of — PO:0025417 (xylem
-        vessel) + PO:0009047 (stem) + PATO:0001334 (diameter) states
-        stem xylem vessel diameter. Always use the most pre-composed
-        form the ontologies offer, and never compose new terms when one
-        term exists: TO or OBA for plants, METPO or OBA for microbes.
-      - >-
-        At least one of trait_term or trait_entity_term must be
-        populated. A record with neither is a plain Measurement.
-      - >-
-        The matched example files
-        PhenotypicMeasurement-plant-height-precomposed.yaml and
-        PhenotypicMeasurement-plant-height-postcomposed.yaml in
-        tests/data/valid record the same measurement of the same trait
-        in the one-term and two-term forms, and
-        PhenotypicMeasurement-stem-xylem-vessel-increased-diameter.yaml
-        shows the three-term form on a scored phenotype.
-      - >-
-        feature_of_interest stays uriorcurie: the target is a Sample for
-        a measured individual, or a strain or organism id for a fact
-        stated about a line, like the GOLD organism records.
-      - >-
-        Community-level sequencing datasets usually have no phenotypic
-        measurements. This class applies when an isolate, a plant or
-        another organism-representing sample was characterized.
+      trait is one pre-composed term (trait_term) or an entity plus
+      characteristic pair (trait_entity_term + trait_characteristic_term);
+      at least one of trait_term or trait_entity_term is required. The
+      value, method, time, target and provenance slots are inherited
+      from Measurement.
     any_of:
       - slot_conditions:
           trait_term:
@@ -81,24 +49,11 @@ classes:
       - slot_conditions:
           trait_entity_term:
             required: true
-    rules:
-      - description: >-
-          trait_entity_context_term narrows trait_entity_term, so it
-          cannot appear without it.
-        preconditions:
-          slot_conditions:
-            trait_entity_context_term:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            trait_entity_term:
-              required: true
     related_mappings:
       - ppeo:observed_variable
     slots:
       - trait_term
       - trait_entity_term
-      - trait_entity_context_term
       - trait_characteristic_term
 
 slots:
@@ -107,15 +62,10 @@ slots:
     range: uriorcurie
     description: >-
       The trait measured, as one pre-composed ontology term: TO or OBA
-      for plants, METPO or OBA for microbes.
+      for plants, METPO or OBA for microbes. Prefer this form whenever
+      a single term exists.
     comments:
       - "MIAPPE: trait accession number."
-      - >-
-        A pre-composed term can carry more than its entity and
-        characteristic parts: TO:0000552 (shoot dry weight) states the
-        drying condition, which PO:0009006 (shoot system) plus
-        PATO:0000125 (mass) alone would lose. Prefer trait_term when
-        one exists.
     examples:
       - value: TO:0000207
         description: >-
@@ -147,32 +97,6 @@ slots:
       - value: CL:0000000
         description: cell; with PATO:0000052 (shape) it states cell shape
 
-  trait_entity_context_term:
-    range: uriorcurie
-    description: >-
-      The larger structure the trait entity is part of, stated when the
-      entity itself has no single term: xylem vessel
-      (trait_entity_term) in the stem (this slot). Plant Ontology for
-      plants.
-    comments:
-      - >-
-        Only populated alongside trait_entity_term, never alone; a rule
-        on PhenotypicMeasurement enforces this.
-      - >-
-        Check the ontology before composing an entity from two terms.
-        Many parts are already one term — leaf trichome is PO:0006504 —
-        and a part that is one term goes in trait_entity_term with this
-        slot empty.
-      - >-
-        MIAPPE has no equivalent field; this follows entity
-        post-composition practice in EQ phenotype annotation, where an
-        entity term is narrowed by the structure it is part of.
-    examples:
-      - value: PO:0009047
-        description: >-
-          stem; with PO:0025417 (xylem vessel) as the entity it states
-          the stem's xylem vessels, which no single PO term names
-
   trait_characteristic_term:
     range: uriorcurie
     description: >-
@@ -180,14 +104,6 @@ slots:
       separately: size, area, concentration. PATO.
     comments:
       - "MIAPPE: trait characteristic accession number."
-      - >-
-        For a scored phenotype the characteristic can carry the finding
-        itself: PATO pre-composes directional qualities, so a line whose
-        vessels were scored only as wider than its control takes
-        PATO:0001714 (increased diameter), and a deviation scored with
-        no direction takes PATO:0000460 (abnormal). A measured number
-        takes the plain quality (PATO:0001334, diameter) and puts the
-        number in the value slots.
     examples:
       - value: PATO:0001323
         description: area
