@@ -1,0 +1,10 @@
+# Invalid: the trait smuggled into coded_value. coded_value holds what
+# was found (a categorical value, like PATO increased height), never
+# what was measured; TO:0000207 belongs in trait_term. With no trait
+# slot populated the record fails the any_of, for exactly that reason.
+property_label: plant height
+feature_of_interest: example:plant-001
+coded_value: TO:0000207 # plant height — a trait, not a value
+raw_value: "412.5"
+numeric_value: 412.5
+unit: mm

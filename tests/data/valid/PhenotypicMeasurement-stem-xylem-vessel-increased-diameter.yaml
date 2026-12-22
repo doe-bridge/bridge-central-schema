@@ -1,0 +1,11 @@
+# Values are made up, for illustration.
+# qualitative measure of xylem vessels: the trait slots say what was
+# measured, coded_value says what was found.
+property_label: xylem vessel diameter
+feature_of_interest: example:poplar-line-ka50-stem-section-07
+trait_entity_term: PO:0025417 # xylem vessel
+trait_characteristic_term: PATO:0001334 # diameter
+raw_value: xylem vessel diameter increased relative to the control line
+coded_value: PATO:0001714 # increased diameter
+value_role: interpreted
+measurement_method: light microscopy of stem cross sections
