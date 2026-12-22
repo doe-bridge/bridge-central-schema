@@ -1398,7 +1398,14 @@ class Measurement(Thing):
                       'and missing_value_reason say something about that value.',
                       'A source cell that holds several values (for example a width '
                       'and a length) becomes several measurements that share '
-                      'source_record_id and source_field.'],
+                      'source_record_id and source_field.',
+                      'A measurement carries no treatment slot. Treatment is design '
+                      'information about the target, not about the act of measuring, '
+                      "so it lives in the experimental design module: a sample's arm "
+                      'is its treatment_group, and the path from a measurement on a '
+                      'physical feature to its arm is tracked in issue #156. A '
+                      'free-text treatment slot sat here until pull request #155 '
+                      'removed it.'],
          'exactly_one_of': [{'slot_conditions': {'observed_property': {'name': 'observed_property',
                                                                        'required': True}}},
                             {'slot_conditions': {'property_label': {'name': 'property_label',
@@ -1460,7 +1467,6 @@ class Measurement(Thing):
     value_qualifier: Optional[ValueQualifierEnum] = Field(default=None, description="""A qualifier the source attaches to the value, such as an optimum (optimal growth at 10 MPa).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     missing_value_reason: Optional[MissingValueReasonEnum] = Field(default=None, description="""Why no usable value is present. Sources often write these as text (not determined) or as sentinel numbers (-9999); record the source text in raw_value.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     measurement_method: Optional[str] = Field(default=None, description="""How the value was obtained: a protocol name, a method reference, or the source's companion method field (for example an NMDC ph_meth value).""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:usedProcedure'], 'domain_of': ['Measurement']} })
-    treatment: Optional[str] = Field(default=None, description="""The experimental treatment applied to the target measured, such as a warming or nitrogen addition plot, kept apart from measurement_method because downstream users filter and compare on it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     instrument: Optional[str] = Field(default=None, description="""The instrument or sensor that produced the value.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:madeBySensor'], 'domain_of': ['Measurement']} })
     observed_time: Optional[str] = Field(default=None, description="""When the property was observed, in ISO 8601 at whatever resolution the source gives: a year (2021), a year and month (2021-06), a date (2021-06-15), or a date-time with a UTC offset (2021-06-15T14:30:00-07:00). A time of day must carry an offset; a date or coarser does not.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:phenomenonTime'], 'domain_of': ['Measurement']} })
     observed_start_time: Optional[str] = Field(default=None, description="""The start of the period a value covers, for sources that report a start and an end instead of one time. Same format as observed_time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2537,7 +2543,6 @@ class PhenotypicMeasurement(Measurement):
     value_qualifier: Optional[ValueQualifierEnum] = Field(default=None, description="""A qualifier the source attaches to the value, such as an optimum (optimal growth at 10 MPa).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     missing_value_reason: Optional[MissingValueReasonEnum] = Field(default=None, description="""Why no usable value is present. Sources often write these as text (not determined) or as sentinel numbers (-9999); record the source text in raw_value.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     measurement_method: Optional[str] = Field(default=None, description="""How the value was obtained: a protocol name, a method reference, or the source's companion method field (for example an NMDC ph_meth value).""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:usedProcedure'], 'domain_of': ['Measurement']} })
-    treatment: Optional[str] = Field(default=None, description="""The experimental treatment applied to the target measured, such as a warming or nitrogen addition plot, kept apart from measurement_method because downstream users filter and compare on it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     instrument: Optional[str] = Field(default=None, description="""The instrument or sensor that produced the value.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:madeBySensor'], 'domain_of': ['Measurement']} })
     observed_time: Optional[str] = Field(default=None, description="""When the property was observed, in ISO 8601 at whatever resolution the source gives: a year (2021), a year and month (2021-06), a date (2021-06-15), or a date-time with a UTC offset (2021-06-15T14:30:00-07:00). A time of day must carry an offset; a date or coarser does not.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:phenomenonTime'], 'domain_of': ['Measurement']} })
     observed_start_time: Optional[str] = Field(default=None, description="""The start of the period a value covers, for sources that report a start and an end instead of one time. Same format as observed_time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })

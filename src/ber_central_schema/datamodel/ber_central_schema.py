@@ -299,7 +299,6 @@ class Measurement(Thing):
     value_qualifier: Optional[Union[str, "ValueQualifierEnum"]] = None
     missing_value_reason: Optional[Union[str, "MissingValueReasonEnum"]] = None
     measurement_method: Optional[str] = None
-    treatment: Optional[str] = None
     instrument: Optional[str] = None
     observed_time: Optional[Union[str, PartialDateTime]] = None
     observed_start_time: Optional[Union[str, PartialDateTime]] = None
@@ -366,9 +365,6 @@ class Measurement(Thing):
 
         if self.measurement_method is not None and not isinstance(self.measurement_method, str):
             self.measurement_method = str(self.measurement_method)
-
-        if self.treatment is not None and not isinstance(self.treatment, str):
-            self.treatment = str(self.treatment)
 
         if self.instrument is not None and not isinstance(self.instrument, str):
             self.instrument = str(self.instrument)
@@ -3765,9 +3761,6 @@ slots.missing_value_reason = Slot(uri=BRIDGE_CENTRAL_SCHEMA.missing_value_reason
 
 slots.measurement_method = Slot(uri=BRIDGE_CENTRAL_SCHEMA.measurement_method, name="measurement_method", curie=BRIDGE_CENTRAL_SCHEMA.curie('measurement_method'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.measurement_method, domain=None, range=Optional[str])
-
-slots.treatment = Slot(uri=BRIDGE_CENTRAL_SCHEMA.treatment, name="treatment", curie=BRIDGE_CENTRAL_SCHEMA.curie('treatment'),
-                   model_uri=BRIDGE_CENTRAL_SCHEMA.treatment, domain=None, range=Optional[str])
 
 slots.instrument = Slot(uri=BRIDGE_CENTRAL_SCHEMA.instrument, name="instrument", curie=BRIDGE_CENTRAL_SCHEMA.curie('instrument'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.instrument, domain=None, range=Optional[str])
