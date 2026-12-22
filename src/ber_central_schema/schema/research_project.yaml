@@ -45,7 +45,7 @@ classes:
       - name
       - description
       - websites
-      - part_of
+      - part_of_projects
       - associated_products
     comments:
       - >-
@@ -69,8 +69,8 @@ slots:
       - nmdc:websites
       - basalt_schema:websites
 
-  part_of:
-    description: The larger initiative, investigation, or campaign this research project is part of.
+  part_of_projects:
+    description: The larger initiatives, investigations, or campaigns this research project is part of.
     range: ResearchProject
     multivalued: true
     exact_mappings:

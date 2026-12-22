@@ -1,5 +1,13 @@
 # Instructions for coding agents
 
+## Read CONTRIBUTING.md before any PR
+
+Before generating any PR, read CONTRIBUTING.md and check the change against
+it. It holds the schema style rules (naming conventions such as plural names
+for multivalued slots, documentation requirements, the valid/invalid example
+requirements and their header-comment citation rule) that PRs have repeatedly
+missed when agents worked from memory instead of the document.
+
 ## Ontology terms must be validated before any PR
 
 Every ontology term in this schema — enum `meaning` values, `*_mappings`

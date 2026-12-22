@@ -20,7 +20,7 @@ credit_metadata_rows:
     resource_descriptions:
       - description_text: "Streams and rivers represent key functioning units in Earth's terrestrial system that provide services essential for global energy, food and water security, as well as human recreation. Rivers are responsible for the transport and nutrient processing of terrestrial water and solutes across landscapes with discharge into reservoirs, estuaries, and oceans. Despite these important ecological roles, we know surprisingly little about the microbiomes in river and stream systems. Here, we will address this knowledge gap by sampling over 250 rivers, including the 35 larger rivers in the United States, many of which will be collected over time or across interconnected hydrological units, with a sub-set also receiving metatranscriptomes and metabolome data. To accomplish this breadth and intensity of sampling, we have formed a collaborative 15-member research consortium composed of hydrologists, geochemists, ecologists, and microbiologists. The overarching objective is to genomically resolve the taxonomy, the metabolic potential and expression, and distribution of riverine microorganisms and traits within and across watersheds."
         description_type: abstract
-    funding:
+    funding_references:
       - id: bridge_central_schema:funding-de-sc0019746
         name: BER Genomic Sciences Early Career Research Program
         description: BER Genomic Sciences Early Career Research Program award DE-SC0019746 to K. Wrighton.
@@ -63,10 +63,10 @@ credit_metadata_rows:
         relationship_type: is_part_of
         relationship_type_information: NMDC part_of
     resource_url: https://data.microbiomedata.org/details/study/nmdc:sty-11-5tgfr349
-    content_url:
+    content_urls:
       - https://www.pnnl.gov/projects/WHONDRS
       - https://narrative.kbase.us/#org/grow
-    credit_metadata_source:
+    credit_metadata_sources:
       - source_name: NMDC
         source_url: https://api.microbiomedata.org/studies/nmdc:sty-11-5tgfr349
         source_data_updated: "2026-08-26T21:18:52Z"
@@ -88,7 +88,7 @@ credit_metadata_rows:
       - date: "2020-11-05"
         event: submitted
         event_information: "The JGI Data Portal record's added_date. credit_engine's hand-mapped record calls it submitted, and submitted is kept here."
-    funding:
+    funding_references:
       - id: doi:10.46936/10.25585/60001289
         grant_id: "505780"
         grant_title: "Creating the GROW (Genome Resolved Open Watershed) Database: Leveraging Distributed Research Networks to Understand Watershed Systems"
@@ -118,7 +118,7 @@ credit_metadata_rows:
       - id: doi:10.46936/10.25585/60001289
         relationship_type: is_financed_by
         description: award doi
-    credit_metadata_source:
+    credit_metadata_sources:
       - source_name: credit_engine sample data
         source_url: https://github.com/kbase/credit_engine/blob/develop/sample_data/kbase/JDP_5fa4fb4647675a20c852c60b/JDP_5fa4fb4647675a20c852c60b_dcm.json
         access_timestamp: 1797364890
@@ -131,7 +131,7 @@ credit_metadata_rows:
     resource_type: dataset
     version: v1
     language: en-US
-    comment:
+    comments:
       - manually mapped from FigShare
     titles:
       - title: "Blue Hole Shotgun Metagenome: May 2019, 106 M."
@@ -145,7 +145,7 @@ credit_metadata_rows:
         event_information: "Water column sampled at 106 m depth, from the dataset description. figshare's DataCite record gives no Collected date."
       - date: "2020-07-11"
         event: available
-    funding:
+    funding_references:
       - id: bridge_central_schema:funding-na18oar0110291
         grant_id: NA18OAR0110291
         grant_title: "Development of innovative techniques for exploring novel submarine springs on the Gulf of Mexico Outer Continental Shelf"
@@ -167,7 +167,7 @@ credit_metadata_rows:
         relationship_type: is_referenced_by
         description: Gulf of Mexico blue hole harbors high levels of novel microbial lineages
     resource_url: https://doi.org/10.6084/m9.figshare.12644048.v1
-    credit_metadata_source:
+    credit_metadata_sources:
       - source_name: credit_engine sample data
         source_url: https://github.com/kbase/credit_engine/blob/develop/sample_data/kbase/10.6084_m9.figshare.12644048.v1/10.6084_m9.figshare.12644048.v1_dcm.json
         access_timestamp: 1797364890

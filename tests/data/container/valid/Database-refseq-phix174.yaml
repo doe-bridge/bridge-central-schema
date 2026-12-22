@@ -27,7 +27,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  dbxref:
+  dbxrefs:
   - NCBITaxon:2886930
 - feature_id: NC_001422.1_feature-2
   source_files:
@@ -54,7 +54,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: true
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546398
 - feature_id: NC_001422.1_feature-3
   source_files:
@@ -83,9 +83,9 @@ feature_rows:
     crosses_origin: true
   product: DNA replication initiation
   translated_sequence: MVRSYYPSECHADYFDFERIEALKPAIEACGISTLSQSPMLGFHKQMDNRIKLLEEILSFRMQGVEFDNGDMYVDGHKAASDVRDEFVSVTEKLMDELAQCYNVLPQLDINNTIDHRPEGDEKWFLENEKTVTQFCRKLAAERPLKDIRDEYNYPKKKGIKDECSRLLEASTMKSRRGFAIQRLMNAMRQAHADGWFIVFDTLTLADDRLEAFYDNPNALRDYFRDIGRMVLAAEGRKANDSHADCYQYFCVPEYGTANGRLHFHAVHFMRTLPTGSVDPNFGRRVRNRRQLNSLQNTWPYGYSMPIAVRYTQDAFSRSGWLWPVDAKGEPLKATSYMAVGFYVAKYVNKKSDMDLAAKGLGAKEWNNSLKTKLSLLPKKLFRIRMSRNFGMKMLTMTNLSTECLIQLTKLGYDATPFNQILKQNAKREMRLRLGKVTVADVLAAQPVTTNLLKFMRASIKMIGVSNLQSFIASMTQKLTLSDISDESKNYLDKAGITTACLRIKSKWTAGGK
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546398
-  note:
+  notes:
   - rf replication
 - feature_id: NC_001422.1_feature-4
   source_files:
@@ -112,7 +112,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: true
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546406
 - feature_id: NC_001422.1_feature-5
   source_files:
@@ -141,7 +141,7 @@ feature_rows:
     crosses_origin: true
   product: DNA replication initiation
   translated_sequence: MKSRRGFAIQRLMNAMRQAHADGWFIVFDTLTLADDRLEAFYDNPNALRDYFRDIGRMVLAAEGRKANDSHADCYQYFCVPEYGTANGRLHFHAVHFMRTLPTGSVDPNFGRRVRNRRQLNSLQNTWPYGYSMPIAVRYTQDAFSRSGWLWPVDAKGEPLKATSYMAVGFYVAKYVNKKSDMDLAAKGLGAKEWNNSLKTKLSLLPKKLFRIRMSRNFGMKMLTMTNLSTECLIQLTKLGYDATPFNQILKQNAKREMRLRLGKVTVADVLAAQPVTTNLLKFMRASIKMIGVSNLQSFIASMTQKLTLSDISDESKNYLDKAGITTACLRIKSKWTAGGK
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546406
 - feature_id: NC_001422.1_feature-6
   source_files:
@@ -168,7 +168,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: true
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546405
 - feature_id: NC_001422.1_feature-7
   source_files:
@@ -197,7 +197,7 @@ feature_rows:
     crosses_origin: true
   product: head morphogenesis
   translated_sequence: MEQLTKNQAVATSQEAVQNQNEPQLRDENAHNDKSVHGVLNPTYQAGLRRDAVQPDIEAERKKRDEIEAGKSYCSRRFGGATCDDKSAQIYARFDKNDWRIQPAEFYRFHDAEVNTFGYF
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546405
 - feature_id: NC_001422.1_feature-8
   source_files:
@@ -218,7 +218,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  note:
+  notes:
   - in am18 and am35 [14]
 - feature_id: NC_001422.1_feature-9
   source_files:
@@ -239,7 +239,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  note:
+  notes:
   - ts116 [14]
 - feature_id: NC_001422.1_feature-10
   source_files:
@@ -260,7 +260,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546403
 - feature_id: NC_001422.1_feature-11
   source_files:
@@ -283,7 +283,7 @@ feature_rows:
     crosses_origin: false
   product: K
   translated_sequence: MSRKIILIKQELLLLVYELNRSGLLAENEKIRPILAQLEKLLLCDLSPSTNDSVKN
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546403
 - feature_id: NC_001422.1_feature-12
   source_files:
@@ -304,7 +304,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  note:
+  notes:
   - am6 [14]
 - feature_id: NC_001422.1_feature-13
   source_files:
@@ -325,7 +325,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  note:
+  notes:
   - am6 [14]
 - feature_id: NC_001422.1_feature-14
   source_files:
@@ -346,7 +346,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546402
 - feature_id: NC_001422.1_feature-15
   source_files:
@@ -369,9 +369,9 @@ feature_rows:
     crosses_origin: false
   product: terminase
   translated_sequence: MRKFDLSLRSSRSSYFATFRHQLTILSKTDALDEEKWLNMLGTFVKDWFRYESHFVHGRDSLVDILKERGLLSESDAVQPLIGKKS
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546402
-  note:
+  notes:
   - DNA maturation
 - feature_id: NC_001422.1_feature-16
   source_files:
@@ -392,7 +392,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546408
 - feature_id: NC_001422.1_feature-17
   source_files:
@@ -414,7 +414,7 @@ feature_rows:
       strand: +
     crosses_origin: false
   product: major transcript
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546408
 - feature_id: NC_001422.1_feature-18
   source_files:
@@ -435,7 +435,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546399
 - feature_id: NC_001422.1_feature-19
   source_files:
@@ -457,7 +457,7 @@ feature_rows:
       strand: +
     crosses_origin: false
   product: minor transcript
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546399
 - feature_id: NC_001422.1_feature-20
   source_files:
@@ -480,7 +480,7 @@ feature_rows:
     crosses_origin: false
   product: head morphogenesis
   translated_sequence: MSQVTEQSVRFQTALASIKLIQASAVLDLTEDDFDFLTSNKVWIATDRSRARRCVEACVYGTLDFVGYPRFPAPVEFIAAVIAYYVHPVNIQTACLIMEGAEFTENIINGVERPVKAAELFAFTLRVRAGNTDVLTDAEENVRQKLRAEGVM
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546399
 - feature_id: NC_001422.1_feature-21
   source_files:
@@ -501,7 +501,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546400
 - feature_id: NC_001422.1_feature-22
   source_files:
@@ -524,7 +524,7 @@ feature_rows:
     crosses_origin: false
   product: endolysin
   translated_sequence: MVRWTLWDTLAFLLLLSLLLPSLLIMFIPSTFKRPVSSWKALNLRKTLLMASSVRLKPLNCSRLPCVYAQETLTFLLTQKKTCVKNYVRKE
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546400
 - feature_id: NC_001422.1_feature-23
   source_files:
@@ -545,7 +545,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546404
 - feature_id: NC_001422.1_feature-24
   source_files:
@@ -568,9 +568,9 @@ feature_rows:
     crosses_origin: false
   product: DNA condensation
   translated_sequence: MSKGKKRSGARPGRPQPLRGTKGKRKGARLWYVGGQQF
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546404
-  note:
+  notes:
   - core protein
 - feature_id: NC_001422.1_feature-25
   source_files:
@@ -593,9 +593,9 @@ feature_rows:
     crosses_origin: false
   product: major head protein
   translated_sequence: MSNIQTGAERMPHDLSHLGFLAGQIGRLITISTTPVIAGDSFEMDAVGALRLSPLRRGLAIDSTVDIFTFYVPHRHVYGEQWIKFMKDGVNATPLPTVNTTGYIDHAAFLGTINPDTNKIPKHLFQGYLNIYNNYFKAPWMPDRTEANPNELNQDDARYGFRCCHLKNIWTAPLPPETELSRQMTTSTTSIDIMGLQAAYANLHTDQERDYFMQRYHDVISSFGGKTSYDADNRPLLVMRSNLWASGYDVDGTDQTSLGQFSGRVQQTYKHSVPRFFVPEHGTMFTLALVRFPPTATKEIQYLNAKGALTYTDIAGDPVLYGNLPPREISMKDVFRSGDSSKKFKIAEGQWYRYAPSYVSPAYHLLEGFPFIQEPPSGDLQERVLIRHHDYDQCFQSVQLLQWNSQVKFNVTVYRNLPTTRDSIMTS
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546408
-  note:
+  notes:
   - major coat protein
 - feature_id: NC_001422.1_feature-26
   source_files:
@@ -616,7 +616,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546401
 - feature_id: NC_001422.1_feature-27
   source_files:
@@ -639,7 +639,7 @@ feature_rows:
     crosses_origin: false
   product: major spike protein
   translated_sequence: MFQTFISRHNSNFFSDKLVLTSVTPASSAPVLQTPKATSSTLYFDSLTVNAGNGGFLHCIQMDTSVNAANQVVSVGADIAFDADPKFFACLVRFESSSVPTTLPTAYDVYPLNGRHDGGYYTVKDCVTIDVLPRTPGNNVYVGFMVWSNFTATKCRGLVSLNQVIKEIICLQPLK
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546401
 - feature_id: NC_001422.1_feature-28
   source_files:
@@ -660,7 +660,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546407
 - feature_id: NC_001422.1_feature-29
   source_files:
@@ -683,9 +683,9 @@ feature_rows:
     crosses_origin: false
   product: pilot protein for DNA ejection
   translated_sequence: MFGAIAGGIASALAGGAMSKLFGGGQKAASGGIQGDVLATDNNTVGMGDAGIKSAIQGSNVPNPDEAAPSFVSGAMAKAGKGLLEGTLQAGTSAVSDKLLDLVGLGGKSAADKGKDTRDYLAAAFPELNAWERAGADASSAGMVDAGFENQKELTKMQLDNQKEIAEMQNETQKEIAGIQSATSRQNTKDQVYAQNEMLAYQQKESTARVASIMENTNLSKQQQVSEIMRQMLTQAQTAGQYFTNDQIKEMTRKVSAEVDLVHQQTQNQRYGSSHIGATAKDISNVVTDAASGVVDIFHGIDKAVADTWNNFWKDGKADGIGSNLSRK
-  dbxref:
+  dbxrefs:
   - NCBIGene:2546407
-  note:
+  notes:
   - minor spike protein
 - feature_id: NC_001422.1_feature-30
   source_files:
@@ -706,7 +706,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  note:
+  notes:
   - transcription start site
 - feature_id: NC_001422.1_feature-31
   source_files:
@@ -727,7 +727,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  note:
+  notes:
   - origin of viral strand synthesis
 - feature_id: NC_001422.1_feature-32
   source_files:
@@ -748,7 +748,7 @@ feature_rows:
       end_status: exact
       strand: +
     crosses_origin: false
-  note:
+  notes:
   - transcription start site
 attribute_rows:
 - feature_of_interest: NC_001422.1_feature-1

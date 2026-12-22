@@ -19,7 +19,7 @@ A query file goes with the example of the same name. No example on main has one 
 
 Primary and foreign keys are kept, so DuckDB refuses a row that breaks one. The loader reports every refused row with the database's error. `uv run python -m ber_central_schema.load_container_duckdb build` exits with status 1 when a row was refused, unless `--allow-refused` is given. `just build-example-duckdb` gives it, so the other examples are still built and queried.
 
-Two current examples have refused rows, because a `derived_from` value names a sample that is not in the file, so the row for that link breaks the foreign key to `Sample`:
+Two current examples have refused rows, because a `derived_from_samples` value names a sample that is not in the file, so the row for that link breaks the foreign key to `Sample`:
 
 - `Database-attribute-sample-sheet.yaml`
 - `Database-sample-processing.yaml`

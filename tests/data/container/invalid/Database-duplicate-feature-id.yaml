@@ -8,7 +8,7 @@ contig_collection_rows:
   name: "Saline water microbial communities from a lake in Antarctica - Club Lake #6"
 contig_rows:
 - contig_id: Ga0400286_00001
-  member_of:
+  member_of_contig_collections:
   - img.taxon:3300041587
 feature_rows:
 - feature_id: Ga0400286_00001_100502_101215

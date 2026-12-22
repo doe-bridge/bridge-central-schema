@@ -4,5 +4,5 @@
 id: nmdc:procsm-11-agrdnv67
 name: MPLEx metabolite extract
 description: The metabolite fraction extracted from the input sample.
-derived_from:
+derived_from_samples:
 - nmdc:procsm-11-qef5nz09

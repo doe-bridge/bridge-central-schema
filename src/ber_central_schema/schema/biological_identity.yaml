@@ -212,8 +212,8 @@ classes:
         The material individuals and portions of a line are Samples whose
         sample_of points at the Strain; a Sample whose line is unknown
         points sample_of at the NCBITaxon. The act that creates a line
-        can be recorded as a Process whose has_input is the parent Strain
-        or source Sample and whose has_output is the new Strain.
+        can be recorded as a Process whose has_inputs names the parent Strain
+        or source Sample and whose has_outputs names the new Strain.
       - >-
         Examples. A microbial isolate: id example:strain-shewanella-pv-4,
         name PV-4, classified_as NCBITaxon:359303 (Shewanella loihica),
@@ -501,7 +501,7 @@ slots:
     description: >-
       The strains this strain was derived from: the pedigree parents of a
       cross, the background line of an engineered mutant, or the strain an
-      isolate was subcultured from. Named apart from Sample's derived_from,
+      isolate was subcultured from. Named apart from Sample's derived_from_samples,
       which records material lineage.
     range: Strain
     multivalued: true
