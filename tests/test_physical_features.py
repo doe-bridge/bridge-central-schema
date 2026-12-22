@@ -10,7 +10,7 @@ from linkml_runtime import SchemaView
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tests" / "data"
-SCHEMA = ROOT / "src" / "ber_central_schema" / "schema" / "physical_features.yaml"
+SCHEMA = ROOT / "src" / "bridge_central_schema" / "schema" / "physical_features.yaml"
 
 # Synthetic positions include zero to verify that it counts as supplied.
 WGS84 = {"latitude": 0, "longitude": 0}

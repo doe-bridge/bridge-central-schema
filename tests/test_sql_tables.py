@@ -14,7 +14,7 @@ from linkml.generators.sqltablegen import SQLTableGenerator
 from linkml_runtime import SchemaView
 
 ROOT = Path(__file__).resolve().parent.parent
-MAIN_SCHEMA = ROOT / "src" / "ber_central_schema" / "schema" / "ber_central_schema.yaml"
+MAIN_SCHEMA = ROOT / "src" / "bridge_central_schema" / "schema" / "bridge_central_schema.yaml"
 CONFIG = ROOT / "config.yaml"
 
 

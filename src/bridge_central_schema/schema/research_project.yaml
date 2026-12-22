@@ -20,7 +20,7 @@ default_range: string
 
 imports:
   - linkml:types
-  - ber_central_schema
+  - bridge_central_schema
 
 classes:
 

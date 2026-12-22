@@ -14,7 +14,7 @@ import yaml
 from linkml_runtime.utils.schemaview import SchemaView
 
 ROOT = Path(__file__).parent.parent
-SCHEMA = ROOT / "src" / "ber_central_schema" / "schema" / "ber_central_schema.yaml"
+SCHEMA = ROOT / "src" / "bridge_central_schema" / "schema" / "bridge_central_schema.yaml"
 DATABASE_EXAMPLES = sorted(glob.glob(os.path.join(Path(__file__).parent, "data", "container", "valid", "Database-*.yaml")))
 
 

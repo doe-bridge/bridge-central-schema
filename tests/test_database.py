@@ -2,8 +2,8 @@
 
 The Database class holds one list of records per table. It exists only for
 whole-file examples, tests and mock loading, so it lives in database.yaml,
-which only ber_central_schema_container.yaml imports. The main schema,
-ber_central_schema.yaml, must stay free of it, so that gen-sqlddl on the main
+which only bridge_central_schema_container.yaml imports. The main schema,
+bridge_central_schema.yaml, must stay free of it, so that gen-sqlddl on the main
 schema makes no Database table.
 """
 
@@ -19,9 +19,9 @@ from linkml.validator.plugins import JsonschemaValidationPlugin
 from linkml_runtime import SchemaView
 from linkml_runtime.loaders import yaml_loader
 
-SCHEMA_DIR = Path(__file__).resolve().parent.parent / "src" / "ber_central_schema" / "schema"
-MAIN_SCHEMA = SCHEMA_DIR / "ber_central_schema.yaml"
-CONTAINER_SCHEMA = SCHEMA_DIR / "ber_central_schema_container.yaml"
+SCHEMA_DIR = Path(__file__).resolve().parent.parent / "src" / "bridge_central_schema" / "schema"
+MAIN_SCHEMA = SCHEMA_DIR / "bridge_central_schema.yaml"
+CONTAINER_SCHEMA = SCHEMA_DIR / "bridge_central_schema_container.yaml"
 DATA = Path(__file__).resolve().parent / "data"
 CONTAINER_DATA = DATA / "container"
 VALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "valid").glob("*.yaml"))

@@ -7,8 +7,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TERMS = ROOT / "src" / "ber_central_schema" / "terms" / "bridge_property.tsv"
-MAPPINGS = ROOT / "src" / "ber_central_schema" / "mappings" / "observed_property.sssom.tsv"
+TERMS = ROOT / "src" / "bridge_central_schema" / "terms" / "bridge_property.tsv"
+MAPPINGS = ROOT / "src" / "bridge_central_schema" / "mappings" / "observed_property.sssom.tsv"
 DATA_DIR = Path(__file__).parent / "data"
 
 

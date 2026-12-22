@@ -1,4 +1,4 @@
-# Example data for ber_central_schema
+# Example data for bridge_central_schema
 
 This folder contains example data for testing and demonstrating the datamodel`
 sorted in subfolders:

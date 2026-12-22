@@ -1,5 +1,5 @@
 """Checks the credit example, tests/data/container/valid/Database-credit-grow-and-blue-hole.yaml,
-loaded into an in-memory DuckDB by ber_central_schema.load_container_duckdb, and the row counts
+loaded into an in-memory DuckDB by bridge_central_schema.load_container_duckdb, and the row counts
 its queries return. No network.
 """
 
@@ -9,7 +9,7 @@ import duckdb
 import pytest
 import yaml
 
-from ber_central_schema import load_container_duckdb as loader
+from bridge_central_schema import load_container_duckdb as loader
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTAINER = ROOT / "tests" / "data" / "container"

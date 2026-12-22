@@ -8,8 +8,8 @@ description: >-
 license: Apache-2.0
 comments:
   - >-
-    Only ber_central_schema_container.yaml imports this module. The main
-    schema, ber_central_schema.yaml, does not, so the SQL tables generated
+    Only bridge_central_schema_container.yaml imports this module. The main
+    schema, bridge_central_schema.yaml, does not, so the SQL tables generated
     from it have no Database table.
   - >-
     A Database document moves and validates a set of records together. It is
@@ -58,7 +58,7 @@ classes:
       one row of that class's table, one line of a TSV file, or one item in a
       YAML file. The deployed tables are named after the classes, not after
       these slots, and the deployed schema does not include this class. To
-      remove it, delete ber_central_schema_container.yaml and database.yaml,
+      remove it, delete bridge_central_schema_container.yaml and database.yaml,
       and the main schema does not change.
     comments:
       - >-

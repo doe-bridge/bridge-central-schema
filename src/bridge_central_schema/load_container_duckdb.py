@@ -30,8 +30,8 @@ Every row the database refuses is reported with its table and the first line of 
 A slot the loader cannot place in any table is reported the same way.
 
 Usage, from the repository root:
-    uv run python -m ber_central_schema.load_container_duckdb build [EXAMPLE ...]
-    uv run python -m ber_central_schema.load_container_duckdb query [EXAMPLE ...]
+    uv run python -m bridge_central_schema.load_container_duckdb build [EXAMPLE ...]
+    uv run python -m bridge_central_schema.load_container_duckdb query [EXAMPLE ...]
 
 EXAMPLE is the name of a file in tests/data/container/valid/ without .yaml. With no names,
 build takes every file there, and query takes every example that has a query file or
@@ -63,10 +63,10 @@ import yaml
 from linkml.generators.sqltablegen import SQLTableGenerator
 from linkml_runtime import SchemaView
 
-from ber_central_schema import attribute_pivot_view as pivot
+from bridge_central_schema import attribute_pivot_view as pivot
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-CONTAINER_SCHEMA = Path(__file__).resolve().parent / "schema" / "ber_central_schema_container.yaml"
+CONTAINER_SCHEMA = Path(__file__).resolve().parent / "schema" / "bridge_central_schema_container.yaml"
 CONFIG = ROOT / "config.yaml"
 CONTAINER_CLASS = "Database"
 # Where an example named on the command line is found, and where its output goes. Relative to

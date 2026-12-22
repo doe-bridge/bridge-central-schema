@@ -1,5 +1,5 @@
-# Auto generated from ber_central_schema.yaml by pythongen.py version: 0.0.1
-# Schema: ber-central-schema
+# Auto generated from bridge_central_schema.yaml by pythongen.py version: 0.0.1
+# Schema: bridge-central-schema
 #
 # id: https://w3id.org/ber-data/bridge-central-schema
 # description: The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and composes domain modules.

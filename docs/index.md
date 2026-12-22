@@ -1,4 +1,4 @@
-# ber-central-schema
+# bridge-central-schema
 
 This is the project description.
 
