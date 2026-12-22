@@ -385,8 +385,6 @@
 
 
 
-      Measurement : treatment
-
       Measurement : unit
 
       Measurement : unit_basis
@@ -550,12 +548,6 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../treatment/">treatment</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td>The experimental treatment applied to the target measured, such as a warming ...</td>
-<td>direct</td>
-</tr>
-<tr>
 <td><a href="../instrument/">instrument</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>The instrument or sensor that produced the value</td>
@@ -647,6 +639,7 @@ The class must satisfy exactly one of:
 <li>A measurement names its property with exactly one of observed_property (an identifier) or property_label (free text). property_label is the catch-all for values whose property has no identifier yet, as MIxS misc_param, NMDC PropertyAssertion and BERtron Attribute allow.</li>
 <li>The value slots come in two groups. raw_value, numeric_value, minimum_numeric_value, maximum_numeric_value, unit and coded_value hold the value itself: raw_value as the source wrote it, the others as parsed from it (numeric_value for a number, coded_value for a category). comparator, statistic, standard_deviation, sample_size, value_role, value_qualifier and missing_value_reason say something about that value.</li>
 <li>A source cell that holds several values (for example a width and a length) becomes several measurements that share source_record_id and source_field.</li>
+<li>A measurement carries no treatment slot. Treatment is design information about the target, not about the act of measuring, so it lives in the experimental design module: a sample's arm is its treatment_group, and the path from a measurement on a physical feature to its arm is tracked in issue #156. A free-text treatment slot sat here until pull request #155 removed it.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -705,6 +698,11 @@ The class must satisfy exactly one of:
 <span class="w">  </span><span class="s">value_qualifier</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">missing_value_reason</span><span class="nv"> </span><span class="s">say</span><span class="nv"> </span><span class="s">something</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">value.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A source cell that holds several values (for example a width and a length) becomes</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">several measurements that share source_record_id and source_field.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">measurement</span><span class="nv"> </span><span class="s">carries</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">treatment</span><span class="nv"> </span><span class="s">slot.</span><span class="nv"> </span><span class="s">Treatment</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">design</span><span class="nv"> </span><span class="s">information</span><span class="nv"> </span><span class="s">about</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">target,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">act</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">measuring,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">lives</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">experimental</span><span class="nv"> </span><span class="s">design</span>
+<span class="w">  </span><span class="s">module:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">sample</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">arm</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">treatment_group,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">path</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">measurement</span>
+<span class="w">  </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">physical</span><span class="nv"> </span><span class="s">feature</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">arm</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">tracked</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">issue</span><span class="nv"> </span><span class="s">#156.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">free-text</span><span class="nv"> </span><span class="s">treatment</span>
+<span class="w">  </span><span class="s">slot</span><span class="nv"> </span><span class="s">sat</span><span class="nv"> </span><span class="s">here</span><span class="nv"> </span><span class="s">until</span><span class="nv"> </span><span class="s">pull</span><span class="nv"> </span><span class="s">request</span><span class="nv"> </span><span class="s">#155</span><span class="nv"> </span><span class="s">removed</span><span class="nv"> </span><span class="s">it.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">close_mappings</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sosa:Observation</span>
@@ -730,7 +728,6 @@ The class must satisfy exactly one of:
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value_qualifier</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">missing_value_reason</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">measurement_method</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">treatment</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">instrument</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">observed_time</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">observed_start_time</span>
@@ -809,6 +806,11 @@ The class must satisfy exactly one of:
 <span class="w">  </span><span class="s">value_qualifier</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">missing_value_reason</span><span class="nv"> </span><span class="s">say</span><span class="nv"> </span><span class="s">something</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">value.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A source cell that holds several values (for example a width and a length) becomes</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">several measurements that share source_record_id and source_field.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">measurement</span><span class="nv"> </span><span class="s">carries</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">treatment</span><span class="nv"> </span><span class="s">slot.</span><span class="nv"> </span><span class="s">Treatment</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">design</span><span class="nv"> </span><span class="s">information</span><span class="nv"> </span><span class="s">about</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">target,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">act</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">measuring,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">lives</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">experimental</span><span class="nv"> </span><span class="s">design</span>
+<span class="w">  </span><span class="s">module:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">sample</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">arm</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">treatment_group,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">path</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">measurement</span>
+<span class="w">  </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">physical</span><span class="nv"> </span><span class="s">feature</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">arm</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">tracked</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">issue</span><span class="nv"> </span><span class="s">#156.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">free-text</span><span class="nv"> </span><span class="s">treatment</span>
+<span class="w">  </span><span class="s">slot</span><span class="nv"> </span><span class="s">sat</span><span class="nv"> </span><span class="s">here</span><span class="nv"> </span><span class="s">until</span><span class="nv"> </span><span class="s">pull</span><span class="nv"> </span><span class="s">request</span><span class="nv"> </span><span class="s">#155</span><span class="nv"> </span><span class="s">removed</span><span class="nv"> </span><span class="s">it.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">close_mappings</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sosa:Observation</span>
@@ -969,6 +971,7 @@ The class must satisfy exactly one of:
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurement</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TreatmentGroupFactorValueAssociation</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^[!-~]+$</span>
 <span class="w">  </span><span class="nt">unit_basis</span><span class="p">:</span>
@@ -1072,17 +1075,6 @@ The class must satisfy exactly one of:
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">close_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sosa:usedProcedure</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurement</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">treatment</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">treatment</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The experimental treatment applied to the target measured, such as</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a warming or nitrogen addition plot, kept apart from measurement_method because</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">downstream users filter and compare on it.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>

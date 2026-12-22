@@ -431,6 +431,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -517,8 +528,23 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../Process/">Process</a></td>
+<td>A process within the BRIDGE framework, representing a sequence of actions or ...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../MaterialTransformationProcess/">MaterialTransformationProcess</a></td>
 <td>A process that transforms physical entities into other physical entities</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../DataGenerationProcess/">DataGenerationProcess</a></td>
+<td>A process that generates data about physical entities</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../DataTransformationProcess/">DataTransformationProcess</a></td>
+<td>A process that transforms data</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -539,10 +565,16 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../MaterialTransformationProcess/">MaterialTransformationProcess</a></td>
+<td><a href="../Process/">Process</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>A paper, a protocols.io entry, a lab standard operating procedure, or, for a workflow execution, the workflow definition it ran.</li>
+<li>Defined on Process rather than one subclass, because data generation runs and workflow executions follow plans too, not only material transformations.</li>
+<li>A fact written in the plan, the same for every execution, lives behind this link or as process_details on one process that covers them all, such as the growth process of a greenhouse trial. A fact true of one execution is process_details on that execution. What the experiment varied is never either: it is a TreatmentGroupFactorValueAssociation in the experimental design module.</li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -571,10 +603,20 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">protocol_link</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A link to a document describing the protocol used in the process.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A paper, a protocols.io entry, a lab standard operating procedure, or, for a workflow</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">execution, the workflow definition it ran.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Defined on Process rather than one subclass, because data generation runs and workflow</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">executions follow plans too, not only material transformations.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">fact</span><span class="nv"> </span><span class="s">written</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">plan,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">execution,</span><span class="nv"> </span><span class="s">lives</span><span class="nv"> </span><span class="s">behind</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">link</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">process_details</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">process</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">covers</span><span class="nv"> </span><span class="s">them</span><span class="nv"> </span><span class="s">all,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">growth</span><span class="nv"> </span><span class="s">process</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">greenhouse</span><span class="nv"> </span><span class="s">trial.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">fact</span><span class="nv"> </span><span class="s">true</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">execution</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">process_details</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">execution.</span>
+<span class="w">  </span><span class="s">What</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">experiment</span><span class="nv"> </span><span class="s">varied</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">never</span><span class="nv"> </span><span class="s">either:</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">TreatmentGroupFactorValueAssociation</span>
+<span class="w">  </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">experimental</span><span class="nv"> </span><span class="s">design</span><span class="nv"> </span><span class="s">module.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MaterialTransformationProcess</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
 </code></pre></div>
 </details>

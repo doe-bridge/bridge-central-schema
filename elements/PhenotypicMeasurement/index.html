@@ -377,8 +377,6 @@
 
       PhenotypicMeasurement : trait_term
 
-      PhenotypicMeasurement : treatment
-
       PhenotypicMeasurement : unit
 
       PhenotypicMeasurement : unit_basis
@@ -557,12 +555,6 @@
 <td><a href="../measurement_method/">measurement_method</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>How the value was obtained: a protocol name, a method reference, or the sourc...</td>
-<td><a href="../Measurement/">Measurement</a></td>
-</tr>
-<tr>
-<td><a href="../treatment/">treatment</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td>The experimental treatment applied to the target measured, such as a warming ...</td>
 <td><a href="../Measurement/">Measurement</a></td>
 </tr>
 <tr>
@@ -937,6 +929,7 @@ The class must satisfy at least one of:
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhenotypicMeasurement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurement</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TreatmentGroupFactorValueAssociation</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^[!-~]+$</span>
 <span class="w">  </span><span class="nt">unit_basis</span><span class="p">:</span>
@@ -1047,17 +1040,6 @@ The class must satisfy at least one of:
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">close_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sosa:usedProcedure</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhenotypicMeasurement</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Measurement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">treatment</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">treatment</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The experimental treatment applied to the target measured, such as</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a warming or nitrogen addition plot, kept apart from measurement_method because</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">downstream users filter and compare on it.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhenotypicMeasurement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
