@@ -1,4 +1,6 @@
-"""Every bridge_property: ID used in examples or mappings must be defined in the term list."""
+"""Every bridge_property: ID used in examples or mappings must be defined in the term list.
+
+Both observed_property on measurements and factor_property on experimental factors draw from it."""
 
 import csv
 import re
@@ -20,7 +22,7 @@ def defined_ids():
 def test_example_ids_are_defined():
     used = set()
     for path in DATA_DIR.rglob("*.yaml"):
-        used.update(re.findall(r"observed_property:\s*(bridge_property:\S+)", path.read_text()))
+        used.update(re.findall(r"(?:observed_property|factor_property):\s*(bridge_property:\S+)", path.read_text()))
     assert used, "no observed_property values found, so this check could not fail"
     assert used - defined_ids() == set()
 

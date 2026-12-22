@@ -1,0 +1,3 @@
+# Synthetic counter-example: a TreatmentGroup without the required id.
+name: fertilizer only
+part_of_experiment: example:experiment-greenhouse-trial

@@ -1,8 +1,23 @@
 # Public GOLD and NMDC records in one Database document. Each record has the
 # same values as a file in tests/data/valid, which gives its source URL:
 # tests/data/valid/Sample-club-lake-6.yaml, tests/data/valid/Sample-east-river-soil.yaml,
-# tests/data/valid/Sample-soil-subsample.yaml, tests/data/valid/Sample-wyoming-soil.yaml
-# and tests/data/valid/Measurement-003.yaml.
+# tests/data/valid/Sample-soil-subsample.yaml, tests/data/valid/Sample-wyoming-soil.yaml,
+# tests/data/valid/Measurement-003.yaml and
+# tests/data/valid/Experiment-east-river-soil-survey.yaml, the experiment
+# the East River sample's part_of_experiment points at.
+experiment_rows:
+  - id: example:experiment-east-river-2017-soil-survey
+    name: East River watershed bulk soil survey
+    description: >-
+      Bulk soil microbial community sampling across the East River watershed
+      near Crested Butte, Colorado, United States.
+    part_of_project: nmdc:sty-11-dcqce727
+    growth_facility: field, East River watershed, Crested Butte, Colorado
+    start_date: "2017-06-08"
+    associated_datasets:
+      - doi:10.25585/1488224
+      - doi:10.21952/WTR/1573029
+      - doi:10.15485/1577267
 sample_rows:
   # Sample-club-lake-6.yaml, GOLD biosample Gb0239762.
   - id: gold:Gb0239762
@@ -11,6 +26,7 @@ sample_rows:
   - id: nmdc:bsm-11-kj72y166
     name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
     description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+    part_of_experiment: example:experiment-east-river-2017-soil-survey
   # Sample-soil-subsample.yaml, an NMDC processed sample taken from the row
   # above.
   - id: nmdc:procsm-11-qef5nz09

@@ -1,0 +1,4 @@
+# Synthetic counter-example: a factor value without the required factor.
+treatment_group: example:group-fertilizer-and-pesticide
+factor_value: "10"
+unit: g
