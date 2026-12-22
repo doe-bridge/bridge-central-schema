@@ -1,0 +1,7 @@
+# ESS-DIVE Sample Example. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+# Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ; Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository. Dataset. doi:10.15485/1830417 accessed via https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-21
+id: doi:10.58052/IEBWE009X
+name: BE201907091COP0010
+description: Section of core collected in-between heated plot 1H and unheated control plot 1C from a deep soil warming experiment, outside the zone affected by experimental warming (over three meters away)
+derived_from:
+  - doi:10.58052/IEBWE009U

@@ -1,0 +1,9 @@
+# Values are made up, for illustration.
+# The pre-composed trait stated as one term.
+property_label: plant height
+feature_of_interest: example:plant-001
+trait_term: TO:0000207 # plant height
+raw_value: "412.5"
+numeric_value: 412.5
+unit: mm
+observed_time: "2026-05-01"
