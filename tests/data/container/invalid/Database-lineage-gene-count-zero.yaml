@@ -3,9 +3,9 @@
 # tests/data/container/valid/Database-nmdc-three-contigs-15-features.yaml.
 contig_rows:
 - contig_id: nmdc:wfmgas-11-19jh9v28.1_scf_1_c1
-  member_of:
+  member_of_contig_collections:
   - nmdc:wfmgas-11-19jh9v28.1
-  taxonomic_lineage:
+  taxonomic_lineage_names:
   - Bacteria
   - Pseudomonadota
   lineage_confidence: 0.667

@@ -1,0 +1,110 @@
+# Values are made up: the greenhouse fertilizer and pesticide trial used
+# to design the experimental_design module in the 2026-12-21 discussion of
+# issue #141. The experiment, sample and measurement rows repeat
+# tests/data/valid/Experiment-greenhouse-fertilizer-trial.yaml,
+# Sample-greenhouse-plant-01.yaml,
+# Sample-greenhouse-plant-03.yaml and the two
+# Measurement-greenhouse-plant-height files. PECO terms verified
+# 2026-12-21 against sqlite:obo:peco.
+# Three arms of an incomplete two-factor design: both treatments,
+# fertilizer only, and an untreated control. Every group states a value
+# for every factor, so the zeros are stated facts. The held husbandry
+# (temperature, watering, light) is on the one growth process that
+# covers every plant: the plan behind protocol_link, the stated
+# settings as process_details, repeated in no group. The protocol_link
+# URL is made up, like the rest of the trial.
+experiment_rows:
+  - id: example:experiment-greenhouse-trial
+    name: Greenhouse fertilizer and pesticide trial
+    description: >-
+      A made-up greenhouse trial varying fertilizer and pesticide on potted
+      plants, the worked example of the experimental design classes.
+    design_description: >-
+      Two two-level factors, fertilizer and pesticide, run as three of the
+      four cells: both treatments, fertilizer only, and an untreated control.
+    growth_facility: greenhouse
+experimental_factor_rows:
+  - id: example:factor-fertilizer
+    name: fertilizer
+    description: NPK fertilizer added to the potting soil.
+    factor_term: PECO:0007241
+  - id: example:factor-pesticide
+    name: pesticide
+    description: Pesticide sprayed on the leaves.
+    factor_term: PECO:0007167
+treatment_group_rows:
+  - id: example:group-fertilizer-and-pesticide
+    name: fertilizer + pesticide
+    description: Plants receiving both fertilizer and pesticide.
+    part_of_experiment: example:experiment-greenhouse-trial
+  - id: example:group-fertilizer-only
+    name: fertilizer only
+    description: Plants receiving fertilizer and no pesticide.
+    part_of_experiment: example:experiment-greenhouse-trial
+  - id: example:group-untreated-control
+    name: untreated control
+    description: Plants receiving neither fertilizer nor pesticide.
+    part_of_experiment: example:experiment-greenhouse-trial
+treatment_group_factor_value_association_rows:
+  - treatment_group: example:group-fertilizer-and-pesticide
+    factor: example:factor-fertilizer
+    factor_value: "10"
+    unit: g
+  - treatment_group: example:group-fertilizer-and-pesticide
+    factor: example:factor-pesticide
+    factor_value: "5"
+    unit: mL/L
+  - treatment_group: example:group-fertilizer-only
+    factor: example:factor-fertilizer
+    factor_value: "10"
+    unit: g
+  - treatment_group: example:group-fertilizer-only
+    factor: example:factor-pesticide
+    factor_value: "0"
+  - treatment_group: example:group-untreated-control
+    factor: example:factor-fertilizer
+    factor_value: "0"
+  - treatment_group: example:group-untreated-control
+    factor: example:factor-pesticide
+    factor_value: "0"
+mat_process_rows:
+  - id: example:process-greenhouse-growth
+    name: greenhouse growth
+    description: >-
+      Growing every plant of the trial from sowing to final harvest in
+      the greenhouse.
+    protocol_link: https://example.org/protocols/greenhouse-growth-sop
+    has_outputs:
+      - example:greenhouse-plant-01
+      - example:greenhouse-plant-03
+    process_categories:
+      - cultivation
+    process_details:
+      - key: air temperature
+        value: 25 Cel
+      - key: watering frequency
+        value: 2 per day
+      - key: light duration
+        value: 12 h per day
+sample_rows:
+  - id: example:greenhouse-plant-01
+    name: plant 01
+    part_of_experiment: example:experiment-greenhouse-trial
+    treatment_group: example:group-fertilizer-and-pesticide
+  - id: example:greenhouse-plant-03
+    name: plant 03
+    part_of_experiment: example:experiment-greenhouse-trial
+    treatment_group: example:group-untreated-control
+measurement_rows:
+  - property_label: plant height
+    feature_of_interest: example:greenhouse-plant-01
+    raw_value: "14"
+    numeric_value: 14
+    unit: cm
+    observed_time: "2026-03-13"
+  - property_label: plant height
+    feature_of_interest: example:greenhouse-plant-01
+    raw_value: "41"
+    numeric_value: 41
+    unit: cm
+    observed_time: "2026-04-20"

@@ -1,0 +1,16 @@
+# Invalid: start_date has the range PartialDateTime, which takes an ISO 8601
+# year, year-month, date or date-time, not free text. Derived from
+# Experiment-east-river-soil-survey.yaml with start_date replaced by "next
+# spring" and nothing else changed, so it fails for exactly one reason.
+id: example:experiment-east-river-2017-soil-survey
+name: East River watershed bulk soil survey
+description: >-
+  Bulk soil microbial community sampling across the East River watershed
+  near Crested Butte, Colorado, United States.
+part_of_project: nmdc:sty-11-dcqce727
+growth_facility: field, East River watershed, Crested Butte, Colorado
+start_date: next spring
+associated_datasets:
+  - doi:10.25585/1488224
+  - doi:10.21952/WTR/1573029
+  - doi:10.15485/1577267

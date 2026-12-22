@@ -1,0 +1,4 @@
+# Synthetic counter-example: a factor with neither factor_property nor
+# factor_term, which anchors it to no vocabulary.
+id: example:factor-anchorless
+name: mystery factor

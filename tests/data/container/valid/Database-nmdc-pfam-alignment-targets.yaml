@@ -28,7 +28,7 @@ feature_rows:
   source: HMMER 3.1b2 (February 2015)
   score: 94.0
   name: DDE_3
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   score_type: bit_score
   target:
@@ -45,7 +45,7 @@ feature_rows:
   source: HMMER 3.1b2 (February 2015)
   score: 64.0
   name: HTH_33
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   score_type: bit_score
   target:
@@ -62,7 +62,7 @@ feature_rows:
   source: HMMER 3.1b2 (February 2015)
   score: 42.5
   name: HTH_28
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   score_type: bit_score
   target:

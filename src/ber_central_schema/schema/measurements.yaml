@@ -76,7 +76,6 @@ classes:
       - value_qualifier
       - missing_value_reason
       - measurement_method
-      - treatment
       - instrument
       - observed_time
       - observed_start_time
@@ -147,6 +146,13 @@ classes:
         A source cell that holds several values (for example a width and a
         length) becomes several measurements that share source_record_id
         and source_field.
+      - >-
+        A measurement carries no treatment slot. Treatment is design
+        information about the target, not about the act of measuring, so
+        it lives in the experimental design module: a sample's arm is its
+        treatment_group, and the path from a measurement on a physical
+        feature to its arm is tracked in issue #156. A free-text
+        treatment slot sat here until pull request #155 removed it.
 
 slots:
 
@@ -288,12 +294,6 @@ slots:
       source's companion method field (for example an NMDC ph_meth value).
     close_mappings:
       - sosa:usedProcedure
-
-  treatment:
-    description: >-
-      The experimental treatment applied to the target measured, such as a
-      warming or nitrogen addition plot, kept apart from measurement_method
-      because downstream users filter and compare on it.
 
   instrument:
     description: The instrument or sensor that produced the value.

@@ -38,10 +38,13 @@ imports:
   - samples
   - measurements
   - attributes
+  - phenotypic_measurements
   - ber_feature_model
+  - credit_metadata
   - process
   - research_project
   - physical_features
+  - experimental_design
 
 classes:
 
@@ -79,16 +82,32 @@ classes:
     slots:
       - sample_rows
       - measurement_rows
+      - phenotypic_measurement_rows
       - attribute_rows
+      - ncbi_taxon_rows
+      - taxon_name_rows
+      - strain_rows
+      - genotype_rows
+      - variant_rows
+      - genotype_variant_association_rows
       - contig_collection_rows
       - contig_rows
       - feature_rows
+      - credit_metadata_rows
+      - person_rows
+      - organization_rows
+      - software_agent_rows
+      - contributor_role_rows
       - mat_process_rows
       - data_generation_rows
       - data_transformation_rows
       - research_project_rows
       - physical_feature_rows
       - cross_reference_association_rows
+      - experiment_rows
+      - experimental_factor_rows
+      - treatment_group_rows
+      - treatment_group_factor_value_association_rows
 
 slots:
 
@@ -107,6 +126,16 @@ slots:
       flat Measurement record, which becomes one row of the Measurement
       table.
     range: Measurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  phenotypic_measurement_rows:
+    description: >-
+      The PhenotypicMeasurement records in this file or mock database. Each
+      item is one flat PhenotypicMeasurement record, which becomes one row
+      of the PhenotypicMeasurement table.
+    range: PhenotypicMeasurement
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -147,6 +176,111 @@ slots:
       one SequenceFeature record, which becomes one row of the SequenceFeature
       table.
     range: SequenceFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  ncbi_taxon_rows:
+    description: >-
+      The NCBITaxon records in this file or mock database. Each item is
+      one flat NCBITaxon record, which becomes one row of the
+      NCBITaxon table.
+    range: NCBITaxon
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  credit_metadata_rows:
+    description: >-
+      The CreditMetadata records in this file or mock database. Each item is
+      one flat CreditMetadata record, which becomes one row of the
+      CreditMetadata table.
+    range: CreditMetadata
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  taxon_name_rows:
+    description: >-
+      The TaxonName records in this file or mock database. Each item is
+      one flat association record, which becomes one row of the
+      TaxonName table.
+    range: TaxonName
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  strain_rows:
+    description: >-
+      The Strain records in this file or mock database. Each item is one flat
+      Strain record, which becomes one row of the Strain table.
+    range: Strain
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  person_rows:
+    description: >-
+      The Person records in this file or mock database. Each item is one flat
+      Person record, which becomes one row of the Person table.
+    range: Person
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  genotype_rows:
+    description: >-
+      The Genotype records in this file or mock database. Each item is one
+      flat Genotype record, which becomes one row of the Genotype table.
+    range: Genotype
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  organization_rows:
+    description: >-
+      The Organization records in this file or mock database. Each item is one flat
+      Organization record, which becomes one row of the Organization table.
+    range: Organization
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  variant_rows:
+    description: >-
+      The Variant records in this file or mock database. Each item is one
+      flat Variant record, which becomes one row of the Variant table.
+    range: Variant
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  software_agent_rows:
+    description: >-
+      The SoftwareAgent records in this file or mock database. Each item is
+      one flat SoftwareAgent record, which becomes one row of the
+      SoftwareAgent table.
+    range: SoftwareAgent
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  genotype_variant_association_rows:
+    description: >-
+      The GenotypeVariantAssociation records in this file or mock database. Each item
+      is one flat association record, which becomes one row of the
+      GenotypeVariantAssociation table.
+    range: GenotypeVariantAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  contributor_role_rows:
+    description: >-
+      The ContributorRole records in this file or mock database. Each item is
+      one flat ContributorRole record, which becomes one row of the
+      ContributorRole table.
+    range: ContributorRoles
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -203,6 +337,42 @@ slots:
       database. Each item is one flat association record, which becomes
       one row of the CrossReferenceAssociation table.
     range: CrossReferenceAssociation
+
+  experiment_rows:
+    description: >-
+      The Experiment records in this file or mock database. Each item is one
+      flat Experiment record, which becomes one row of the Experiment table.
+    range: Experiment
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  experimental_factor_rows:
+    description: >-
+      The ExperimentalFactor records in this file or mock database. Each
+      item is one flat ExperimentalFactor record, which becomes one row of
+      the ExperimentalFactor table.
+    range: ExperimentalFactor
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  treatment_group_rows:
+    description: >-
+      The TreatmentGroup records in this file or mock database. Each item
+      is one flat TreatmentGroup record, which becomes one row of the
+      TreatmentGroup table.
+    range: TreatmentGroup
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  treatment_group_factor_value_association_rows:
+    description: >-
+      The TreatmentGroupFactorValueAssociation records in this file or mock database.
+      Each item is one flat TreatmentGroupFactorValueAssociation record, which becomes
+      one row of the TreatmentGroupFactorValueAssociation table.
+    range: TreatmentGroupFactorValueAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true

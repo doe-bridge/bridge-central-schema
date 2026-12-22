@@ -3,8 +3,9 @@ id: https://w3id.org/ber-data/bridge-central-schema/samples
 name: samples
 title: BRIDGE Samples Module
 description: >-
-  The Sample class and the two links every sample can carry: what it was
-  derived from, and what target or population it represents.
+  The Sample class and the links every sample can carry: what it was
+  derived from, what target or population it represents, and which
+  experiment and treatment group it belongs to.
 license: Apache-2.0
 comments:
   - >-
@@ -13,7 +14,7 @@ comments:
     docs/decisions/sample-is-material.md.
   - >-
     Being representative is relative to a stated target. A sample records
-    where it came from (derived_from) separately from what it represents
+    where it came from (derived_from_samples) separately from what it represents
     (sample_of). A red blood cell isolate is derived from a blood sample and
     represents the red blood cells of the person, not that person's blood.
     A silt fraction is derived from a scoop of beach mud and represents the
@@ -57,6 +58,7 @@ default_range: string
 imports:
   - linkml:types
   - core
+  - experimental_design
 
 classes:
 
@@ -94,8 +96,10 @@ classes:
     slots:
       - name
       - description
-      - derived_from
+      - derived_from_samples
       - sample_of
+      - part_of_experiment
+      - treatment_group
     see_also:
       - https://doe-bridge.github.io/bridge-central-schema/decisions/sample-is-material/
     close_mappings:
@@ -107,7 +111,7 @@ classes:
       - odm2sft:specimen
 
 slots:
-  derived_from:
+  derived_from_samples:
     description: >-
       The samples this sample was taken or made from, such as the scoop of
       mud a silt fraction was separated from, or the cores pooled into a

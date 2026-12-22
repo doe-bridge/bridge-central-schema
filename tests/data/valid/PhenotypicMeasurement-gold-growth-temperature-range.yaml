@@ -1,0 +1,12 @@
+# GOLD growth temperature range, stated about the organism, not any
+# one sample. Derived from Measurement-012.yaml (Go0011324).
+observed_property: bridge_property:growth_temperature
+feature_of_interest: gold:Go0011324
+trait_term: METPO:1000306 # temperature range
+raw_value: 30-37
+minimum_numeric_value: 30
+maximum_numeric_value: 37
+unit: Cel
+source_system: ber_registry:schema-jgi-gold
+source_record_id: Go0011324
+source_field: organism_growth_temperature_in_centigrade

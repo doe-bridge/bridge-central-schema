@@ -1,12 +1,28 @@
 # The Attribute rows behind docs/attribute-pivot-view.md and tests/test_attribute_pivot_view.py,
 # with the Sample records they describe. Each sample row is a copy of its single-record example in
 # tests/data/valid, named before it. Attribute rows hold only facts that Sample has no slot for:
-# name, description and derived_from are Sample slots, so they are filled on the sample rows and
+# name, description and derived_from_samples are Sample slots, so they are filled on the sample rows and
 # never repeated as Attribute rows. The keys and values come from the NMDC API record for each
 # sample, linked before it below, read 2026-12-17, except the numeric storage temperature, which
 # Measurement-003.yaml gives (key = its source_field, value = its raw_value, numeric_value and the
 # MIxS id in its comment). Each value of a list field is its own row, so alternative_identifiers
 # has three rows on the East River sample and analysis_type has two on the Wyoming sample.
+
+# The experiment row repeats Experiment-east-river-soil-survey.yaml: the
+# East River sample's part_of_experiment points at it.
+experiment_rows:
+  - id: example:experiment-east-river-2017-soil-survey
+    name: East River watershed bulk soil survey
+    description: >-
+      Bulk soil microbial community sampling across the East River watershed
+      near Crested Butte, Colorado, United States.
+    part_of_project: nmdc:sty-11-dcqce727
+    growth_facility: field, East River watershed, Crested Butte, Colorado
+    start_date: "2017-06-08"
+    associated_datasets:
+      - doi:10.25585/1488224
+      - doi:10.21952/WTR/1573029
+      - doi:10.15485/1577267
 
 sample_rows:
   # Sample-east-river-soil.yaml
@@ -14,6 +30,7 @@ sample_rows:
   - id: nmdc:bsm-11-kj72y166
     name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
     description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+    part_of_experiment: example:experiment-east-river-2017-soil-survey
   # Sample-soil-composite.yaml
   # NMDC processed sample, the output of Pooling nmdc:poolp-11-0182hr36, which
   # pooled three soil biosamples from the Santa Rita Experimental Range, Arizona,
@@ -21,7 +38,7 @@ sample_rows:
   # https://api.microbiomedata.org/nmdcschema/ids/nmdc:procsm-11-et8gxg57
   - id: nmdc:procsm-11-et8gxg57
     name: SRER_002-M-20190806-COMP
-    derived_from:
+    derived_from_samples:
       - nmdc:bsm-11-ny2ak907
       - nmdc:bsm-11-s1dqva16
       - nmdc:bsm-11-w8tdk409
@@ -32,7 +49,7 @@ sample_rows:
   - id: nmdc:procsm-11-qef5nz09
     name: nmdc:bsm-11-kj72y166_subsample
     description: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
-    derived_from:
+    derived_from_samples:
       - nmdc:bsm-11-kj72y166
   # Sample-wyoming-soil.yaml
   # NMDC biosample from the 1000 Soils project, collected 2022-08-09 at site

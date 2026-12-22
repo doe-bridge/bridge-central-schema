@@ -36,20 +36,19 @@ classes:
     slots:
       - name
       - description
-      - has_input
-      - has_output
-      - process_category
+      - has_inputs
+      - has_outputs
+      - process_categories
       - process_details
+      - protocol_link
 
   # from squad meeting - "3 subclasses with common process type enums"
   MaterialTransformationProcess:
     is_a: Process
     description: >-
       A process that transforms physical entities into other physical entities.
-    slots:
-      - protocol_link
     slot_usage:
-      process_category:
+      process_categories:
         range: MaterialProcessingEnum
     close_mappings:
       - nmdc:MaterialProcessing
@@ -60,7 +59,7 @@ classes:
     description: >-
       A process that generates data about physical entities.
     slot_usage:
-      process_category:
+      process_categories:
         range: DataGenerationEnum
     close_mappings:
       - nmdc:DataGeneration
@@ -73,7 +72,7 @@ classes:
     description: >-
       A process that transforms data.
     slot_usage:
-      process_category:
+      process_categories:
         range: DataTransformationEnum
     close_mappings:
       - nmdc:WorkflowExecution
@@ -84,26 +83,43 @@ slots:
     description: >-
       A link to a document describing the protocol used in the process.
     range: uriorcurie
+    comments:
+      - >-
+        A paper, a protocols.io entry, a lab standard operating
+        procedure, or, for a workflow execution, the workflow definition
+        it ran.
+      - >-
+        Defined on Process rather than one subclass, because data
+        generation runs and workflow executions follow plans too, not
+        only material transformations.
+      - >-
+        A fact written in the plan, the same for every execution, lives
+        behind this link or as process_details on one process that
+        covers them all, such as the growth process of a greenhouse
+        trial. A fact true of one execution is process_details on that
+        execution. What the experiment varied is never either: it is a
+        TreatmentGroupFactorValueAssociation in the experimental design
+        module.
 
-  has_input:
+  has_inputs:
     description: >-
-      The entity input to the process.
+      The entities input to the process.
     range: uriorcurie
     multivalued: true
     exact_mappings:
       - nmdc:has_input
 
-  has_output:
+  has_outputs:
     description: >-
-      The output produced by the process.
+      The outputs produced by the process.
     range: uriorcurie
     multivalued: true
     exact_mappings:
       - nmdc:has_output
 
-  process_category:
+  process_categories:
     description: >-
-      A label representing the type of process if it falls into a commonly used category.
+      Labels representing the type of process if it falls into commonly used categories.
     range: string
     multivalued: true
 
@@ -123,6 +139,7 @@ enums:
       - mixing
       - fractionation
       - filtration
+      - cultivation
     todos:
       - add more PVs as we learn more about BRIDGE data partners
   

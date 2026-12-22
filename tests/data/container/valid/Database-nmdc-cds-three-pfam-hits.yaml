@@ -38,7 +38,7 @@ feature_rows:
   coordinate_system: protein
   method: pfam
   score: 94.0
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -56,7 +56,7 @@ feature_rows:
   coordinate_system: protein
   method: pfam
   score: 64.0
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
@@ -74,7 +74,7 @@ feature_rows:
   coordinate_system: protein
   method: pfam
   score: 42.5
-  parent:
+  parents:
   - nmdc:wfmgas-11-19jh9v28.1_scf_10_c1_63_1091
   was_generated_by: nmdc:wfmgan-11-5xxrm214.2
   source_files:
