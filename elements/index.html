@@ -574,7 +574,7 @@
 
 
 <h1 id="bridge-central-schema">BRIDGE Central Schema</h1>
-<p>The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and imports domain modules.</p>
+<p>The central BRIDGE schema for harmonized cross-BER data access. Defines shared base elements and composes domain modules.</p>
 <p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema">https://w3id.org/ber-data/bridge-central-schema</a></p>
 <p>Name: ber-central-schema</p>
 <h2 id="classes">Classes</h2>
@@ -689,6 +689,10 @@
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Measurement/">Measurement</a></td>
 <td>A Thing that states one value of one property of one target, as reported by a...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PhenotypicMeasurement/">PhenotypicMeasurement</a></td>
+<td>A measurement of an observable characteristic of an organism: a plant's shoot...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="NCBITaxon/">NCBITaxon</a></td>
@@ -1396,6 +1400,18 @@
 <tr>
 <td><a href="topology/">topology</a></td>
 <td>Declared reference topology; circular locations also require length_bp</td>
+</tr>
+<tr>
+<td><a href="trait_characteristic_term/">trait_characteristic_term</a></td>
+<td>The characteristic measured, when the source reports it separately: size, are...</td>
+</tr>
+<tr>
+<td><a href="trait_entity_term/">trait_entity_term</a></td>
+<td>The entity the trait is measured on, when the source reports it separately fr...</td>
+</tr>
+<tr>
+<td><a href="trait_term/">trait_term</a></td>
+<td>The trait measured, as one pre-composed ontology term: TO or OBA for plants, ...</td>
 </tr>
 <tr>
 <td><a href="translated_sequence/">translated_sequence</a></td>

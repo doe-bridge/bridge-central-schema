@@ -1,6 +1,6 @@
 name: ber-central-schema
 description: The central BRIDGE schema for harmonized cross-BER data access. Defines
-  shared base elements and imports domain modules.
+  shared base elements and composes domain modules.
 title: BRIDGE Central Schema
 comments:
 - 'Root classes and mixins (Thing, Identified, Measurable) are in core.yaml. Standards
@@ -20,6 +20,7 @@ imports:
 - biological_identity
 - physical_features
 - attributes
+- phenotypic_measurements
 - credit_metadata
 - ber_feature_model
 - research_project
@@ -3343,6 +3344,81 @@ slots:
     domain_of:
     - Attribute
     range: uriorcurie
+  trait_term:
+    name: trait_term
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/trait_term
+    description: 'The trait measured, as one pre-composed ontology term: TO or OBA
+      for plants, METPO or OBA for microbes. Prefer this form whenever a single term
+      exists.'
+    comments:
+    - 'MIAPPE: trait accession number.'
+    examples:
+    - value: TO:0000207
+      description: plant height; the post-composed equivalent is PO:0000003 (whole
+        plant) + PATO:0000119 (height)
+    - value: TO:0000552
+      description: shoot dry weight
+    - value: TO:0000135
+      description: leaf length
+    - value: METPO:1000306
+      description: temperature range, for a microbial growth temperature range as
+        GOLD reports it
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/phenotypic_measurements
+    close_mappings:
+    - ppeo:trait
+    slot_uri: bridge_central_schema:trait_term
+    owner: PhenotypicMeasurement
+    domain_of:
+    - PhenotypicMeasurement
+    range: uriorcurie
+  trait_entity_term:
+    name: trait_entity_term
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/trait_entity_term
+    description: 'The entity the trait is measured on, when the source reports it
+      separately from the characteristic: a plant part, the whole plant, a group of
+      plants. Plant Ontology for plants.'
+    comments:
+    - 'MIAPPE: trait entity accession number.'
+    examples:
+    - value: PO:0009006
+      description: shoot system; with PATO:0001323 (area) it states shoot area, which
+        has no pre-composed TO term
+    - value: PO:0025034
+      description: leaf; with PATO:0000122 (length) it states leaf length
+    - value: CL:0000000
+      description: cell; with PATO:0000052 (shape) it states cell shape
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/phenotypic_measurements
+    slot_uri: bridge_central_schema:trait_entity_term
+    owner: PhenotypicMeasurement
+    domain_of:
+    - PhenotypicMeasurement
+    range: uriorcurie
+  trait_characteristic_term:
+    name: trait_characteristic_term
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/trait_characteristic_term
+    description: 'The characteristic measured, when the source reports it separately:
+      size, area, concentration. A neutral PATO attribute term, naming the quality
+      with no direction or assessment. A PATO value term (PATO marks these with its
+      value_slim subset, such as increased diameter or abnormal) states what was found
+      and goes in coded_value.'
+    comments:
+    - 'MIAPPE: trait characteristic accession number.'
+    examples:
+    - value: PATO:0001323
+      description: area
+    - value: PATO:0000122
+      description: length
+    - value: PATO:0000052
+      description: shape
+    - value: PATO:0001334
+      description: diameter, for a phenotype scored only as wider than the reference
+        line, with PATO:0001714 (increased diameter) in coded_value
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/phenotypic_measurements
+    slot_uri: bridge_central_schema:trait_characteristic_term
+    owner: PhenotypicMeasurement
+    domain_of:
+    - PhenotypicMeasurement
+    range: uriorcurie
   applies_to_actor:
     name: applies_to_actor
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/applies_to_actor
@@ -5430,6 +5506,30 @@ slots:
     is_usage_slot: true
     usage_slot_name: numeric_value
     range: double
+  PhenotypicMeasurement_coded_value:
+    name: PhenotypicMeasurement_coded_value
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/coded_value
+    description: A categorical value as a code from an ontology or controlled vocabulary,
+      parsed from raw_value the way numeric_value is parsed for a number, such as
+      METPO:1000615 (mesophilic). The source wording stays in raw_value.
+    examples:
+    - value: PATO:0001714
+      description: increased diameter, a PATO value term, for a phenotype scored only
+        as wider than the reference line, with PATO:0001334 (diameter) in trait_characteristic_term
+    - value: PATO:0000460
+      description: abnormal, a PATO value term, for a phenotype scored only as deviating
+        from the reference line, with no direction
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/measurements
+    is_a: coded_value
+    domain: PhenotypicMeasurement
+    slot_uri: bridge_central_schema:coded_value
+    alias: coded_value
+    owner: PhenotypicMeasurement
+    domain_of:
+    - PhenotypicMeasurement
+    is_usage_slot: true
+    usage_slot_name: coded_value
+    range: uriorcurie
   Person_name:
     name: Person_name
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
@@ -6626,6 +6726,72 @@ classes:
         exact_mappings:
         - kb_cdm:numeric_value
     class_uri: bridge_central_schema:Attribute
+  PhenotypicMeasurement:
+    name: PhenotypicMeasurement
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/PhenotypicMeasurement
+    description: 'A measurement of an observable characteristic of an organism: a
+      plant''s shoot area, an isolate''s growth temperature range. The trait is one
+      pre-composed term (trait_term) or an entity plus characteristic pair (trait_entity_term
+      + trait_characteristic_term); at least one of trait_term or trait_entity_term
+      is required. The value, method, time, target and provenance slots are inherited
+      from Measurement.'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/phenotypic_measurements
+    related_mappings:
+    - ppeo:observed_variable
+    is_a: Measurement
+    slots:
+    - measurement_id
+    - Measurement_observed_property
+    - property_label
+    - feature_of_interest
+    - Measurement_raw_value
+    - numeric_value
+    - minimum_numeric_value
+    - maximum_numeric_value
+    - unit
+    - unit_basis
+    - comparator
+    - statistic
+    - standard_deviation
+    - sample_size
+    - value_role
+    - value_qualifier
+    - missing_value_reason
+    - measurement_method
+    - treatment
+    - instrument
+    - observed_time
+    - observed_start_time
+    - observed_end_time
+    - source_system
+    - source_record_id
+    - source_field
+    - quality_flag
+    - trait_term
+    - trait_entity_term
+    - trait_characteristic_term
+    - PhenotypicMeasurement_coded_value
+    slot_usage:
+      coded_value:
+        name: coded_value
+        examples:
+        - value: PATO:0001714
+          description: increased diameter, a PATO value term, for a phenotype scored
+            only as wider than the reference line, with PATO:0001334 (diameter) in
+            trait_characteristic_term
+        - value: PATO:0000460
+          description: abnormal, a PATO value term, for a phenotype scored only as
+            deviating from the reference line, with no direction
+    class_uri: bridge_central_schema:PhenotypicMeasurement
+    any_of:
+    - slot_conditions:
+        trait_term:
+          name: trait_term
+          required: true
+    - slot_conditions:
+        trait_entity_term:
+          name: trait_entity_term
+          required: true
   Actor:
     name: Actor
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Actor
@@ -7256,6 +7422,6 @@ classes:
     class_uri: bridge_central_schema:DataTransformationProcess
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-21T20:47:37'
-source_file_size: 2204
+source_file_date: '2026-12-22T00:29:54'
+source_file_size: 2233
 

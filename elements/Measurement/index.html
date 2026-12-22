@@ -307,6 +307,11 @@
       Thing &lt;|-- Measurement
         click Thing href "../Thing/"
 
+
+      Measurement &lt;|-- PhenotypicMeasurement
+        click PhenotypicMeasurement href "../PhenotypicMeasurement/"
+
+
       Measurement : coded_value
 
       Measurement : comparator
@@ -412,7 +417,10 @@
 <h2 id="inheritance">Inheritance</h2>
 <ul>
 <li><a href="../Thing/">Thing</a><ul>
-<li><strong>Measurement</strong></li>
+<li><strong>Measurement</strong><ul>
+<li><a href="../PhenotypicMeasurement/">PhenotypicMeasurement</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
