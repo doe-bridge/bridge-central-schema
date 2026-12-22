@@ -976,12 +976,12 @@ are distinct from its mappings to <code>dcm:</code> and other vocabularies.</p>
   formatted citation still need dedicated treatment during credit integration.</li>
 </ul>
 <h2 id="dataset-and-researchproject-associations">Dataset and ResearchProject associations</h2>
-<p>Association classes and their supporting slots are defined in <code>associations.yaml</code>,
-renamed from <code>dataset_research_project.yaml</code>. Its module ID ends in
-<code>/associations</code>; imports of the old module must be updated. The existing
-DatasetResearchProjectAssociation class URI, endpoint names, and unique key
-are unchanged. The module imports entity definitions rather than defining
-entity classes itself.</p>
+<p>DatasetResearchProjectAssociation and DatasetVariableMeasuredAssociation, along
+with their supporting slots, are defined in <code>dataset.yaml</code>. The former
+<code>associations.yaml</code> module has been removed; consumers importing <code>associations</code>
+must import <code>dataset</code> instead. Class and slot URIs, endpoint names, unique keys,
+and record shapes are unchanged. The Dataset module imports ResearchProject
+to resolve the project endpoint.</p>
 <p>DatasetResearchProjectAssociation is one flat row per Dataset and ResearchProject
 pair. It has exactly two required, single-valued fields, <code>dataset</code> and
 <code>research_project</code>, each a non-inlined reference to the corresponding record's

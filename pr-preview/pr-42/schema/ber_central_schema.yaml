@@ -26,7 +26,6 @@ imports:
 - research_project
 - process
 - dataset
-- associations
 - ber_central_schema
 license: Apache-2.0
 prefixes:
@@ -5221,6 +5220,50 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  dataset:
+    name: dataset
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/dataset
+    description: The Dataset record participating in the association.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    slot_uri: bridge_central_schema:dataset
+    owner: DatasetVariableMeasuredAssociation
+    domain_of:
+    - DatasetResearchProjectAssociation
+    - DatasetVariableMeasuredAssociation
+    range: Dataset
+    required: true
+    multivalued: false
+    inlined: false
+  research_project:
+    name: research_project
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/research_project
+    description: The ResearchProject record associated with the dataset.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    slot_uri: bridge_central_schema:research_project
+    owner: DatasetResearchProjectAssociation
+    domain_of:
+    - DatasetResearchProjectAssociation
+    range: ResearchProject
+    required: true
+    multivalued: false
+    inlined: false
+  variable_measured:
+    name: variable_measured
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variable_measured
+    description: A measured variable represented in the associated dataset, identified
+      by an ID defined in terms/bridge_property.tsv.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    close_mappings:
+    - schema:variableMeasured
+    - essdive:variableMeasured
+    slot_uri: bridge_central_schema:variable_measured
+    owner: DatasetVariableMeasuredAssociation
+    domain_of:
+    - DatasetVariableMeasuredAssociation
+    range: uriorcurie
+    required: true
+    multivalued: false
+    pattern: ^bridge_property:[a-z0-9_]+$
   persistent_identifier:
     name: persistent_identifier
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/persistent_identifier
@@ -5335,50 +5378,6 @@ slots:
     domain_of:
     - Dataset
     range: string
-  dataset:
-    name: dataset
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/dataset
-    description: The Dataset record participating in the association.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/associations
-    slot_uri: bridge_central_schema:dataset
-    owner: DatasetVariableMeasuredAssociation
-    domain_of:
-    - DatasetResearchProjectAssociation
-    - DatasetVariableMeasuredAssociation
-    range: Dataset
-    required: true
-    multivalued: false
-    inlined: false
-  research_project:
-    name: research_project
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/research_project
-    description: The ResearchProject record associated with the dataset.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/associations
-    slot_uri: bridge_central_schema:research_project
-    owner: DatasetResearchProjectAssociation
-    domain_of:
-    - DatasetResearchProjectAssociation
-    range: ResearchProject
-    required: true
-    multivalued: false
-    inlined: false
-  variable_measured:
-    name: variable_measured
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variable_measured
-    description: A measured variable represented in the associated dataset, identified
-      by an ID defined in terms/bridge_property.tsv.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/associations
-    close_mappings:
-    - schema:variableMeasured
-    - essdive:variableMeasured
-    slot_uri: bridge_central_schema:variable_measured
-    owner: DatasetVariableMeasuredAssociation
-    domain_of:
-    - DatasetVariableMeasuredAssociation
-    range: uriorcurie
-    required: true
-    multivalued: false
-    pattern: ^bridge_property:[a-z0-9_]+$
   Measurement_observed_property:
     name: Measurement_observed_property
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/observed_property
@@ -7714,7 +7713,7 @@ classes:
       their targets exist or the pair is unique across records. Generated SQL declares
       foreign keys and a uniqueness constraint for relational loaders that enforce
       them.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/associations
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
     slots:
     - dataset
     - research_project
@@ -7742,7 +7741,7 @@ classes:
     - Record validation does not check Dataset existence or pair uniqueness across
       records. Generated SQL declares the Dataset foreign key and pair uniqueness
       constraint for relational loaders to enforce.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/associations
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
     slots:
     - dataset
     - variable_measured
@@ -7755,6 +7754,6 @@ classes:
         - variable_measured
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-22T15:28:01'
-source_file_size: 2262
+source_file_date: '2026-12-22T18:36:11'
+source_file_size: 2245
 
