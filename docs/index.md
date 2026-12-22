@@ -1,7 +1,7 @@
 # BRIDGE Central Schema
 
 <figure class="bridge-hero" markdown>
-![Streams of data from BER source systems cross a bridge and converge into the layered tables of a central data lakehouse](assets/images/bridge-hero.svg)
+![Five colored streams of data merge into a single harmonized channel, their scattered data glyphs coming out aligned on the unified stream](assets/images/bridge-hero.svg)
 </figure>
 
 The BRIDGE Central Schema is the shared [LinkML](https://linkml.io) data

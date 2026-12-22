@@ -1,77 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Streams of data from BER source systems cross a bridge and converge into the layered tables of a central data lakehouse">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Five colored streams merge into a single harmonized channel; scattered data glyphs carried by the streams come out aligned and evenly spaced on the unified channel, above the bridge-central-schema wordmark">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#00313C"/>
       <stop offset="1" stop-color="#0A4A55"/>
     </linearGradient>
-    <clipPath id="frame"><rect x="0" y="0" width="1200" height="340" rx="14"/></clipPath>
+    <clipPath id="frame"><rect width="1200" height="340" rx="14"/></clipPath>
   </defs>
-
   <g clip-path="url(#frame)">
-    <rect x="0" y="0" width="1200" height="340" fill="url(#bg)"/>
+    <rect width="1200" height="340" fill="url(#bg)"/>
 
-    <!-- water: the data lake -->
-    <g fill="none" stroke="#F9F9F9" stroke-linecap="round">
-      <path d="M-20 290 Q60 280 140 290 T300 290 T460 290 T620 290 T780 290 T940 290 T1100 290 T1260 290" stroke-width="2" opacity="0.12"/>
-      <path d="M-60 312 Q20 302 100 312 T260 312 T420 312 T580 312 T740 312 T900 312 T1060 312 T1220 312" stroke-width="2" opacity="0.08"/>
-      <path d="M-40 332 Q40 324 120 332 T280 332 T440 332 T600 332 T760 332 T920 332 T1080 332 T1240 332" stroke-width="2" opacity="0.05"/>
-    </g>
-
-    <!-- source systems feeding the bridge -->
-    <g>
-      <circle cx="90" cy="58" r="15" fill="none" stroke="#EAAA00" opacity="0.35"/>
-      <circle cx="90" cy="58" r="9" fill="#EAAA00"/>
-      <circle cx="68" cy="120" r="15" fill="none" stroke="#E8927C" opacity="0.35"/>
-      <circle cx="68" cy="120" r="9" fill="#E8927C"/>
-      <circle cx="96" cy="182" r="15" fill="none" stroke="#74AA50" opacity="0.35"/>
-      <circle cx="96" cy="182" r="9" fill="#74AA50"/>
-      <circle cx="72" cy="243" r="15" fill="none" stroke="#4FB3BF" opacity="0.35"/>
-      <circle cx="72" cy="243" r="9" fill="#4FB3BF"/>
-    </g>
-
-    <!-- streams converging on the bridge deck -->
-    <g fill="none" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
-      <path d="M100 58 C 240 58, 330 150, 430 168" stroke="#EAAA00"/>
-      <path d="M78 120 C 220 120, 330 158, 430 171" stroke="#E8927C"/>
-      <path d="M106 182 C 240 182, 330 176, 430 174" stroke="#74AA50"/>
-      <path d="M82 243 C 230 243, 330 196, 430 177" stroke="#4FB3BF"/>
-    </g>
-
-    <!-- the bridge -->
+    <!-- five tributaries: the schemas and systems BRIDGE draws from -->
     <g fill="none" stroke-linecap="round">
-      <line x1="430" y1="172" x2="430" y2="296" stroke="#F9F9F9" stroke-width="4" opacity="0.45"/>
-      <line x1="790" y1="172" x2="790" y2="296" stroke="#F9F9F9" stroke-width="4" opacity="0.45"/>
-      <path d="M430 172 Q610 70 790 172" stroke="#EAAA00" stroke-width="5"/>
-      <line x1="490" y1="144" x2="490" y2="172" stroke="#F9F9F9" stroke-width="2" opacity="0.5"/>
-      <line x1="550" y1="127" x2="550" y2="172" stroke="#F9F9F9" stroke-width="2" opacity="0.5"/>
-      <line x1="610" y1="121" x2="610" y2="172" stroke="#F9F9F9" stroke-width="2" opacity="0.5"/>
-      <line x1="670" y1="127" x2="670" y2="172" stroke="#F9F9F9" stroke-width="2" opacity="0.5"/>
-      <line x1="730" y1="144" x2="730" y2="172" stroke="#F9F9F9" stroke-width="2" opacity="0.5"/>
-      <line x1="424" y1="172" x2="796" y2="172" stroke="#F9F9F9" stroke-width="4"/>
+      <path d="M-20 50  C 220 50,  340 140, 520 160 S 760 176, 860 174" stroke="#EAAA00" stroke-width="7" opacity="0.9"/>
+      <path d="M-20 115 C 200 115, 360 155, 540 168 S 760 175, 860 174" stroke="#E8927C" stroke-width="7" opacity="0.9"/>
+      <path d="M-20 175 C 240 175, 420 172, 600 172 S 760 174, 860 174" stroke="#F9F9F9" stroke-width="7" opacity="0.9"/>
+      <path d="M-20 235 C 200 235, 360 190, 540 178 S 760 173, 860 174" stroke="#74AA50" stroke-width="7" opacity="0.9"/>
+      <path d="M-20 298 C 220 298, 340 205, 520 185 S 760 172, 860 174" stroke="#4FB3BF" stroke-width="7" opacity="0.9"/>
     </g>
 
-    <!-- data crossing the deck -->
-    <g>
-      <circle cx="478" cy="172" r="4.5" fill="#EAAA00"/>
-      <circle cx="566" cy="172" r="4.5" fill="#E8927C"/>
-      <circle cx="654" cy="172" r="4.5" fill="#74AA50"/>
-      <circle cx="742" cy="172" r="4.5" fill="#4FB3BF"/>
+    <!-- the single harmonized channel -->
+    <path d="M830 174 L1220 174" fill="none" stroke="#EAAA00" stroke-width="9" stroke-linecap="round"/>
+    <path d="M830 174 L1220 174" fill="none" stroke="#F9F9F9" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+
+    <!-- data carried loosely by the tributaries... -->
+    <g stroke="#00313C" stroke-width="1.5">
+      <circle cx="165" cy="63" r="9" fill="#EAAA00"/>
+      <rect x="296" y="120" width="16" height="16" rx="3" fill="#E8927C" transform="rotate(18 304 128)"/>
+      <path d="M233 186 l9 15 h-18 z" fill="#74AA50"/>
+      <rect x="150" y="247" width="15" height="15" rx="3" fill="#4FB3BF" transform="rotate(45 157 254)"/>
+      <circle cx="345" cy="212" r="7" fill="#F9F9F9"/>
+      <path d="M415 150 l8 13 h-16 z" fill="#EAAA00"/>
+      <rect x="95" y="160" width="13" height="13" rx="3" fill="#E8927C" transform="rotate(-12 101 166)"/>
     </g>
 
-    <!-- harmonized stream into the lakehouse -->
-    <path d="M790 172 C 858 172, 902 162, 980 158" fill="none" stroke="#EAAA00" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+    <!-- ...emerges aligned on the unified channel -->
+    <g stroke="#00313C" stroke-width="1.5">
+      <circle cx="920" cy="174" r="8" fill="#EAAA00"/>
+      <rect x="977" y="166" width="15" height="15" rx="3" fill="#E8927C"/>
+      <path d="M1048 166 l8 14 h-16 z" fill="#74AA50"/>
+      <rect x="1104" y="167" width="14" height="14" rx="3" fill="#4FB3BF" transform="rotate(45 1111 174)"/>
+      <circle cx="1172" cy="174" r="8" fill="#F9F9F9"/>
+    </g>
 
-    <!-- the lakehouse: stacked harmonized layers -->
-    <g stroke-linejoin="round">
-      <path d="M880 255 L1000 295 L1120 255 L1000 215 Z" fill="#0A5560" stroke="#4FB3BF" stroke-opacity="0.35" stroke-width="1.5"/>
-      <path d="M880 205 L1000 245 L1120 205 L1000 165 Z" fill="#0E6974" stroke="#4FB3BF" stroke-opacity="0.5" stroke-width="1.5"/>
-      <path d="M880 155 L1000 195 L1120 155 L1000 115 Z" fill="#118392" stroke="#EAAA00" stroke-opacity="0.9" stroke-width="2"/>
-    </g>
-    <!-- table rows on the top layer -->
-    <g stroke="#F9F9F9" stroke-width="2" stroke-linecap="round" opacity="0.65">
-      <line x1="966" y1="143" x2="1034" y2="143"/>
-      <line x1="950" y1="155" x2="1050" y2="155"/>
-      <line x1="966" y1="167" x2="1034" y2="167"/>
-    </g>
+    <text x="1160" y="262" text-anchor="end" font-family="Roboto Mono, Menlo, Consolas, monospace" font-size="26" fill="#F9F9F9" opacity="0.85">bridge-central-schema</text>
   </g>
 </svg>
