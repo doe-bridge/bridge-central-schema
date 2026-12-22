@@ -1,0 +1,1358 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://sierra-moxon.github.io/bridge-central-schema/organism-genotype-schema-survey/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>How existing resources model organisms, genotypes and variants from wild type - bridge-central-schema</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+
+      
+    
+<script src="../assets/pymdownx-extras/material-extra-theme-2ek1P7jT.js" type="text/javascript"></script>
+<script src="../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js" type="text/javascript"></script>
+
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/ansi-colours.css">
+    
+      <link rel="stylesheet" href="../css/jupyter-cells.css">
+    
+      <link rel="stylesheet" href="../css/pandas-dataframe.css">
+    
+      <link rel="stylesheet" href="../assets/pymdownx-extras/extra-c6ab11540a.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-existing-resources-model-organisms-genotypes-and-variants-from-wild-type" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+
+<header class="md-header" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="header.title"
+  >
+    <a
+      href="https://sierra-moxon.github.io/bridge-central-schema/"
+      title="bridge-central-schema"
+      class="md-header__button md-logo"
+      aria-label="bridge-central-schema"
+    >
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            bridge-central-schema
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              How existing resources model organisms, genotypes and variants from wild type
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="md-header__options">
+      <div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
+          <a
+            href="javascript:toggleScheme();"
+            title="Light mode"
+            class="light-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="Dark mode"
+            class="dark-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="System preference"
+            class="system-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"/></svg>
+          </a>
+           <a
+            href="javascript:toggleScheme();"
+            title="Unknown scheme"
+            class="unknown-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
+          </a>
+      </div>
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sierra-moxon/bridge-central-schema" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="bridge-central-schema" class="md-nav__button md-logo" aria-label="bridge-central-schema" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg>
+
+    </a>
+    bridge-central-schema
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sierra-moxon/bridge-central-schema" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../attribute-pivot-view/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample sheets from Attribute rows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nmdc-nmdc-schema-basic_classesyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NMDC (nmdc-schema, basic_classes.yaml)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alliance-of-genome-resources-agr_curation_schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alliance of Genome Resources (agr_curation_schema)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alliance of Genome Resources (agr_curation_schema)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#affectedgenomicmodel-affectedgenomicmodelyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AffectedGenomicModel (affectedGenomicModel.yaml)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#allele-alleleyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Allele (allele.yaml)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variant-variationyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant (variation.yaml)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geno-ontology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GENO ontology
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#miappe-v12-biological-material-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MIAPPE v1.2 — Biological Material entity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grin-global-usda-npgs-sorghumbases-accession-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GRIN-Global (USDA NPGS; SorghumBase's accession model)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ensembl-ensembl-plants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ensembl / Ensembl Plants
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ensembl / Ensembl Plants">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-schema-no-organism-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core schema: no organism table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variation-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variation schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wild-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wild type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grameneoryza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GrameneOryza
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TAIR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abrc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ABRC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jgi-phytozome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JGI Phytozome
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jgi-gold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JGI GOLD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pennycress-genomics-ecosystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pennycress genomics ecosystem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ornl-appl-appl_phenotypingyaml-miappe-v12-conformant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ORNL APPL (appl_phenotyping.yaml, MIAPPE v1.2-conformant)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aims-leaf-lambda-beraims-leaf-sampleplant_schemayaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AIMS-LEAF (lambda-ber/aims-leaf, SamplePlant_schema.yaml)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cross-cutting-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-cutting patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-bridge-materials-already-in-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related BRIDGE materials (already in hand)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+  
+  
+
+
+<h1 id="how-existing-resources-model-organisms-genotypes-and-variants-from-wild-type">How existing resources model organisms, genotypes and variants from wild type</h1>
+<p>Survey for the Genotype / Strain / Phenotype schema module working group,
+compiled 2026-11-17. Covers the resources listed in the WG agenda: how each
+one models organisms, genotypes, strains, cultivars, germplasm, and genetic
+variants relative to a reference/wild type. Field and table names are taken
+from the actual schemas, data dictionaries, submission templates, and live
+records (sources at the end of each section); anything inferred rather than
+verified is flagged.</p>
+<h2 id="summary-table">Summary table</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Identity entity</th>
+<th>One-line characterization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NMDC</td>
+<td><code>Organism</code> (one class)</td>
+<td>Individual + identity lumped; strain/isolate as string slots; no Strain subclass</td>
+</tr>
+<tr>
+<td>AGR</td>
+<td><code>AffectedGenomicModel</code></td>
+<td>One catalog class, <code>subtype</code> enum; alleles via associations with GENO zygosity</td>
+</tr>
+<tr>
+<td>GENO</td>
+<td>genotype vs strain</td>
+<td>GENO:0000536 genotype = information; GENO:0000112 strain = collection of organisms</td>
+</tr>
+<tr>
+<td>MIAPPE v1.2</td>
+<td><code>BiologicalMaterial</code></td>
+<td>Species taxon + MCPD infraspecific name + material-source (germplasm) block</td>
+</tr>
+<tr>
+<td>GRIN-Global</td>
+<td><code>accession</code></td>
+<td>Registry record, required taxon FK, typed names, pedigree, inventory kept separate</td>
+</tr>
+<tr>
+<td>Ensembl</td>
+<td>none (meta keys)</td>
+<td>Genome-level <code>species.strain</code> metadata; cultivar = its own core database</td>
+</tr>
+<tr>
+<td>GrameneOryza</td>
+<td>assembly-as-identity</td>
+<td>Cultivar identified by its genome; germplasm IDs deferred to GRIN/RG-3K/NARO</td>
+</tr>
+<tr>
+<td>TAIR</td>
+<td><code>Germplasm</code> + <code>Polymorphism</code></td>
+<td>Germplasm (background, mutagen, allele+zygosity) separate from Stock; lesions relative to Col-0</td>
+</tr>
+<tr>
+<td>ABRC</td>
+<td>stock record</td>
+<td>Distribution/QC record pointing at TAIR germplasm; CS/SALK/NASC numbering</td>
+</tr>
+<tr>
+<td>Phytozome</td>
+<td>genome release</td>
+<td>No germplasm entity; accession fused into release name ("var. MN106 v4.1")</td>
+</tr>
+<tr>
+<td>GOLD</td>
+<td><code>Organism</code> (Go)</td>
+<td>Taxon separated from strain identity; Serovar/Cultivar slot; equivalent-strain groups</td>
+</tr>
+<tr>
+<td>Pennycress portal</td>
+<td>effectively none</td>
+<td>Line identity lives in BioSample free text and Phytozome "var." release names</td>
+</tr>
+<tr>
+<td>ORNL APPL</td>
+<td><code>BiologicalMaterial</code></td>
+<td>MIAPPE-conformant; genotype identity = named line + material source, per-field provenance</td>
+</tr>
+<tr>
+<td>AIMS-LEAF</td>
+<td>none (<code>PlantSample</code> attrs)</td>
+<td>MIxS-plant-flavored, not MIAPPE; all genetics flattened onto the sample as free-text strings</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nmdc-nmdc-schema-basic_classesyaml">NMDC (nmdc-schema, basic_classes.yaml)</h2>
+<p>One class, <code>Organism</code>, <code>is_a: MaterialEntity</code>:</p>
+<blockquote>
+<p>"A material entity that is a living or once-living individual. Organism
+instances represent the biological identity of what is in a sample, not the
+sample itself. Sub-species identity (strain, cultivar, lab isolate) is
+captured by slots on this class rather than via a separate Strain subclass."</p>
+</blockquote>
+<p>Slots: <code>classified_as</code> (range <code>NcbiTaxon</code>), <code>organism_genus</code>,
+<code>organism_species</code>, <code>strain_name</code>, <code>isolate_name</code>, <code>estimated_size</code> (genome
+size, Mb — a genome-of-the-strain fact carried on the "individual" class),
+<code>gc_content</code>, <code>ref_biomaterial</code> (MIxS <code>{PMID}|{DOI}|{URL}</code> pattern). IDs are
+NMDC-minted (<code>nmdc:orgn-...</code>).</p>
+<p>Reading: NMDC deliberately dropped a separate Strain class. The class is
+simultaneously the catalog record many samples point at ("the name every
+plate shares") and nominally an individual. The physical culture has no NMDC
+class of its own; material taken from one is <code>OrganismSample</code>.</p>
+<p>Source: local checkout <code>../nmdc-schema/src/schema/basic_classes.yaml</code>.</p>
+<h2 id="alliance-of-genome-resources-agr_curation_schema">Alliance of Genome Resources (agr_curation_schema)</h2>
+<h3 id="affectedgenomicmodel-affectedgenomicmodelyaml">AffectedGenomicModel (affectedGenomicModel.yaml)</h3>
+<p><code>is_a: GenomicEntity</code>. "Includes inbred strains, stocks, disease models and
+mutant genotypes." Slots: <code>agm_full_name</code>, <code>agm_symbol</code>, <code>subtype</code>
+(VocabularyTerm; permissible values <strong>strain / genotype / fish</strong>),
+<code>agm_synonyms</code>, <code>agm_secondary_ids</code>, <code>components</code>, <code>agm_str_associations</code>,
+<code>parental_populations</code>, <code>references</code>. Rule: at least one of full_name or
+symbol required.</p>
+<ul>
+<li><code>components</code>: multivalued <code>AgmAlleleAssociation</code> — each association carries
+  <code>zygosity</code> (GENO term: GENO:0000602 homozygous, GENO:0000603 heterozygous,
+  GENO:0000604 hemizygous X-linked, GENO:0000605 hemizygous Y-linked,
+  GENO:0000606 hemizygous insertion-linked, GENO:0000134–0000137).
+  Allelic composition is an association class, not slots on the model.</li>
+<li><code>parental_populations</code>: AGM-to-AGM associations (pedigree).</li>
+<li><code>agm_str_associations</code>: sequence-targeting reagents (knockdown models).</li>
+</ul>
+<h3 id="allele-alleleyaml">Allele (allele.yaml)</h3>
+<p><code>is_a: GenomicEntity</code>, exact_mapping SO:0001023. "One of multiple possible
+forms of a functional genomic element ... differing from the reference DNA
+sequence. The genomic element can be endogenous or constructed." Carries:
+symbol (required), full name, <code>in_collection</code>, <code>laboratory_of_origin</code>,
+<code>is_extinct</code>, <code>is_extrachromosomal</code>, <code>is_integrated</code>, <code>is_aberration</code>,
+<code>is_balancer</code>, <code>allele_mutation_types</code> (SO terms), <code>allele_inheritance_modes</code>,
+<code>allele_germline_transmission_status</code>, <code>allele_functional_impacts</code>,
+nomenclature events, and associations to gene, transcript, protein, other
+alleles, variants, constructs, cell lines, origins, generation methods.</p>
+<h3 id="variant-variationyaml">Variant (variation.yaml)</h3>
+<p><code>is_a: GenomicEntity</code>, exact_mapping SO:0001059. "A DNA, RNA or
+protein/polypeptide sequence that differs relative to a designated reference
+sequence." Location associations at three levels (genomic / transcript /
+polypeptide), each with a curated-vs-source split, carrying: <code>hgvs</code>,
+<code>reference_sequence</code>, <code>variant_sequence</code>, <code>consequence</code>,
+<code>curated_consequence</code>; genomic level adds strand, inserted/deleted sequence,
+padded base, DNA mutation type. The genomic location object is an assembly
+component CURIE — variant positions are assembly-scoped.</p>
+<p>Source: local checkout <code>../agr_curation_schema/model/schema/</code>.</p>
+<h2 id="geno-ontology">GENO ontology</h2>
+<p>The line every strict reading draws:</p>
+<ul>
+<li><strong>GENO:0000536 genotype</strong> — a specification of the genetic state of an
+  organism: <em>information</em>, not material.</li>
+<li><strong>GENO:0000112 strain (or breed)</strong> — a collection of organisms bred or
+  manipulated toward genetic identity: <em>material lineage</em>.</li>
+<li>Zygosity terms (GENO:0000602 etc.) are what AGR uses on allele
+  associations.</li>
+</ul>
+<p>AGR, NMDC and TAIR all collapse the strain/genotype distinction in practice;
+GENO is where the terms resolve if a future revision splits them.</p>
+<h2 id="miappe-v12-biological-material-entity">MIAPPE v1.2 — Biological Material entity</h2>
+<p>Section cardinality: 1+ per study, 0+ per observation unit. Complete v1.2
+field list (codename | cardinality):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Field</th>
+<th>Card.</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>biologicalMaterialId</code></td>
+<td>1</td>
+<td>unique within Investigation; plant ID or seed-lot ID</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>biologicalMaterialExtId</code></td>
+<td>0+</td>
+<td>external IDs (EBI BioSamples); v1.2 addition</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>organism</code></td>
+<td>1</td>
+<td>species-level; NCBI taxon ID recommended</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>genus</code></td>
+<td>0-1</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>species</code></td>
+<td>0-1</td>
+<td>specific epithet</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>infraspecificName</code></td>
+<td>0-1</td>
+<td>key-value subtaxa; MCPD abbreviations subsp./convar./var./f./Group, plus MIAPPE's "cv."</td>
+</tr>
+<tr>
+<td>7-10</td>
+<td><code>biologicalMaterialLatitude/Longitude/Altitude/CoordUncertainty</code></td>
+<td>0-1</td>
+<td>in-situ material coordinates (ISO 6709)</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>biologicalMaterialPreprocessing</code></td>
+<td>0+</td>
+<td>pre-study treatment (Plant Environment Ontology or text)</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>materialSourceId</code></td>
+<td>0-1</td>
+<td>holding institute + accession; or "mother_accession X father_accession"</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>materialSourceDoi</code></td>
+<td>0-1</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>materialSourceAccNumber</code></td>
+<td>0-1</td>
+<td>genebank accession number; v1.2 addition</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>materialSourceAccName</code></td>
+<td>0-1</td>
+<td>registered name; v1.2 addition</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>materialSourceInstCode</code></td>
+<td>0-1</td>
+<td>FAO WIEWS code (e.g. FRA09); v1.2 addition</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>materialSourceInstName</code></td>
+<td>0-1</td>
+<td>v1.2 addition</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>materialSourceOtherIds</code></td>
+<td>0-1</td>
+<td>key:value pairs; v1.2 addition</td>
+</tr>
+<tr>
+<td>19-22</td>
+<td><code>materialSourceLatitude/Longitude/Altitude/CoordUncertainty</code></td>
+<td>0-1</td>
+<td>collection-site coordinates of the accession</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>materialSourceDesc</code></td>
+<td>0-1</td>
+<td>free text</td>
+</tr>
+</tbody>
+</table>
+<p>The checklist notes the material source is "commonly called germplasm,
+accession, genotype." MCPD crosswalk: accession number ≈ ACCENUMB, accession
+name ≈ ACCENAME, institute code ≈ INSTCODE; MCPD fields that matter for
+germplasm identity beyond these: SAMPSTAT (biological status), ANCEST
+(pedigree), PUID (DOI), OTHERNUMB.</p>
+<p>Source: MIAPPE GitHub checklist TSVs (master = v1.2; tag v1.1.2 for v1.1).</p>
+<h2 id="grin-global-usda-npgs-sorghumbases-accession-model">GRIN-Global (USDA NPGS; SorghumBase's accession model)</h2>
+<p>From the official GG Dictionary (Server 2.3.12, July 2026) and the
+Accessions/Passport and MCPD mapping guides.</p>
+<ul>
+<li><strong><code>accession</code></strong> (identity record): PK <code>accession_id</code>; identifier is three
+  fields — <code>accession_number_part1</code> (prefix, required) / <code>_part2</code> (number) /
+  <code>_part3</code> (suffix), unique in combination ("PI 500000"); <code>doi</code> (MCPD PUID);
+  <code>taxonomy_species_id</code> FK <strong>required</strong> (a trigger swaps synonyms for the
+  accepted <code>current_taxonomy_species_id</code>); <code>status_code</code>;
+  <strong><code>improvement_status_code</code></strong> = MCPD SAMPSTAT, values BREEDING, CLONE,
+  CULTIVAR, CULTIVATED, GENETIC, GEO (genetically engineered), LANDRACE,
+  ROOTSTOCK, UNCERTAIN, WILD; <code>is_core</code>, backup sites, web visibility.</li>
+<li><strong><code>accession_inv_name</code></strong> (names; child of inventory): <code>plant_name</code>,
+  <code>plant_name_rank</code> (lowest = displayed name), <code>category_code</code> from
+  ACCESSION_NAME_TYPE (CULTIVAR, COLLECTOR, DONOR, LOCALNAME, MISIDENT,
+  UNVERIFIED, ...). Holds MCPD ACCENAME, COLLNUMB, DONORNUMBER, OTHERNUMB.</li>
+<li><strong><code>accession_pedigree</code></strong> (MCPD ANCEST): <code>male_accession_id</code> /
+  <code>female_accession_id</code> (internal FKs) or <code>male_external_accession</code> /
+  <code>female_external_accession</code> (free text), <code>cross_code</code>, free-text
+  <code>description</code>.</li>
+<li><strong><code>accession_source</code></strong> (collection/origin events, 0..n): <code>source_type_code</code>
+  (COLLECTED / DEVELOPED / DONATED), <code>is_origin</code> flag + <code>geography_id</code> (MCPD
+  ORIGCTY), habitat code (COLLSRC), <code>latitude</code>/<code>longitude</code>/<code>uncertainty</code>/
+  datum/protocol/<code>elevation_meters</code>, locality text, associated species.
+  Collector/donor/breeder institutes via cooperator mapping; FAO WIEWS code
+  on the <code>site</code> table.</li>
+<li><strong><code>taxonomy_species</code></strong>: full infraspecific decomposition — <code>species_name</code> +
+  authority, <code>subspecies_name</code>, <code>variety_name</code>, <code>subvariety_name</code>,
+  <code>forma_name</code> (each with authority and hybrid flags), genus → family chain,
+  synonymy via <code>current_taxonomy_species_id</code>.</li>
+<li><strong><code>inventory</code></strong> (physical lots — separate from identity): 3-part inventory
+  number, <code>form_type_code</code> (seed, budwood...), <code>parent_inventory_id</code> (lot
+  lineage), availability/quantity/storage; every inventory requires a parent
+  accession.</li>
+</ul>
+<p>Caveats: no MLSSTAT field; names table is <code>accession_inv_name</code> (not
+"accession_name"); pedigree table is <code>accession_pedigree</code> (not
+"accession_parentage").</p>
+<p>Sources: grin-global.org <code>gg_dictionary.xlsx</code>, accessions &amp; MCPD PDFs.</p>
+<h2 id="ensembl-ensembl-plants">Ensembl / Ensembl Plants</h2>
+<h3 id="core-schema-no-organism-table">Core schema: no organism table</h3>
+<p>One genome = one core database (or one <code>species_id</code> in a collection DB).
+Identity lives entirely in the <code>meta</code> key-value table. Verified keys from a
+real rice-cultivar core (<code>oryza_sativa_arc_core_63_116_1</code>, ARC 10497):</p>
+<ul>
+<li><code>species.production_name</code> = <code>oryza_sativa_arc</code> (canonical machine ID)</li>
+<li><code>species.scientific_name</code>, <code>species.display_name</code> ("Oryza sativa
+  (circum-Basmati var. ARC 10497)"), <code>species.url</code>, <code>species.division</code></li>
+<li><code>species.taxonomy_id</code> = 1736658 (subgroup) vs <code>species.species_taxonomy_id</code>
+  = 4530 (species) — two taxon hooks at different ranks</li>
+<li><strong><code>species.strain</code> = "ARC 10497", <code>strain.type</code> = "cultivar",
+  <code>species.strain_group</code> = "oryza_sativa"</strong> — strain/cultivar identity as
+  genome-level metadata (not guaranteed present for all species)</li>
+<li><code>assembly.accession</code> (GCA_009831255.1), <code>assembly.name</code>,
+  <code>assembly.default</code>, <code>assembly.date</code>, provider fields</li>
+</ul>
+<p>Each rice cultivar is a full separate core database: release 63 has
+Nipponbare plus 15 sibling cores (mh63, zs97, ir64, n22, azucena, arc, ...)
+— the 16 "Platinum Standard RefSeq" genomes. Cross-cultivar linkage is via
+<code>strain_group</code> metadata and external pan-genome resources, not the relational
+schema. Only Nipponbare has a variation database.</p>
+<p>Within-assembly alternates: <code>assembly_exception</code> (<code>exc_type</code> ENUM 'HAP',
+'PAR', 'PATCH_FIX', 'PATCH_NOVEL') and gene-level <code>alt_allele</code> /
+<code>alt_allele_group</code> with attribs (IS_REPRESENTATIVE, IS_MOST_COMMON_ALLELE...).</p>
+<h3 id="variation-schema">Variation schema</h3>
+<ul>
+<li><code>variation</code>: <code>name</code> (rsID), <code>class_attrib_id</code> (SO class), minor allele
+  fields, clinical significance, evidence.</li>
+<li><code>variation_feature</code>: <code>seq_region_id</code> + start/end/strand, <strong><code>allele_string</code></strong>
+  ("the reference allele (i.e. one on the reference genome) comes first",
+  e.g. "A/T"), <strong><code>ancestral_allele</code></strong>, <code>map_weight</code>, <code>consequence_types</code> (SO).</li>
+<li><strong><code>individual</code> vs <code>sample</code> split</strong>: <code>individual</code> has <code>gender</code>,
+  <code>father_individual_id</code> / <code>mother_individual_id</code> self-references, and
+  <code>individual_type</code> (<strong>fully_inbred / partly_inbred / outbred / mutant</strong> —
+  the closest thing to strain typing). <code>sample</code> belongs to one individual and
+  carries <code>display</code> ENUM('REFERENCE','DEFAULT','DISPLAYABLE',...) — the
+  REFERENCE value flags the reference strain/individual.</li>
+<li>Strain/cultivar identity of a sample is <strong>not a typed field</strong>: a strain is
+  a sample/individual named after the strain plus <code>population</code> membership
+  (<code>sample_population</code> bridge; <code>population_structure</code> hierarchy).</li>
+<li>Genotype storage is dictionary-encoded: <code>allele_code</code>, <code>genotype_code</code>
+  (+phase), <code>population_genotype</code> (frequencies), and per-sample BLOBs
+  (<code>compressed_genotype_region</code> by 100kb window,
+  <code>compressed_genotype_var</code> by variant); multi-bp fallback table
+  <code>sample_genotype_multiple_bp</code>.</li>
+</ul>
+<h3 id="wild-type">Wild type</h3>
+<p>No explicit wild-type concept. Three mechanisms: reference-allele-first
+convention in <code>allele_string</code>; <code>ancestral_allele</code> (ancestral, not reference);
+<code>sample.display='REFERENCE'</code>. At genome level, "reference" is whichever
+assembly the core DB holds — every cultivar core is its own reference.</p>
+<p>Sources: Ensembl core/variation schema docs (jun2026 archive), release-63
+FTP meta dump of the ARC cultivar core.</p>
+<h2 id="grameneoryza">GrameneOryza</h2>
+<p>From Wei et al. 2025 (Database, doi:10.1093/database/baaf021) and Gramene
+release notes.</p>
+<ul>
+<li><strong>Genome-per-cultivar</strong>: 28 Oryza genomes (domesticated + wild) each with
+  its own annotation, variation and gene-tree views; a cultivar is identified
+  by its assembly, not a germplasm entity. The GDPDM germplasm model is
+  retired with no current replacement schema.</li>
+<li><strong>Germplasm identification</strong>: no formal germplasm class; when multiple
+  identifiers exist, priority goes to "standard IDs from GRIN-Global, the
+  RG-3K project, and NARO," with other names kept as synonyms and cross-links
+  to germplasm-center pages.</li>
+<li><strong>Variants ↔ germplasm</strong>: 66M SNVs anchored to IRGSP-1.0 (27M with EVA
+  rsIDs); 3K Rice Genomes reads remapped to Nipponbare plus seven platinum
+  genomes (~19M SNVs per genome; "Magic-16" panel per release notes).
+  Germplasm names of RG3K / USDA minicore / RAP-DB WRC/JRC panels are hosted
+  alongside per-SNP genotypes — sample-level linkage. Gene pages carry a
+  "Germplasm" tab listing lines with predicted loss-of-function alleles.</li>
+</ul>
+<h2 id="tair">TAIR</h2>
+<p>From the Phoenix Bioinformatics help wiki and the actual submission template
+.xls files (arabidopsis.org itself blocks fetches).</p>
+<ul>
+<li><strong>Germplasm</strong>: "germplasms correspond to individual strains having unique
+  genotypes, pooled strains and sets of pools and strains." Types:
+  individual line / individual pool / sets of lines / sets of pools.
+  A germplasm record carries: species, name/stock number (ABRC stocks begin
+  CS; SALK T-DNA lines keep SALK IDs), <strong>background ecotype</strong>, <strong>mutagen</strong>,
+  ploidy, insertion type (transposon/T-DNA), transgene construct type, and
+  <strong>allele (polymorphism) associations with zygosity</strong> (search requires
+  co-occurrence in the same strain, zygosity drop-down).</li>
+<li><strong>Polymorphism/Allele</strong>: typed (substitution, insertion, deletion,
+  PCR_product_length, digest_pattern), sited (exon, intron, splice junction),
+  with inheritance (dominant / incompletely dominant / recessive), mutagen
+  vocabulary (EMS, ENU, gamma-rays, fast neutrons, X-rays, T-DNA, transposon,
+  Agrobacterium transformation, unknown), and "polymorphic between" ecotype
+  pairs. Wiki instructions mandate <strong>Col-0 as the reference ecotype</strong> for
+  polymorphism descriptions.</li>
+<li>Verified template columns (marker_polymorphism form, 24 columns) include
+  Ecotype/Accession Name ("Col-O;RLD;Ler"), Accession Stock ID
+  ("CS3455;CS3444"), Polymorphic Sequence, map positions, Inheritance.
+  Phenotype form includes Allele Mode (hypermorphic, hypomorphic,
+  haplo-insufficient, antimorphic, gain-of-function, loss-of-function,
+  unknown), Mutation Site with lesion detail, Genotype (zygosity).</li>
+</ul>
+<h2 id="abrc">ABRC</h2>
+<p>Live stock records (abrc.osu.edu/stocks/number/{ID}):</p>
+<ul>
+<li><strong>CS70000</strong> (Col-0): stock number, donor stock number, NASC number
+  (N70000), resource type, availability, donors, dates, description, growth
+  requirement, marker, background, format shipped, pricing, dated QC
+  comments (germination tests), plus an embedded Germplasm block (ploidy,
+  phenotype, NCBI taxon, species variant, collection-site
+  location/country/lat/long/altitude/climate for natural accessions).</li>
+<li><strong>SALK_059034</strong>: stock number = the SALK name; background "Col (Columbia)";
+  transgene fields (pROK2, T-DNA, kanamycin); TDNA-Seq reconfirmation QC.</li>
+</ul>
+<p>The stock record is distribution/provenance/QC; genetic characterization
+(alleles, zygosity, lesions, phenotypes) stays in TAIR. This is the cleanest
+instance of the stock-vs-germplasm split.</p>
+<h2 id="jgi-phytozome">JGI Phytozome</h2>
+<ul>
+<li><strong>Genome releases are the unit of identity.</strong> Thlaspi arvense has a family
+  of accession-specific releases: "Thlaspi arvense var. MN106 v4.1" (genome
+  id 872), "var. AK34W v1.1", "var. Ames 32873 v1.1", "var. LorettoMN v1.1",
+  "var. MN134 v1.1", "var. PI650286 v1.1", "var. Tibet33 v1.1" — note GRIN
+  accession identifiers (Ames 32873, PI650286) reused as "var." names.
+  URL slugs: <code>/info/Tarvensevar_MN106_v4_1</code> etc.</li>
+<li><strong>No germplasm/accession entity exists</strong>; genome-record fields (verified
+  from Phytozome's own API) are: <code>phytozome_genome_id</code>, <code>proteome_id</code>,
+  <code>acronym</code>, <code>organism_name</code>, <code>common_name</code>, <code>taxon_id</code> (<strong>species-level
+  NCBI taxon only</strong>), <code>organism_gspecies</code>, <code>data_portalname</code>,
+  <code>organism_portalname</code> (e.g. "Athaliana_167_TAIR10" — gspecies + internal
+  release number + annotation version), <code>assembly_source/version</code>,
+  <code>annotation_source/version</code>, restriction policy, assembly/annotation stats.</li>
+<li>File convention: <code>Tarvensevar_MN106_872_v4.1.gene.gff3.gz</code> — assembly
+  (v4.0) and annotation (v4.1) versioned separately. Gene/locus ID prefix
+  inside the v4.1 annotation not verified (files behind JGI login).</li>
+</ul>
+<h2 id="jgi-gold">JGI GOLD</h2>
+<p>Four-level model: Study (Gs) → Organism (Go) / Biosample (Gb) → Sequencing
+Project (Gp) → Analysis Project (Ga). All Organisms require an NCBI Taxonomy
+ID. Organism-page fields (verified from a live record, Go0010101):</p>
+<ul>
+<li><strong>Identity</strong>: GOLD Organism ID, Organism Name, Other Names, Common Name,
+  Domain, Genus (+synonyms), Species (+synonyms), <strong>Strain</strong>, <strong>Subspecies</strong>,
+  <strong>Serovar/Cultivar</strong> (the cultivar slot), NCBI Taxonomy ID, <strong>Type Strain</strong>
+  flag, <strong>Culture Collection ID</strong>, Organism Type, Cultured (Y/N), Culture
+  Type (Isolate), Biosafety Level, Taxon DOI, GenBank 16S ID.</li>
+<li><strong>Equivalent Strains</strong>: the same strain deposited in different culture
+  collections = separate Go records linked by a shared Group Id (LUH4616 =
+  LMG 21765 Go0010101 and DSM 16617 Go0034206). Strain identity = Strain +
+  Culture Collection ID + Type Strain + equivalent-strain grouping.</li>
+<li><strong>Attached directly to Organism</strong>: phenotype metadata (Gram stain, shape,
+  motility, oxygen requirement, habitats, energy sources...), isolation
+  (date, site, country, method, publication), five-level GOLD ecosystem path
+  (~800 distinct paths), MIxS environmental triad (MIxS:0000012/13/14),
+  geographic coordinates, host metadata (host taxon, body site, health).</li>
+</ul>
+<p>Source: archived live GOLD organism page + Mukherjee et al. 2021 (NAR,
+GOLD v.8).</p>
+<h2 id="pennycress-genomics-ecosystem">Pennycress genomics ecosystem</h2>
+<ul>
+<li>pennycress.umn.edu (historic v1.0 host) no longer resolves in DNS.</li>
+<li>Current portal: IPReP "Pennycress Genome Portal" at
+  pennycressresilience.org (DOE award DE-SC0021286; 532 resequenced wild
+  accessions per a 2023 DOE abstract). It points to NCBI: taxon 13288, v2
+  assembly GCA_911865555.2. Population-genomics section is "<upcoming>"; no
+  accession catalog or line-ID scheme published.</li>
+<li>NCBI GCA_911865555.2 has <strong>no infraspecific name set</strong> — "MN106" exists
+  only in BioSample free text (SAMEA9464733, title "MN106-PB-CLR"). A second
+  assembly, GCA_018983045.1 "YUN_Tarv_1.0" (high-altitude Chinese
+  pennycress), also exists.</li>
+<li>The richest accession-level identity for pennycress is Phytozome's seven
+  "var." releases (above), plus the opalplants lakehouse pennycress germplasm
+  registry (792 lines with permanent PCG ids, passport rows, aliases,
+  pedigree, backgrounds).</li>
+</ul>
+<h2 id="ornl-appl-appl_phenotypingyaml-miappe-v12-conformant">ORNL APPL (appl_phenotyping.yaml, MIAPPE v1.2-conformant)</h2>
+<p><code>BiologicalMaterial</code> = "the genotype an observation unit is grown from":
+<code>biologicalMaterialId</code> (identifier), <code>biologicalMaterialExtId</code>, <code>organism</code>
+(required; "ABSENT in study 58"), <code>genus</code>, <code>species</code>, <code>infraspecificName</code>
+("v1.2 permits cv. — e.g. 'cultivar:5PJFW05 Pioneer Enlist E3'"; study 67
+uses "cultivar:RIL 407"), <code>materialSourceAccName</code>, <code>materialSourceInstCode</code>,
+<code>materialSourceOtherIds</code>. Every ObservationUnit requires a
+<code>biologicalMaterialId</code>. Study-level values carry per-field provenance
+(<code>FieldProvenance</code>: confirmed / derived / provisional) because
+MIAPPE-mandatory fields absent from exports come from a lab supplement.</p>
+<h2 id="aims-leaf-lambda-beraims-leaf-sampleplant_schemayaml">AIMS-LEAF (lambda-ber/aims-leaf, SamplePlant_schema.yaml)</h2>
+<p>LinkML schema from the LAMBDA-BER / AIMS-LEAF effort (plant heat-stress
+predictive modeling, inheriting a multimodal structural-biology imaging
+schema that is mid-refactor). Despite expectations, it is <strong>not
+MIAPPE-based</strong> — no MIAPPE or MIxS citation appears anywhere in the repo,
+and the field set is closest to the GSC <strong>MIxS plant-associated package</strong>
+(the <code>*_regimen</code> treatment fields, <code>ancestral_data</code>, <code>chemical_mutagen</code>,
+<code>ploidy</code>, genome size/GC fields are near-verbatim MIxS plant-associated
+descriptors), with MIAPPE-adjacent touches (Plant Ontology tissue terms,
+developmental stage).</p>
+<p><strong>Where genetics lives</strong>: there is <strong>no germplasm/line/genotype entity at
+all</strong>. <code>PlantSample</code> (is_a a structural-bio <code>Sample</code> with sample_code,
+buffer, concentration...) carries the entire handle stack as its own
+attributes, almost all optional free-text strings:</p>
+<ul>
+<li><code>genus</code>, <code>species</code> — required <strong>strings</strong> (while the inherited base
+  <code>Sample.organism</code> is an <code>OntologyTerm</code> for an NCBITaxon CURIE — the two
+  coexist, unreconciled); <code>ncbi_taxonomy_id</code> an optional <strong>integer</strong></li>
+<li><code>strain_variety_cultivar</code> — one slot deliberately spanning the
+  strain/variety/cultivar distinction ("RTx430")</li>
+<li><code>isolate</code> — "isolate <strong>or mutant</strong> name" ("Sb_Mut1")</li>
+<li><code>germplasm_collection_id</code> — stock-center pointer as text ("ABRC CS22561")</li>
+<li><code>ancestral_data</code> — free-text pedigree ("Hybrid of A x B lines")</li>
+<li><code>genetic_modification</code> — free-text allele/transgene ("mlo-11 allele")</li>
+<li><code>reference_genome</code> — free-text assembly-scoped pointer ("Phytozome
+  Sorghum bicolor RTx430 v2.1")</li>
+<li><code>ploidy</code> (PATO-anchored enum), <code>estimated_genome_size_mb</code>,
+  <code>gc_content_percent</code> (QuantityValue)</li>
+</ul>
+<p><strong>Other definitions worth noting</strong>: <code>biological_replicate_sample_group_name</code>
+(replicate linkage via shared string, like opalplants <code>export_label</code>);
+<code>experimental_time_point_number/description</code>; <code>tissue</code> (required) +
+<code>tissue_plant_ontology_term</code> (semicolon-separated PO terms);
+ENVO-in-brackets string patterns (<code>.*\[ENVO:\d+\]$</code>) for the MIxS
+environmental triad; ~25 per-category treatment <code>*_regimen</code> free-text fields
+(air temperature, antibiotic, biotic + inoculation timing, chemical
+mutagen, hormone, herbicide, humidity, light + last-light-transition
+fields, salt, watering...) — the maximal-flattening alternative to a
+structured Treatment/factor-level class; a Boyes-et-al. Arabidopsis growth
+stage enum; <code>PlantSamplePreparation</code> separate from the sample (preservation
+method enum, embedding, sectioning, support/film layers for imaging).</p>
+<p><strong>Lessons for BRIDGE</strong>: it is the clearest example of the
+flatten-everything-onto-the-sample end of the design spectrum — every
+sample re-states its genetics, so nothing is joinable across samples except
+by string equality, and taxonomy/cultivar/mutant/pedigree/reference-genome
+all collapse into unvalidated text. Their own docs point the other way:
+the stated near-term direction is "register a plant line and its genetic
+modification" as a first-class step — i.e., they want the catalog record
+their schema doesn't yet have. The <em>vocabulary</em> is reusable even where the
+structure isn't: <code>strain_variety_cultivar</code>'s honesty about the blurred
+category, <code>germplasm_collection_id</code> as an explicit stock-center pointer,
+<code>reference_genome</code> as a per-sample analysis-context pointer (an
+assembly-scoped handle BRIDGE should carry structurally), and the
+regimen-field inventory as a checklist of treatment kinds a Treatment
+class must be able to express.</p>
+<h2 id="cross-cutting-patterns">Cross-cutting patterns</h2>
+<ol>
+<li><strong>No plant resource has a genotype entity.</strong> Allelic composition is
+   everywhere an <em>association</em> — AGR <code>AgmAlleleAssociation</code> + GENO zygosity,
+   TAIR germplasm-to-polymorphism + zygosity, Ensembl per-variant sample
+   calls — never a structured genotype record. Only mouse/fish model
+   organisms instantiate "genotype" as a record type (via AGR subtype).
+   AIMS-LEAF is the extreme case: no identity entity at all, genetics as
+   free-text sample attributes.</li>
+<li><strong>The catalog/stock split recurs everywhere</strong>: GRIN <code>accession</code> vs
+   <code>inventory</code>; TAIR Germplasm vs ABRC Stock; GOLD Organism vs
+   culture-collection deposits (equivalent-strain groups). The identity
+   record and the orderable material are consistently separate entities.</li>
+<li><strong>Variants-from-wildtype is always reference-relative, and the reference
+   is a convention, not a modeled entity</strong>: TAIR mandates Col-0; Ensembl
+   puts the reference allele first in <code>allele_string</code> and flags the
+   reference sample; AGR Variant carries reference_sequence /
+   variant_sequence / HGVS per assembly location. Nobody has a wild-type
+   class.</li>
+<li><strong>Taxon resolution is asymmetric by kingdom</strong>: microbial strains often
+   get their own NCBI taxids and GOLD gives them dedicated identity fields;
+   plant cultivars always carry species-level taxids, with sub-species
+   identity pushed into name strings (Phytozome releases), genome metadata
+   (Ensembl <code>species.strain</code>), or accession registries (GRIN). A schema that
+   leans on taxonomy for identity works for microbes by luck and fails for
+   plants by construction.</li>
+<li><strong>Gene and variant identifiers are assembly-scoped everywhere</strong>
+   (Phytozome release names, Ensembl per-cultivar cores, AGR variant
+   locations, SorghumBase per-line namespaces): any genomic-components hook
+   in the central schema must travel with an assembly identifier.</li>
+<li><strong>Names are typed and multiple</strong>: GRIN name categories (CULTIVAR,
+   COLLECTOR, MISIDENT...), GOLD other-names/synonyms, Ensembl sample
+   synonyms, TAIR stock vs donor numbers. A single <code>name</code> slot undersells
+   every source; typed aliases with provenance match the data.</li>
+<li><strong>Pedigree comes in two fidelities</strong>: resolvable parent references (GRIN
+   male/female accession FKs, AGR parental populations) and free-text cross
+   notation (GRIN pedigree description, MCPD ANCEST, MIAPPE "mother X
+   father"). Sources routinely carry both.</li>
+</ol>
+<h2 id="related-bridge-materials-already-in-hand">Related BRIDGE materials (already in hand)</h2>
+<ul>
+<li>opalplants lakehouse model: 51 tables; <code>pennycress.germplasm</code> registry
+  (permanent PCG ids, passport, aliases, pedigree, backgrounds, seed lots)
+  and the phenotype-to-genotype join chains.</li>
+<li>"One Class, Two Jobs" design note and "BRIDGE Entity Guide" doc: the
+  Organism/GeneticModel split exploration and NMDC/MIAPPE crosswalks.</li>
+<li>PR #40 (<code>genotype-strain</code> branch): BiologicalContext/Treatment prototype —
+  <strong>throwaway</strong>, inputs remain valid requirements.</li>
+<li>Measurements module (merged, v0.5.0): <code>feature_of_interest</code> targets
+  Samples/Sites, never an identity record.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        
+
+<footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+        with emoji by
+        <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">
+          Twemoji
+        </a>
+      </div>
+      
+<div class="md-social">
+  
+</div>
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "header.autohide", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/pymdownx-extras/extra-loader-B5CKpNQx.js"></script>
+      
+    
+  </body>
+</html>
