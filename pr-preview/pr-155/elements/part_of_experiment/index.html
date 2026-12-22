@@ -528,9 +528,14 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../Sample/">Sample</a></td>
+<td>A material entity that is part of a target or a member of a population, and t...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../TreatmentGroup/">TreatmentGroup</a></td>
 <td>One arm of an experiment's design: the complete combination of factor levels ...</td>
-<td>no</td>
+<td>yes</td>
 </tr>
 </tbody>
 </table>
@@ -550,30 +555,13 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../TreatmentGroup/">TreatmentGroup</a></td>
-</tr>
-<tr>
-<td>### Cardinality and Requirements</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Required</td>
-<td>Yes</td>
+<td><a href="../Sample/">Sample</a>, <a href="../TreatmentGroup/">TreatmentGroup</a></td>
 </tr>
 </tbody>
 </table>
 <h2 id="comments">Comments</h2>
 <ul>
+<li>One slot for both edges. On a TreatmentGroup it is required, because an arm is one cell of a specific experiment's design. On a Sample it is the membership edge, and optional: every sample in an experiment's scope carries it, whether or not the sample was assigned to a treatment group, so observational samples connect to their experiment directly.</li>
 <li>Sources that do not collect information at the experiment grain have no rows in these tables, rather than rows with the slot empty.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -605,14 +593,19 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part_of_experiment</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Experiment this record belongs to.</span>
 <span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'One</span><span class="nv"> </span><span class="s">slot</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">edges.</span><span class="nv"> </span><span class="s">On</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">TreatmentGroup</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">required,</span><span class="nv"> </span><span class="s">because</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">arm</span><span class="nv"> </span><span class="s">is</span>
+<span class="w">  </span><span class="s">one</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">specific</span><span class="nv"> </span><span class="s">experiment</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">design.</span><span class="nv"> </span><span class="s">On</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Sample</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">membership</span><span class="nv"> </span><span class="s">edge,</span>
+<span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">optional:</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">sample</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">experiment</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">scope</span><span class="nv"> </span><span class="s">carries</span><span class="nv"> </span><span class="s">it,</span><span class="nv"> </span><span class="s">whether</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">not</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">sample</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">assigned</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">treatment</span><span class="nv"> </span><span class="s">group,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">observational</span><span class="nv"> </span><span class="s">samples</span><span class="nv"> </span><span class="s">connect</span><span class="nv"> </span><span class="s">to</span>
+<span class="w">  </span><span class="s">their</span><span class="nv"> </span><span class="s">experiment</span><span class="nv"> </span><span class="s">directly.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sources that do not collect information at the experiment grain have no rows in</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">these tables, rather than rows with the slot empty.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TreatmentGroup</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Experiment</span>
-<span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>

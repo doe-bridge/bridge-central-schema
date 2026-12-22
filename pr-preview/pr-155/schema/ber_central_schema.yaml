@@ -5284,15 +5284,20 @@ slots:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/part_of_experiment
     description: The Experiment this record belongs to.
     comments:
+    - 'One slot for both edges. On a TreatmentGroup it is required, because an arm
+      is one cell of a specific experiment''s design. On a Sample it is the membership
+      edge, and optional: every sample in an experiment''s scope carries it, whether
+      or not the sample was assigned to a treatment group, so observational samples
+      connect to their experiment directly.'
     - Sources that do not collect information at the experiment grain have no rows
       in these tables, rather than rows with the slot empty.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
     slot_uri: bridge_central_schema:part_of_experiment
     owner: TreatmentGroup
     domain_of:
+    - Sample
     - TreatmentGroup
     range: Experiment
-    required: true
   treatment_group:
     name: treatment_group
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/treatment_group
@@ -5301,8 +5306,8 @@ slots:
       to.
     comments:
     - 'Optional on Sample: samples in an observational experiment have none. When
-      a sample has one, the group''s part_of_experiment must name the sample''s associated_experiment.
-      A container query checks that, because the schema cannot.'
+      a sample has one, the group and the sample must name the same experiment in
+      part_of_experiment. A container query checks that, because the schema cannot.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
     structured_aliases:
     - literal_form: assigned group
@@ -5342,20 +5347,6 @@ slots:
     - TreatmentGroupFactorValueAssociation
     range: string
     required: true
-  associated_experiment:
-    name: associated_experiment
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/associated_experiment
-    description: The Experiment this sample belongs to.
-    comments:
-    - The membership edge. Every sample in an experiment's scope carries it, whether
-      or not the sample was assigned to a treatment group, so observational samples
-      connect to their experiment directly.
-    from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
-    slot_uri: bridge_central_schema:associated_experiment
-    owner: Sample
-    domain_of:
-    - Sample
-    range: Experiment
   part_of_project:
     name: part_of_project
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/part_of_project
@@ -6112,6 +6103,30 @@ slots:
     usage_slot_name: process_categories
     range: DataTransformationEnum
     multivalued: true
+  TreatmentGroup_part_of_experiment:
+    name: TreatmentGroup_part_of_experiment
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/part_of_experiment
+    description: The Experiment this record belongs to.
+    comments:
+    - 'One slot for both edges. On a TreatmentGroup it is required, because an arm
+      is one cell of a specific experiment''s design. On a Sample it is the membership
+      edge, and optional: every sample in an experiment''s scope carries it, whether
+      or not the sample was assigned to a treatment group, so observational samples
+      connect to their experiment directly.'
+    - Sources that do not collect information at the experiment grain have no rows
+      in these tables, rather than rows with the slot empty.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
+    is_a: part_of_experiment
+    domain: TreatmentGroup
+    slot_uri: bridge_central_schema:part_of_experiment
+    alias: part_of_experiment
+    owner: TreatmentGroup
+    domain_of:
+    - TreatmentGroup
+    is_usage_slot: true
+    usage_slot_name: part_of_experiment
+    range: Experiment
+    required: true
   TreatmentGroupFactorValueAssociation_treatment_group:
     name: TreatmentGroupFactorValueAssociation_treatment_group
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/treatment_group
@@ -6120,8 +6135,8 @@ slots:
       to.
     comments:
     - 'Optional on Sample: samples in an observational experiment have none. When
-      a sample has one, the group''s part_of_experiment must name the sample''s associated_experiment.
-      A container query checks that, because the schema cannot.'
+      a sample has one, the group and the sample must name the same experiment in
+      part_of_experiment. A container query checks that, because the schema cannot.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
     structured_aliases:
     - literal_form: assigned group
@@ -6370,7 +6385,7 @@ classes:
     - description
     - derived_from_samples
     - sample_of
-    - associated_experiment
+    - part_of_experiment
     - treatment_group
     - id
     class_uri: bridge_central_schema:Sample
@@ -7712,8 +7727,8 @@ classes:
     - MIAPPE and ISA name this grain Study. It is named Experiment here because the
       funded-unit class ResearchProject was previously named Study, and nmdc:Study
       maps there.
-    - A TreatmentGroup names its experiment in part_of_experiment, and a Sample names
-      its experiment in associated_experiment.
+    - 'A TreatmentGroup and a Sample both name their experiment in part_of_experiment:
+      required on a TreatmentGroup, optional on a Sample.'
     - An observational survey is an Experiment whose design varies no factor, so no
       factor or treatment group rows ever point at it. Most soil microbiome experiments
       are observational. Experiment-east-river-soil-survey.yaml in tests/data/valid
@@ -7837,8 +7852,8 @@ classes:
       as it needs: a group receiving fertilizer and pesticide is one group with two
       TreatmentGroupFactorValueAssociation rows, never two groups on one sample.'
     - An observational experiment has no treatment groups, and its samples leave treatment_group
-      empty. Sample membership in the experiment is associated_experiment, so no catch-all
-      group is minted.
+      empty. Sample membership in the experiment is the sample's own part_of_experiment,
+      so no catch-all group is minted.
     - A full crossing of two two-level factors is four groups. A design that ran only
       three of those cells states three groups. The table records which cells were
       run, and does not require the crossing to be complete.
@@ -7881,7 +7896,11 @@ classes:
     - id
     - name
     - description
-    - part_of_experiment
+    - TreatmentGroup_part_of_experiment
+    slot_usage:
+      part_of_experiment:
+        name: part_of_experiment
+        required: true
     class_uri: bridge_central_schema:TreatmentGroup
   TreatmentGroupFactorValueAssociation:
     name: TreatmentGroupFactorValueAssociation
@@ -7939,6 +7958,6 @@ classes:
         - factor
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-22T16:43:10'
+source_file_date: '2026-12-22T16:52:18'
 source_file_size: 2257
 

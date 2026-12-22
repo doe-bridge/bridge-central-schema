@@ -408,7 +408,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>A sample points at exactly one treatment group. A group applies as many factors as it needs: a group receiving fertilizer and pesticide is one group with two TreatmentGroupFactorValueAssociation rows, never two groups on one sample.</li>
-<li>An observational experiment has no treatment groups, and its samples leave treatment_group empty. Sample membership in the experiment is associated_experiment, so no catch-all group is minted.</li>
+<li>An observational experiment has no treatment groups, and its samples leave treatment_group empty. Sample membership in the experiment is the sample's own part_of_experiment, so no catch-all group is minted.</li>
 <li>A full crossing of two two-level factors is four groups. A design that ran only three of those cells states three groups. The table records which cells were run, and does not require the crossing to be complete.</li>
 <li>NCIT:C161322 and SIO:000403 define a treatment group as the population that receives the intervention. Here the class is the planned combination that samples point at, so the nearest term is NCIT's Study Arm, "a planned pathway assigned to the subject, usually referred to by a name that reflects one or more treatments". The population readings are related mappings.</li>
 </ul>
@@ -456,8 +456,8 @@
 <span class="w">  </span><span class="s">as</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">needs:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">receiving</span><span class="nv"> </span><span class="s">fertilizer</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">pesticide</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">TreatmentGroupFactorValueAssociation</span>
 <span class="w">  </span><span class="s">rows,</span><span class="nv"> </span><span class="s">never</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">groups</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">sample.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An observational experiment has no treatment groups, and its samples leave treatment_group</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">empty. Sample membership in the experiment is associated_experiment, so no catch-all</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">group is minted.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">empty. Sample membership in the experiment is the sample's own part_of_experiment,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">so no catch-all group is minted.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A full crossing of two two-level factors is four groups. A design that ran only</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">three of those cells states three groups. The table records which cells were run,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and does not require the crossing to be complete.</span>
@@ -501,6 +501,10 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part_of_experiment</span>
+<span class="nt">slot_usage</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">part_of_experiment</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part_of_experiment</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 <h3 id="induced">Induced</h3>
@@ -513,8 +517,8 @@
 <span class="w">  </span><span class="s">as</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">needs:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">receiving</span><span class="nv"> </span><span class="s">fertilizer</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">pesticide</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">TreatmentGroupFactorValueAssociation</span>
 <span class="w">  </span><span class="s">rows,</span><span class="nv"> </span><span class="s">never</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">groups</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">sample.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An observational experiment has no treatment groups, and its samples leave treatment_group</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">empty. Sample membership in the experiment is associated_experiment, so no catch-all</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">group is minted.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">empty. Sample membership in the experiment is the sample's own part_of_experiment,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">so no catch-all group is minted.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A full crossing of two two-level factors is four groups. A design that ran only</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">three of those cells states three groups. The table records which cells were run,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and does not require the crossing to be complete.</span>
@@ -553,6 +557,10 @@
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Thing</span>
 <span class="nt">mixins</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified</span>
+<span class="nt">slot_usage</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">part_of_experiment</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part_of_experiment</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
@@ -629,12 +637,18 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part_of_experiment</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Experiment this record belongs to.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'One</span><span class="nv"> </span><span class="s">slot</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">edges.</span><span class="nv"> </span><span class="s">On</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">TreatmentGroup</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">required,</span><span class="nv"> </span><span class="s">because</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">arm</span>
+<span class="w">      </span><span class="s">is</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">specific</span><span class="nv"> </span><span class="s">experiment</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">design.</span><span class="nv"> </span><span class="s">On</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Sample</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">membership</span>
+<span class="w">      </span><span class="s">edge,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">optional:</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">sample</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">experiment</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">scope</span><span class="nv"> </span><span class="s">carries</span><span class="nv"> </span><span class="s">it,</span><span class="nv"> </span><span class="s">whether</span>
+<span class="w">      </span><span class="s">or</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">sample</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">assigned</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">treatment</span><span class="nv"> </span><span class="s">group,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">observational</span><span class="nv"> </span><span class="s">samples</span>
+<span class="w">      </span><span class="s">connect</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">their</span><span class="nv"> </span><span class="s">experiment</span><span class="nv"> </span><span class="s">directly.'</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sources that do not collect information at the experiment grain have no rows</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in these tables, rather than rows with the slot empty.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TreatmentGroup</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sample</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TreatmentGroup</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Experiment</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>

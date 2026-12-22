@@ -424,7 +424,7 @@
 <tbody>
 <tr>
 <td><a href="../Sample/">Sample</a></td>
-<td><a href="../associated_experiment/">associated_experiment</a></td>
+<td><a href="../part_of_experiment/">part_of_experiment</a></td>
 <td>range</td>
 <td><a href="./">Experiment</a></td>
 </tr>
@@ -439,7 +439,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>MIAPPE and ISA name this grain Study. It is named Experiment here because the funded-unit class ResearchProject was previously named Study, and nmdc:Study maps there.</li>
-<li>A TreatmentGroup names its experiment in part_of_experiment, and a Sample names its experiment in associated_experiment.</li>
+<li>A TreatmentGroup and a Sample both name their experiment in part_of_experiment: required on a TreatmentGroup, optional on a Sample.</li>
 <li>An observational survey is an Experiment whose design varies no factor, so no factor or treatment group rows ever point at it. Most soil microbiome experiments are observational. Experiment-east-river-soil-survey.yaml in tests/data/valid is the worked example.</li>
 <li>No public registry mints experiment ids, so sources mint their own.</li>
 </ul>
@@ -490,8 +490,8 @@
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIAPPE and ISA name this grain Study. It is named Experiment here because the funded-unit</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">class ResearchProject was previously named Study, and nmdc:Study maps there.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A TreatmentGroup names its experiment in part_of_experiment, and a Sample names</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its experiment in associated_experiment.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">TreatmentGroup</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Sample</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">their</span><span class="nv"> </span><span class="s">experiment</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">part_of_experiment:</span>
+<span class="w">  </span><span class="s">required</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">TreatmentGroup,</span><span class="nv"> </span><span class="s">optional</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Sample.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An observational survey is an Experiment whose design varies no factor, so no factor</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or treatment group rows ever point at it. Most soil microbiome experiments are observational.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Experiment-east-river-soil-survey.yaml in tests/data/valid is the worked example.</span>
@@ -539,8 +539,8 @@
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIAPPE and ISA name this grain Study. It is named Experiment here because the funded-unit</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">class ResearchProject was previously named Study, and nmdc:Study maps there.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A TreatmentGroup names its experiment in part_of_experiment, and a Sample names</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its experiment in associated_experiment.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">TreatmentGroup</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Sample</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">their</span><span class="nv"> </span><span class="s">experiment</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">part_of_experiment:</span>
+<span class="w">  </span><span class="s">required</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">TreatmentGroup,</span><span class="nv"> </span><span class="s">optional</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Sample.'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An observational survey is an Experiment whose design varies no factor, so no factor</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or treatment group rows ever point at it. Most soil microbiome experiments are observational.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Experiment-east-river-soil-survey.yaml in tests/data/valid is the worked example.</span>
