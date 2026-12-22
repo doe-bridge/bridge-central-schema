@@ -153,6 +153,10 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/Experiment/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/ExperimentalFactor/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
@@ -449,6 +453,10 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/associated_datasets/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/associated_experiment/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
@@ -557,6 +565,10 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/design_description/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/display_name/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
@@ -574,6 +586,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/end/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/end_date/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
@@ -654,6 +670,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/grant_url/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/growth_facility/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
@@ -849,6 +869,10 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/part_of_project/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/part_of_projects/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
@@ -1018,6 +1042,10 @@
     </url>
     <url>
          <loc>https://sierra-moxon.github.io/ber-central-schema/elements/start/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sierra-moxon.github.io/ber-central-schema/elements/start_date/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>

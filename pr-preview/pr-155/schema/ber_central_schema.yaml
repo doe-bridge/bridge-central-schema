@@ -2184,6 +2184,7 @@ slots:
     owner: TreatmentGroup
     domain_of:
     - Identified
+    - Experiment
     - ExperimentalFactor
     - TreatmentGroup
     range: uriorcurie
@@ -2213,6 +2214,7 @@ slots:
     - License
     - ResearchProject
     - Process
+    - Experiment
     - ExperimentalFactor
     - TreatmentGroup
     range: string
@@ -2236,6 +2238,7 @@ slots:
     - PermanentID
     - ResearchProject
     - Process
+    - Experiment
     - ExperimentalFactor
     - TreatmentGroup
     range: string
@@ -5281,8 +5284,6 @@ slots:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/part_of_experiment
     description: The Experiment this record belongs to.
     comments:
-    - 'Range stays uriorcurie until the experiments module in pull request #89 merges,
-      following the cross-module edge pattern there.'
     - Sources that do not collect information at the experiment grain have no rows
       in these tables, rather than rows with the slot empty.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
@@ -5290,7 +5291,7 @@ slots:
     owner: TreatmentGroup
     domain_of:
     - TreatmentGroup
-    range: uriorcurie
+    range: Experiment
     required: true
   treatment_group:
     name: treatment_group
@@ -5349,14 +5350,101 @@ slots:
     - The membership edge. Every sample in an experiment's scope carries it, whether
       or not the sample was assigned to a treatment group, so observational samples
       connect to their experiment directly.
-    - 'Range stays uriorcurie until the experiments module in pull request #89 merges,
-      following the cross-module edge pattern there.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
     slot_uri: bridge_central_schema:associated_experiment
     owner: Sample
     domain_of:
     - Sample
+    range: Experiment
+  part_of_project:
+    name: part_of_project
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/part_of_project
+    description: The id of the research project or initiative this experiment belongs
+      to.
+    comments:
+    - Kept uriorcurie rather than ResearchProject so an experiment can name an external
+      project id, such as an NMDC study, without the file holding a ResearchProject
+      row for it.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
+    close_mappings:
+    - schema:isPartOf
+    slot_uri: bridge_central_schema:part_of_project
+    owner: Experiment
+    domain_of:
+    - Experiment
     range: uriorcurie
+  design_description:
+    name: design_description
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/design_description
+    description: 'Free-text description of the experimental design: the factors crossed,
+      the number of replicates, the randomization.'
+    comments:
+    - 'MIAPPE: description of the experimental design.'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
+    close_mappings:
+    - ppeo:experimental_design
+    slot_uri: bridge_central_schema:design_description
+    owner: Experiment
+    domain_of:
+    - Experiment
+    range: string
+  growth_facility:
+    name: growth_facility
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/growth_facility
+    description: 'Where the work was done: a field site, a greenhouse, a growth chamber,
+      or a laboratory, with the facility named when it has a name.'
+    comments:
+    - 'MIAPPE: growth facility.'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
+    close_mappings:
+    - ppeo:growth_facility
+    slot_uri: bridge_central_schema:growth_facility
+    owner: Experiment
+    domain_of:
+    - Experiment
+    range: string
+  start_date:
+    name: start_date
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/start_date
+    description: 'When the experiment started, in ISO 8601 at whatever resolution
+      the source gives: a year (2022), a month (2022-08), or a date (2022-08-09).'
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
+    close_mappings:
+    - schema:startDate
+    slot_uri: bridge_central_schema:start_date
+    owner: Experiment
+    domain_of:
+    - Experiment
+    range: string
+  end_date:
+    name: end_date
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/end_date
+    description: When the experiment ended, in ISO 8601 at whatever resolution the
+      source gives. Leave out while the experiment is running.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
+    close_mappings:
+    - schema:endDate
+    slot_uri: bridge_central_schema:end_date
+    owner: Experiment
+    domain_of:
+    - Experiment
+    range: string
+  associated_datasets:
+    name: associated_datasets
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/associated_datasets
+    description: Ids of the datasets this experiment produced, such as DOIs or repository
+      accessions.
+    comments:
+    - Becomes a Dataset reference when that class lands (PR
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
+    close_mappings:
+    - schema:dataset
+    slot_uri: bridge_central_schema:associated_datasets
+    owner: Experiment
+    domain_of:
+    - Experiment
+    range: uriorcurie
+    multivalued: true
   Measurement_observed_property:
     name: Measurement_observed_property
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/observed_property
@@ -7614,6 +7702,56 @@ classes:
         name: process_categories
         range: DataTransformationEnum
     class_uri: bridge_central_schema:DataTransformationProcess
+  Experiment:
+    name: Experiment
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Experiment
+    description: 'One designed unit of work: a trial, a survey, or one season of a
+      campaign, at one place and time. An Experiment groups the samples studied, the
+      treatment groups that varied its factors, and the datasets produced.'
+    comments:
+    - MIAPPE and ISA name this grain Study. It is named Experiment here because the
+      funded-unit class ResearchProject was previously named Study, and nmdc:Study
+      maps there.
+    - A TreatmentGroup names its experiment in part_of_experiment, and a Sample names
+      its experiment in associated_experiment.
+    - An observational survey is an Experiment whose design varies no factor, so no
+      factor or treatment group rows ever point at it. Most soil microbiome experiments
+      are observational. Experiment-east-river-soil-survey.yaml in tests/data/valid
+      is the worked example.
+    - No public registry mints experiment ids, so sources mint their own.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
+    structured_aliases:
+    - literal_form: study
+      predicate: EXACT_SYNONYM
+      comments:
+      - The MIAPPE and ISA name for this grain.
+      source: ppeo:study
+    - literal_form: trial
+      predicate: NARROW_SYNONYM
+    - literal_form: field season
+      predicate: NARROW_SYNONYM
+    - literal_form: campaign season
+      predicate: NARROW_SYNONYM
+    exact_mappings:
+    - ppeo:study
+    close_mappings:
+    - biolink:Study
+    related_mappings:
+    - OBI:0000066
+    is_a: Thing
+    mixins:
+    - Identified
+    slots:
+    - id
+    - name
+    - description
+    - part_of_project
+    - design_description
+    - growth_facility
+    - start_date
+    - end_date
+    - associated_datasets
+    class_uri: bridge_central_schema:Experiment
   ExperimentalFactor:
     name: ExperimentalFactor
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/ExperimentalFactor
@@ -7801,6 +7939,6 @@ classes:
         - factor
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-22T01:08:35'
+source_file_date: '2026-12-22T16:43:10'
 source_file_size: 2257
 
