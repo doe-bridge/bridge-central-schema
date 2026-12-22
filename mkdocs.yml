@@ -1,13 +1,21 @@
 ---
-site_name: "ber-central-schema"
+site_name: "BRIDGE Central Schema"
 theme:
   # https://www.mkdocs.org/user-guide/configuration/#theme
   name: material
-  icon:
-    logo: material/book-open-page-variant
-  # palette:
-  #  scheme: slate
-  #  primary: cyan
+  logo: assets/images/bridge-logo.svg
+  favicon: assets/images/bridge-favicon.svg
+  font:
+    text: Roboto
+    code: Roboto Mono
+  # Colors follow the BER Data Lakehouse site; the values behind the
+  # "custom" scheme live in docs/stylesheets/extra.css. Dark mode is the
+  # dracula scheme that mkdocs_pymdownx_material_extras swaps in
+  # automatically when the OS prefers dark.
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
   features:
     - content.tabs.link
     - header.autohide      # maximum screen space during scrolling
@@ -19,7 +27,8 @@ theme:
     - content.code.copy    # enable copy to clipboard
 
 # extra css/js see https://www.mkdocs.org/user-guide/customizing-your-theme/
-extra_css: []
+extra_css:
+  - stylesheets/extra.css
 extra_javascript: []
 
 plugins:
@@ -68,8 +77,8 @@ nav:
 exclude_docs: |
   /templates-linkml/
 
-site_url: https://sierra-moxon.github.io/ber-central-schema
-repo_url: https://github.com/sierra-moxon/ber-central-schema
+site_url: https://doe-bridge.github.io/bridge-central-schema
+repo_url: https://github.com/doe-bridge/bridge-central-schema
 
 # Uncomment this block to enable use of Google Analytics.
 # Replace the property value with your own ID.

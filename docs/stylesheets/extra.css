@@ -1,0 +1,65 @@
+/* BRIDGE Central Schema theme.
+ *
+ * Palette taken from the BER Data Lakehouse site
+ * (https://sites.google.com/lbl.gov/berdatalakehouse/): teal #007681 on
+ * near-white #F9F9F9, deep teal #00313C, with gold #EAAA00, coral
+ * #E8927C and green #74AA50 accents. The gold used for interactive text
+ * is darkened to keep WCAG AA contrast on light backgrounds. */
+
+:root {
+  --bridge-teal: #007681;
+  --bridge-deep-teal: #00313C;
+  --bridge-gold: #EAAA00;
+  --bridge-coral: #E8927C;
+  --bridge-green: #74AA50;
+}
+
+/* The :root > body selectors outweigh the pymdownx-extras stylesheet's
+ * `:root>*[data-md-color-scheme=...]` rules, which load after this file. */
+:root > body[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #007681;
+  --md-primary-fg-color--light: #4FB3BF;
+  --md-primary-fg-color--dark: #00313C;
+  --md-accent-fg-color: #8F6A00;
+  --md-typeset-a-color: #00676F;
+  --md-footer-bg-color: #00313C;
+  --md-footer-bg-color--dark: #00222B;
+}
+
+/* Dark mode is the dracula scheme supplied by
+ * mkdocs_pymdownx_material_extras (the site's default scheme). Its dark
+ * styling (cyan links, tinted admonitions, mermaid theme) is kept; the
+ * brand primaries are pinned to the BRIDGE teals and the background
+ * ladder is shifted from dracula's blue hue 231 to the lakehouse teal
+ * hue 193, keeping the plugin's lightness steps. */
+:root > body[data-md-color-scheme="dracula"] {
+  --md-primary-fg-color: #007681;
+  --md-primary-fg-color--light: #4FB3BF;
+  --md-primary-fg-color--dark: #00313C;
+  --md-default-bg-color--ultra-dark: hsl(193, 50%, 7%);
+  --md-default-bg-color--darkest: hsl(193, 50%, 12%);
+  --md-default-bg-color--darker: hsl(193, 45%, 15%);
+  --md-default-bg-color--dark: hsl(193, 40%, 19%);
+  --md-default-bg-color--light: hsla(193, 40%, 24%, 0.7);
+  --md-default-bg-color--lighter: hsla(193, 40%, 24%, 0.3);
+  --md-default-bg-color--lightest: hsla(193, 40%, 24%, 0.12);
+}
+
+/* Header picks up the site banner's deep-teal-to-teal sweep. */
+.md-header {
+  background: linear-gradient(90deg, #00313C 0%, #007681 100%);
+}
+
+/* Landing-page hero image. Material gives figures width: fit-content,
+ * so the figure itself must be stretched for the SVG to fill the page. */
+.md-typeset figure.bridge-hero {
+  width: 100%;
+  margin: 1em 0;
+}
+
+.bridge-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+}
