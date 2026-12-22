@@ -5263,9 +5263,9 @@ slots:
     domain_of:
     - Dataset
     range: PartialDateTime
-  spatial_coverage:
-    name: spatial_coverage
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/spatial_coverage
+  spatial_coverage_features:
+    name: spatial_coverage_features
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/spatial_coverage_features
     description: Physical locations covered by the dataset.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
     mappings:
@@ -5294,16 +5294,16 @@ slots:
     - Dataset
     range: string
     multivalued: true
-  variable_measured_label:
-    name: variable_measured_label
-    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variable_measured_label
+  variable_measured_labels:
+    name: variable_measured_labels
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variable_measured_labels
     description: Names of measured variables as free text, when no BRIDGE property
       identifier exists. Use DatasetVariableMeasuredAssociation rows whenever an identifier
       exists.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
     close_mappings:
     - essdive:variableMeasured
-    slot_uri: bridge_central_schema:variable_measured_label
+    slot_uri: bridge_central_schema:variable_measured_labels
     owner: Dataset
     domain_of:
     - Dataset
@@ -7639,8 +7639,8 @@ classes:
     todos:
     - Add a has_credit_metadata slot (range CreditMetadata) once the credit metadata
       modelling on study-umbrella-modelling is merged in.
-    - Make the spatial_coverage slot have a range of PhysicalFeature once the physical
-      feature modeling on physical-feature-location is merged in.
+    - Make the spatial_coverage_features slot have a range of PhysicalFeature once
+      the physical feature modeling on physical-feature-location is merged in.
     - Evaluate whether the dataset-level methods summary should remain here, be represented
       by CreditMetadata resource_descriptions with type methods, or be complemented
       by structured process provenance.
@@ -7662,7 +7662,7 @@ classes:
     - Associations with ResearchProject records are stored separately in DatasetResearchProjectAssociation
       rows, one per dataset and project pair.
     - Identified measured variables are stored separately in DatasetVariableMeasuredAssociation
-      rows, one per dataset and property pair. variable_measured_label retains unmatched
+      rows, one per dataset and property pair. variable_measured_labels retains unmatched
       free-text names.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
     exact_mappings:
@@ -7678,9 +7678,9 @@ classes:
     - persistent_identifier
     - temporal_coverage_start
     - temporal_coverage_end
-    - spatial_coverage
+    - spatial_coverage_features
     - keywords
-    - variable_measured_label
+    - variable_measured_labels
     - methods
     - citation
     - id
@@ -7755,6 +7755,6 @@ classes:
         - variable_measured
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-22T00:46:43'
+source_file_date: '2026-12-22T15:28:01'
 source_file_size: 2262
 

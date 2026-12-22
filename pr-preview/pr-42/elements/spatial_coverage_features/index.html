@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/variable_measured_label/">
+        <link rel="canonical" href="https://sierra-moxon.github.io/ber-central-schema/elements/spatial_coverage_features/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: variable_measured_label - ber-central-schema</title>
+        <title>Slot: spatial_coverage_features - ber-central-schema</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-variable_measured_label" class="md-skip">
+        <a href="#slot-spatial_coverage_features" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: variable_measured_label
+              Slot: spatial_coverage_features
             
           </span>
         </div>
@@ -501,10 +501,10 @@
   
 
 
-<h1 id="slot-variable_measured_label">Slot: variable_measured_label</h1>
-<p><em>Names of measured variables as free text, when no BRIDGE property identifier exists. Use DatasetVariableMeasuredAssociation rows whenever an identifier exists.</em></p>
+<h1 id="slot-spatial_coverage_features">Slot: spatial_coverage_features</h1>
+<p><em>Physical locations covered by the dataset.</em></p>
 <div>
-<p>URI: <a href="https://w3id.org/ber-data/bridge-central-schema/variable_measured_label">bridge_central_schema:variable_measured_label</a></p>
+<p>URI: <a href="http://schema.org/spatialCoverage">schema:spatialCoverage</a></p>
 <!-- no inheritance hierarchy -->
 <h2 id="applicable-classes">Applicable Classes</h2>
 <table>
@@ -535,11 +535,15 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../String/">String</a></td>
+<td><a href="../Uriorcurie/">Uriorcurie</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
 <td><a href="../Dataset/">Dataset</a></td>
+</tr>
+<tr>
+<td>Slot URI</td>
+<td><a href="http://schema.org/spatialCoverage">schema:spatialCoverage</a></td>
 </tr>
 <tr>
 <td>### Cardinality and Requirements</td>
@@ -559,6 +563,10 @@
 <td>Multivalued</td>
 <td>Yes</td>
 </tr>
+<tr>
+<td>Minimum Cardinality</td>
+<td>1</td>
+</tr>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -577,31 +585,32 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>bridge_central_schema:variable_measured_label</td>
+<td>schema:spatialCoverage</td>
 </tr>
 <tr>
 <td>native</td>
-<td>bridge_central_schema:variable_measured_label</td>
+<td>bridge_central_schema:spatial_coverage_features</td>
 </tr>
 <tr>
 <td>close</td>
-<td>essdive:variableMeasured</td>
+<td>essdive:spatialCoverage</td>
 </tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variable_measured_label</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Names of measured variables as free text, when no BRIDGE property identifier</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">exists. Use DatasetVariableMeasuredAssociation rows whenever an identifier exists.</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">spatial_coverage_features</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Physical locations covered by the dataset.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">close_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">essdive:variableMeasured</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">essdive:spatialCoverage</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema:spatialCoverage</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dataset</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">minimum_cardinality</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 </code></pre></div>
 </details>
 </div>

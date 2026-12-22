@@ -565,7 +565,7 @@ list when integrating another schema branch or mapping a new source dataset.</p>
 <tr>
 <td>DS-10</td>
 <td>Open</td>
-<td><code>Dataset.spatial_coverage</code></td>
+<td><code>Dataset.spatial_coverage_features</code></td>
 <td>Store one or more Location URI/CURIE identifiers when the optional slot is present; no Location class is defined yet.</td>
 <td>When Location is defined, revisit to make sure still works b/c this will require a separate table (I think) and the ability to make locaiton ids unique</td>
 <td>—</td>
@@ -573,7 +573,7 @@ list when integrating another schema branch or mapping a new source dataset.</p>
 <tr>
 <td>DS-11</td>
 <td>Open</td>
-<td>DatasetVariableMeasuredAssociation and <code>Dataset.variable_measured_label</code></td>
+<td>DatasetVariableMeasuredAssociation and <code>Dataset.variable_measured_labels</code></td>
 <td>Store identified variables as dataset/property association rows; retain unmatched free-text names on Dataset. Rows and labels are not paired by position.</td>
 <td>Evaluate the remaining free-text fallback and its relationship to the vocabulary.</td>
 <td><a href="#dataset-and-measured-variable-associations">Dataset and measured-variable associations</a></td>
@@ -864,7 +864,7 @@ mapping. The <code>essdive:</code> prefix is the provisional
 <td>No proposed credit destination</td>
 <td>close: <code>essdive:spatialCoverage</code></td>
 <td><code>slot_uri: schema:spatialCoverage</code></td>
-<td>Retained on Dataset.</td>
+<td>Retained on Dataset, subsequently renamed to <code>spatial_coverage_features</code>; the source name here is historical.</td>
 </tr>
 <tr>
 <td><code>keywords</code></td>
@@ -885,7 +885,7 @@ mapping. The <code>essdive:</code> prefix is the provisional
 <td>No proposed credit destination</td>
 <td>close: <code>essdive:variableMeasured</code></td>
 <td>None declared</td>
-<td>Retained on Dataset as unmatched free-text names.</td>
+<td>Retained on Dataset as unmatched free-text names, subsequently renamed to <code>variable_measured_labels</code>; the source name here is historical.</td>
 </tr>
 </tbody>
 </table>
@@ -1040,7 +1040,7 @@ datasets.</p>
 <p>This replaces <code>Dataset.variable_measured</code>. For each property ID in that old
 list, emit one association row with the same Dataset ID and property ID, then
 remove the list from the Dataset record. Preserve unmatched names in
-<code>Dataset.variable_measured_label</code>; these labels are not paired by position with
+<code>Dataset.variable_measured_labels</code>; these labels are not paired by position with
 association rows. This change does not create Measurement records or derive
 dataset variables from individual observations.</p>
 <p>The new scalar endpoint has a local BRIDGE predicate and close mappings to

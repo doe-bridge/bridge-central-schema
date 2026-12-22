@@ -350,13 +350,13 @@
 
       Dataset : persistent_identifier
 
-      Dataset : spatial_coverage
+      Dataset : spatial_coverage_features
 
       Dataset : temporal_coverage_end
 
       Dataset : temporal_coverage_start
 
-      Dataset : variable_measured_label
+      Dataset : variable_measured_labels
 
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
@@ -423,7 +423,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../spatial_coverage/">spatial_coverage</a></td>
+<td><a href="../spatial_coverage_features/">spatial_coverage_features</a></td>
 <td>1..* <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
 <td>Physical locations covered by the dataset</td>
 <td>direct</td>
@@ -435,7 +435,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../variable_measured_label/">variable_measured_label</a></td>
+<td><a href="../variable_measured_labels/">variable_measured_labels</a></td>
 <td>* <br/> <a href="../String/">String</a></td>
 <td>Names of measured variables as free text, when no BRIDGE property identifier ...</td>
 <td>direct</td>
@@ -492,12 +492,12 @@
 <li>Attribution, funding, licenses, publication dates, related works, and landing and access URLs are deferred to shared credit metadata. Until that model is integrated, Dataset has no slots for those values.</li>
 <li>The dataset's own persistent identifier and formatted citation remain here because the credit metadata draft has no dedicated equivalents. Temporal coverage remains here independently of credit lifecycle dates.</li>
 <li>Associations with ResearchProject records are stored separately in DatasetResearchProjectAssociation rows, one per dataset and project pair.</li>
-<li>Identified measured variables are stored separately in DatasetVariableMeasuredAssociation rows, one per dataset and property pair. variable_measured_label retains unmatched free-text names.</li>
+<li>Identified measured variables are stored separately in DatasetVariableMeasuredAssociation rows, one per dataset and property pair. variable_measured_labels retains unmatched free-text names.</li>
 </ul>
 <h2 id="todos">TODOs</h2>
 <ul>
 <li>Add a has_credit_metadata slot (range CreditMetadata) once the credit metadata modelling on study-umbrella-modelling is merged in.</li>
-<li>Make the spatial_coverage slot have a range of PhysicalFeature once the physical feature modeling on physical-feature-location is merged in.</li>
+<li>Make the spatial_coverage_features slot have a range of PhysicalFeature once the physical feature modeling on physical-feature-location is merged in.</li>
 <li>Evaluate whether the dataset-level methods summary should remain here, be represented by CreditMetadata resource_descriptions with type methods, or be complemented by structured process provenance.</li>
 <li>Evaluate whether temporal_coverage_start and temporal_coverage_end can be supported by credit_metadata. There is an event type 'coverage' for event but the Event.date seems to only be able to take a single date.</li>
 </ul>
@@ -539,8 +539,8 @@
 <span class="nt">todos</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Add a has_credit_metadata slot (range CreditMetadata) once the credit metadata modelling</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on study-umbrella-modelling is merged in.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Make the spatial_coverage slot have a range of PhysicalFeature once the physical</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">feature modeling on physical-feature-location is merged in.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Make the spatial_coverage_features slot have a range of PhysicalFeature once the</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">physical feature modeling on physical-feature-location is merged in.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evaluate whether the dataset-level methods summary should remain here, be represented</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">by CreditMetadata resource_descriptions with type methods, or be complemented by</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">structured process provenance.</span>
@@ -562,7 +562,7 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Associations with ResearchProject records are stored separately in DatasetResearchProjectAssociation</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows, one per dataset and project pair.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified measured variables are stored separately in DatasetVariableMeasuredAssociation</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows, one per dataset and property pair. variable_measured_label retains unmatched</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows, one per dataset and property pair. variable_measured_labels retains unmatched</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">free-text names.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">close_mappings</span><span class="p">:</span>
@@ -576,9 +576,9 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">persistent_identifier</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temporal_coverage_start</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temporal_coverage_end</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">spatial_coverage</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">spatial_coverage_features</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">keywords</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variable_measured_label</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variable_measured_labels</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">methods</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">citation</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
@@ -604,8 +604,8 @@
 <span class="nt">todos</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Add a has_credit_metadata slot (range CreditMetadata) once the credit metadata modelling</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on study-umbrella-modelling is merged in.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Make the spatial_coverage slot have a range of PhysicalFeature once the physical</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">feature modeling on physical-feature-location is merged in.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Make the spatial_coverage_features slot have a range of PhysicalFeature once the</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">physical feature modeling on physical-feature-location is merged in.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evaluate whether the dataset-level methods summary should remain here, be represented</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">by CreditMetadata resource_descriptions with type methods, or be complemented by</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">structured process provenance.</span>
@@ -627,7 +627,7 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Associations with ResearchProject records are stored separately in DatasetResearchProjectAssociation</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows, one per dataset and project pair.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified measured variables are stored separately in DatasetVariableMeasuredAssociation</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows, one per dataset and property pair. variable_measured_label retains unmatched</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows, one per dataset and property pair. variable_measured_labels retains unmatched</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">free-text names.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">close_mappings</span><span class="p">:</span>
@@ -738,8 +738,8 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dataset</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PartialDateTime</span>
-<span class="w">  </span><span class="nt">spatial_coverage</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">spatial_coverage</span>
+<span class="w">  </span><span class="nt">spatial_coverage_features</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">spatial_coverage_features</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Physical locations covered by the dataset.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">close_mappings</span><span class="p">:</span>
@@ -765,8 +765,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dataset</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">variable_measured_label</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variable_measured_label</span>
+<span class="w">  </span><span class="nt">variable_measured_labels</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variable_measured_labels</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Names of measured variables as free text, when no BRIDGE property</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifier exists. Use DatasetVariableMeasuredAssociation rows whenever an identifier</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">exists.</span>
