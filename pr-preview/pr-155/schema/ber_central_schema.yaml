@@ -5295,7 +5295,8 @@ slots:
     comments:
     - 'Optional on Sample: samples in an observational experiment have none. When
       a sample has one and both the group and the sample state an experiment, they
-      must name the same one. A container query checks that, because the schema cannot.'
+      must name the same one. A container query checks that, because the schema cannot:
+      test_sample_and_its_treatment_group_name_the_same_experiment in tests/test_database.py.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
     structured_aliases:
     - literal_form: assigned group
@@ -5387,6 +5388,9 @@ slots:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/start_date
     description: 'When the experiment started, in ISO 8601 at whatever resolution
       the source gives: a year (2022), a month (2022-08), or a date (2022-08-09).'
+    comments:
+    - The PartialDateTime range rejects free text such as "next spring"; Experiment-start-date-not-iso.yaml
+      in tests/data/invalid is the counter-example.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
     close_mappings:
     - schema:startDate
@@ -5394,12 +5398,15 @@ slots:
     owner: Experiment
     domain_of:
     - Experiment
-    range: string
+    range: PartialDateTime
   end_date:
     name: end_date
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/end_date
     description: When the experiment ended, in ISO 8601 at whatever resolution the
       source gives. Leave out while the experiment is running.
+    comments:
+    - The PartialDateTime range rejects free text such as "next spring"; Experiment-end-date-not-iso.yaml
+      in tests/data/invalid is the counter-example.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
     close_mappings:
     - schema:endDate
@@ -5407,7 +5414,7 @@ slots:
     owner: Experiment
     domain_of:
     - Experiment
-    range: string
+    range: PartialDateTime
   associated_datasets:
     name: associated_datasets
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/associated_datasets
@@ -6121,7 +6128,8 @@ slots:
     comments:
     - 'Optional on Sample: samples in an observational experiment have none. When
       a sample has one and both the group and the sample state an experiment, they
-      must name the same one. A container query checks that, because the schema cannot.'
+      must name the same one. A container query checks that, because the schema cannot:
+      test_sample_and_its_treatment_group_name_the_same_experiment in tests/test_database.py.'
     from_schema: https://w3id.org/ber-data/bridge-central-schema/experimental_design
     structured_aliases:
     - literal_form: assigned group
@@ -7951,6 +7959,6 @@ classes:
         - factor
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-22T19:32:18'
+source_file_date: '2026-12-22T20:23:10'
 source_file_size: 2257
 
