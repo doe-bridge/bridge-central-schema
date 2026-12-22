@@ -4,7 +4,7 @@ name: ber-central-schema
 title: BRIDGE Central Schema
 description: >-
   The central BRIDGE schema for harmonized cross-BER data access. Defines
-  shared base elements and imports domain modules.
+  shared base elements and composes domain modules.
 license: Apache-2.0
 comments:
   - >-
@@ -51,6 +51,7 @@ imports:
   - biological_identity
   - physical_features
   - attributes
+  - phenotypic_measurements
   - credit_metadata
   - ber_feature_model
   - research_project
