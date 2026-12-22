@@ -41,9 +41,9 @@ classes:
       - persistent_identifier
       - temporal_coverage_start
       - temporal_coverage_end
-      - spatial_coverage
+      - spatial_coverage_features
       - keywords
-      - variable_measured_label
+      - variable_measured_labels
       - methods
       - citation
     slot_usage:
@@ -79,13 +79,13 @@ classes:
       - >-
         Identified measured variables are stored separately in
         DatasetVariableMeasuredAssociation rows, one per dataset and property
-        pair. variable_measured_label retains unmatched free-text names.
+        pair. variable_measured_labels retains unmatched free-text names.
     todos:
       - >-
         Add a has_credit_metadata slot (range CreditMetadata) once the credit
         metadata modelling on study-umbrella-modelling is merged in.
       - >-
-        Make the spatial_coverage slot have a range of PhysicalFeature once
+        Make the spatial_coverage_features slot have a range of PhysicalFeature once
         the physical feature modeling on physical-feature-location is merged in.
       - >-
         Evaluate whether the dataset-level methods summary should remain here,
@@ -123,7 +123,7 @@ slots:
     close_mappings:
       - essdive:endDate
 
-  spatial_coverage:
+  spatial_coverage_features:
     range: uriorcurie
     multivalued: true
     minimum_cardinality: 1
@@ -139,7 +139,7 @@ slots:
     close_mappings:
       - essdive:keywords
 
-  variable_measured_label:
+  variable_measured_labels:
     range: string
     multivalued: true
     description: >-

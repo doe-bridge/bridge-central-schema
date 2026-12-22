@@ -20,8 +20,8 @@ list when integrating another schema branch or mapping a new source dataset.
 | DS-06 | Resolved | Dataset funder identifiers | Remove direct funder identifiers in favor of future structured credit funding references. | This placement decision is settled; credit integration is tracked by DS-19. | [Credit metadata preparation](#credit-metadata-preparation) |
 | DS-07 | Open | `PartialDateTime` | Reuse the measurements type for year, year-month, date, or offset date-time; its pattern does not check calendar-valid days. | A consumer needs calendar-valid dates or a shared date policy is agreed. | — |
 | DS-08 | Resolved | Dataset base classes and date type | Use Thing and Identified from core, explicitly declare name and description, and import measurements for PartialDateTime. | The provisional base-class arrangement has been reconciled with the current modules. | [Credit metadata preparation](#credit-metadata-preparation) |
-| DS-10 | Open | `Dataset.spatial_coverage` | Store one or more Location URI/CURIE identifiers when the optional slot is present; no Location class is defined yet. | When Location is defined, revisit to make sure still works b/c this will require a separate table (I think) and the ability to make locaiton ids unique | — |
-| DS-11 | Open | DatasetVariableMeasuredAssociation and `Dataset.variable_measured_label` | Store identified variables as dataset/property association rows; retain unmatched free-text names on Dataset. Rows and labels are not paired by position. | Evaluate the remaining free-text fallback and its relationship to the vocabulary. | [Dataset and measured-variable associations](#dataset-and-measured-variable-associations) |
+| DS-10 | Open | `Dataset.spatial_coverage_features` | Store one or more Location URI/CURIE identifiers when the optional slot is present; no Location class is defined yet. | When Location is defined, revisit to make sure still works b/c this will require a separate table (I think) and the ability to make locaiton ids unique | — |
+| DS-11 | Open | DatasetVariableMeasuredAssociation and `Dataset.variable_measured_labels` | Store identified variables as dataset/property association rows; retain unmatched free-text names on Dataset. Rows and labels are not paired by position. | Evaluate the remaining free-text fallback and its relationship to the vocabulary. | [Dataset and measured-variable associations](#dataset-and-measured-variable-associations) |
 | DS-12 | Open | `Dataset` multivalued slots | Several Dataset slots currently allow multiple values (`multivalued: true`). | Confirm which slots should allow multiple values and whether any need a different cardinality. | — |
 | DS-13 | Open | Dataset contents and files | Dataset currently does not expose its constituent files. | Decide whether to add a separate class linking a dataset ID to a filename, description, and possibly a file ID. Some datasets provide file descriptions; others have informative filenames. | — |
 | DS-14 | Resolved | Study and Project concepts | Dataset associations target ResearchProject, a funded research initiative; this does not equate projects with study designs. | Separate study-design modelling is outside this association. | [Dataset and ResearchProject associations](#dataset-and-researchproject-associations) |
@@ -118,10 +118,10 @@ mapping. The `essdive:` prefix is the provisional
 | `citation` | No dedicated equivalent | None declared | None declared | Retained on Dataset; its `slot_uri` is `dcterms:bibliographicCitation`, not `schema:citation`. |
 | `id` | No proposed transfer | None declared | `slot_uri: schema:identifier` (core) | Retained as the Dataset record id; credit records have their own identity. |
 | `associated_studies` | No proposed credit destination | None declared | None declared | Removed from Dataset; each link becomes a DatasetResearchProjectAssociation row referencing the Dataset and ResearchProject record IDs. |
-| `spatial_coverage` | No proposed credit destination | close: `essdive:spatialCoverage` | `slot_uri: schema:spatialCoverage` | Retained on Dataset. |
+| `spatial_coverage` | No proposed credit destination | close: `essdive:spatialCoverage` | `slot_uri: schema:spatialCoverage` | Retained on Dataset, subsequently renamed to `spatial_coverage_features`; the source name here is historical. |
 | `keywords` | No proposed credit destination | close: `essdive:keywords` | `slot_uri: schema:keywords` | Retained on Dataset. |
 | `variable_measured` | No proposed credit destination | close: `essdive:variableMeasured` | `slot_uri: schema:variableMeasured` | Subsequently moved from Dataset to DatasetVariableMeasuredAssociation rows; the annotations in this table describe the historical source slot. |
-| `variable_measured_label` | No proposed credit destination | close: `essdive:variableMeasured` | None declared | Retained on Dataset as unmatched free-text names. |
+| `variable_measured_label` | No proposed credit destination | close: `essdive:variableMeasured` | None declared | Retained on Dataset as unmatched free-text names, subsequently renamed to `variable_measured_labels`; the source name here is historical. |
 
 At class level, the old Dataset declares `close_mappings: [essdive:Dataset]`
 and `class_uri: schema:Dataset`; the latter is a class URI, not an explicit
@@ -255,7 +255,7 @@ datasets.
 This replaces `Dataset.variable_measured`. For each property ID in that old
 list, emit one association row with the same Dataset ID and property ID, then
 remove the list from the Dataset record. Preserve unmatched names in
-`Dataset.variable_measured_label`; these labels are not paired by position with
+`Dataset.variable_measured_labels`; these labels are not paired by position with
 association rows. This change does not create Measurement records or derive
 dataset variables from individual observations.
 

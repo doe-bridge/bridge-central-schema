@@ -76,7 +76,7 @@ linkml_meta = LinkMLMeta({'comments': ['Root classes and mixins (Thing, Identifi
      'default_prefix': 'bridge_central_schema',
      'default_range': 'string',
      'description': 'The central BRIDGE schema for harmonized cross-BER data '
-                    'access. Defines shared base elements and imports domain '
+                    'access. Defines shared base elements and composes domain '
                     'modules.',
      'id': 'https://w3id.org/ber-data/bridge-central-schema',
      'imports': ['linkml:types',
@@ -86,10 +86,13 @@ linkml_meta = LinkMLMeta({'comments': ['Root classes and mixins (Thing, Identifi
                  'biological_identity',
                  'physical_features',
                  'attributes',
+                 'phenotypic_measurements',
                  'credit_metadata',
                  'ber_feature_model',
                  'research_project',
-                 'process'],
+                 'process',
+                 'dataset',
+                 'associations'],
      'license': 'Apache-2.0',
      'name': 'ber-central-schema',
      'prefixes': {'CRO': {'prefix_prefix': 'CRO',
@@ -1532,7 +1535,8 @@ class Sample(Measurable, Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
                        'Strain',
@@ -1543,7 +1547,8 @@ class Sample(Measurable, Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     derived_from_samples: Optional[list[str]] = Field(default=None, description="""The samples this sample was taken or made from, such as the scoop of mud a silt fraction was separated from, or the cores pooled into a composite.""", json_schema_extra = { "linkml_meta": {'aliases': ['subsample of', 'child of', 'parent sample'],
          'close_mappings': ['prov:wasDerivedFrom',
@@ -1665,7 +1670,8 @@ class NCBITaxon(Measurable, Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     taxon_rank: Optional[TaxonRankEnum] = Field(default=None, description="""The rank of the taxon, from the fixed vocabulary NCBI uses in the rank field of nodes.dmp: species, genus, strain, no rank.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:taxonRank'],
          'domain_of': ['NCBITaxon'],
@@ -1764,7 +1770,8 @@ class Strain(Measurable, Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
                        'Strain',
@@ -1775,7 +1782,8 @@ class Strain(Measurable, Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     classified_as: str = Field(default=..., description="""The taxon this strain belongs to: the classification that does not change when the line is bred, mutated or engineered.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:classified_as', 'biolink:in_taxon'],
          'comments': ['Single-valued: a strain is classified under one NCBI taxon; '
@@ -1842,7 +1850,8 @@ class Genotype(Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
                        'Strain',
@@ -1853,7 +1862,8 @@ class Genotype(Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     genotype_of_strains: Optional[list[str]] = Field(default=None, description="""The strains whose genetic makeup this genotype describes. More than one when independently derived lines carry the same genotype; empty for a designed genotype that no line carries yet.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Genotype']} })
     genomic_background: Optional[str] = Field(default=None, description="""The line relative to which the variations are expressed: the background strain of a constructed line, such as Col-0 for an Arabidopsis T-DNA insertion line, or the reference line variants were called against for a resequenced accession, such as Nisqually-1 for Populus trichocarpa.""", json_schema_extra = { "linkml_meta": {'aliases': ['background strain', 'reference line'], 'domain_of': ['Genotype']} })
@@ -1926,7 +1936,8 @@ class Variant(Measurable, Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
                        'Strain',
@@ -1937,7 +1948,8 @@ class Variant(Measurable, Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     chromosome: Optional[str] = Field(default=None, description="""The chromosome, scaffold or contig the variant is on, as the reference assembly names it: the VCF CHROM field.""", json_schema_extra = { "linkml_meta": {'aliases': ['CHROM', 'contig name'],
          'domain_of': ['Variant'],
@@ -1984,7 +1996,8 @@ class TaxonName(Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     unique_name: Optional[str] = Field(default=None, description="""The unique name variant from names.dmp, which NCBI fills only when the name is not unique, such as Bacillus <firmicutes> for the bacterial genus.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TaxonName']} })
     name_class: TaxonNameClassEnum = Field(default=..., description="""The kind of name, from the name class field of names.dmp.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TaxonName']} })
@@ -2153,7 +2166,8 @@ class PhysicalFeature(Measurable, Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: str = Field(default=..., description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['essdive_location:location_description'],
          'domain_of': ['Sample',
@@ -2165,7 +2179,8 @@ class PhysicalFeature(Measurable, Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     source_location_id: Optional[str] = Field(default=None, description="""Identifier for this location as supplied by the source.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['essdive_location:location_id'],
          'domain_of': ['PhysicalFeature']} })
@@ -2330,6 +2345,169 @@ class Attribute(ConfiguredBaseModel):
          'exact_mappings': ['kb_cdm:numeric_value']} })
 
 
+class PhenotypicMeasurement(Measurement):
+    """
+    A measurement of an observable characteristic of an organism: a plant's shoot area, an isolate's growth temperature range. The trait is one pre-composed term (trait_term) or an entity plus characteristic pair (trait_entity_term + trait_characteristic_term); at least one of trait_term or trait_entity_term is required. The value, method, time, target and provenance slots are inherited from Measurement.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'any_of': [{'slot_conditions': {'trait_term': {'name': 'trait_term',
+                                                        'required': True}}},
+                    {'slot_conditions': {'trait_entity_term': {'name': 'trait_entity_term',
+                                                               'required': True}}}],
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/phenotypic_measurements',
+         'related_mappings': ['ppeo:observed_variable'],
+         'slot_usage': {'coded_value': {'examples': [{'description': 'increased '
+                                                                     'diameter, a PATO '
+                                                                     'value term, for '
+                                                                     'a phenotype '
+                                                                     'scored only as '
+                                                                     'wider than the '
+                                                                     'reference line, '
+                                                                     'with '
+                                                                     'PATO:0001334 '
+                                                                     '(diameter) in '
+                                                                     'trait_characteristic_term',
+                                                      'value': 'PATO:0001714'},
+                                                     {'description': 'abnormal, a PATO '
+                                                                     'value term, for '
+                                                                     'a phenotype '
+                                                                     'scored only as '
+                                                                     'deviating from '
+                                                                     'the reference '
+                                                                     'line, with no '
+                                                                     'direction',
+                                                      'value': 'PATO:0000460'}],
+                                        'name': 'coded_value'}}})
+
+    trait_term: Optional[str] = Field(default=None, description="""The trait measured, as one pre-composed ontology term: TO or OBA for plants, METPO or OBA for microbes. Prefer this form whenever a single term exists.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['ppeo:trait'],
+         'comments': ['MIAPPE: trait accession number.'],
+         'domain_of': ['PhenotypicMeasurement'],
+         'examples': [{'description': 'plant height; the post-composed equivalent is '
+                                      'PO:0000003 (whole plant) + PATO:0000119 '
+                                      '(height)',
+                       'value': 'TO:0000207'},
+                      {'description': 'shoot dry weight', 'value': 'TO:0000552'},
+                      {'description': 'leaf length', 'value': 'TO:0000135'},
+                      {'description': 'temperature range, for a microbial growth '
+                                      'temperature range as GOLD reports it',
+                       'value': 'METPO:1000306'}]} })
+    trait_entity_term: Optional[str] = Field(default=None, description="""The entity the trait is measured on, when the source reports it separately from the characteristic: a plant part, the whole plant, a group of plants. Plant Ontology for plants.""", json_schema_extra = { "linkml_meta": {'comments': ['MIAPPE: trait entity accession number.'],
+         'domain_of': ['PhenotypicMeasurement'],
+         'examples': [{'description': 'shoot system; with PATO:0001323 (area) it '
+                                      'states shoot area, which has no pre-composed TO '
+                                      'term',
+                       'value': 'PO:0009006'},
+                      {'description': 'leaf; with PATO:0000122 (length) it states leaf '
+                                      'length',
+                       'value': 'PO:0025034'},
+                      {'description': 'cell; with PATO:0000052 (shape) it states cell '
+                                      'shape',
+                       'value': 'CL:0000000'}]} })
+    trait_characteristic_term: Optional[str] = Field(default=None, description="""The characteristic measured, when the source reports it separately: size, area, concentration. A neutral PATO attribute term, naming the quality with no direction or assessment. A PATO value term (PATO marks these with its value_slim subset, such as increased diameter or abnormal) states what was found and goes in coded_value.""", json_schema_extra = { "linkml_meta": {'comments': ['MIAPPE: trait characteristic accession number.'],
+         'domain_of': ['PhenotypicMeasurement'],
+         'examples': [{'description': 'area', 'value': 'PATO:0001323'},
+                      {'description': 'length', 'value': 'PATO:0000122'},
+                      {'description': 'shape', 'value': 'PATO:0000052'},
+                      {'description': 'diameter, for a phenotype scored only as wider '
+                                      'than the reference line, with PATO:0001714 '
+                                      '(increased diameter) in coded_value',
+                       'value': 'PATO:0001334'}]} })
+    measurement_id: Optional[str] = Field(default=None, description="""An identifier for this measurement, when the source has one or BRIDGE mints one on ingest. Optional, because many sources (ESS-DIVE among them) do not identify individual measurements.""", json_schema_extra = { "linkml_meta": {'comments': ["Not named id: the central schema's id slot is an identifier, "
+                      'which LinkML makes required, and most measurements have no '
+                      'identifier.'],
+         'domain_of': ['Measurement']} })
+    observed_property: Optional[str] = Field(default=None, description="""The property that was measured, as a BRIDGE property identifier (bridge_property:).""", json_schema_extra = { "linkml_meta": {'aliases': ['measurement_type', 'variable'],
+         'comments': ['Each bridge_property: term has an ID, a label and a definition '
+                      'in terms/bridge_property.tsv, and mappings to BERVO, MIxS and '
+                      'other vocabularies in mappings/observed_property.sssom.tsv. New '
+                      "terms are added by pull request. A term's ID does not change "
+                      'once merged; its label and definition can be edited.'],
+         'domain_of': ['Measurement'],
+         'exact_mappings': ['sosa:observedProperty'],
+         'recommended': True} })
+    property_label: Optional[str] = Field(default=None, description="""The name of the measured property as free text, for values whose property has no BRIDGE identifier yet. Use observed_property instead whenever an identifier exists.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_attribute_label', 'MIXS:0000752'],
+         'domain_of': ['Measurement']} })
+    feature_of_interest: Optional[str] = Field(default=None, description="""A reference to the thing a record describes. For an Attribute, it is the record that the key and value are about. For a Measurement, it is the target whose property was measured: a sample, an organism, a site or plot, a stream. Only a reference: classes for samples belong to the Samples, Projects, and Processes Modelling Squad, and classes for sites, plots and other landscape features to the Landscape/Physical Features module proposed in the 2026-10-07 BRIDGE DM notes.""", json_schema_extra = { "linkml_meta": {'comments': ['Defined here rather than in measurements.yaml so that Attribute '
+                      'and Measurement share one definition, and attributes.yaml needs '
+                      'only core, not the Measurement module.',
+                      'sosa:hasFeatureOfInterest links an observation, actuation or '
+                      'sampling to the thing it is about. That fits Measurement '
+                      "exactly, which is the slot's first use. It fits Attribute only "
+                      'loosely, because an Attribute is not an observation.',
+                      'The range stays uriorcurie until '
+                      'https://github.com/doe-bridge/bridge-central-schema/issues/71 '
+                      'decides it.'],
+         'domain_of': ['Measurement', 'Attribute'],
+         'exact_mappings': ['sosa:hasFeatureOfInterest']} })
+    raw_value: Optional[str] = Field(default=None, description="""The value exactly as it appeared at the source, including its unit text, ranges, qualifiers and any non-ASCII characters. Never edited. The other value slots are parsed from it.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_raw_value'],
+         'domain_of': ['Measurement'],
+         'recommended': True} })
+    numeric_value: Optional[float] = Field(default=None, title="Numeric value", description="""A single number parsed from the source's text: raw_value on a Measurement, value on an Attribute.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_numeric_value', 'OBI:0001937'],
+         'comments': ['Defined here rather than in measurements.yaml or '
+                      'attributes.yaml so that Attribute and Measurement share one '
+                      'definition. Before this, each module defined its own '
+                      'numeric_value with the same URI.'],
+         'domain_of': ['Measurement', 'Attribute']} })
+    minimum_numeric_value: Optional[float] = Field(default=None, description="""The lower end of a range, or the lower bound of a one-sided value.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_minimum_numeric_value'],
+         'domain_of': ['Measurement']} })
+    maximum_numeric_value: Optional[float] = Field(default=None, description="""The upper end of a range, or the upper bound of a one-sided value.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_maximum_numeric_value'],
+         'domain_of': ['Measurement']} })
+    unit: Optional[str] = Field(default=None, description="""The unit as a UCUM code, written in printable ASCII (for example um, not µm). Leave empty for values without a unit, such as pH. The source's own spelling stays in raw_value. UCUM is a grammar rather than a fixed list, so most units can be written even when no common code exists, and annotations in braces cover counted things ({cells}/g). When a unit cannot be written in UCUM, leave unit empty and keep the source's unit in raw_value. Many units from QUDT (used by ESS-DIVE) carry a UCUM code (qudt:ucumCode) that can go here.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_unit'], 'domain_of': ['Measurement']} })
+    unit_basis: Optional[str] = Field(default=None, description="""What the unit is expressed relative to, when the unit alone does not say, such as dry weight. Some bases fit UCUM annotations (mg{C}/L); this slot is for those that do not. Free text until examples settle a vocabulary.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    coded_value: Optional[str] = Field(default=None, description="""A categorical value as a code from an ontology or controlled vocabulary, parsed from raw_value the way numeric_value is parsed for a number, such as METPO:1000615 (mesophilic). The source wording stays in raw_value.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement'],
+         'examples': [{'description': 'increased diameter, a PATO value term, for a '
+                                      'phenotype scored only as wider than the '
+                                      'reference line, with PATO:0001334 (diameter) in '
+                                      'trait_characteristic_term',
+                       'value': 'PATO:0001714'},
+                      {'description': 'abnormal, a PATO value term, for a phenotype '
+                                      'scored only as deviating from the reference '
+                                      'line, with no direction',
+                       'value': 'PATO:0000460'}]} })
+    comparator: Optional[ComparatorEnum] = Field(default=None, description="""How the true value relates to numeric_value, for values reported as above or below a number, such as below a detection limit. When the source gives the limit as a number, record it in numeric_value with a comparator; when it gives no number, use missing_value_reason below_detection_limit instead.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    statistic: Optional[StatisticEnum] = Field(default=None, description="""The summary statistic that numeric_value reports, when the source value summarizes several readings or individuals.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    standard_deviation: Optional[float] = Field(default=None, description="""The standard deviation reported with a mean, in the same unit.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    sample_size: Optional[int] = Field(default=None, description="""How many readings, replicates or individuals a statistic summarizes.""", ge=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    value_role: Optional[ValueRoleEnum] = Field(default=None, description="""Whether the value was measured, set as an experimental condition, or assigned by a person interpreting other measurements.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    value_qualifier: Optional[ValueQualifierEnum] = Field(default=None, description="""A qualifier the source attaches to the value, such as an optimum (optimal growth at 10 MPa).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    missing_value_reason: Optional[MissingValueReasonEnum] = Field(default=None, description="""Why no usable value is present. Sources often write these as text (not determined) or as sentinel numbers (-9999); record the source text in raw_value.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    measurement_method: Optional[str] = Field(default=None, description="""How the value was obtained: a protocol name, a method reference, or the source's companion method field (for example an NMDC ph_meth value).""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:usedProcedure'], 'domain_of': ['Measurement']} })
+    treatment: Optional[str] = Field(default=None, description="""The experimental treatment applied to the target measured, such as a warming or nitrogen addition plot, kept apart from measurement_method because downstream users filter and compare on it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    instrument: Optional[str] = Field(default=None, description="""The instrument or sensor that produced the value.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:madeBySensor'], 'domain_of': ['Measurement']} })
+    observed_time: Optional[str] = Field(default=None, description="""When the property was observed, in ISO 8601 at whatever resolution the source gives: a year (2021), a year and month (2021-06), a date (2021-06-15), or a date-time with a UTC offset (2021-06-15T14:30:00-07:00). A time of day must carry an offset; a date or coarser does not.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:phenomenonTime'], 'domain_of': ['Measurement']} })
+    observed_start_time: Optional[str] = Field(default=None, description="""The start of the period a value covers, for sources that report a start and an end instead of one time. Same format as observed_time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    observed_end_time: Optional[str] = Field(default=None, description="""The end of the period a value covers. Same format as observed_time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    source_system: Optional[str] = Field(default=None, description="""The system the value came from. Use the BER lakehouse registry entry (https://github.com/doe-bridge/lakehouse-registry) for the source's schema when it has one, such as ber_registry:schema-jgi-gold; otherwise the system's name, such as BASIN-3D (USGS).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    source_record_id: Optional[str] = Field(default=None, description="""The identifier of the source record the value came from, in the source's own format. The schema does not impose a format.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    source_field: Optional[str] = Field(default=None, description="""The source field, column or slot the value came from, named as the source names it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    quality_flag: Optional[str] = Field(default=None, description="""A flag from the source or from BRIDGE curation, such as needs_review for a value that could not be parsed.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+    @field_validator('observed_property')
+    def pattern_observed_property(cls, v):
+        pattern=re.compile(r"^bridge_property:[a-z0-9_]+$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid observed_property format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid observed_property format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+    @field_validator('unit')
+    def pattern_unit(cls, v):
+        pattern=re.compile(r"^[!-~]+$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid unit format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid unit format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+
 class Actor(Identified, Thing):
     """
     An actor that bears responsibility for an activity, for the existence of an entity, or for another actor's activity.
@@ -2351,7 +2529,8 @@ class Actor(Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
@@ -2395,7 +2574,8 @@ class Person(Actor):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
@@ -2429,7 +2609,8 @@ class Organization(Actor):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a Thing.""", json_schema_extra = { "linkml_meta": {'aliases': ['label', 'title'],
          'close_mappings': ['dcm:organization_name'],
@@ -2444,7 +2625,8 @@ class Organization(Actor):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
@@ -2486,7 +2668,8 @@ class SoftwareAgent(Actor):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
@@ -2694,7 +2877,8 @@ class FundingReference(Identified):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
                        'Strain',
@@ -2705,7 +2889,8 @@ class FundingReference(Identified):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     funder: Optional[str] = Field(default=None, description="""The funder for the grant or award.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FundingReference'],
          'exact_mappings': ['dcm:funder'],
@@ -2779,7 +2964,8 @@ class License(ConfiguredBaseModel):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
 
 
@@ -2813,7 +2999,8 @@ class PermanentID(Identified):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     relationship_type: Optional[ResourceRelationshipType] = Field(default=None, description="""The relationship between the ID and some other entity. For example, when a PermanentID is used to represent one of CreditMetadata's related_identifiers, this field captures the relationship between the resource being registered and this ID.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PermanentID'], 'exact_mappings': ['dcm:relationship_type']} })
     relationship_type_information: Optional[str] = Field(default=None, description="""Free text further describing the relationship, e.g. when the relationship type is 'other'.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PermanentID'],
@@ -3441,7 +3628,8 @@ class ResearchProject(Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
                        'Strain',
@@ -3452,12 +3640,17 @@ class ResearchProject(Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     websites: Optional[list[str]] = Field(default=None, description="""The websites associated with the research project.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:websites', 'basalt_schema:websites'],
          'domain_of': ['ResearchProject']} })
     part_of_projects: Optional[list[str]] = Field(default=None, description="""The larger initiatives, investigations, or campaigns this research project is part of.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ResearchProject'], 'exact_mappings': ['nmdc:part_of']} })
-    associated_products: Optional[list[str]] = Field(default=None, description="""External link(s) to products associated with the project, such as publications, datasets, or software.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ResearchProject'],
+    associated_products: Optional[list[str]] = Field(default=None, description="""External link(s) to products associated with the project, such as publications, datasets, or software.""", json_schema_extra = { "linkml_meta": {'comments': ['Links to Dataset records within BRIDGE are stored separately in '
+                      'DatasetResearchProjectAssociation rows. This slot retains '
+                      'external product links, including dataset identifiers for which '
+                      'no Dataset record is available.'],
+         'domain_of': ['ResearchProject'],
          'narrow_mappings': ['nmdc:alternative_identifiers',
                              'nmdc:associated_dois',
                              'basalt_schema:associated_dois']} })
@@ -3487,7 +3680,8 @@ class Process(Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
                        'Strain',
@@ -3498,7 +3692,8 @@ class Process(Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     has_inputs: Optional[list[str]] = Field(default=None, description="""The entities input to the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_input']} })
     has_outputs: Optional[list[str]] = Field(default=None, description="""The outputs produced by the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_output']} })
@@ -3533,7 +3728,8 @@ class MaterialTransformationProcess(Process):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
                        'Strain',
@@ -3544,7 +3740,8 @@ class MaterialTransformationProcess(Process):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     has_inputs: Optional[list[str]] = Field(default=None, description="""The entities input to the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_input']} })
     has_outputs: Optional[list[str]] = Field(default=None, description="""The outputs produced by the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_output']} })
@@ -3580,7 +3777,8 @@ class DataGenerationProcess(Process):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
                        'Strain',
@@ -3591,7 +3789,8 @@ class DataGenerationProcess(Process):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     has_inputs: Optional[list[str]] = Field(default=None, description="""The entities input to the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_input']} })
     has_outputs: Optional[list[str]] = Field(default=None, description="""The outputs produced by the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_output']} })
@@ -3625,7 +3824,8 @@ class DataTransformationProcess(Process):
                        'FundingReference',
                        'License',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:name'} })
     description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
                        'Strain',
@@ -3636,7 +3836,8 @@ class DataTransformationProcess(Process):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
-                       'Process'],
+                       'Process',
+                       'Dataset'],
          'slot_uri': 'schema:description'} })
     has_inputs: Optional[list[str]] = Field(default=None, description="""The entities input to the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_input']} })
     has_outputs: Optional[list[str]] = Field(default=None, description="""The outputs produced by the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_output']} })
@@ -3646,6 +3847,181 @@ class DataTransformationProcess(Process):
          'close_mappings': ['dcterms:identifier'],
          'domain_of': ['Identified'],
          'slot_uri': 'schema:identifier'} })
+
+
+class Dataset(Identified, Thing):
+    """
+    An identifiable collection of related data and metadata that can be shared or cited, whether or not it has been published.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'schema:Dataset',
+         'close_mappings': ['essdive:Dataset'],
+         'comments': ['The inherited id identifies the BRIDGE dataset record. A '
+                      "published dataset's persistent identifier is separate because "
+                      'it need not identify the BRIDGE record.',
+                      'The ESS-DIVE mapping denotes a similar dataset metadata '
+                      "profile, not identical validation requirements. ESS-DIVE's "
+                      'required deposit fields are not enforced here; this class '
+                      'requires an id and a dataset name.',
+                      'Attribution, funding, licenses, publication dates, related '
+                      'works, and landing and access URLs are deferred to shared '
+                      'credit metadata. Until that model is integrated, Dataset has no '
+                      'slots for those values.',
+                      "The dataset's own persistent identifier and formatted citation "
+                      'remain here because the credit metadata draft has no dedicated '
+                      'equivalents. Temporal coverage remains here independently of '
+                      'credit lifecycle dates.',
+                      'Associations with ResearchProject records are stored separately '
+                      'in DatasetResearchProjectAssociation rows, one per dataset and '
+                      'project pair.',
+                      'Identified measured variables are stored separately in '
+                      'DatasetVariableMeasuredAssociation rows, one per dataset and '
+                      'property pair. variable_measured_labels retains unmatched '
+                      'free-text names.'],
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/dataset',
+         'mixins': ['Identified'],
+         'slot_usage': {'description': {'close_mappings': ['essdive:description'],
+                                        'name': 'description',
+                                        'recommended': True},
+                        'name': {'close_mappings': ['essdive:name'],
+                                 'description': 'A human-readable title for the '
+                                                'dataset.',
+                                 'name': 'name',
+                                 'required': True}},
+         'todos': ['Add a has_credit_metadata slot (range CreditMetadata) once the '
+                   'credit metadata modelling on study-umbrella-modelling is merged '
+                   'in.',
+                   'Make the spatial_coverage_features slot have a range of '
+                   'PhysicalFeature once the physical feature modeling on '
+                   'physical-feature-location is merged in.',
+                   'Evaluate whether the dataset-level methods summary should remain '
+                   'here, be represented by CreditMetadata resource_descriptions with '
+                   'type methods, or be complemented by structured process provenance.',
+                   'Evaluate whether temporal_coverage_start and temporal_coverage_end '
+                   'can be supported by credit_metadata. There is an event type '
+                   "'coverage' for event but the Event.date seems to only be able to "
+                   'take a single date.']})
+
+    name: str = Field(default=..., description="""A human-readable title for the dataset.""", json_schema_extra = { "linkml_meta": {'aliases': ['label', 'title'],
+         'close_mappings': ['essdive:name'],
+         'domain_of': ['Sample',
+                       'NCBITaxon',
+                       'Strain',
+                       'Genotype',
+                       'Variant',
+                       'TaxonName',
+                       'PhysicalFeature',
+                       'Actor',
+                       'FundingReference',
+                       'License',
+                       'ResearchProject',
+                       'Process',
+                       'Dataset'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['essdive:description'],
+         'domain_of': ['Sample',
+                       'Strain',
+                       'Genotype',
+                       'Variant',
+                       'PhysicalFeature',
+                       'Organization',
+                       'FundingReference',
+                       'PermanentID',
+                       'ResearchProject',
+                       'Process',
+                       'Dataset'],
+         'recommended': True,
+         'slot_uri': 'schema:description'} })
+    persistent_identifier: Optional[str] = Field(default=None, description="""A persistent identifier for the published dataset, such as a DOI URL. Distinct from the BRIDGE record id.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:identifier', 'essdive:id'],
+         'domain_of': ['Dataset']} })
+    temporal_coverage_start: Optional[str] = Field(default=None, description="""Earliest time represented by the data, at the source's precision.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['essdive:startDate'],
+         'domain_of': ['Dataset'],
+         'related_mappings': ['schema:startDate']} })
+    temporal_coverage_end: Optional[str] = Field(default=None, description="""Latest time represented by the data, at the source's precision.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['essdive:endDate'],
+         'domain_of': ['Dataset'],
+         'related_mappings': ['schema:endDate']} })
+    spatial_coverage_features: Optional[list[str]] = Field(default=None, description="""Physical locations covered by the dataset.""", min_length=1, json_schema_extra = { "linkml_meta": {'close_mappings': ['essdive:spatialCoverage'],
+         'domain_of': ['Dataset'],
+         'slot_uri': 'schema:spatialCoverage'} })
+    keywords: Optional[list[str]] = Field(default=None, description="""Terms that support discovery of the dataset.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['essdive:keywords'],
+         'domain_of': ['Dataset'],
+         'slot_uri': 'schema:keywords'} })
+    variable_measured_labels: Optional[list[str]] = Field(default=None, description="""Names of measured variables as free text, when no BRIDGE property identifier exists. Use DatasetVariableMeasuredAssociation rows whenever an identifier exists.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['essdive:variableMeasured'], 'domain_of': ['Dataset']} })
+    methods: Optional[str] = Field(default=None, description="""A high-level summary of methods used to collect, process, or analyze the data included in the dataset.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:measurementTechnique',
+                            'essdive:measurementTechnique'],
+         'domain_of': ['Dataset']} })
+    citation: Optional[str] = Field(default=None, description="""A formatted citation for this dataset itself.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset'], 'slot_uri': 'dcterms:bibliographicCitation'} })
+    id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
+         'close_mappings': ['dcterms:identifier'],
+         'domain_of': ['Identified'],
+         'slot_uri': 'schema:identifier'} })
+
+
+class DatasetResearchProjectAssociation(ConfiguredBaseModel):
+    """
+    An association between one Dataset and one ResearchProject. A dataset can be associated with multiple projects, and a project can be associated with multiple datasets.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['This is a pure join class, so it does not inherit Thing or '
+                      'Identified and has no schema-level id. The endpoint pair '
+                      'uniquely identifies the association. SQL generation may add an '
+                      "integer storage key in addition to the pair's uniqueness "
+                      'constraint.',
+                      'The association does not assert that the project produced, '
+                      'funded, owns, or published the dataset. No relationship role is '
+                      'recorded.',
+                      'Standalone record validation checks the shape of the '
+                      'references, not whether their targets exist or the pair is '
+                      'unique across records. Generated SQL declares foreign keys and '
+                      'a uniqueness constraint for relational loaders that enforce '
+                      'them.'],
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/associations',
+         'unique_keys': {'dataset_research_project_pair': {'unique_key_name': 'dataset_research_project_pair',
+                                                           'unique_key_slots': ['dataset',
+                                                                                'research_project']}}})
+
+    dataset: str = Field(default=..., description="""The Dataset record participating in the association.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DatasetResearchProjectAssociation',
+                       'DatasetVariableMeasuredAssociation']} })
+    research_project: str = Field(default=..., description="""The ResearchProject record associated with the dataset.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DatasetResearchProjectAssociation']} })
+
+
+class DatasetVariableMeasuredAssociation(ConfiguredBaseModel):
+    """
+    An association between one Dataset and one measured variable identified by a BRIDGE property term. A dataset can represent multiple variables, and a variable can be represented in multiple datasets.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['This is a pure join class with no Thing or Identified '
+                      'inheritance and no schema-level id. The endpoint pair uniquely '
+                      'identifies the row. SQL generation may add an integer storage '
+                      'key.',
+                      'Property identifiers must be defined in '
+                      'terms/bridge_property.tsv. Schema validation checks identifier '
+                      'syntax; repository tests check vocabulary membership for valid '
+                      'examples. Other loaders must check membership separately. There '
+                      'is no property table or property foreign key.',
+                      'Record validation does not check Dataset existence or pair '
+                      'uniqueness across records. Generated SQL declares the Dataset '
+                      'foreign key and pair uniqueness constraint for relational '
+                      'loaders to enforce.'],
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/associations',
+         'unique_keys': {'dataset_variable_measured_pair': {'unique_key_name': 'dataset_variable_measured_pair',
+                                                            'unique_key_slots': ['dataset',
+                                                                                 'variable_measured']}}})
+
+    dataset: str = Field(default=..., description="""The Dataset record participating in the association.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DatasetResearchProjectAssociation',
+                       'DatasetVariableMeasuredAssociation']} })
+    variable_measured: str = Field(default=..., description="""A measured variable represented in the associated dataset, identified by an ID defined in terms/bridge_property.tsv.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:variableMeasured', 'essdive:variableMeasured'],
+         'domain_of': ['DatasetVariableMeasuredAssociation']} })
+
+    @field_validator('variable_measured')
+    def pattern_variable_measured(cls, v):
+        pattern=re.compile(r"^bridge_property:[a-z0-9_]+$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid variable_measured format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid variable_measured format: {v}"
+            raise ValueError(err_msg)
+        return v
 
 
 # Model rebuild
@@ -3663,6 +4039,7 @@ TaxonName.model_rebuild()
 GenotypeVariantAssociation.model_rebuild()
 PhysicalFeature.model_rebuild()
 Attribute.model_rebuild()
+PhenotypicMeasurement.model_rebuild()
 Actor.model_rebuild()
 Person.model_rebuild()
 Organization.model_rebuild()
@@ -3687,3 +4064,6 @@ Process.model_rebuild()
 MaterialTransformationProcess.model_rebuild()
 DataGenerationProcess.model_rebuild()
 DataTransformationProcess.model_rebuild()
+Dataset.model_rebuild()
+DatasetResearchProjectAssociation.model_rebuild()
+DatasetVariableMeasuredAssociation.model_rebuild()
