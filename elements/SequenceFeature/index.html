@@ -343,7 +343,7 @@
 
 
 
-      SequenceFeature : dbxref
+      SequenceFeature : dbxrefs
 
       SequenceFeature : display_name
 
@@ -379,17 +379,17 @@
 
 
 
-      SequenceFeature : note
+      SequenceFeature : notes
 
-      SequenceFeature : ontology_term
+      SequenceFeature : ontology_terms
 
-      SequenceFeature : parent
-
-
+      SequenceFeature : parents
 
 
 
-        SequenceFeature --&gt; "*" SequenceFeature : parent
+
+
+        SequenceFeature --&gt; "*" SequenceFeature : parents
         click SequenceFeature href "../SequenceFeature/"
 
 
@@ -445,7 +445,7 @@
 
 
 
-      SequenceFeature : taxonomic_lineage
+      SequenceFeature : taxonomic_lineage_names
 
       SequenceFeature : translated_sequence
 
@@ -558,7 +558,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../parent/">parent</a></td>
+<td><a href="../parents/">parents</a></td>
 <td>* <br/> <a href="./">SequenceFeature</a></td>
 <td>GFF3 column-9 Parent tag(s)</td>
 <td>direct</td>
@@ -600,7 +600,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../taxonomic_lineage/">taxonomic_lineage</a></td>
+<td><a href="../taxonomic_lineage_names/">taxonomic_lineage_names</a></td>
 <td>* <br/> <a href="../String/">String</a></td>
 <td>Ranked lineage path, domain to strain, one string per rank</td>
 <td>direct</td>
@@ -612,19 +612,19 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../note/">note</a></td>
+<td><a href="../notes/">notes</a></td>
 <td>* <br/> <a href="../String/">String</a></td>
 <td>GFF3 Note values, free-text remarks about the feature, in source order</td>
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../dbxref/">dbxref</a></td>
+<td><a href="../dbxrefs/">dbxrefs</a></td>
 <td>* <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
 <td>GFF3 Dbxref values, db:id references to records in other databases, in source...</td>
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../ontology_term/">ontology_term</a></td>
+<td><a href="../ontology_terms/">ontology_terms</a></td>
 <td>* <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
 <td>GFF3 Ontology_term values, ontology term CURIEs such as GO:0003677, in source...</td>
 <td>direct</td>
@@ -668,7 +668,7 @@
 </tr>
 <tr>
 <td><a href="./">SequenceFeature</a></td>
-<td><a href="../parent/">parent</a></td>
+<td><a href="../parents/">parents</a></td>
 <td>range</td>
 <td><a href="./">SequenceFeature</a></td>
 </tr>
@@ -702,7 +702,7 @@
 </table>
 <h2 id="notes">Notes</h2>
 <ul>
-<li>Holds gene- and CDS-level calls and the per-database evidence hits (Pfam, COG, KO, EC and others) that a functional annotation pipeline reports about a gene, linked to the gene through parent rather than through a second class.</li>
+<li>Holds gene- and CDS-level calls and the per-database evidence hits (Pfam, COG, KO, EC and others) that a functional annotation pipeline reports about a gene, linked to the gene through parents rather than through a second class.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -742,7 +742,7 @@
 <span class="nt">notes</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Holds gene- and CDS-level calls and the per-database evidence hits (Pfam, COG, KO,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">EC and others) that a functional annotation pipeline reports about a gene, linked</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to the gene through parent rather than through a second class.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to the gene through parents rather than through a second class.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">close_mappings</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SO:0000110</span>
@@ -760,18 +760,18 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">score_type</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">strand</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">phase</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parent</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parents</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">was_generated_by</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_files</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">is_selected</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">is_representative</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">product</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">product_sources</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage_names</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">display_name</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">note</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbxref</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ontology_term</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">notes</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbxrefs</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ontology_terms</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">translated_sequence</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">location</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
@@ -807,7 +807,7 @@
 <span class="nt">notes</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Holds gene- and CDS-level calls and the per-database evidence hits (Pfam, COG, KO,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">EC and others) that a functional annotation pipeline reports about a gene, linked</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to the gene through parent rather than through a second class.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to the gene through parents rather than through a second class.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">close_mappings</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SO:0000110</span>
@@ -834,11 +834,11 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that names where the file came from, because two files can reuse a feature_id.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A file has no identifier slot in this draft, so pair it with the collection_id</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the assembly that the feature's contig belongs to, reached through seqid</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and member_of. That is the IMG Taxon OID for an IMG metagenome and the assembly</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">workflow execution for NMDC. collection_id and feature_id together are not always</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">enough, because separate annotation runs or files for the same assembly can</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">reuse a feature_id. In that case also keep the feature's was_generated_by (the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">annotation run) or its source_files.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and member_of_contig_collections. That is the IMG Taxon OID for an IMG metagenome</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and the assembly workflow execution for NMDC. collection_id and feature_id together</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are not always enough, because separate annotation runs or files for the same</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assembly can reuse a feature_id. In that case also keep the feature's was_generated_by</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(the annotation run) or its source_files.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When a converter builds a feature_id from parts, it joins them with underscores,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as NMDC's ids do (nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_ko_ec, NC_001422.1_feature-1),</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and not with colons, which would read as a second prefix. An ID the source wrote</span>
@@ -890,8 +890,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">count residues of.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequence ID</span>
 <span class="w">    </span><span class="nt">notes</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A protein-coordinate feature's parent is the same CDS. LocationPart.seqid stays</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Contig.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A protein-coordinate feature's parents slot names the same CDS. LocationPart.seqid</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">stays a Contig.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a hit reported in protein coordinates, seqid names the protein, because</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">GFF3 column 1 is the landmark that establishes the coordinate system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
@@ -941,12 +941,12 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">hit against an HMM such as Pfam, COG, SUPFAM or CATH is protein_hmm_match (SO:0001831).</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">An assignment from a sequence search such as a KEGG ortholog from LAST is protein_match</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(SO:0000349). The accession the row matched goes in target_id when the row has</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">target positions, and in dbxref when it does not. An EC number goes in ontology_term.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">target positions, and in dbxrefs when it does not. An EC number goes in ontology_terms.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Converters move accessions out of this column because real files put them here.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Measured 2026-09-11, 7 of 14 real NMDC GFF file types put a bare database accession</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in GFF3 column 3 (Pfam, COG, TIGRFAM, SMART, and others), and NMDC's ko_ec GFF</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">packs two (KO:K00059__EC:1.1.1.100). The converter writes the KO to dbxref and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the EC number to ontology_term.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">packs two (KO:K00059__EC:1.1.1.100). The converter writes the KO to dbxrefs</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and the EC number to ontology_terms.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Range left as a plain string rather than an enum of Sequence Ontology terms,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">because GenBank feature keys arrive here too. Where the Sequence Ontology gives</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a key as an INSDC_feature synonym of one term, the converter writes that term</span>
@@ -955,7 +955,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">so it stays misc_feature.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Confirmed 2026-09-18, a real RFAM/INFERNAL ncRNA hit used the generic term misc_feature</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">here and put its Rfam covariance model accession in a lowercase model/accession</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">attribute pair. The Rfam accession goes in dbxref as a CURIE (rfam:RF02005).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">attribute pair. The Rfam accession goes in dbxrefs as a CURIE (rfam:RF02005).</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gff3:type</span>
@@ -1122,8 +1122,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">integer</span>
 <span class="w">    </span><span class="nt">minimum_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 <span class="w">    </span><span class="nt">maximum_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-<span class="w">  </span><span class="nt">parent</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parent</span>
+<span class="w">  </span><span class="nt">parents</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parents</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GFF3 column-9 Parent tag(s).</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Parent</span>
 <span class="w">    </span><span class="nt">notes</span><span class="p">:</span>
@@ -1136,7 +1136,7 @@
 <span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gff3:Parent</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:parent</span>
+<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:parents</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
@@ -1257,8 +1257,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">taxonomic_lineage</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage</span>
+<span class="w">  </span><span class="nt">taxonomic_lineage_names</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage_names</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ranked lineage path, domain to strain, one string per rank.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Taxonomic lineage</span>
 <span class="w">    </span><span class="nt">notes</span><span class="p">:</span>
@@ -1275,7 +1275,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">at different depths, 2 ranks versus 8.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:taxonomic_lineage</span>
+<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:taxonomic_lineage_names</span>
 <span class="w">    </span><span class="nt">list_elements_ordered</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1302,8 +1302,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ContigCollection</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">note</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">note</span>
+<span class="w">  </span><span class="nt">notes</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">notes</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GFF3 Note values, free-text remarks about the feature, in source</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">order.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note</span>
@@ -1311,15 +1311,15 @@
 <span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gff3:Note</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:note</span>
+<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:notes</span>
 <span class="w">    </span><span class="nt">list_elements_ordered</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">dbxref</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbxref</span>
+<span class="w">  </span><span class="nt">dbxrefs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbxrefs</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GFF3 Dbxref values, db:id references to records in other databases,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in source order. Unlike stable_identifiers, a cross-reference can point at a</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">related record rather than at this feature itself, such as a GeneID on a CDS.</span>
@@ -1330,15 +1330,15 @@
 <span class="w">    </span><span class="nt">broad_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">biolink:xref</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:dbxref</span>
+<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:dbxrefs</span>
 <span class="w">    </span><span class="nt">list_elements_ordered</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uriorcurie</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">ontology_term</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ontology_term</span>
+<span class="w">  </span><span class="nt">ontology_terms</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ontology_terms</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GFF3 Ontology_term values, ontology term CURIEs such as GO:0003677,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in source order.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ontology term</span>
@@ -1346,7 +1346,7 @@
 <span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gff3:Ontology_term</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:ontology_term</span>
+<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:ontology_terms</span>
 <span class="w">    </span><span class="nt">list_elements_ordered</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>

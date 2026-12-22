@@ -316,21 +316,21 @@
       Identified &lt;|-- CreditMetadata
         click Identified href "../Identified/"
 
-      CreditMetadata : comment
+      CreditMetadata : comments
 
-      CreditMetadata : content_url
+      CreditMetadata : content_urls
 
       CreditMetadata : credit_added_timestamp
 
       CreditMetadata : credit_metadata_schema_version
 
-      CreditMetadata : credit_metadata_source
+      CreditMetadata : credit_metadata_sources
 
 
 
 
 
-        CreditMetadata --&gt; "*" DataSource : credit_metadata_source
+        CreditMetadata --&gt; "*" DataSource : credit_metadata_sources
         click DataSource href "../DataSource/"
 
 
@@ -346,13 +346,13 @@
 
 
 
-      CreditMetadata : funding
+      CreditMetadata : funding_references
 
 
 
 
 
-        CreditMetadata --&gt; "*" FundingReference : funding
+        CreditMetadata --&gt; "*" FundingReference : funding_references
         click FundingReference href "../FundingReference/"
 
 
@@ -450,15 +450,15 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../comment/">comment</a></td>
+<td><a href="../comments/">comments</a></td>
 <td>* <br/> <a href="../String/">String</a></td>
 <td>Freeform text providing extra information about this credit metadata</td>
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../content_url/">content_url</a></td>
+<td><a href="../content_urls/">content_urls</a></td>
 <td>* <br/> <a href="../Uri/">Uri</a></td>
-<td>The URL of the content of the resource</td>
+<td>The URLs of the content of the resource</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -474,7 +474,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../funding/">funding</a></td>
+<td><a href="../funding_references/">funding_references</a></td>
 <td>* <br/> <a href="../FundingReference/">FundingReference</a></td>
 <td>Funding sources for the resource</td>
 <td>direct</td>
@@ -534,7 +534,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../credit_metadata_source/">credit_metadata_source</a></td>
+<td><a href="../credit_metadata_sources/">credit_metadata_sources</a></td>
 <td>* <br/> <a href="../DataSource/">DataSource</a></td>
 <td>Information about where the credit metadata was sourced from</td>
 <td>direct</td>
@@ -581,7 +581,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>The 'identifier' field from credit_engine is supplied by the Identified mixin's 'id' slot instead of a separate slot here.</li>
-<li>credit_engine's 'Metadata' class (credit_metadata_schema_version, credit_metadata_source, saved_by, timestamp) has been flattened into this class rather than kept as a nested 'meta' object, per request.</li>
+<li>credit_engine's 'Metadata' class (credit_metadata_schema_version, credit_metadata_sources, saved_by, timestamp) has been flattened into this class rather than kept as a nested 'meta' object, per request.</li>
 <li>credit_engine's 'contributors' slot is not reused directly here: ContributorRoles joins an Actor to a CreditMetadata record instead, each with one or more roles from CreditEnum, which replaces credit_engine's Contributor class.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -622,7 +622,7 @@
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'identifier' field from credit_engine is supplied by the Identified mixin's</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'id' slot instead of a separate slot here.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_engine's 'Metadata' class (credit_metadata_schema_version, credit_metadata_source,</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_engine's 'Metadata' class (credit_metadata_schema_version, credit_metadata_sources,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">saved_by, timestamp) has been flattened into this class rather than kept as a nested</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'meta' object, per request.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'credit_engine</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="se">''</span><span class="s">contributors</span><span class="se">''</span><span class="nv"> </span><span class="s">slot</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">reused</span><span class="nv"> </span><span class="s">directly</span><span class="nv"> </span><span class="s">here:</span><span class="nv"> </span><span class="s">ContributorRoles</span>
@@ -634,11 +634,11 @@
 <span class="nt">mixins</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identified</span>
 <span class="nt">slots</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">comment</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">content_url</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">comments</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">content_urls</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">event_dates</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">resource_descriptions</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">funding</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">funding_references</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">language</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">licenses</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">publisher</span>
@@ -648,7 +648,7 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">titles</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">version</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_metadata_schema_version</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_metadata_source</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_metadata_sources</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">saved_by</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_added_timestamp</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
@@ -666,7 +666,7 @@
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'identifier' field from credit_engine is supplied by the Identified mixin's</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'id' slot instead of a separate slot here.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_engine's 'Metadata' class (credit_metadata_schema_version, credit_metadata_source,</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_engine's 'Metadata' class (credit_metadata_schema_version, credit_metadata_sources,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">saved_by, timestamp) has been flattened into this class rather than kept as a nested</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'meta' object, per request.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'credit_engine</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="se">''</span><span class="s">contributors</span><span class="se">''</span><span class="nv"> </span><span class="s">slot</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">reused</span><span class="nv"> </span><span class="s">directly</span><span class="nv"> </span><span class="s">here:</span><span class="nv"> </span><span class="s">ContributorRoles</span>
@@ -683,13 +683,14 @@
 <span class="w">    </span><span class="nt">close_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dcm:identifier</span>
 <span class="nt">attributes</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">comment</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">comment</span>
+<span class="w">  </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">comments</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Freeform text providing extra information about this credit metadata.</span>
 <span class="w">    </span><span class="nt">todos</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">are we going to have an "other details" or "notes" slot elsewhere in the schema</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that could be reused?</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">would like to find a name less close to "comments" metaslot</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">the plural name (per CONTRIBUTING.md) now matches the "comments" metaslot exactly;</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">find a different name if that causes confusion</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dcm:comment</span>
@@ -700,9 +701,9 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CreditMetadata</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">content_url</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">content_url</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The URL of the content of the resource.</span>
+<span class="w">  </span><span class="nt">content_urls</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">content_urls</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The URLs of the content of the resource.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One or more URLs pointing to the actual content of the resource — e.g., direct</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">download links to the data files themselves, as opposed to a page about the</span>
@@ -748,8 +749,8 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">funding</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">funding</span>
+<span class="w">  </span><span class="nt">funding_references</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">funding_references</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Funding sources for the resource.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>
@@ -910,8 +911,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CreditMetadata</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">credit_metadata_source</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_metadata_source</span>
+<span class="w">  </span><span class="nt">credit_metadata_sources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">credit_metadata_sources</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Information about where the credit metadata was sourced from.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>

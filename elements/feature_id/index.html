@@ -562,7 +562,7 @@
 <ul>
 <li>Uniqueness is a rule for one file, such as one Database document, not a property of sources; some sources repeat an ID within one file.</li>
 <li>feature_id is a file-local key, not a globally unique persistent identifier. GFF3 IDs are not stable identifiers; use stable_identifiers for those.</li>
-<li>When combining features from more than one file, pair feature_id with something that names where the file came from, because two files can reuse a feature_id. A file has no identifier slot in this draft, so pair it with the collection_id of the assembly that the feature's contig belongs to, reached through seqid and member_of. That is the IMG Taxon OID for an IMG metagenome and the assembly workflow execution for NMDC. collection_id and feature_id together are not always enough, because separate annotation runs or files for the same assembly can reuse a feature_id. In that case also keep the feature's was_generated_by (the annotation run) or its source_files.</li>
+<li>When combining features from more than one file, pair feature_id with something that names where the file came from, because two files can reuse a feature_id. A file has no identifier slot in this draft, so pair it with the collection_id of the assembly that the feature's contig belongs to, reached through seqid and member_of_contig_collections. That is the IMG Taxon OID for an IMG metagenome and the assembly workflow execution for NMDC. collection_id and feature_id together are not always enough, because separate annotation runs or files for the same assembly can reuse a feature_id. In that case also keep the feature's was_generated_by (the annotation run) or its source_files.</li>
 <li>When a converter builds a feature_id from parts, it joins them with underscores, as NMDC's ids do (nmdc:wfmgas-11-19jh9v28.1_scf_1_c1_104_853_ko_ec, NC_001422.1_feature-1), and not with colons, which would read as a second prefix. An ID the source wrote itself is kept as written.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -606,7 +606,7 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When combining features from more than one file, pair feature_id with something</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that names where the file came from, because two files can reuse a feature_id. A</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">file has no identifier slot in this draft, so pair it with the collection_id of</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the assembly that the feature's contig belongs to, reached through seqid and member_of.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the assembly that the feature's contig belongs to, reached through seqid and member_of_contig_collections.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">That is the IMG Taxon OID for an IMG metagenome and the assembly workflow execution</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for NMDC. collection_id and feature_id together are not always enough, because separate</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">annotation runs or files for the same assembly can reuse a feature_id. In that case</span>

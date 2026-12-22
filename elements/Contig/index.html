@@ -314,20 +314,20 @@
 
       Contig : lineage_was_generated_by
 
-      Contig : member_of
+      Contig : member_of_contig_collections
 
 
 
 
 
-        Contig --&gt; "*" ContigCollection : member_of
+        Contig --&gt; "*" ContigCollection : member_of_contig_collections
         click ContigCollection href "../ContigCollection/"
 
 
 
       Contig : source_files
 
-      Contig : taxonomic_lineage
+      Contig : taxonomic_lineage_names
 
       Contig : topology
 
@@ -379,7 +379,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../member_of/">member_of</a></td>
+<td><a href="../member_of_contig_collections/">member_of_contig_collections</a></td>
 <td>* <br/> <a href="../ContigCollection/">ContigCollection</a></td>
 <td>Contig collections this contig belongs to, for example its isolate genome, or...</td>
 <td>direct</td>
@@ -403,7 +403,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../taxonomic_lineage/">taxonomic_lineage</a></td>
+<td><a href="../taxonomic_lineage_names/">taxonomic_lineage_names</a></td>
 <td>* <br/> <a href="../String/">String</a></td>
 <td>Ranked lineage path, domain to strain, one string per rank</td>
 <td>direct</td>
@@ -423,7 +423,7 @@
 <tr>
 <td><a href="../lineage_was_generated_by/">lineage_was_generated_by</a></td>
 <td>0..1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td>The workflow execution that computed this contig's taxonomic_lineage, lineage...</td>
+<td>The workflow execution that computed this contig's taxonomic_lineage_names, l...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -506,11 +506,11 @@
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">slots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contig_id</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">member_of</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">member_of_contig_collections</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">length_bp</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">topology</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">translation_table</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage_names</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lineage_confidence</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lineage_gene_count</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lineage_was_generated_by</span>
@@ -540,8 +540,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contig</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">member_of</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">member_of</span>
+<span class="w">  </span><span class="nt">member_of_contig_collections</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">member_of_contig_collections</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contig collections this contig belongs to, for example its isolate</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">genome, or both its assembly and its MAG bin.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Member of</span>
@@ -551,7 +551,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">so the bin's own was_generated_by names that workflow rather than the assembly.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:member_of</span>
+<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:member_of_contig_collections</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contig</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contig</span>
@@ -599,8 +599,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">integer</span>
 <span class="w">    </span><span class="nt">minimum_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">    </span><span class="nt">maximum_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">33</span>
-<span class="w">  </span><span class="nt">taxonomic_lineage</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage</span>
+<span class="w">  </span><span class="nt">taxonomic_lineage_names</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage_names</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ranked lineage path, domain to strain, one string per rank.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Taxonomic lineage</span>
 <span class="w">    </span><span class="nt">notes</span><span class="p">:</span>
@@ -617,7 +617,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">at different depths, 2 ranks versus 8.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:taxonomic_lineage</span>
+<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:taxonomic_lineage_names</span>
 <span class="w">    </span><span class="nt">list_elements_ordered</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contig</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -629,7 +629,7 @@
 <span class="w">  </span><span class="nt">lineage_confidence</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lineage_confidence</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fraction of the contig's genes with a taxonomic hit whose lineage</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">agrees with taxonomic_lineage.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">agrees with taxonomic_lineage_names.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Lineage confidence</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Third column of the scaffold lineage file (prefix_scaffold_lineage.tsv) from</span>
@@ -639,8 +639,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">version 5.3.0, the version NMDC's workflow image installs).</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In NMDC files the value is per scaffold. Nearly every scaffold in NMDC metagenome</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assemblies is a single contig.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage is the most specific rank at which at least 51% of those genes</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">agree, or at least 3 genes when the contig has 4 to 9.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage_names is the most specific rank at which at least 51% of those</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">genes agree, or at least 3 genes when the contig has 4 to 9.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Read it with lineage_gene_count. A short contig often has one gene with a hit,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and then the value is 1.0.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
@@ -670,7 +670,7 @@
 <span class="w">    </span><span class="nt">minimum_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">lineage_was_generated_by</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lineage_was_generated_by</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The workflow execution that computed this contig's taxonomic_lineage,</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The workflow execution that computed this contig's taxonomic_lineage_names,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">lineage_confidence and lineage_gene_count.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Lineage was generated by</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>

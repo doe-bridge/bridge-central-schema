@@ -826,7 +826,7 @@
 <td>What kind of contig collection this is</td>
 </tr>
 <tr>
-<td><a href="comment/">comment</a></td>
+<td><a href="comments/">comments</a></td>
 <td>Freeform text providing extra information about this credit metadata</td>
 </tr>
 <tr>
@@ -838,8 +838,8 @@
 <td>How the true value relates to numeric_value, for values reported as above or ...</td>
 </tr>
 <tr>
-<td><a href="content_url/">content_url</a></td>
-<td>The URL of the content of the resource</td>
+<td><a href="content_urls/">content_urls</a></td>
+<td>The URLs of the content of the resource</td>
 </tr>
 <tr>
 <td><a href="contig_id/">contig_id</a></td>
@@ -862,7 +862,7 @@
 <td>The version of the credit metadata schema used</td>
 </tr>
 <tr>
-<td><a href="credit_metadata_source/">credit_metadata_source</a></td>
+<td><a href="credit_metadata_sources/">credit_metadata_sources</a></td>
 <td>Information about where the credit metadata was sourced from</td>
 </tr>
 <tr>
@@ -874,11 +874,11 @@
 <td>The date associated with the event</td>
 </tr>
 <tr>
-<td><a href="dbxref/">dbxref</a></td>
+<td><a href="dbxrefs/">dbxrefs</a></td>
 <td>GFF3 Dbxref values, db:id references to records in other databases, in source...</td>
 </tr>
 <tr>
-<td><a href="derived_from/">derived_from</a></td>
+<td><a href="derived_from_samples/">derived_from_samples</a></td>
 <td>The samples this sample was taken or made from, such as the scoop of mud a si...</td>
 </tr>
 <tr>
@@ -950,7 +950,7 @@
 <td>The funder for the grant or award</td>
 </tr>
 <tr>
-<td><a href="funding/">funding</a></td>
+<td><a href="funding_references/">funding_references</a></td>
 <td>Funding sources for the resource</td>
 </tr>
 <tr>
@@ -986,12 +986,12 @@
 <td>The credit metadata associated with the resource</td>
 </tr>
 <tr>
-<td><a href="has_input/">has_input</a></td>
-<td>The entity input to the process</td>
+<td><a href="has_inputs/">has_inputs</a></td>
+<td>The entities input to the process</td>
 </tr>
 <tr>
-<td><a href="has_output/">has_output</a></td>
-<td>The output produced by the process</td>
+<td><a href="has_outputs/">has_outputs</a></td>
+<td>The outputs produced by the process</td>
 </tr>
 <tr>
 <td><a href="id/">id</a></td>
@@ -1047,7 +1047,7 @@
 </tr>
 <tr>
 <td><a href="lineage_was_generated_by/">lineage_was_generated_by</a></td>
-<td>The workflow execution that computed this contig's taxonomic_lineage, lineage...</td>
+<td>The workflow execution that computed this contig's taxonomic_lineage_names, l...</td>
 </tr>
 <tr>
 <td><a href="location/">location</a></td>
@@ -1098,7 +1098,7 @@
 <td>How the value was obtained: a protocol name, a method reference, or the sourc...</td>
 </tr>
 <tr>
-<td><a href="member_of/">member_of</a></td>
+<td><a href="member_of_contig_collections/">member_of_contig_collections</a></td>
 <td>Contig collections this contig belongs to, for example its isolate genome, or...</td>
 </tr>
 <tr>
@@ -1122,7 +1122,7 @@
 <td>The kind of name, from the name class field of names</td>
 </tr>
 <tr>
-<td><a href="note/">note</a></td>
+<td><a href="notes/">notes</a></td>
 <td>GFF3 Note values, free-text remarks about the feature, in source order</td>
 </tr>
 <tr>
@@ -1146,7 +1146,7 @@
 <td>When the property was observed, in ISO 8601 at whatever resolution the source...</td>
 </tr>
 <tr>
-<td><a href="ontology_term/">ontology_term</a></td>
+<td><a href="ontology_terms/">ontology_terms</a></td>
 <td>GFF3 Ontology_term values, ontology term CURIEs such as GO:0003677, in source...</td>
 </tr>
 <tr>
@@ -1158,10 +1158,6 @@
 <td>The Research Organization Registry identifier of the organization,  or a Digi...</td>
 </tr>
 <tr>
-<td><a href="parent/">parent</a></td>
-<td>GFF3 column-9 Parent tag(s)</td>
-</tr>
-<tr>
 <td><a href="parent_physical_feature/">parent_physical_feature</a></td>
 <td>A physical feature at the organizational level above this one, such as the pl...</td>
 </tr>
@@ -1170,8 +1166,12 @@
 <td>The taxon one rank up that this taxon belongs to: Populus trichocarpa's paren...</td>
 </tr>
 <tr>
-<td><a href="part_of/">part_of</a></td>
-<td>The larger initiative, investigation, or campaign this research project is pa...</td>
+<td><a href="parents/">parents</a></td>
+<td>GFF3 column-9 Parent tag(s)</td>
+</tr>
+<tr>
+<td><a href="part_of_projects/">part_of_projects</a></td>
+<td>The larger initiatives, investigations, or campaigns this research project is...</td>
 </tr>
 <tr>
 <td><a href="parts/">parts</a></td>
@@ -1194,8 +1194,8 @@
 <td>The 1-based position of the first base of reference_allele on the chromosome:...</td>
 </tr>
 <tr>
-<td><a href="process_category/">process_category</a></td>
-<td>A label representing the type of process if it falls into a commonly used cat...</td>
+<td><a href="process_categories/">process_categories</a></td>
+<td>Labels representing the type of process if it falls into commonly used catego...</td>
 </tr>
 <tr>
 <td><a href="process_details/">process_details</a></td>
@@ -1382,7 +1382,7 @@
 <td>The rank of the taxon, from the fixed vocabulary NCBI uses in the rank field ...</td>
 </tr>
 <tr>
-<td><a href="taxonomic_lineage/">taxonomic_lineage</a></td>
+<td><a href="taxonomic_lineage_names/">taxonomic_lineage_names</a></td>
 <td>Ranked lineage path, domain to strain, one string per rank</td>
 </tr>
 <tr>

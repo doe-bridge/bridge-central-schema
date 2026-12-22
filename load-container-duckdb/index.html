@@ -489,7 +489,7 @@
 <p>A query file goes with the example of the same name. No example on main has one yet. The DuckDB files stay after a run, so their tables can be queried with duckdb in Python. <code>examples/output/</code> is ignored by git.</p>
 <h2 id="refused-rows">Refused rows</h2>
 <p>Primary and foreign keys are kept, so DuckDB refuses a row that breaks one. The loader reports every refused row with the database's error. <code>uv run python -m ber_central_schema.load_container_duckdb build</code> exits with status 1 when a row was refused, unless <code>--allow-refused</code> is given. <code>just build-example-duckdb</code> gives it, so the other examples are still built and queried.</p>
-<p>Two current examples have refused rows, because a <code>derived_from</code> value names a sample that is not in the file, so the row for that link breaks the foreign key to <code>Sample</code>:</p>
+<p>Two current examples have refused rows, because a <code>derived_from_samples</code> value names a sample that is not in the file, so the row for that link breaks the foreign key to <code>Sample</code>:</p>
 <ul>
 <li><code>Database-attribute-sample-sheet.yaml</code></li>
 <li><code>Database-sample-processing.yaml</code></li>

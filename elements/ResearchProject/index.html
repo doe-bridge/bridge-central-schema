@@ -344,13 +344,13 @@
 
       ResearchProject : name
 
-      ResearchProject : part_of
+      ResearchProject : part_of_projects
 
 
 
 
 
-        ResearchProject --&gt; "*" ResearchProject : part_of
+        ResearchProject --&gt; "*" ResearchProject : part_of_projects
         click ResearchProject href "../ResearchProject/"
 
 
@@ -395,9 +395,9 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../part_of/">part_of</a></td>
+<td><a href="../part_of_projects/">part_of_projects</a></td>
 <td>* <br/> <a href="./">ResearchProject</a></td>
-<td>The larger initiative, investigation, or campaign this research project is pa...</td>
+<td>The larger initiatives, investigations, or campaigns this research project is...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -427,7 +427,7 @@
 <tbody>
 <tr>
 <td><a href="./">ResearchProject</a></td>
-<td><a href="../part_of/">part_of</a></td>
+<td><a href="../part_of_projects/">part_of_projects</a></td>
 <td>range</td>
 <td><a href="./">ResearchProject</a></td>
 </tr>
@@ -508,7 +508,7 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">websites</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part_of</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part_of_projects</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">associated_products</span>
 </code></pre></div>
 </details>
@@ -594,10 +594,10 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ResearchProject</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uri</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">part_of</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part_of</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The larger initiative, investigation, or campaign this research project</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is part of.</span>
+<span class="w">  </span><span class="nt">part_of_projects</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part_of_projects</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The larger initiatives, investigations, or campaigns this research</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">project is part of.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmdc:part_of</span>

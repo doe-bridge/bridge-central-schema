@@ -330,7 +330,7 @@
 
       ContigCollection : source_files
 
-      ContigCollection : taxonomic_lineage
+      ContigCollection : taxonomic_lineage_names
 
       ContigCollection : was_generated_by
 
@@ -381,7 +381,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../taxonomic_lineage/">taxonomic_lineage</a></td>
+<td><a href="../taxonomic_lineage_names/">taxonomic_lineage_names</a></td>
 <td>* <br/> <a href="../String/">String</a></td>
 <td>Ranked lineage path, domain to strain, one string per rank</td>
 <td>direct</td>
@@ -413,7 +413,7 @@
 <tbody>
 <tr>
 <td><a href="../Contig/">Contig</a></td>
-<td><a href="../member_of/">member_of</a></td>
+<td><a href="../member_of_contig_collections/">member_of_contig_collections</a></td>
 <td>range</td>
 <td><a href="./">ContigCollection</a></td>
 </tr>
@@ -477,7 +477,7 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">collection_id</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">collection_type</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">display_name</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage_names</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">was_generated_by</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_files</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
@@ -561,8 +561,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ContigCollection</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequenceFeature</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">taxonomic_lineage</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage</span>
+<span class="w">  </span><span class="nt">taxonomic_lineage_names</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">taxonomic_lineage_names</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ranked lineage path, domain to strain, one string per rank.</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Taxonomic lineage</span>
 <span class="w">    </span><span class="nt">notes</span><span class="p">:</span>
@@ -579,7 +579,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">at different depths, 2 ranks versus 8.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:taxonomic_lineage</span>
+<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge_central_schema:taxonomic_lineage_names</span>
 <span class="w">    </span><span class="nt">list_elements_ordered</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ContigCollection</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>

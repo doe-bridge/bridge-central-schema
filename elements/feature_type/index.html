@@ -561,10 +561,10 @@
 <h2 id="notes">Notes</h2>
 <ul>
 <li>Named feature_type, as in nmdc-schema, so that the slot name type stays free for the class of a record (nmdc-schema's type has slot_uri rdf:type).</li>
-<li>Every row holds a Sequence Ontology term here, never a database accession. A hit against an HMM such as Pfam, COG, SUPFAM or CATH is protein_hmm_match (SO:0001831). An assignment from a sequence search such as a KEGG ortholog from LAST is protein_match (SO:0000349). The accession the row matched goes in target_id when the row has target positions, and in dbxref when it does not. An EC number goes in ontology_term.</li>
-<li>Converters move accessions out of this column because real files put them here. Measured 2026-09-11, 7 of 14 real NMDC GFF file types put a bare database accession in GFF3 column 3 (Pfam, COG, TIGRFAM, SMART, and others), and NMDC's ko_ec GFF packs two (KO:K00059__EC:1.1.1.100). The converter writes the KO to dbxref and the EC number to ontology_term.</li>
+<li>Every row holds a Sequence Ontology term here, never a database accession. A hit against an HMM such as Pfam, COG, SUPFAM or CATH is protein_hmm_match (SO:0001831). An assignment from a sequence search such as a KEGG ortholog from LAST is protein_match (SO:0000349). The accession the row matched goes in target_id when the row has target positions, and in dbxrefs when it does not. An EC number goes in ontology_terms.</li>
+<li>Converters move accessions out of this column because real files put them here. Measured 2026-09-11, 7 of 14 real NMDC GFF file types put a bare database accession in GFF3 column 3 (Pfam, COG, TIGRFAM, SMART, and others), and NMDC's ko_ec GFF packs two (KO:K00059__EC:1.1.1.100). The converter writes the KO to dbxrefs and the EC number to ontology_terms.</li>
 <li>Range left as a plain string rather than an enum of Sequence Ontology terms, because GenBank feature keys arrive here too. Where the Sequence Ontology gives a key as an INSDC_feature synonym of one term, the converter writes that term (rep_origin is origin_of_replication, source is sequence_source, variation is sequence_alteration). misc_feature is an INSDC_feature synonym of five terms, so it stays misc_feature.</li>
-<li>Confirmed 2026-09-18, a real RFAM/INFERNAL ncRNA hit used the generic term misc_feature here and put its Rfam covariance model accession in a lowercase model/accession attribute pair. The Rfam accession goes in dbxref as a CURIE (rfam:RF02005).</li>
+<li>Confirmed 2026-09-18, a real RFAM/INFERNAL ncRNA hit used the generic term misc_feature here and put its Rfam covariance model accession in a lowercase model/accession attribute pair. The Rfam accession goes in dbxrefs as a CURIE (rfam:RF02005).</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -611,12 +611,12 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">against an HMM such as Pfam, COG, SUPFAM or CATH is protein_hmm_match (SO:0001831).</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">An assignment from a sequence search such as a KEGG ortholog from LAST is protein_match</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">(SO:0000349). The accession the row matched goes in target_id when the row has target</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">positions, and in dbxref when it does not. An EC number goes in ontology_term.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">positions, and in dbxrefs when it does not. An EC number goes in ontology_terms.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Converters move accessions out of this column because real files put them here.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Measured 2026-09-11, 7 of 14 real NMDC GFF file types put a bare database accession</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in GFF3 column 3 (Pfam, COG, TIGRFAM, SMART, and others), and NMDC's ko_ec GFF packs</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">two (KO:K00059__EC:1.1.1.100). The converter writes the KO to dbxref and the EC</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">number to ontology_term.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">two (KO:K00059__EC:1.1.1.100). The converter writes the KO to dbxrefs and the EC</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">number to ontology_terms.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Range left as a plain string rather than an enum of Sequence Ontology terms, because</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">GenBank feature keys arrive here too. Where the Sequence Ontology gives a key as</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an INSDC_feature synonym of one term, the converter writes that term (rep_origin</span>
@@ -624,7 +624,7 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">misc_feature is an INSDC_feature synonym of five terms, so it stays misc_feature.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Confirmed 2026-09-18, a real RFAM/INFERNAL ncRNA hit used the generic term misc_feature</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">here and put its Rfam covariance model accession in a lowercase model/accession</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">attribute pair. The Rfam accession goes in dbxref as a CURIE (rfam:RF02005).</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">attribute pair. The Rfam accession goes in dbxrefs as a CURIE (rfam:RF02005).</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">exact_mappings</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gff3:type</span>

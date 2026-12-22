@@ -338,13 +338,13 @@
       Thing &lt;|-- Sample
         click Thing href "../Thing/"
 
-      Sample : derived_from
+      Sample : derived_from_samples
 
 
 
 
 
-        Sample --&gt; "*" Sample : derived_from
+        Sample --&gt; "*" Sample : derived_from_samples
         click Sample href "../Sample/"
 
 
@@ -389,7 +389,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../derived_from/">derived_from</a></td>
+<td><a href="../derived_from_samples/">derived_from_samples</a></td>
 <td>* <br/> <a href="./">Sample</a></td>
 <td>The samples this sample was taken or made from, such as the scoop of mud a si...</td>
 <td>direct</td>
@@ -421,7 +421,7 @@
 <tbody>
 <tr>
 <td><a href="./">Sample</a></td>
-<td><a href="../derived_from/">derived_from</a></td>
+<td><a href="../derived_from_samples/">derived_from_samples</a></td>
 <td>range</td>
 <td><a href="./">Sample</a></td>
 </tr>
@@ -521,7 +521,7 @@
 <span class="nt">slots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived_from</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived_from_samples</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sample_of</span>
 </code></pre></div>
 </details>
@@ -606,8 +606,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ResearchProject</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">derived_from</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived_from</span>
+<span class="w">  </span><span class="nt">derived_from_samples</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived_from_samples</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The samples this sample was taken or made from, such as the scoop</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of mud a silt fraction was separated from, or the cores pooled into a composite.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
