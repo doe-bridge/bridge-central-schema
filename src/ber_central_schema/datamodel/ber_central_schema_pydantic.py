@@ -1604,7 +1604,9 @@ class Sample(Measurable, Identified, Thing):
     treatment_group: Optional[str] = Field(default=None, description="""The treatment group a record belongs to. For a TreatmentGroupFactorValueAssociation, the group whose recipe it itemizes. For a Sample, the arm the sample was assigned to.""", json_schema_extra = { "linkml_meta": {'comments': ['Optional on Sample: samples in an observational experiment have '
                       'none. When a sample has one and both the group and the sample '
                       'state an experiment, they must name the same one. A container '
-                      'query checks that, because the schema cannot.'],
+                      'query checks that, because the schema cannot: '
+                      'test_sample_and_its_treatment_group_name_the_same_experiment in '
+                      'tests/test_database.py.'],
          'domain_of': ['Sample', 'TreatmentGroupFactorValueAssociation'],
          'structured_aliases': [{'literal_form': 'assigned group',
                                  'predicate': 'EXACT_SYNONYM'},
@@ -3856,8 +3858,16 @@ class Experiment(Identified, Thing):
     growth_facility: Optional[str] = Field(default=None, description="""Where the work was done: a field site, a greenhouse, a growth chamber, or a laboratory, with the facility named when it has a name.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['ppeo:growth_facility'],
          'comments': ['MIAPPE: growth facility.'],
          'domain_of': ['Experiment']} })
-    start_date: Optional[str] = Field(default=None, description="""When the experiment started, in ISO 8601 at whatever resolution the source gives: a year (2022), a month (2022-08), or a date (2022-08-09).""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:startDate'], 'domain_of': ['Experiment']} })
-    end_date: Optional[str] = Field(default=None, description="""When the experiment ended, in ISO 8601 at whatever resolution the source gives. Leave out while the experiment is running.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:endDate'], 'domain_of': ['Experiment']} })
+    start_date: Optional[str] = Field(default=None, description="""When the experiment started, in ISO 8601 at whatever resolution the source gives: a year (2022), a month (2022-08), or a date (2022-08-09).""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:startDate'],
+         'comments': ['The PartialDateTime range rejects free text such as "next '
+                      'spring"; Experiment-start-date-not-iso.yaml in '
+                      'tests/data/invalid is the counter-example.'],
+         'domain_of': ['Experiment']} })
+    end_date: Optional[str] = Field(default=None, description="""When the experiment ended, in ISO 8601 at whatever resolution the source gives. Leave out while the experiment is running.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:endDate'],
+         'comments': ['The PartialDateTime range rejects free text such as "next '
+                      'spring"; Experiment-end-date-not-iso.yaml in tests/data/invalid '
+                      'is the counter-example.'],
+         'domain_of': ['Experiment']} })
     associated_datasets: Optional[list[str]] = Field(default=None, description="""Ids of the datasets this experiment produced, such as DOIs or repository accessions.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:dataset'],
          'comments': ['Becomes a Dataset reference when that class lands (PR'],
          'domain_of': ['Experiment']} })
@@ -4160,7 +4170,9 @@ class TreatmentGroupFactorValueAssociation(Thing):
     treatment_group: str = Field(default=..., description="""The treatment group a record belongs to. For a TreatmentGroupFactorValueAssociation, the group whose recipe it itemizes. For a Sample, the arm the sample was assigned to.""", json_schema_extra = { "linkml_meta": {'comments': ['Optional on Sample: samples in an observational experiment have '
                       'none. When a sample has one and both the group and the sample '
                       'state an experiment, they must name the same one. A container '
-                      'query checks that, because the schema cannot.'],
+                      'query checks that, because the schema cannot: '
+                      'test_sample_and_its_treatment_group_name_the_same_experiment in '
+                      'tests/test_database.py.'],
          'domain_of': ['Sample', 'TreatmentGroupFactorValueAssociation'],
          'structured_aliases': [{'literal_form': 'assigned group',
                                  'predicate': 'EXACT_SYNONYM'},

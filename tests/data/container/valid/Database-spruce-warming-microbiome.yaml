@@ -76,9 +76,10 @@ experimental_factor_rows:
 
 treatment_group_rows:
   - id: example:group-spruce-plus-0
-    name: "+0 C above ambient"
+    name: "+0 C above ambient (control)"
     description: >-
-      Samples whose source states only the +0 warming level.
+      The no-treatment control arm: samples whose source states only the
+      +0 warming level.
     part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
   - id: example:group-spruce-plus-4-5
     name: "+4.5 C above ambient"

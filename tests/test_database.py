@@ -279,6 +279,28 @@ def test_valid_container_rows_are_existing_examples(path):
             assert row in known, f"{slot} row is not in tests/data/valid: {row}"
 
 
+def test_sample_and_its_treatment_group_name_the_same_experiment():
+    """The treatment_group slot comment in experimental_design.yaml promises
+    this container query: when a sample and its treatment group both state an
+    experiment, they must name the same one, because the schema cannot say so."""
+    checked = 0
+    for path in VALID_CONTAINER_FILES:
+        document = yaml.safe_load(path.read_text())
+        group_experiments = {
+            g["id"]: g.get("part_of_experiment") for g in document.get("treatment_group_rows") or []
+        }
+        for sample in document.get("sample_rows") or []:
+            if sample.get("treatment_group") is None:
+                continue
+            group_experiment = group_experiments.get(sample["treatment_group"])
+            sample_experiment = sample.get("part_of_experiment")
+            if group_experiment is None or sample_experiment is None:
+                continue
+            checked += 1
+            assert sample_experiment == group_experiment, (path.name, sample["id"])
+    assert checked, "No valid Database example has a sample and group that both state an experiment"
+
+
 def test_valid_container_measurement_targets_a_sample_in_the_file():
     for path in VALID_CONTAINER_FILES:
         document = yaml.safe_load(path.read_text())

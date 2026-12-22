@@ -2052,8 +2052,8 @@ class Experiment(Thing):
     part_of_project: Optional[Union[str, URIorCURIE]] = None
     design_description: Optional[str] = None
     growth_facility: Optional[str] = None
-    start_date: Optional[str] = None
-    end_date: Optional[str] = None
+    start_date: Optional[Union[str, PartialDateTime]] = None
+    end_date: Optional[Union[str, PartialDateTime]] = None
     associated_datasets: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -2077,11 +2077,11 @@ class Experiment(Thing):
         if self.growth_facility is not None and not isinstance(self.growth_facility, str):
             self.growth_facility = str(self.growth_facility)
 
-        if self.start_date is not None and not isinstance(self.start_date, str):
-            self.start_date = str(self.start_date)
+        if self.start_date is not None and not isinstance(self.start_date, PartialDateTime):
+            self.start_date = PartialDateTime(self.start_date)
 
-        if self.end_date is not None and not isinstance(self.end_date, str):
-            self.end_date = str(self.end_date)
+        if self.end_date is not None and not isinstance(self.end_date, PartialDateTime):
+            self.end_date = PartialDateTime(self.end_date)
 
         if not isinstance(self.associated_datasets, list):
             self.associated_datasets = [self.associated_datasets] if self.associated_datasets is not None else []
@@ -4278,10 +4278,10 @@ slots.growth_facility = Slot(uri=BRIDGE_CENTRAL_SCHEMA.growth_facility, name="gr
                    model_uri=BRIDGE_CENTRAL_SCHEMA.growth_facility, domain=None, range=Optional[str])
 
 slots.start_date = Slot(uri=BRIDGE_CENTRAL_SCHEMA.start_date, name="start_date", curie=BRIDGE_CENTRAL_SCHEMA.curie('start_date'),
-                   model_uri=BRIDGE_CENTRAL_SCHEMA.start_date, domain=None, range=Optional[str])
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.start_date, domain=None, range=Optional[Union[str, PartialDateTime]])
 
 slots.end_date = Slot(uri=BRIDGE_CENTRAL_SCHEMA.end_date, name="end_date", curie=BRIDGE_CENTRAL_SCHEMA.curie('end_date'),
-                   model_uri=BRIDGE_CENTRAL_SCHEMA.end_date, domain=None, range=Optional[str])
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.end_date, domain=None, range=Optional[Union[str, PartialDateTime]])
 
 slots.associated_datasets = Slot(uri=BRIDGE_CENTRAL_SCHEMA.associated_datasets, name="associated_datasets", curie=BRIDGE_CENTRAL_SCHEMA.curie('associated_datasets'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.associated_datasets, domain=None, range=Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]])
