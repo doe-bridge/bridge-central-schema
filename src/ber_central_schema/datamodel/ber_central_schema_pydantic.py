@@ -91,7 +91,8 @@ linkml_meta = LinkMLMeta({'comments': ['Root classes and mixins (Thing, Identifi
                  'ber_feature_model',
                  'research_project',
                  'process',
-                 'dataset'],
+                 'dataset',
+                 'experimental_design'],
      'license': 'Apache-2.0',
      'name': 'ber-central-schema',
      'prefixes': {'CRO': {'prefix_prefix': 'CRO',
@@ -1266,6 +1267,7 @@ class MaterialProcessingEnum(str, Enum):
     mixing = "mixing"
     fractionation = "fractionation"
     filtration = "filtration"
+    cultivation = "cultivation"
 
 
 class DataGenerationEnum(str, Enum):
@@ -1327,7 +1329,10 @@ class Identified(ConfiguredBaseModel):
 
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -1394,7 +1399,14 @@ class Measurement(Thing):
                       'and missing_value_reason say something about that value.',
                       'A source cell that holds several values (for example a width '
                       'and a length) becomes several measurements that share '
-                      'source_record_id and source_field.'],
+                      'source_record_id and source_field.',
+                      'A measurement carries no treatment slot. Treatment is design '
+                      'information about the target, not about the act of measuring, '
+                      "so it lives in the experimental design module: a sample's arm "
+                      'is its treatment_group, and the path from a measurement on a '
+                      'physical feature to its arm is tracked in issue #156. A '
+                      'free-text treatment slot sat here until pull request #155 '
+                      'removed it.'],
          'exactly_one_of': [{'slot_conditions': {'observed_property': {'name': 'observed_property',
                                                                        'required': True}}},
                             {'slot_conditions': {'property_label': {'name': 'property_label',
@@ -1444,7 +1456,8 @@ class Measurement(Thing):
          'domain_of': ['Measurement']} })
     maximum_numeric_value: Optional[float] = Field(default=None, description="""The upper end of a range, or the upper bound of a one-sided value.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_maximum_numeric_value'],
          'domain_of': ['Measurement']} })
-    unit: Optional[str] = Field(default=None, description="""The unit as a UCUM code, written in printable ASCII (for example um, not µm). Leave empty for values without a unit, such as pH. The source's own spelling stays in raw_value. UCUM is a grammar rather than a fixed list, so most units can be written even when no common code exists, and annotations in braces cover counted things ({cells}/g). When a unit cannot be written in UCUM, leave unit empty and keep the source's unit in raw_value. Many units from QUDT (used by ESS-DIVE) carry a UCUM code (qudt:ucumCode) that can go here.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_unit'], 'domain_of': ['Measurement']} })
+    unit: Optional[str] = Field(default=None, description="""The unit as a UCUM code, written in printable ASCII (for example um, not µm). Leave empty for values without a unit, such as pH. The source's own spelling stays in raw_value. UCUM is a grammar rather than a fixed list, so most units can be written even when no common code exists, and annotations in braces cover counted things ({cells}/g). When a unit cannot be written in UCUM, leave unit empty and keep the source's unit in raw_value. Many units from QUDT (used by ESS-DIVE) carry a UCUM code (qudt:ucumCode) that can go here.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_unit'],
+         'domain_of': ['Measurement', 'TreatmentGroupFactorValueAssociation']} })
     unit_basis: Optional[str] = Field(default=None, description="""What the unit is expressed relative to, when the unit alone does not say, such as dry weight. Some bases fit UCUM annotations (mg{C}/L); this slot is for those that do not. Free text until examples settle a vocabulary.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     coded_value: Optional[str] = Field(default=None, description="""A categorical value as a code from an ontology or controlled vocabulary, parsed from raw_value the way numeric_value is parsed for a number, such as METPO:1000615 (mesophilic). The source wording stays in raw_value.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     comparator: Optional[ComparatorEnum] = Field(default=None, description="""How the true value relates to numeric_value, for values reported as above or below a number, such as below a detection limit. When the source gives the limit as a number, record it in numeric_value with a comparator; when it gives no number, use missing_value_reason below_detection_limit instead.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1455,7 +1468,6 @@ class Measurement(Thing):
     value_qualifier: Optional[ValueQualifierEnum] = Field(default=None, description="""A qualifier the source attaches to the value, such as an optimum (optimal growth at 10 MPa).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     missing_value_reason: Optional[MissingValueReasonEnum] = Field(default=None, description="""Why no usable value is present. Sources often write these as text (not determined) or as sentinel numbers (-9999); record the source text in raw_value.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     measurement_method: Optional[str] = Field(default=None, description="""How the value was obtained: a protocol name, a method reference, or the source's companion method field (for example an NMDC ph_meth value).""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:usedProcedure'], 'domain_of': ['Measurement']} })
-    treatment: Optional[str] = Field(default=None, description="""The experimental treatment applied to the target measured, such as a warming or nitrogen addition plot, kept apart from measurement_method because downstream users filter and compare on it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     instrument: Optional[str] = Field(default=None, description="""The instrument or sensor that produced the value.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:madeBySensor'], 'domain_of': ['Measurement']} })
     observed_time: Optional[str] = Field(default=None, description="""When the property was observed, in ISO 8601 at whatever resolution the source gives: a year (2021), a year and month (2021-06), a date (2021-06-15), or a date-time with a UTC offset (2021-06-15T14:30:00-07:00). A time of day must carry an offset; a date or coarser does not.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:phenomenonTime'], 'domain_of': ['Measurement']} })
     observed_start_time: Optional[str] = Field(default=None, description="""The start of the period a value covers, for sources that report a start and an end instead of one time. Same format as observed_time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1534,6 +1546,9 @@ class Sample(Measurable, Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -1546,6 +1561,9 @@ class Sample(Measurable, Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -1575,9 +1593,33 @@ class Sample(Measurable, Identified, Thing):
          'domain_of': ['Sample'],
          'exact_mappings': ['sosa:isSampleOf'],
          'recommended': True} })
+    part_of_experiment: Optional[str] = Field(default=None, description="""The Experiment this record belongs to.""", json_schema_extra = { "linkml_meta": {'comments': ['One slot for both edges. On a TreatmentGroup it is recommended: '
+                      "an arm is one cell of a specific experiment's design, stated "
+                      'whenever the source states one. On a Sample it is the '
+                      "membership edge, and optional: every sample in an experiment's "
+                      'scope carries it, whether or not the sample was assigned to a '
+                      'treatment group, so observational samples connect to their '
+                      'experiment directly.',
+                      'Sources that do not collect information at the experiment grain '
+                      'have no rows in these tables, rather than rows with the slot '
+                      'empty.'],
+         'domain_of': ['Sample', 'TreatmentGroup']} })
+    treatment_group: Optional[str] = Field(default=None, description="""The treatment group a record belongs to. For a TreatmentGroupFactorValueAssociation, the group whose recipe it itemizes. For a Sample, the arm the sample was assigned to.""", json_schema_extra = { "linkml_meta": {'comments': ['Optional on Sample: samples in an observational experiment have '
+                      'none. When a sample has one and both the group and the sample '
+                      'state an experiment, they must name the same one. A container '
+                      'query checks that, because the schema cannot: '
+                      'test_sample_and_its_treatment_group_name_the_same_experiment in '
+                      'tests/test_database.py.'],
+         'domain_of': ['Sample', 'TreatmentGroupFactorValueAssociation'],
+         'structured_aliases': [{'literal_form': 'assigned group',
+                                 'predicate': 'EXACT_SYNONYM'},
+                                {'literal_form': 'arm', 'predicate': 'EXACT_SYNONYM'}]} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -1669,6 +1711,9 @@ class NCBITaxon(Measurable, Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -1682,7 +1727,10 @@ class NCBITaxon(Measurable, Identified, Thing):
          'exact_mappings': ['schema:parentTaxon']} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -1769,6 +1817,9 @@ class Strain(Measurable, Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -1781,6 +1832,9 @@ class Strain(Measurable, Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -1797,7 +1851,10 @@ class Strain(Measurable, Identified, Thing):
          'domain_of': ['Strain', 'Genotype']} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -1849,6 +1906,9 @@ class Genotype(Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -1861,6 +1921,9 @@ class Genotype(Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -1870,7 +1933,10 @@ class Genotype(Identified, Thing):
          'domain_of': ['Strain', 'Genotype']} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -1935,6 +2001,9 @@ class Variant(Measurable, Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -1947,6 +2016,9 @@ class Variant(Measurable, Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -1962,7 +2034,10 @@ class Variant(Measurable, Identified, Thing):
          'examples': [{'value': 'GCA_000002775.3'}, {'value': 'Ptrichocarpa_v4_1'}]} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -1995,6 +2070,9 @@ class TaxonName(Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -2165,6 +2243,9 @@ class PhysicalFeature(Measurable, Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -2178,6 +2259,9 @@ class PhysicalFeature(Measurable, Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -2233,7 +2317,10 @@ class PhysicalFeature(Measurable, Identified, Thing):
     additional_details: Optional[str] = Field(default=None, description="""Additional context about the physical feature.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['essdive_location:notes'], 'domain_of': ['PhysicalFeature']} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['essdive_location:location_id'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
     @field_validator('location_coordinates')
@@ -2450,7 +2537,8 @@ class PhenotypicMeasurement(Measurement):
          'domain_of': ['Measurement']} })
     maximum_numeric_value: Optional[float] = Field(default=None, description="""The upper end of a range, or the upper bound of a one-sided value.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_maximum_numeric_value'],
          'domain_of': ['Measurement']} })
-    unit: Optional[str] = Field(default=None, description="""The unit as a UCUM code, written in printable ASCII (for example um, not µm). Leave empty for values without a unit, such as pH. The source's own spelling stays in raw_value. UCUM is a grammar rather than a fixed list, so most units can be written even when no common code exists, and annotations in braces cover counted things ({cells}/g). When a unit cannot be written in UCUM, leave unit empty and keep the source's unit in raw_value. Many units from QUDT (used by ESS-DIVE) carry a UCUM code (qudt:ucumCode) that can go here.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_unit'], 'domain_of': ['Measurement']} })
+    unit: Optional[str] = Field(default=None, description="""The unit as a UCUM code, written in printable ASCII (for example um, not µm). Leave empty for values without a unit, such as pH. The source's own spelling stays in raw_value. UCUM is a grammar rather than a fixed list, so most units can be written even when no common code exists, and annotations in braces cover counted things ({cells}/g). When a unit cannot be written in UCUM, leave unit empty and keep the source's unit in raw_value. Many units from QUDT (used by ESS-DIVE) carry a UCUM code (qudt:ucumCode) that can go here.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_unit'],
+         'domain_of': ['Measurement', 'TreatmentGroupFactorValueAssociation']} })
     unit_basis: Optional[str] = Field(default=None, description="""What the unit is expressed relative to, when the unit alone does not say, such as dry weight. Some bases fit UCUM annotations (mg{C}/L); this slot is for those that do not. Free text until examples settle a vocabulary.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     coded_value: Optional[str] = Field(default=None, description="""A categorical value as a code from an ontology or controlled vocabulary, parsed from raw_value the way numeric_value is parsed for a number, such as METPO:1000615 (mesophilic). The source wording stays in raw_value.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement'],
          'examples': [{'description': 'increased diameter, a PATO value term, for a '
@@ -2470,7 +2558,6 @@ class PhenotypicMeasurement(Measurement):
     value_qualifier: Optional[ValueQualifierEnum] = Field(default=None, description="""A qualifier the source attaches to the value, such as an optimum (optimal growth at 10 MPa).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     missing_value_reason: Optional[MissingValueReasonEnum] = Field(default=None, description="""Why no usable value is present. Sources often write these as text (not determined) or as sentinel numbers (-9999); record the source text in raw_value.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     measurement_method: Optional[str] = Field(default=None, description="""How the value was obtained: a protocol name, a method reference, or the source's companion method field (for example an NMDC ph_meth value).""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:usedProcedure'], 'domain_of': ['Measurement']} })
-    treatment: Optional[str] = Field(default=None, description="""The experimental treatment applied to the target measured, such as a warming or nitrogen addition plot, kept apart from measurement_method because downstream users filter and compare on it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     instrument: Optional[str] = Field(default=None, description="""The instrument or sensor that produced the value.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:madeBySensor'], 'domain_of': ['Measurement']} })
     observed_time: Optional[str] = Field(default=None, description="""When the property was observed, in ISO 8601 at whatever resolution the source gives: a year (2021), a year and month (2021-06), a date (2021-06-15), or a date-time with a UTC offset (2021-06-15T14:30:00-07:00). A time of day must carry an offset; a date or coarser does not.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['sosa:phenomenonTime'], 'domain_of': ['Measurement']} })
     observed_start_time: Optional[str] = Field(default=None, description="""The start of the period a value covers, for sources that report a start and an end instead of one time. Same format as observed_time.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2528,12 +2615,18 @@ class Actor(Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -2573,12 +2666,18 @@ class Person(Actor):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -2608,6 +2707,9 @@ class Organization(Actor):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -2624,12 +2726,18 @@ class Organization(Actor):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
     @field_validator('organization_id')
@@ -2667,12 +2775,18 @@ class SoftwareAgent(Actor):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -2762,7 +2876,10 @@ class CreditMetadata(Identified):
                    'what they are timestamping on eache class.']} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcm:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -2876,6 +2993,9 @@ class FundingReference(Identified):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -2888,6 +3008,9 @@ class FundingReference(Identified):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -2913,7 +3036,10 @@ class FundingReference(Identified):
          'slot_uri': 'schema:url'} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
     @field_validator('grant_url')
@@ -2963,6 +3089,9 @@ class License(ConfiguredBaseModel):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -2998,6 +3127,9 @@ class PermanentID(Identified):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -3007,7 +3139,10 @@ class PermanentID(Identified):
          'examples': [{'value': 'Raw reads used to generate the assembly.'}]} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcm:PermanentID.id'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -3627,6 +3762,9 @@ class ResearchProject(Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -3639,6 +3777,9 @@ class ResearchProject(Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -3655,8 +3796,443 @@ class ResearchProject(Identified, Thing):
                              'basalt_schema:associated_dois']} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
+
+
+class Experiment(Identified, Thing):
+    """
+    One designed unit of work: a trial, a survey, or one season of a campaign, at one place and time. An Experiment groups the samples studied, the treatment groups that varied its factors, and the datasets produced.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'close_mappings': ['biolink:Study'],
+         'comments': ['MIAPPE and ISA name this grain Study. It is named Experiment '
+                      'here because the funded-unit class ResearchProject was '
+                      'previously named Study, and nmdc:Study maps there.',
+                      'A TreatmentGroup and a Sample both name their experiment in '
+                      'part_of_experiment: recommended on a TreatmentGroup, optional '
+                      'on a Sample.',
+                      'An observational survey is an Experiment whose design varies no '
+                      'factor, so no factor or treatment group rows ever point at it. '
+                      'Most soil microbiome experiments are observational. '
+                      'Experiment-east-river-soil-survey.yaml in tests/data/valid is '
+                      'the worked example.',
+                      'No public registry mints experiment ids, so sources mint their '
+                      'own.'],
+         'exact_mappings': ['ppeo:study'],
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/experimental_design',
+         'mixins': ['Identified'],
+         'related_mappings': ['OBI:0000066'],
+         'structured_aliases': [{'comments': ['The MIAPPE and ISA name for this '
+                                              'grain.'],
+                                 'literal_form': 'study',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'ppeo:study'},
+                                {'literal_form': 'trial',
+                                 'predicate': 'NARROW_SYNONYM'},
+                                {'literal_form': 'field season',
+                                 'predicate': 'NARROW_SYNONYM'},
+                                {'literal_form': 'campaign season',
+                                 'predicate': 'NARROW_SYNONYM'}]})
+
+    id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
+         'close_mappings': ['dcterms:identifier'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a Thing.""", json_schema_extra = { "linkml_meta": {'aliases': ['label', 'title'],
+         'domain_of': ['Sample',
+                       'NCBITaxon',
+                       'Strain',
+                       'Genotype',
+                       'Variant',
+                       'TaxonName',
+                       'PhysicalFeature',
+                       'Actor',
+                       'FundingReference',
+                       'License',
+                       'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
+                       'Process',
+                       'Dataset'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
+                       'Strain',
+                       'Genotype',
+                       'Variant',
+                       'PhysicalFeature',
+                       'Organization',
+                       'FundingReference',
+                       'PermanentID',
+                       'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
+                       'Process',
+                       'Dataset'],
+         'slot_uri': 'schema:description'} })
+    part_of_project: Optional[str] = Field(default=None, description="""The id of the research project or initiative this experiment belongs to.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:isPartOf'],
+         'comments': ['Kept uriorcurie rather than ResearchProject so an experiment '
+                      'can name an external project id, such as an NMDC study, without '
+                      'the file holding a ResearchProject row for it.'],
+         'domain_of': ['Experiment']} })
+    design_description: Optional[str] = Field(default=None, description="""Free-text description of the experimental design: the factors crossed, the number of replicates, the randomization.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['ppeo:experimental_design'],
+         'comments': ['MIAPPE: description of the experimental design.'],
+         'domain_of': ['Experiment']} })
+    growth_facility: Optional[str] = Field(default=None, description="""Where the work was done: a field site, a greenhouse, a growth chamber, or a laboratory, with the facility named when it has a name.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['ppeo:growth_facility'],
+         'comments': ['MIAPPE: growth facility.'],
+         'domain_of': ['Experiment']} })
+    start_date: Optional[str] = Field(default=None, description="""When the experiment started, in ISO 8601 at whatever resolution the source gives: a year (2022), a month (2022-08), or a date (2022-08-09).""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:startDate'],
+         'comments': ['The PartialDateTime range rejects free text such as "next '
+                      'spring"; Experiment-start-date-not-iso.yaml in '
+                      'tests/data/invalid is the counter-example.'],
+         'domain_of': ['Experiment']} })
+    end_date: Optional[str] = Field(default=None, description="""When the experiment ended, in ISO 8601 at whatever resolution the source gives. Leave out while the experiment is running.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:endDate'],
+         'comments': ['The PartialDateTime range rejects free text such as "next '
+                      'spring"; Experiment-end-date-not-iso.yaml in tests/data/invalid '
+                      'is the counter-example.'],
+         'domain_of': ['Experiment']} })
+    associated_datasets: Optional[list[str]] = Field(default=None, description="""Ids of the datasets this experiment produced, such as DOIs or repository accessions.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:dataset'],
+         'comments': ['Becomes a Dataset reference when that class lands (PR'],
+         'domain_of': ['Experiment']} })
+
+
+class ExperimentalFactor(Identified, Thing):
+    """
+    An independent variable that an experiment deliberately varies across its treatment groups, with the intention of affecting what the experiment measures.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'any_of': [{'slot_conditions': {'factor_property': {'name': 'factor_property',
+                                                             'required': True}}},
+                    {'slot_conditions': {'factor_term': {'name': 'factor_term',
+                                                         'required': True}}}],
+         'close_mappings': ['EFO:0000001',
+                            'OBI:0000750',
+                            'NCIT:C164385',
+                            'AGRO:00000341'],
+         'comments': ['Fertilizer dose and pesticide application are the factors of '
+                      'the greenhouse trial example; temperature differential and '
+                      'carbon dioxide regime are the factors of the SPRUCE example.',
+                      'The ISA model defines a factor as "an independent variable '
+                      'manipulated by the experimentalist with the intention to affect '
+                      'biological systems in a way that can be measured by an assay", '
+                      'wording NCIT:C164385 also carries. AGRO adds that "a factor is '
+                      'a general type or category of treatments", whose levels are the '
+                      'treatments.',
+                      'A catalog entry. Each kind of varied thing is named once here, '
+                      'and TreatmentGroupFactorValueAssociation rows point at it, so '
+                      'the term for the factor is recorded once per factor, not once '
+                      'per level.',
+                      'A factor must carry factor_property or factor_term, or both. A '
+                      'name alone anchors the factor to no vocabulary, so nothing can '
+                      'be compared across sources. When neither the BRIDGE property '
+                      'list nor an external ontology covers a factor, the property '
+                      'list grows a term, as carbon dioxide concentration was added '
+                      'for the SPRUCE example.',
+                      'The ontology term is data (factor_term), not an enum meaning, '
+                      'so adding a factor or correcting a term does not need a schema '
+                      'release. The review of pull request #90 found retired and '
+                      'mismatched EO terms in a factor-type enum; a term recorded as '
+                      'data can be fixed in place.',
+                      'What was held constant is not a factor. It is recorded on the '
+                      'process that applied it, through protocol_link and '
+                      'process_details.'],
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/experimental_design',
+         'mixins': ['Identified'],
+         'related_mappings': ['MIXS:0000008'],
+         'structured_aliases': [{'comments': ['The label of the close mappings '
+                                              'EFO:0000001 and AGRO:00000341, of the '
+                                              'related mapping MIXS:0000008, and of '
+                                              'NCIT:C164385 in title case.'],
+                                 'literal_form': 'experimental factor',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'EFO:0000001'},
+                                {'comments': ["The ISA model's name for this content."],
+                                 'literal_form': 'study factor',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'https://isa-specs.readthedocs.io/en/latest/isamodel.html'},
+                                {'literal_form': 'experimental variable',
+                                 'predicate': 'EXACT_SYNONYM'},
+                                {'comments': ['Broader, because not every independent '
+                                              'variable is deliberately varied by an '
+                                              "experiment. OBI's close mapping is "
+                                              'labelled study design independent '
+                                              'variable.'],
+                                 'literal_form': 'independent variable',
+                                 'predicate': 'BROAD_SYNONYM',
+                                 'source': 'OBI:0000750'}]})
+
+    id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
+         'close_mappings': ['dcterms:identifier'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a Thing.""", json_schema_extra = { "linkml_meta": {'aliases': ['label', 'title'],
+         'domain_of': ['Sample',
+                       'NCBITaxon',
+                       'Strain',
+                       'Genotype',
+                       'Variant',
+                       'TaxonName',
+                       'PhysicalFeature',
+                       'Actor',
+                       'FundingReference',
+                       'License',
+                       'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
+                       'Process',
+                       'Dataset'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
+                       'Strain',
+                       'Genotype',
+                       'Variant',
+                       'PhysicalFeature',
+                       'Organization',
+                       'FundingReference',
+                       'PermanentID',
+                       'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
+                       'Process',
+                       'Dataset'],
+         'slot_uri': 'schema:description'} })
+    factor_property: Optional[str] = Field(default=None, description="""The BRIDGE property this factor varies, as a term from the BRIDGE property list.""", json_schema_extra = { "linkml_meta": {'comments': ['The same controlled vocabulary observed_property draws from, so '
+                      'a factor and a measurement of the same quantity share one term. '
+                      'terms/bridge_property.tsv holds the ids, labels and '
+                      'definitions, and mappings/observed_property.sssom.tsv the '
+                      "external mappings. The SPRUCE example's temperature "
+                      'differential factor carries bridge_property:temperature.',
+                      'Recommended rather than required, following the Measurement '
+                      'pattern: the list will not cover every factor, name always '
+                      "carries the factor's label, and factor_term carries an external "
+                      'term when one can be provided.'],
+         'domain_of': ['ExperimentalFactor'],
+         'recommended': True} })
+    factor_term: Optional[str] = Field(default=None, description="""An external ontology term for the factor, when one can be provided.""", json_schema_extra = { "linkml_meta": {'comments': ['PECO exposure terms fit the factors in the examples; MIxS '
+                      'regimen fields and EFO terms fit factors PECO does not cover. '
+                      "The SPRUCE example's carbon dioxide factor has none, because no "
+                      'current PECO term was found for it.',
+                      'Verify the term against its source ontology before a pull '
+                      'request, as AGENTS.md asks. This slot is data, so the term '
+                      'validator does not check it.'],
+         'domain_of': ['ExperimentalFactor'],
+         'structured_aliases': [{'comments': ['The column name in the relational '
+                                              'sketch this module started from.'],
+                                 'literal_form': 'ontology iri',
+                                 'predicate': 'EXACT_SYNONYM'}]} })
+
+    @field_validator('factor_property')
+    def pattern_factor_property(cls, v):
+        pattern=re.compile(r"^bridge_property:[a-z0-9_]+$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid factor_property format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid factor_property format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+
+class TreatmentGroup(Identified, Thing):
+    """
+    One arm of an experiment's design: the complete combination of factor levels that a set of samples shares.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'close_mappings': ['NCIT:C174447'],
+         'comments': ['A sample points at exactly one treatment group. A group applies '
+                      'as many factors as it needs: a group receiving fertilizer and '
+                      'pesticide is one group with two '
+                      'TreatmentGroupFactorValueAssociation rows, never two groups on '
+                      'one sample.',
+                      'An observational experiment has no treatment groups, and its '
+                      'samples leave treatment_group empty. Sample membership in the '
+                      "experiment is the sample's own part_of_experiment, so no "
+                      'catch-all group is minted.',
+                      'A full crossing of two two-level factors is four groups. A '
+                      'design that ran only three of those cells states three groups. '
+                      'The table records which cells were run, and does not require '
+                      'the crossing to be complete.',
+                      'NCIT:C161322 and SIO:000403 define a treatment group as the '
+                      'population that receives the intervention. Here the class is '
+                      'the planned combination that samples point at, so the nearest '
+                      'term is NCIT\'s Study Arm, "a planned pathway assigned to the '
+                      'subject, usually referred to by a name that reflects one or '
+                      'more treatments". The population readings are related '
+                      'mappings.'],
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/experimental_design',
+         'mixins': ['Identified'],
+         'related_mappings': ['NCIT:C161322', 'SIO:000403'],
+         'slot_usage': {'part_of_experiment': {'comments': ['Recommended rather than '
+                                                            'required: an arm is one '
+                                                            'cell of a specific '
+                                                            "experiment's design, but "
+                                                            'some sources, such as '
+                                                            'ESS-DIVE, collect nothing '
+                                                            'at the experiment grain, '
+                                                            'and a group with honest '
+                                                            'factor values beats no '
+                                                            'group. Issue #156 tracks '
+                                                            'what anchors such a '
+                                                            'group, such as a dataset '
+                                                            'edge.'],
+                                               'name': 'part_of_experiment',
+                                               'recommended': True}},
+         'structured_aliases': [{'comments': ['The label of the close mapping '
+                                              'NCIT:C174447, in lower case.'],
+                                 'literal_form': 'study arm',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'NCIT:C174447'},
+                                {'literal_form': 'arm', 'predicate': 'EXACT_SYNONYM'},
+                                {'comments': ['The label of the related mapping '
+                                              'SIO:000403, which reads the group as '
+                                              'the population of subjects rather than '
+                                              'the planned combination. The ISA-API '
+                                              'uses the same words for the groups it '
+                                              'computes from factor values.'],
+                                 'literal_form': 'study group',
+                                 'predicate': 'RELATED_SYNONYM',
+                                 'source': 'SIO:000403'},
+                                {'comments': ['The design-of-experiments name for a '
+                                              'cell of the design.'],
+                                 'literal_form': 'treatment combination',
+                                 'predicate': 'EXACT_SYNONYM'},
+                                {'literal_form': 'design cell',
+                                 'predicate': 'EXACT_SYNONYM'}]})
+
+    id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
+         'close_mappings': ['dcterms:identifier'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
+         'slot_uri': 'schema:identifier'} })
+    name: Optional[str] = Field(default=None, description="""A human-readable name for a Thing.""", json_schema_extra = { "linkml_meta": {'aliases': ['label', 'title'],
+         'domain_of': ['Sample',
+                       'NCBITaxon',
+                       'Strain',
+                       'Genotype',
+                       'Variant',
+                       'TaxonName',
+                       'PhysicalFeature',
+                       'Actor',
+                       'FundingReference',
+                       'License',
+                       'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
+                       'Process',
+                       'Dataset'],
+         'slot_uri': 'schema:name'} })
+    description: Optional[str] = Field(default=None, description="""A human-readable description of a Thing.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample',
+                       'Strain',
+                       'Genotype',
+                       'Variant',
+                       'PhysicalFeature',
+                       'Organization',
+                       'FundingReference',
+                       'PermanentID',
+                       'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
+                       'Process',
+                       'Dataset'],
+         'slot_uri': 'schema:description'} })
+    part_of_experiment: Optional[str] = Field(default=None, description="""The Experiment this record belongs to.""", json_schema_extra = { "linkml_meta": {'comments': ['Recommended rather than required: an arm is one cell of a '
+                      "specific experiment's design, but some sources, such as "
+                      'ESS-DIVE, collect nothing at the experiment grain, and a group '
+                      'with honest factor values beats no group. Issue #156 tracks '
+                      'what anchors such a group, such as a dataset edge.'],
+         'domain_of': ['Sample', 'TreatmentGroup'],
+         'recommended': True} })
+
+
+class TreatmentGroupFactorValueAssociation(Thing):
+    """
+    The level one factor takes in one treatment group.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'close_mappings': ['STATO:0000265'],
+         'comments': ['Fertilizer at 10 grams of NPK and pesticide at 5 millilitres '
+                      "per litre are the two rows of the greenhouse example's combined "
+                      "group: one ingredient of the group's recipe per row.",
+                      'A group states a value for every factor of its experiment, '
+                      'including the zeros. Pesticide 0 on the control group is a '
+                      'stated fact, not a missing row, so a pivot of this table gives '
+                      'the full design matrix with no gaps. The schema cannot enforce '
+                      'that completeness; a container query can. The convention holds '
+                      'only when the design is fully known: a source that states no '
+                      'level for a factor gets no row, because unknown is not zero.',
+                      'STATO defines a factor level as a data item "which corresponds '
+                      'to one of the values assumed by a factor or independent '
+                      'variable manipulated and set by the experimentalist". ISA '
+                      'records the same content as Factor Value columns repeated on '
+                      'every sample row; here the identical combinations are stated '
+                      'once per group.',
+                      'A row is identified by its treatment group and factor together, '
+                      'so it is a Thing without the Identified mixin, like '
+                      'Measurement.'],
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/experimental_design',
+         'slot_usage': {'factor': {'name': 'factor', 'required': True},
+                        'treatment_group': {'name': 'treatment_group',
+                                            'required': True}},
+         'structured_aliases': [{'comments': ['The label of the close mapping '
+                                              'STATO:0000265.'],
+                                 'literal_form': 'factor level',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'STATO:0000265'},
+                                {'comments': ["The ISA model's name for this content."],
+                                 'literal_form': 'factor value',
+                                 'predicate': 'EXACT_SYNONYM',
+                                 'source': 'https://isa-specs.readthedocs.io/en/latest/isamodel.html'}],
+         'unique_keys': {'treatment_group_factor': {'unique_key_name': 'treatment_group_factor',
+                                                    'unique_key_slots': ['treatment_group',
+                                                                         'factor']}}})
+
+    treatment_group: str = Field(default=..., description="""The treatment group a record belongs to. For a TreatmentGroupFactorValueAssociation, the group whose recipe it itemizes. For a Sample, the arm the sample was assigned to.""", json_schema_extra = { "linkml_meta": {'comments': ['Optional on Sample: samples in an observational experiment have '
+                      'none. When a sample has one and both the group and the sample '
+                      'state an experiment, they must name the same one. A container '
+                      'query checks that, because the schema cannot: '
+                      'test_sample_and_its_treatment_group_name_the_same_experiment in '
+                      'tests/test_database.py.'],
+         'domain_of': ['Sample', 'TreatmentGroupFactorValueAssociation'],
+         'structured_aliases': [{'literal_form': 'assigned group',
+                                 'predicate': 'EXACT_SYNONYM'},
+                                {'literal_form': 'arm', 'predicate': 'EXACT_SYNONYM'}]} })
+    factor: str = Field(default=..., description="""The factor whose level this record states.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TreatmentGroupFactorValueAssociation']} })
+    factor_value: str = Field(default=..., description="""The level of the factor as the source wrote it.""", json_schema_extra = { "linkml_meta": {'comments': ['10, 0, none and Elevated CO2 Exposure are factor values in the '
+                      'examples, each as its source wrote it.',
+                      'One text slot for the mockup. Splitting a parsed number and '
+                      'unit from the source text, as Measurement does with raw_value '
+                      'and numeric_value, can follow when real data needs it.'],
+         'domain_of': ['TreatmentGroupFactorValueAssociation']} })
+    unit: Optional[str] = Field(default=None, description="""The unit as a UCUM code, written in printable ASCII (for example um, not µm). Leave empty for values without a unit, such as pH. The source's own spelling stays in raw_value. UCUM is a grammar rather than a fixed list, so most units can be written even when no common code exists, and annotations in braces cover counted things ({cells}/g). When a unit cannot be written in UCUM, leave unit empty and keep the source's unit in raw_value. Many units from QUDT (used by ESS-DIVE) carry a UCUM code (qudt:ucumCode) that can go here.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['nmdc:has_unit'],
+         'domain_of': ['Measurement', 'TreatmentGroupFactorValueAssociation']} })
+
+    @field_validator('unit')
+    def pattern_unit(cls, v):
+        pattern=re.compile(r"^[!-~]+$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid unit format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid unit format: {v}"
+            raise ValueError(err_msg)
+        return v
 
 
 class Process(Identified, Thing):
@@ -3679,6 +4255,9 @@ class Process(Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -3691,6 +4270,9 @@ class Process(Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -3698,9 +4280,26 @@ class Process(Identified, Thing):
     has_outputs: Optional[list[str]] = Field(default=None, description="""The outputs produced by the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_output']} })
     process_categories: Optional[list[str]] = Field(default=None, description="""Labels representing the type of process if it falls into commonly used categories.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process']} })
     process_details: Optional[list[Attribute]] = Field(default=None, description="""Additional details about the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process']} })
+    protocol_link: Optional[str] = Field(default=None, description="""A link to a document describing the protocol used in the process.""", json_schema_extra = { "linkml_meta": {'comments': ['A paper, a protocols.io entry, a lab standard operating '
+                      'procedure, or, for a workflow execution, the workflow '
+                      'definition it ran.',
+                      'Defined on Process rather than one subclass, because data '
+                      'generation runs and workflow executions follow plans too, not '
+                      'only material transformations.',
+                      'A fact written in the plan, the same for every execution, lives '
+                      'behind this link or as process_details on one process that '
+                      'covers them all, such as the growth process of a greenhouse '
+                      'trial. A fact true of one execution is process_details on that '
+                      'execution. What the experiment varied is never either: it is a '
+                      'TreatmentGroupFactorValueAssociation in the experimental design '
+                      'module.'],
+         'domain_of': ['Process']} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -3714,7 +4313,6 @@ class MaterialTransformationProcess(Process):
          'slot_usage': {'process_categories': {'name': 'process_categories',
                                                'range': 'MaterialProcessingEnum'}}})
 
-    protocol_link: Optional[str] = Field(default=None, description="""A link to a document describing the protocol used in the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['MaterialTransformationProcess']} })
     name: Optional[str] = Field(default=None, description="""A human-readable name for a Thing.""", json_schema_extra = { "linkml_meta": {'aliases': ['label', 'title'],
          'domain_of': ['Sample',
                        'NCBITaxon',
@@ -3727,6 +4325,9 @@ class MaterialTransformationProcess(Process):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -3739,6 +4340,9 @@ class MaterialTransformationProcess(Process):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -3746,9 +4350,26 @@ class MaterialTransformationProcess(Process):
     has_outputs: Optional[list[str]] = Field(default=None, description="""The outputs produced by the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_output']} })
     process_categories: Optional[list[MaterialProcessingEnum]] = Field(default=None, description="""Labels representing the type of process if it falls into commonly used categories.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process']} })
     process_details: Optional[list[Attribute]] = Field(default=None, description="""Additional details about the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process']} })
+    protocol_link: Optional[str] = Field(default=None, description="""A link to a document describing the protocol used in the process.""", json_schema_extra = { "linkml_meta": {'comments': ['A paper, a protocols.io entry, a lab standard operating '
+                      'procedure, or, for a workflow execution, the workflow '
+                      'definition it ran.',
+                      'Defined on Process rather than one subclass, because data '
+                      'generation runs and workflow executions follow plans too, not '
+                      'only material transformations.',
+                      'A fact written in the plan, the same for every execution, lives '
+                      'behind this link or as process_details on one process that '
+                      'covers them all, such as the growth process of a greenhouse '
+                      'trial. A fact true of one execution is process_details on that '
+                      'execution. What the experiment varied is never either: it is a '
+                      'TreatmentGroupFactorValueAssociation in the experimental design '
+                      'module.'],
+         'domain_of': ['Process']} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -3776,6 +4397,9 @@ class DataGenerationProcess(Process):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -3788,6 +4412,9 @@ class DataGenerationProcess(Process):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -3795,9 +4422,26 @@ class DataGenerationProcess(Process):
     has_outputs: Optional[list[str]] = Field(default=None, description="""The outputs produced by the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_output']} })
     process_categories: Optional[list[DataGenerationEnum]] = Field(default=None, description="""Labels representing the type of process if it falls into commonly used categories.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process']} })
     process_details: Optional[list[Attribute]] = Field(default=None, description="""Additional details about the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process']} })
+    protocol_link: Optional[str] = Field(default=None, description="""A link to a document describing the protocol used in the process.""", json_schema_extra = { "linkml_meta": {'comments': ['A paper, a protocols.io entry, a lab standard operating '
+                      'procedure, or, for a workflow execution, the workflow '
+                      'definition it ran.',
+                      'Defined on Process rather than one subclass, because data '
+                      'generation runs and workflow executions follow plans too, not '
+                      'only material transformations.',
+                      'A fact written in the plan, the same for every execution, lives '
+                      'behind this link or as process_details on one process that '
+                      'covers them all, such as the growth process of a greenhouse '
+                      'trial. A fact true of one execution is process_details on that '
+                      'execution. What the experiment varied is never either: it is a '
+                      'TreatmentGroupFactorValueAssociation in the experimental design '
+                      'module.'],
+         'domain_of': ['Process']} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -3823,6 +4467,9 @@ class DataTransformationProcess(Process):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -3835,6 +4482,9 @@ class DataTransformationProcess(Process):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:description'} })
@@ -3842,9 +4492,26 @@ class DataTransformationProcess(Process):
     has_outputs: Optional[list[str]] = Field(default=None, description="""The outputs produced by the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process'], 'exact_mappings': ['nmdc:has_output']} })
     process_categories: Optional[list[DataTransformationEnum]] = Field(default=None, description="""Labels representing the type of process if it falls into commonly used categories.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process']} })
     process_details: Optional[list[Attribute]] = Field(default=None, description="""Additional details about the process.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Process']} })
+    protocol_link: Optional[str] = Field(default=None, description="""A link to a document describing the protocol used in the process.""", json_schema_extra = { "linkml_meta": {'comments': ['A paper, a protocols.io entry, a lab standard operating '
+                      'procedure, or, for a workflow execution, the workflow '
+                      'definition it ran.',
+                      'Defined on Process rather than one subclass, because data '
+                      'generation runs and workflow executions follow plans too, not '
+                      'only material transformations.',
+                      'A fact written in the plan, the same for every execution, lives '
+                      'behind this link or as process_details on one process that '
+                      'covers them all, such as the growth process of a greenhouse '
+                      'trial. A fact true of one execution is process_details on that '
+                      'execution. What the experiment varied is never either: it is a '
+                      'TreatmentGroupFactorValueAssociation in the experimental design '
+                      'module.'],
+         'domain_of': ['Process']} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -3913,6 +4580,9 @@ class Dataset(Identified, Thing):
                        'FundingReference',
                        'License',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'slot_uri': 'schema:name'} })
@@ -3926,6 +4596,9 @@ class Dataset(Identified, Thing):
                        'FundingReference',
                        'PermanentID',
                        'ResearchProject',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup',
                        'Process',
                        'Dataset'],
          'recommended': True,
@@ -3951,7 +4624,10 @@ class Dataset(Identified, Thing):
     citation: Optional[str] = Field(default=None, description="""A formatted citation for this dataset itself.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset'], 'slot_uri': 'dcterms:bibliographicCitation'} })
     id: str = Field(default=..., description="""A unique identifier for a Thing. When the data provider does not supply an id, the loader assigns one. That id need not stay the same across loads, but it must be unique within a load so records can be joined.""", json_schema_extra = { "linkml_meta": {'aliases': ['identifier', 'primary key'],
          'close_mappings': ['dcterms:identifier'],
-         'domain_of': ['Identified'],
+         'domain_of': ['Identified',
+                       'Experiment',
+                       'ExperimentalFactor',
+                       'TreatmentGroup'],
          'slot_uri': 'schema:identifier'} })
 
 
@@ -4059,6 +4735,10 @@ AlignmentTarget.model_rebuild()
 FeatureLocation.model_rebuild()
 LocationPart.model_rebuild()
 ResearchProject.model_rebuild()
+Experiment.model_rebuild()
+ExperimentalFactor.model_rebuild()
+TreatmentGroup.model_rebuild()
+TreatmentGroupFactorValueAssociation.model_rebuild()
 Process.model_rebuild()
 MaterialTransformationProcess.model_rebuild()
 DataGenerationProcess.model_rebuild()

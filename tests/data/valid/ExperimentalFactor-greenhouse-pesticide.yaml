@@ -1,0 +1,8 @@
+# Values are made up: the greenhouse fertilizer and pesticide trial used
+# to design this module in the 2026-12-21 discussion of issue #141.
+# PECO:0007167 verified 2026-12-21 against sqlite:obo:peco, label
+# "pesticide exposure".
+id: example:factor-pesticide
+name: pesticide
+description: Pesticide sprayed on the leaves.
+factor_term: PECO:0007167

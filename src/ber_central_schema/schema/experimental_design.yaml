@@ -1,0 +1,529 @@
+---
+id: https://w3id.org/ber-data/bridge-central-schema/experimental_design
+name: experimental_design
+title: BRIDGE Experimental Design Module
+description: >-
+  The experiment and the classes that record its design: the designed
+  unit of work itself (Experiment), the variables it varies
+  (ExperimentalFactor), the arms of the design (TreatmentGroup), and the
+  level of each factor in each arm
+  (TreatmentGroupFactorValueAssociation). A varied chosen value lives
+  here; a value someone observed stays a Measurement; and what was held
+  constant is recorded on the process that applied it, through
+  protocol_link and process_details in the Process module.
+license: Apache-2.0
+comments:
+  - >-
+    Mocked up 2026-12-21 from the treatment-group modeling discussion
+    around issue #141 and pull requests #89 and #90. The classes follow
+    the ISA model's split: a factor is only what the experiment varies,
+    never what it held constant. ISA's names map as Study Factor to
+    ExperimentalFactor, the ISA-API's computed study group to
+    TreatmentGroup, and Factor Value to
+    TreatmentGroupFactorValueAssociation.
+  - >-
+    ISA attaches factor values to each sample row. Here the identical
+    combinations are normalized into one TreatmentGroup row that samples
+    point at, so a design is stated once however many samples share it.
+  - >-
+    The word condition is not used in class names. In lab usage, growth
+    conditions are individual parameters, such as a temperature or a light
+    regimen, while in the relational sketch this module started from,
+    EXPERIMENT_CONDITION meant the whole bundle of factor levels. The same
+    word for both granularities invites misreading.
+  - >-
+    This module answers issue #141 for chosen values: a varied chosen
+    value is a TreatmentGroupFactorValueAssociation, and Measurement
+    keeps only observed values. A held chosen value, such as a
+    greenhouse set to 25 Celsius, is recorded on the process that
+    applied it: the plan behind protocol_link, and any stated settings
+    as process_details rows on that process. The greenhouse's logged
+    26.3 Celsius stays a Measurement on the sample or the plot.
+    Experiment does not need the Measurable mixin for any of these.
+  - >-
+    The Experiment class is ported from pull request #89, which closed
+    in favor of this module. Its slots are unchanged; its Measurable
+    mixin was dropped, because held settings ride on the process that
+    applied them, as the previous comment says.
+  - >-
+    No class for held settings is minted until a dataset needs its
+    settings queried rather than read. NMDC's precedent for that day is
+    its Configuration classes (MassSpectrometryConfiguration,
+    ChromatographyConfiguration): typed parameter records shared by many
+    process executions, each pointing at a thin Protocol document
+    record, not parameters inside the protocol itself.
+see_also:
+  - https://github.com/doe-bridge/bridge-central-schema/issues/141
+  - https://github.com/doe-bridge/bridge-central-schema/pull/89
+  - https://github.com/doe-bridge/bridge-central-schema/pull/90
+  - https://isa-specs.readthedocs.io/en/latest/isamodel.html
+  - http://purl.obolibrary.org/obo/IAO_0000140
+  - http://purl.obolibrary.org/obo/IAO_0000109
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  # Mapping prefixes. Every mapped id below was read on OLS 2026-12-21
+  # and its label and definition checked against the class, as AGENTS.md
+  # asks for ids the term validator does not cover.
+  EFO: "http://www.ebi.ac.uk/efo/EFO_"
+  OBI: http://purl.obolibrary.org/obo/OBI_
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  AGRO: http://purl.obolibrary.org/obo/AGRO_
+  STATO: http://purl.obolibrary.org/obo/STATO_
+  SIO: http://semanticscience.org/resource/SIO_
+  MIXS: https://w3id.org/mixs/
+  # biolink:Study and the schema ids were read from the published Biolink
+  # model and schema.org 2026-12-22.
+  biolink: https://w3id.org/biolink/vocab/
+  # PPEO is the OWL rendering of MIAPPE, so ppeo mappings carry MIAPPE
+  # names. Read from the OWL source behind purl.org/ppeo 2026-12-22.
+  ppeo: http://purl.org/ppeo/PPEO.owl#
+  schema: http://schema.org/
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+  - measurements
+
+classes:
+
+  Experiment:
+    is_a: Thing
+    mixins:
+      - Identified
+    description: >-
+      One designed unit of work: a trial, a survey, or one season of a
+      campaign, at one place and time. An Experiment groups the samples
+      studied, the treatment groups that varied its factors, and the
+      datasets produced.
+    comments:
+      - >-
+        MIAPPE and ISA name this grain Study. It is named Experiment here
+        because the funded-unit class ResearchProject was previously named
+        Study, and nmdc:Study maps there.
+      - >-
+        A TreatmentGroup and a Sample both name their experiment in
+        part_of_experiment: recommended on a TreatmentGroup, optional on
+        a Sample.
+      - >-
+        An observational survey is an Experiment whose design varies no
+        factor, so no factor or treatment group rows ever point at it.
+        Most soil microbiome experiments are observational.
+        Experiment-east-river-soil-survey.yaml in tests/data/valid is
+        the worked example.
+      - >-
+        No public registry mints experiment ids, so sources mint their
+        own.
+    exact_mappings:
+      - ppeo:study
+    close_mappings:
+      - biolink:Study
+    related_mappings:
+      - OBI:0000066
+    structured_aliases:
+      - literal_form: study
+        predicate: EXACT_SYNONYM
+        source: ppeo:study
+        comments:
+          - The MIAPPE and ISA name for this grain.
+      - literal_form: trial
+        predicate: NARROW_SYNONYM
+      - literal_form: field season
+        predicate: NARROW_SYNONYM
+      - literal_form: campaign season
+        predicate: NARROW_SYNONYM
+    slots:
+      - id
+      - name
+      - description
+      - part_of_project
+      - design_description
+      - growth_facility
+      - start_date
+      - end_date
+      - associated_datasets
+
+  ExperimentalFactor:
+    is_a: Thing
+    mixins:
+      - Identified
+    description: >-
+      An independent variable that an experiment deliberately varies
+      across its treatment groups, with the intention of affecting what
+      the experiment measures.
+    comments:
+      - >-
+        Fertilizer dose and pesticide application are the factors of the
+        greenhouse trial example; temperature differential and carbon
+        dioxide regime are the factors of the SPRUCE example.
+      - >-
+        The ISA model defines a factor as "an independent variable
+        manipulated by the experimentalist with the intention to affect
+        biological systems in a way that can be measured by an assay",
+        wording NCIT:C164385 also carries. AGRO adds that "a factor is a
+        general type or category of treatments", whose levels are the
+        treatments.
+      - >-
+        A catalog entry. Each kind of varied thing is named once here, and
+        TreatmentGroupFactorValueAssociation rows point at it, so the term
+        for the factor is recorded once per factor, not once per level.
+      - >-
+        A factor must carry factor_property or factor_term, or both. A
+        name alone anchors the factor to no vocabulary, so nothing can
+        be compared across sources. When neither the BRIDGE property
+        list nor an external ontology covers a factor, the property
+        list grows a term, as carbon dioxide concentration was added
+        for the SPRUCE example.
+      - >-
+        The ontology term is data (factor_term), not an enum
+        meaning, so adding a factor or correcting a term does not need a
+        schema release. The review of pull request #90 found retired and
+        mismatched EO terms in a factor-type enum; a term recorded as data
+        can be fixed in place.
+      - >-
+        What was held constant is not a factor. It is recorded on the
+        process that applied it, through protocol_link and
+        process_details.
+    structured_aliases:
+      - literal_form: experimental factor
+        predicate: EXACT_SYNONYM
+        source: EFO:0000001
+        comments:
+          - >-
+            The label of the close mappings EFO:0000001 and
+            AGRO:00000341, of the related mapping MIXS:0000008, and of
+            NCIT:C164385 in title case.
+      - literal_form: study factor
+        predicate: EXACT_SYNONYM
+        source: https://isa-specs.readthedocs.io/en/latest/isamodel.html
+        comments:
+          - The ISA model's name for this content.
+      - literal_form: experimental variable
+        predicate: EXACT_SYNONYM
+      - literal_form: independent variable
+        predicate: BROAD_SYNONYM
+        source: OBI:0000750
+        comments:
+          - >-
+            Broader, because not every independent variable is
+            deliberately varied by an experiment. OBI's close mapping is
+            labelled study design independent variable.
+    slots:
+      - id
+      - name
+      - description
+      - factor_property
+      - factor_term
+    any_of:
+      - slot_conditions:
+          factor_property:
+            required: true
+      - slot_conditions:
+          factor_term:
+            required: true
+    close_mappings:
+      - EFO:0000001
+      - OBI:0000750
+      - NCIT:C164385
+      - AGRO:00000341
+    related_mappings:
+      - MIXS:0000008
+
+  TreatmentGroup:
+    is_a: Thing
+    mixins:
+      - Identified
+    description: >-
+      One arm of an experiment's design: the complete combination of
+      factor levels that a set of samples shares.
+    comments:
+      - >-
+        A sample points at exactly one treatment group. A group applies
+        as many factors as it needs: a group receiving fertilizer and
+        pesticide is one group with two TreatmentGroupFactorValueAssociation rows,
+        never two groups on one sample.
+      - >-
+        An observational experiment has no treatment groups, and its
+        samples leave treatment_group empty. Sample membership in the
+        experiment is the sample's own part_of_experiment, so no catch-all group is
+        minted.
+      - >-
+        A full crossing of two two-level factors is four groups. A design
+        that ran only three of those cells states three groups. The table
+        records which cells were run, and does not require the crossing
+        to be complete.
+      - >-
+        NCIT:C161322 and SIO:000403 define a treatment group as the
+        population that receives the intervention. Here the class is the
+        planned combination that samples point at, so the nearest term is
+        NCIT's Study Arm, "a planned pathway assigned to the subject,
+        usually referred to by a name that reflects one or more
+        treatments". The population readings are related mappings.
+    structured_aliases:
+      - literal_form: study arm
+        predicate: EXACT_SYNONYM
+        source: NCIT:C174447
+        comments:
+          - The label of the close mapping NCIT:C174447, in lower case.
+      - literal_form: arm
+        predicate: EXACT_SYNONYM
+      - literal_form: study group
+        predicate: RELATED_SYNONYM
+        source: SIO:000403
+        comments:
+          - >-
+            The label of the related mapping SIO:000403, which reads the
+            group as the population of subjects rather than the planned
+            combination. The ISA-API uses the same words for the groups
+            it computes from factor values.
+      - literal_form: treatment combination
+        predicate: EXACT_SYNONYM
+        comments:
+          - The design-of-experiments name for a cell of the design.
+      - literal_form: design cell
+        predicate: EXACT_SYNONYM
+    slots:
+      - id
+      - name
+      - description
+      - part_of_experiment
+    slot_usage:
+      part_of_experiment:
+        recommended: true
+        comments:
+          - >-
+            Recommended rather than required: an arm is one cell of a
+            specific experiment's design, but some sources, such as
+            ESS-DIVE, collect nothing at the experiment grain, and a
+            group with honest factor values beats no group. Issue #156
+            tracks what anchors such a group, such as a dataset edge.
+    close_mappings:
+      - NCIT:C174447
+    related_mappings:
+      - NCIT:C161322
+      - SIO:000403
+
+  TreatmentGroupFactorValueAssociation:
+    is_a: Thing
+    description: >-
+      The level one factor takes in one treatment group.
+    comments:
+      - >-
+        Fertilizer at 10 grams of NPK and pesticide at 5 millilitres per
+        litre are the two rows of the greenhouse example's combined
+        group: one ingredient of the group's recipe per row.
+      - >-
+        A group states a value for every factor of its experiment,
+        including the zeros. Pesticide 0 on the control group is a stated
+        fact, not a missing row, so a pivot of this table gives the full
+        design matrix with no gaps. The schema cannot enforce that
+        completeness; a container query can. The convention holds only
+        when the design is fully known: a source that states no level
+        for a factor gets no row, because unknown is not zero.
+      - >-
+        STATO defines a factor level as a data item "which corresponds
+        to one of the values assumed by a factor or independent variable
+        manipulated and set by the experimentalist". ISA records the
+        same content as Factor Value columns repeated on every sample
+        row; here the identical combinations are stated once per group.
+      - >-
+        A row is identified by its treatment group and factor together,
+        so it is a Thing without the Identified mixin, like Measurement.
+    structured_aliases:
+      - literal_form: factor level
+        predicate: EXACT_SYNONYM
+        source: STATO:0000265
+        comments:
+          - The label of the close mapping STATO:0000265.
+      - literal_form: factor value
+        predicate: EXACT_SYNONYM
+        source: https://isa-specs.readthedocs.io/en/latest/isamodel.html
+        comments:
+          - The ISA model's name for this content.
+    slots:
+      - treatment_group
+      - factor
+      - factor_value
+      - unit
+    slot_usage:
+      treatment_group:
+        required: true
+      factor:
+        required: true
+    unique_keys:
+      treatment_group_factor:
+        unique_key_slots:
+          - treatment_group
+          - factor
+    close_mappings:
+      - STATO:0000265
+
+slots:
+
+  factor_property:
+    range: uriorcurie
+    recommended: true
+    pattern: "^bridge_property:[a-z0-9_]+$"
+    description: >-
+      The BRIDGE property this factor varies, as a term from the BRIDGE
+      property list.
+    comments:
+      - >-
+        The same controlled vocabulary observed_property draws from, so
+        a factor and a measurement of the same quantity share one term.
+        terms/bridge_property.tsv holds the ids, labels and definitions,
+        and mappings/observed_property.sssom.tsv the external mappings.
+        The SPRUCE example's temperature differential factor carries
+        bridge_property:temperature.
+      - >-
+        Recommended rather than required, following the Measurement
+        pattern: the list will not cover every factor, name always
+        carries the factor's label, and factor_term carries an
+        external term when one can be provided.
+
+  factor_term:
+    range: uriorcurie
+    description: >-
+      An external ontology term for the factor, when one can be
+      provided.
+    comments:
+      - >-
+        PECO exposure terms fit the factors in the examples; MIxS
+        regimen fields and EFO terms fit factors PECO does not cover.
+        The SPRUCE example's carbon dioxide factor has none, because no
+        current PECO term was found for it.
+      - >-
+        Verify the term against its source ontology before a pull request,
+        as AGENTS.md asks. This slot is data, so the term validator does
+        not check it.
+    structured_aliases:
+      - literal_form: ontology iri
+        predicate: EXACT_SYNONYM
+        comments:
+          - The column name in the relational sketch this module started from.
+
+  part_of_experiment:
+    range: Experiment
+    description: The Experiment this record belongs to.
+    comments:
+      - >-
+        One slot for both edges. On a TreatmentGroup it is recommended:
+        an arm is one cell of a specific experiment's design, stated
+        whenever the source states one. On a Sample it is the membership
+        edge, and optional: every sample in an experiment's scope carries
+        it, whether or not the sample was assigned to a treatment group,
+        so observational samples connect to their experiment directly.
+      - >-
+        Sources that do not collect information at the experiment grain
+        have no rows in these tables, rather than rows with the slot
+        empty.
+
+  treatment_group:
+    range: TreatmentGroup
+    description: >-
+      The treatment group a record belongs to. For a
+      TreatmentGroupFactorValueAssociation, the group whose recipe it itemizes. For a
+      Sample, the arm the sample was assigned to.
+    comments:
+      - >-
+        Optional on Sample: samples in an observational experiment have
+        none. When a sample has one and both the group and the sample
+        state an experiment, they must name the same one. A container
+        query checks that, because the schema cannot:
+        test_sample_and_its_treatment_group_name_the_same_experiment in
+        tests/test_database.py.
+    structured_aliases:
+      - literal_form: assigned group
+        predicate: EXACT_SYNONYM
+      - literal_form: arm
+        predicate: EXACT_SYNONYM
+
+  factor:
+    range: ExperimentalFactor
+    description: The factor whose level this record states.
+
+  factor_value:
+    required: true
+    description: >-
+      The level of the factor as the source wrote it.
+    comments:
+      - >-
+        10, 0, none and Elevated CO2 Exposure are factor values in the
+        examples, each as its source wrote it.
+      - >-
+        One text slot for the mockup. Splitting a parsed number and unit
+        from the source text, as Measurement does with raw_value and
+        numeric_value, can follow when real data needs it.
+
+  part_of_project:
+    range: uriorcurie
+    description: >-
+      The id of the research project or initiative this experiment belongs
+      to.
+    comments:
+      - >-
+        Kept uriorcurie rather than ResearchProject so an experiment can
+        name an external project id, such as an NMDC study, without the
+        file holding a ResearchProject row for it.
+    close_mappings:
+      - schema:isPartOf
+
+  design_description:
+    description: >-
+      Free-text description of the experimental design: the factors
+      crossed, the number of replicates, the randomization.
+    comments:
+      - "MIAPPE: description of the experimental design."
+    close_mappings:
+      - ppeo:experimental_design
+
+  growth_facility:
+    description: >-
+      Where the work was done: a field site, a greenhouse, a growth
+      chamber, or a laboratory, with the facility named when it has a
+      name.
+    comments:
+      - "MIAPPE: growth facility."
+    close_mappings:
+      - ppeo:growth_facility
+
+  start_date:
+    range: PartialDateTime
+    description: >-
+      When the experiment started, in ISO 8601 at whatever resolution the
+      source gives: a year (2022), a month (2022-08), or a date
+      (2022-08-09).
+    comments:
+      - >-
+        The PartialDateTime range rejects free text such as "next
+        spring"; Experiment-start-date-not-iso.yaml in tests/data/invalid
+        is the counter-example.
+    close_mappings:
+      - schema:startDate
+
+  end_date:
+    range: PartialDateTime
+    description: >-
+      When the experiment ended, in ISO 8601 at whatever resolution the
+      source gives. Leave out while the experiment is running.
+    comments:
+      - >-
+        The PartialDateTime range rejects free text such as "next
+        spring"; Experiment-end-date-not-iso.yaml in tests/data/invalid
+        is the counter-example.
+    close_mappings:
+      - schema:endDate
+
+  associated_datasets:
+    range: uriorcurie
+    multivalued: true
+    description: >-
+      Ids of the datasets this experiment produced, such as DOIs or
+      repository accessions.
+    comments:
+      - Becomes a Dataset reference when that class lands (PR #42).
+    close_mappings:
+      - schema:dataset

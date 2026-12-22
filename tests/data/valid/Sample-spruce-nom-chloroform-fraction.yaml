@@ -1,0 +1,12 @@
+# NMDC processed sample, read 2026-12-21 from
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:procsm-11-q6jt8n34 .
+# id, name and description are copied from that record. derived_from is
+# the input of the extraction nmdc:extrp-11-hftyh662 that output it.
+# No treatment_group: an extract inherits its biosample's group through
+# derived_from, and stating the group again could disagree with the
+# original.
+id: nmdc:procsm-11-q6jt8n34
+name: nmdc:bsm-13-4bfysc34_NOM_chloroform
+description: NOM from chloroform layer of extraction of nmdc:bsm-13-4bfysc34
+derived_from_samples:
+  - nmdc:bsm-13-4bfysc34

@@ -1,0 +1,21 @@
+# The SPRUCE experiment (Spruce and Peatland Responses Under Changing
+# Environments), the experiment behind
+# Database-spruce-warming-microbiome.yaml. Name, organization and design
+# are from https://mnspruce.ornl.gov and https://mnspruce.ornl.gov/plots,
+# read 2026-12-22; the S1 bog location repeats the SPRUCE location survey
+# (https://doi.org/10.3334/CDIAC/spruce.015, read 2026-12-18). The project
+# pages read state no treatment start date, so the record carries none.
+id: example:experiment-spruce-whole-ecosystem-warming
+name: SPRUCE whole-ecosystem warming and elevated carbon dioxide experiment
+description: >-
+  Whole-ecosystem warming crossed with elevated carbon dioxide over
+  intact peatland in the S1 bog, Marcell Experimental Forest, Minnesota,
+  United States, run by Oak Ridge National Laboratory.
+design_description: >-
+  Ten enclosed plots crossing five temperature differentials (+0 blowers
+  only, +2.25, +4.5, +6.75 and +9 C above ambient) with ambient or
+  elevated (800 to 900 ppm) carbon dioxide, one plot per combination,
+  plus unenclosed ambient plots.
+growth_facility: >-
+  Open enclosures in the S1 bog, Marcell Experimental Forest, Minnesota,
+  United States.

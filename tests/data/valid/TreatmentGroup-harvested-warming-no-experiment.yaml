@@ -1,0 +1,11 @@
+# Values are made up: a treatment group harvested from a source that
+# collects nothing at the experiment grain, the ESS-DIVE case raised on
+# pull request #90 and tracked in issue #156. part_of_experiment is
+# recommended, not required, so the group lands with its factor values
+# and no experiment. Issue #156 tracks what anchors such a group, such
+# as a dataset edge.
+id: example:group-harvested-warming
+name: warming
+description: >-
+  The warmed arm as a harvested dataset states it, from a source that
+  records no experiment.

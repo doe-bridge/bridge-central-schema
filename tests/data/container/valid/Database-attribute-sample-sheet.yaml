@@ -8,12 +8,29 @@
 # MIxS id in its comment). Each value of a list field is its own row, so alternative_identifiers
 # has three rows on the East River sample and analysis_type has two on the Wyoming sample.
 
+# The experiment row repeats Experiment-east-river-soil-survey.yaml: the
+# East River sample's part_of_experiment points at it.
+experiment_rows:
+  - id: example:experiment-east-river-2017-soil-survey
+    name: East River watershed bulk soil survey
+    description: >-
+      Bulk soil microbial community sampling across the East River watershed
+      near Crested Butte, Colorado, United States.
+    part_of_project: nmdc:sty-11-dcqce727
+    growth_facility: field, East River watershed, Crested Butte, Colorado
+    start_date: "2017-06-08"
+    associated_datasets:
+      - doi:10.25585/1488224
+      - doi:10.21952/WTR/1573029
+      - doi:10.15485/1577267
+
 sample_rows:
   # Sample-east-river-soil.yaml
   # NMDC biosample, https://api.microbiomedata.org/nmdcschema/ids/nmdc:bsm-11-kj72y166 .
   - id: nmdc:bsm-11-kj72y166
     name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
     description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+    part_of_experiment: example:experiment-east-river-2017-soil-survey
   # Sample-soil-composite.yaml
   # NMDC processed sample, the output of Pooling nmdc:poolp-11-0182hr36, which
   # pooled three soil biosamples from the Santa Rita Experimental Range, Arizona,

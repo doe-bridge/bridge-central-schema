@@ -62,6 +62,7 @@ metamodel_version = "1.12.0"
 version = None
 
 # Namespaces
+AGRO = CurieNamespace('AGRO', 'http://purl.obolibrary.org/obo/AGRO_')
 BFO = CurieNamespace('BFO', 'http://purl.obolibrary.org/obo/')
 COB = CurieNamespace('COB', 'http://purl.obolibrary.org/obo/COB_')
 CRO = CurieNamespace('CRO', 'http://purl.obolibrary.org/obo/CRO_')
@@ -75,7 +76,9 @@ NCIT = CurieNamespace('NCIT', 'http://purl.obolibrary.org/obo/NCIT_')
 OBI = CurieNamespace('OBI', 'http://purl.obolibrary.org/obo/OBI_')
 OSTI_ARTICLE = CurieNamespace('OSTI_ARTICLE', 'https://www.osti.gov/biblio/')
 RO = CurieNamespace('RO', 'http://purl.obolibrary.org/obo/RO_')
+SIO = CurieNamespace('SIO', 'http://semanticscience.org/resource/SIO_')
 SO = CurieNamespace('SO', 'http://purl.obolibrary.org/obo/SO_')
+STATO = CurieNamespace('STATO', 'http://purl.obolibrary.org/obo/STATO_')
 TAXRANK = CurieNamespace('TAXRANK', 'http://purl.obolibrary.org/obo/TAXRANK_')
 BASALT_SCHEMA = CurieNamespace('basalt_schema', 'https://emsl-computing.github.io/BASALT-Schema/elements/')
 BFO = CurieNamespace('bfo', 'http://purl.obolibrary.org/obo/')
@@ -102,7 +105,7 @@ PROV = CurieNamespace('prov', 'http://www.w3.org/ns/prov#')
 RDFS = CurieNamespace('rdfs', 'http://www.w3.org/2000/01/rdf-schema#')
 ROR = CurieNamespace('ror', 'https://bioregistry.io/ror:')
 SCHEMA = CurieNamespace('schema', 'http://schema.org/')
-SIO = CurieNamespace('sio', 'http://semanticscience.org/resource/')
+SIO = CurieNamespace('sio', 'http://semanticscience.org/resource/SIO_')
 SOSA = CurieNamespace('sosa', 'http://www.w3.org/ns/sosa/')
 XSD = CurieNamespace('xsd', 'http://www.w3.org/2001/XMLSchema#')
 DEFAULT_ = BRIDGE_CENTRAL_SCHEMA
@@ -210,6 +213,18 @@ class DatasetId(URIorCURIE):
     pass
 
 
+class ExperimentId(URIorCURIE):
+    pass
+
+
+class ExperimentalFactorId(URIorCURIE):
+    pass
+
+
+class TreatmentGroupId(URIorCURIE):
+    pass
+
+
 class Thing(YAMLRoot):
     """
     Anything about which the schema records facts in one whole row of its own table, in a schema normalized to third
@@ -289,7 +304,6 @@ class Measurement(Thing):
     value_qualifier: Optional[Union[str, "ValueQualifierEnum"]] = None
     missing_value_reason: Optional[Union[str, "MissingValueReasonEnum"]] = None
     measurement_method: Optional[str] = None
-    treatment: Optional[str] = None
     instrument: Optional[str] = None
     observed_time: Optional[Union[str, PartialDateTime]] = None
     observed_start_time: Optional[Union[str, PartialDateTime]] = None
@@ -357,9 +371,6 @@ class Measurement(Thing):
         if self.measurement_method is not None and not isinstance(self.measurement_method, str):
             self.measurement_method = str(self.measurement_method)
 
-        if self.treatment is not None and not isinstance(self.treatment, str):
-            self.treatment = str(self.treatment)
-
         if self.instrument is not None and not isinstance(self.instrument, str):
             self.instrument = str(self.instrument)
 
@@ -405,6 +416,8 @@ class Sample(Thing):
     description: Optional[str] = None
     derived_from_samples: Optional[Union[Union[str, SampleId], list[Union[str, SampleId]]]] = empty_list()
     sample_of: Optional[Union[str, URIorCURIE]] = None
+    part_of_experiment: Optional[Union[str, ExperimentId]] = None
+    treatment_group: Optional[Union[str, TreatmentGroupId]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -424,6 +437,12 @@ class Sample(Thing):
 
         if self.sample_of is not None and not isinstance(self.sample_of, URIorCURIE):
             self.sample_of = URIorCURIE(self.sample_of)
+
+        if self.part_of_experiment is not None and not isinstance(self.part_of_experiment, ExperimentId):
+            self.part_of_experiment = ExperimentId(self.part_of_experiment)
+
+        if self.treatment_group is not None and not isinstance(self.treatment_group, TreatmentGroupId):
+            self.treatment_group = TreatmentGroupId(self.treatment_group)
 
         super().__post_init__(**kwargs)
 
@@ -1901,6 +1920,7 @@ class Process(Thing):
     has_outputs: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
     process_categories: Optional[Union[str, list[str]]] = empty_list()
     process_details: Optional[Union[Union[dict, Attribute], list[Union[dict, Attribute]]]] = empty_list()
+    protocol_link: Optional[Union[str, URIorCURIE]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -1928,6 +1948,9 @@ class Process(Thing):
 
         self._normalize_inlined_as_list(slot_name="process_details", slot_type=Attribute, key_name="key", keyed=False)
 
+        if self.protocol_link is not None and not isinstance(self.protocol_link, URIorCURIE):
+            self.protocol_link = URIorCURIE(self.protocol_link)
+
         super().__post_init__(**kwargs)
 
 
@@ -1944,7 +1967,6 @@ class MaterialTransformationProcess(Process):
     class_model_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA.MaterialTransformationProcess
 
     id: Union[str, MaterialTransformationProcessId] = None
-    protocol_link: Optional[Union[str, URIorCURIE]] = None
     process_categories: Optional[Union[Union[str, "MaterialProcessingEnum"], list[Union[str, "MaterialProcessingEnum"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -1952,9 +1974,6 @@ class MaterialTransformationProcess(Process):
             self.MissingRequiredField("id")
         if not isinstance(self.id, MaterialTransformationProcessId):
             self.id = MaterialTransformationProcessId(self.id)
-
-        if self.protocol_link is not None and not isinstance(self.protocol_link, URIorCURIE):
-            self.protocol_link = URIorCURIE(self.protocol_link)
 
         if not isinstance(self.process_categories, list):
             self.process_categories = [self.process_categories] if self.process_categories is not None else []
@@ -2144,6 +2163,177 @@ class DatasetVariableMeasuredAssociation(YAMLRoot):
             self.MissingRequiredField("variable_measured")
         if not isinstance(self.variable_measured, URIorCURIE):
             self.variable_measured = URIorCURIE(self.variable_measured)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class Experiment(Thing):
+    """
+    One designed unit of work: a trial, a survey, or one season of a campaign, at one place and time. An Experiment
+    groups the samples studied, the treatment groups that varied its factors, and the datasets produced.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA["Experiment"]
+    class_class_curie: ClassVar[str] = "bridge_central_schema:Experiment"
+    class_name: ClassVar[str] = "Experiment"
+    class_model_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA.Experiment
+
+    id: Union[str, ExperimentId] = None
+    name: Optional[str] = None
+    description: Optional[str] = None
+    part_of_project: Optional[Union[str, URIorCURIE]] = None
+    design_description: Optional[str] = None
+    growth_facility: Optional[str] = None
+    start_date: Optional[Union[str, PartialDateTime]] = None
+    end_date: Optional[Union[str, PartialDateTime]] = None
+    associated_datasets: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, ExperimentId):
+            self.id = ExperimentId(self.id)
+
+        if self.name is not None and not isinstance(self.name, str):
+            self.name = str(self.name)
+
+        if self.description is not None and not isinstance(self.description, str):
+            self.description = str(self.description)
+
+        if self.part_of_project is not None and not isinstance(self.part_of_project, URIorCURIE):
+            self.part_of_project = URIorCURIE(self.part_of_project)
+
+        if self.design_description is not None and not isinstance(self.design_description, str):
+            self.design_description = str(self.design_description)
+
+        if self.growth_facility is not None and not isinstance(self.growth_facility, str):
+            self.growth_facility = str(self.growth_facility)
+
+        if self.start_date is not None and not isinstance(self.start_date, PartialDateTime):
+            self.start_date = PartialDateTime(self.start_date)
+
+        if self.end_date is not None and not isinstance(self.end_date, PartialDateTime):
+            self.end_date = PartialDateTime(self.end_date)
+
+        if not isinstance(self.associated_datasets, list):
+            self.associated_datasets = [self.associated_datasets] if self.associated_datasets is not None else []
+        self.associated_datasets = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.associated_datasets]
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class ExperimentalFactor(Thing):
+    """
+    An independent variable that an experiment deliberately varies across its treatment groups, with the intention of
+    affecting what the experiment measures.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA["ExperimentalFactor"]
+    class_class_curie: ClassVar[str] = "bridge_central_schema:ExperimentalFactor"
+    class_name: ClassVar[str] = "ExperimentalFactor"
+    class_model_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA.ExperimentalFactor
+
+    id: Union[str, ExperimentalFactorId] = None
+    name: Optional[str] = None
+    description: Optional[str] = None
+    factor_property: Optional[Union[str, URIorCURIE]] = None
+    factor_term: Optional[Union[str, URIorCURIE]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, ExperimentalFactorId):
+            self.id = ExperimentalFactorId(self.id)
+
+        if self.name is not None and not isinstance(self.name, str):
+            self.name = str(self.name)
+
+        if self.description is not None and not isinstance(self.description, str):
+            self.description = str(self.description)
+
+        if self.factor_property is not None and not isinstance(self.factor_property, URIorCURIE):
+            self.factor_property = URIorCURIE(self.factor_property)
+
+        if self.factor_term is not None and not isinstance(self.factor_term, URIorCURIE):
+            self.factor_term = URIorCURIE(self.factor_term)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class TreatmentGroup(Thing):
+    """
+    One arm of an experiment's design: the complete combination of factor levels that a set of samples shares.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA["TreatmentGroup"]
+    class_class_curie: ClassVar[str] = "bridge_central_schema:TreatmentGroup"
+    class_name: ClassVar[str] = "TreatmentGroup"
+    class_model_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA.TreatmentGroup
+
+    id: Union[str, TreatmentGroupId] = None
+    name: Optional[str] = None
+    description: Optional[str] = None
+    part_of_experiment: Optional[Union[str, ExperimentId]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, TreatmentGroupId):
+            self.id = TreatmentGroupId(self.id)
+
+        if self.name is not None and not isinstance(self.name, str):
+            self.name = str(self.name)
+
+        if self.description is not None and not isinstance(self.description, str):
+            self.description = str(self.description)
+
+        if self.part_of_experiment is not None and not isinstance(self.part_of_experiment, ExperimentId):
+            self.part_of_experiment = ExperimentId(self.part_of_experiment)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class TreatmentGroupFactorValueAssociation(Thing):
+    """
+    The level one factor takes in one treatment group.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA["TreatmentGroupFactorValueAssociation"]
+    class_class_curie: ClassVar[str] = "bridge_central_schema:TreatmentGroupFactorValueAssociation"
+    class_name: ClassVar[str] = "TreatmentGroupFactorValueAssociation"
+    class_model_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA.TreatmentGroupFactorValueAssociation
+
+    treatment_group: Union[str, TreatmentGroupId] = None
+    factor: Union[str, ExperimentalFactorId] = None
+    factor_value: str = None
+    unit: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.treatment_group):
+            self.MissingRequiredField("treatment_group")
+        if not isinstance(self.treatment_group, TreatmentGroupId):
+            self.treatment_group = TreatmentGroupId(self.treatment_group)
+
+        if self._is_empty(self.factor):
+            self.MissingRequiredField("factor")
+        if not isinstance(self.factor, ExperimentalFactorId):
+            self.factor = ExperimentalFactorId(self.factor)
+
+        if self._is_empty(self.factor_value):
+            self.MissingRequiredField("factor_value")
+        if not isinstance(self.factor_value, str):
+            self.factor_value = str(self.factor_value)
+
+        if self.unit is not None and not isinstance(self.unit, str):
+            self.unit = str(self.unit)
 
         super().__post_init__(**kwargs)
 
@@ -3600,6 +3790,7 @@ class MaterialProcessingEnum(EnumDefinitionImpl):
     mixing = PermissibleValue(text="mixing")
     fractionation = PermissibleValue(text="fractionation")
     filtration = PermissibleValue(text="filtration")
+    cultivation = PermissibleValue(text="cultivation")
 
     _defn = EnumDefinition(
         name="MaterialProcessingEnum",
@@ -3704,9 +3895,6 @@ slots.missing_value_reason = Slot(uri=BRIDGE_CENTRAL_SCHEMA.missing_value_reason
 
 slots.measurement_method = Slot(uri=BRIDGE_CENTRAL_SCHEMA.measurement_method, name="measurement_method", curie=BRIDGE_CENTRAL_SCHEMA.curie('measurement_method'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.measurement_method, domain=None, range=Optional[str])
-
-slots.treatment = Slot(uri=BRIDGE_CENTRAL_SCHEMA.treatment, name="treatment", curie=BRIDGE_CENTRAL_SCHEMA.curie('treatment'),
-                   model_uri=BRIDGE_CENTRAL_SCHEMA.treatment, domain=None, range=Optional[str])
 
 slots.instrument = Slot(uri=BRIDGE_CENTRAL_SCHEMA.instrument, name="instrument", curie=BRIDGE_CENTRAL_SCHEMA.curie('instrument'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.instrument, domain=None, range=Optional[str])
@@ -4229,6 +4417,43 @@ slots.methods = Slot(uri=BRIDGE_CENTRAL_SCHEMA.methods, name="methods", curie=BR
 slots.citation = Slot(uri=DCTERMS.bibliographicCitation, name="citation", curie=DCTERMS.curie('bibliographicCitation'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.citation, domain=None, range=Optional[str])
 
+slots.factor_property = Slot(uri=BRIDGE_CENTRAL_SCHEMA.factor_property, name="factor_property", curie=BRIDGE_CENTRAL_SCHEMA.curie('factor_property'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.factor_property, domain=None, range=Optional[Union[str, URIorCURIE]],
+                   pattern=re.compile(r'^bridge_property:[a-z0-9_]+$'))
+
+slots.factor_term = Slot(uri=BRIDGE_CENTRAL_SCHEMA.factor_term, name="factor_term", curie=BRIDGE_CENTRAL_SCHEMA.curie('factor_term'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.factor_term, domain=None, range=Optional[Union[str, URIorCURIE]])
+
+slots.part_of_experiment = Slot(uri=BRIDGE_CENTRAL_SCHEMA.part_of_experiment, name="part_of_experiment", curie=BRIDGE_CENTRAL_SCHEMA.curie('part_of_experiment'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.part_of_experiment, domain=None, range=Optional[Union[str, ExperimentId]])
+
+slots.treatment_group = Slot(uri=BRIDGE_CENTRAL_SCHEMA.treatment_group, name="treatment_group", curie=BRIDGE_CENTRAL_SCHEMA.curie('treatment_group'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.treatment_group, domain=None, range=Optional[Union[str, TreatmentGroupId]])
+
+slots.factor = Slot(uri=BRIDGE_CENTRAL_SCHEMA.factor, name="factor", curie=BRIDGE_CENTRAL_SCHEMA.curie('factor'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.factor, domain=None, range=Optional[Union[str, ExperimentalFactorId]])
+
+slots.factor_value = Slot(uri=BRIDGE_CENTRAL_SCHEMA.factor_value, name="factor_value", curie=BRIDGE_CENTRAL_SCHEMA.curie('factor_value'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.factor_value, domain=None, range=str)
+
+slots.part_of_project = Slot(uri=BRIDGE_CENTRAL_SCHEMA.part_of_project, name="part_of_project", curie=BRIDGE_CENTRAL_SCHEMA.curie('part_of_project'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.part_of_project, domain=None, range=Optional[Union[str, URIorCURIE]])
+
+slots.design_description = Slot(uri=BRIDGE_CENTRAL_SCHEMA.design_description, name="design_description", curie=BRIDGE_CENTRAL_SCHEMA.curie('design_description'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.design_description, domain=None, range=Optional[str])
+
+slots.growth_facility = Slot(uri=BRIDGE_CENTRAL_SCHEMA.growth_facility, name="growth_facility", curie=BRIDGE_CENTRAL_SCHEMA.curie('growth_facility'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.growth_facility, domain=None, range=Optional[str])
+
+slots.start_date = Slot(uri=BRIDGE_CENTRAL_SCHEMA.start_date, name="start_date", curie=BRIDGE_CENTRAL_SCHEMA.curie('start_date'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.start_date, domain=None, range=Optional[Union[str, PartialDateTime]])
+
+slots.end_date = Slot(uri=BRIDGE_CENTRAL_SCHEMA.end_date, name="end_date", curie=BRIDGE_CENTRAL_SCHEMA.curie('end_date'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.end_date, domain=None, range=Optional[Union[str, PartialDateTime]])
+
+slots.associated_datasets = Slot(uri=BRIDGE_CENTRAL_SCHEMA.associated_datasets, name="associated_datasets", curie=BRIDGE_CENTRAL_SCHEMA.curie('associated_datasets'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.associated_datasets, domain=None, range=Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]])
+
 slots.Measurement_observed_property = Slot(uri=BRIDGE_CENTRAL_SCHEMA.observed_property, name="Measurement_observed_property", curie=BRIDGE_CENTRAL_SCHEMA.curie('observed_property'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.Measurement_observed_property, domain=Measurement, range=Optional[Union[str, URIorCURIE]],
                    pattern=re.compile(r'^bridge_property:[a-z0-9_]+$'))
@@ -4322,3 +4547,12 @@ slots.Dataset_name = Slot(uri=SCHEMA.name, name="Dataset_name", curie=SCHEMA.cur
 
 slots.Dataset_description = Slot(uri=SCHEMA.description, name="Dataset_description", curie=SCHEMA.curie('description'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.Dataset_description, domain=Dataset, range=Optional[str])
+
+slots.TreatmentGroup_part_of_experiment = Slot(uri=BRIDGE_CENTRAL_SCHEMA.part_of_experiment, name="TreatmentGroup_part_of_experiment", curie=BRIDGE_CENTRAL_SCHEMA.curie('part_of_experiment'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.TreatmentGroup_part_of_experiment, domain=TreatmentGroup, range=Optional[Union[str, ExperimentId]])
+
+slots.TreatmentGroupFactorValueAssociation_treatment_group = Slot(uri=BRIDGE_CENTRAL_SCHEMA.treatment_group, name="TreatmentGroupFactorValueAssociation_treatment_group", curie=BRIDGE_CENTRAL_SCHEMA.curie('treatment_group'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.TreatmentGroupFactorValueAssociation_treatment_group, domain=TreatmentGroupFactorValueAssociation, range=Union[str, TreatmentGroupId])
+
+slots.TreatmentGroupFactorValueAssociation_factor = Slot(uri=BRIDGE_CENTRAL_SCHEMA.factor, name="TreatmentGroupFactorValueAssociation_factor", curie=BRIDGE_CENTRAL_SCHEMA.curie('factor'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.TreatmentGroupFactorValueAssociation_factor, domain=TreatmentGroupFactorValueAssociation, range=Union[str, ExperimentalFactorId])

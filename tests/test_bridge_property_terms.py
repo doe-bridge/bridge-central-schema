@@ -1,4 +1,6 @@
-"""Every bridge_property: ID used in examples or mappings must be defined in the term list."""
+"""Every bridge_property: ID used in examples or mappings must be defined in the term list.
+
+Both observed_property on measurements and factor_property on experimental factors draw from it."""
 
 import csv
 from pathlib import Path
@@ -24,7 +26,7 @@ def property_ids(document):
     if isinstance(document, dict):
         found = {
             value for key, value in document.items()
-            if key in {"observed_property", "variable_measured"} and isinstance(value, str)
+            if key in {"observed_property", "factor_property", "variable_measured"} and isinstance(value, str)
         }
         for value in document.values():
             found.update(property_ids(value))
@@ -37,9 +39,8 @@ def property_ids(document):
 def test_example_ids_are_defined():
     defined = defined_ids()
     used = set()
-    paths = sorted((DATA_DIR / "valid").glob("*.yaml"))
-    paths += sorted((DATA_DIR / "container" / "valid").glob("*.yaml"))
-    for path in paths:
+    # Counter-examples under invalid/ may use deliberately undefined properties.
+    for path in sorted(p for p in DATA_DIR.rglob("*.yaml") if "invalid" not in p.parts):
         identifiers = property_ids(yaml.safe_load(path.read_text()))
         assert identifiers - defined == set(), f"{path}: undefined property IDs: {identifiers - defined}"
         used.update(identifiers)
