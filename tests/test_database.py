@@ -54,6 +54,7 @@ ROWS_SLOT_CLASS = {
     "data_transformation_rows": "DataTransformationProcess",
     "research_project_rows": "ResearchProject",
     "physical_feature_rows": "PhysicalFeature",
+    "experiment_rows": "Experiment",
     "experimental_factor_rows": "ExperimentalFactor",
     "treatment_group_rows": "TreatmentGroup",
     "treatment_group_factor_value_association_rows": "TreatmentGroupFactorValueAssociation",
@@ -72,6 +73,7 @@ ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "genotype_rows": "Genotype",
     "variant_rows": "Variant",
     "genotype_variant_association_rows": "GenotypeVariantAssociation",
+    "experiment_rows": "Experiment",
 }
 
 

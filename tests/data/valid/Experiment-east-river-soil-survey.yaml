@@ -1,0 +1,18 @@
+# An observational soil microbiome survey: bulk soil sampling across the
+# East River watershed, Colorado, under NMDC study nmdc:sty-11-dcqce727.
+# Sample-east-river-soil.yaml in this folder is one of its biosamples. No
+# factor was varied, so no treatments will ever attach to this record.
+# Name, project id, dataset DOIs and the sample's collection date are from
+# https://api.microbiomedata.org/nmdcschema/ids/nmdc:sty-11-dcqce727
+id: example:experiment-east-river-2017-soil-survey
+name: East River watershed bulk soil survey
+description: >-
+  Bulk soil microbial community sampling across the East River watershed
+  near Crested Butte, Colorado, United States.
+part_of_project: nmdc:sty-11-dcqce727
+growth_facility: field, East River watershed, Crested Butte, Colorado
+start_date: "2017-06-08"
+associated_datasets:
+  - doi:10.25585/1488224
+  - doi:10.21952/WTR/1573029
+  - doi:10.15485/1577267

@@ -27,8 +27,10 @@
 # such row exists. The extracts carry no treatment_group: they inherit
 # the biosample's group through derived_from.
 #
-# Sample and measurement rows are copies of single-record examples in
-# tests/data/valid, named before each, which cite their sources. The
+# Experiment, sample and measurement rows are copies of single-record
+# examples in tests/data/valid, which cite their sources: the experiment
+# row repeats Experiment-spruce-whole-ecosystem-warming.yaml, and the
+# sample and measurement examples are named before each row. The
 # factor, group and process rows cite theirs here: the warming and carbon
 # dioxide levels come from the NMDC biosample records read 2026-12-18 and
 # named at the sample rows; the extraction, mass spectrometry and NOM
@@ -42,6 +44,22 @@
 # dioxide regime, so that factor carries only its bridge property term,
 # carbon dioxide concentration, added to terms/bridge_property.tsv for
 # this example.
+
+experiment_rows:
+  - id: example:experiment-spruce-whole-ecosystem-warming
+    name: SPRUCE whole-ecosystem warming and elevated carbon dioxide experiment
+    description: >-
+      Whole-ecosystem warming crossed with elevated carbon dioxide over
+      intact peatland in the S1 bog, Marcell Experimental Forest, Minnesota,
+      United States, run by Oak Ridge National Laboratory.
+    design_description: >-
+      Ten enclosed plots crossing five temperature differentials (+0 blowers
+      only, +2.25, +4.5, +6.75 and +9 C above ambient) with ambient or
+      elevated (800 to 900 ppm) carbon dioxide, one plot per combination,
+      plus unenclosed ambient plots.
+    growth_facility: >-
+      Open enclosures in the S1 bog, Marcell Experimental Forest, Minnesota,
+      United States.
 
 experimental_factor_rows:
   - id: example:factor-spruce-temperature-differential

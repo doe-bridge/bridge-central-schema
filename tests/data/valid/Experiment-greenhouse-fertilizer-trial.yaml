@@ -1,0 +1,14 @@
+# Values are made up: the greenhouse fertilizer and pesticide trial used
+# to design the experimental_design module in the 2026-12-21 discussion of
+# issue #141. The experiment behind
+# Database-greenhouse-fertilizer-trial.yaml, which holds its factors,
+# groups, samples and measurements.
+id: example:experiment-greenhouse-trial
+name: Greenhouse fertilizer and pesticide trial
+description: >-
+  A made-up greenhouse trial varying fertilizer and pesticide on potted
+  plants, the worked example of the experimental design classes.
+design_description: >-
+  Two two-level factors, fertilizer and pesticide, run as three of the
+  four cells: both treatments, fertilizer only, and an untreated control.
+growth_facility: greenhouse

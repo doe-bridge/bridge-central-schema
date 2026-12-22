@@ -103,6 +103,7 @@ classes:
       - data_transformation_rows
       - research_project_rows
       - physical_feature_rows
+      - experiment_rows
       - experimental_factor_rows
       - treatment_group_rows
       - treatment_group_factor_value_association_rows
@@ -325,6 +326,15 @@ slots:
       The PhysicalFeature records in this file or mock database. Each item is one
       flat PhysicalFeature record, which becomes one row of the PhysicalFeature table.
     range: PhysicalFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  experiment_rows:
+    description: >-
+      The Experiment records in this file or mock database. Each item is one
+      flat Experiment record, which becomes one row of the Experiment table.
+    range: Experiment
     multivalued: true
     inlined: true
     inlined_as_list: true

@@ -1,7 +1,8 @@
 # Values are made up: the greenhouse fertilizer and pesticide trial used
 # to design the experimental_design module in the 2026-12-21 discussion of
-# issue #141. The sample and measurement rows repeat
-# tests/data/valid/Sample-greenhouse-plant-01.yaml,
+# issue #141. The experiment, sample and measurement rows repeat
+# tests/data/valid/Experiment-greenhouse-fertilizer-trial.yaml,
+# Sample-greenhouse-plant-01.yaml,
 # Sample-greenhouse-plant-03.yaml and the two
 # Measurement-greenhouse-plant-height files. PECO terms verified
 # 2026-12-21 against sqlite:obo:peco.
@@ -12,6 +13,16 @@
 # covers every plant: the plan behind protocol_link, the stated
 # settings as process_details, repeated in no group. The protocol_link
 # URL is made up, like the rest of the trial.
+experiment_rows:
+  - id: example:experiment-greenhouse-trial
+    name: Greenhouse fertilizer and pesticide trial
+    description: >-
+      A made-up greenhouse trial varying fertilizer and pesticide on potted
+      plants, the worked example of the experimental design classes.
+    design_description: >-
+      Two two-level factors, fertilizer and pesticide, run as three of the
+      four cells: both treatments, fertilizer only, and an untreated control.
+    growth_facility: greenhouse
 experimental_factor_rows:
   - id: example:factor-fertilizer
     name: fertilizer

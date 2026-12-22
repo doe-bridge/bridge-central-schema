@@ -1,0 +1,21 @@
+# ORNL APPL OPAL study 67 (2026.04.09_OPAL.0002_Weston_PC), from the
+# MIAPPE-format export's samples/study.csv: a greenhouse genotype x dose
+# factorial on Thlaspi arvense (pennycress) in the Advanced Plant
+# Phenotyping Laboratory. The export is not public yet; the design
+# description and dates are copied from it unchanged.
+id: example:experiment-opal-67
+name: OPAL study 67 pennycress dose response
+description: >-
+  Greenhouse genotype x dose factorial on Thlaspi arvense at the Advanced
+  Plant Phenotyping Laboratory, Oak Ridge National Laboratory.
+part_of_project: example:investigation-appl-opal
+design_description: >-
+  Genotype x dose factorial: 12 Thlaspi arvense genotypes crossed with a
+  six-level dose series (0, 50, 100, 200, 500, 1000 - analyte and unit
+  unconfirmed) at 5 replicates, 360 plants, 48 rounds over 2026-04-06 to
+  2026-05-07, five modalities, 25,752 weighing records.
+growth_facility: >-
+  Advanced Plant Phenotyping Laboratory (APPL), Oak Ridge National
+  Laboratory; PSI PlantScreen Modular conveyor greenhouse system.
+start_date: "2026-04-06"
+end_date: "2026-05-07"

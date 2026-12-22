@@ -3,7 +3,8 @@ id: https://w3id.org/ber-data/bridge-central-schema/experimental_design
 name: experimental_design
 title: BRIDGE Experimental Design Module
 description: >-
-  The classes that record an experiment's design: the variables it varies
+  The experiment and the classes that record its design: the designed
+  unit of work itself (Experiment), the variables it varies
   (ExperimentalFactor), the arms of the design (TreatmentGroup), and the
   level of each factor in each arm
   (TreatmentGroupFactorValueAssociation). A varied chosen value lives
@@ -40,6 +41,11 @@ comments:
     26.3 Celsius stays a Measurement on the sample or the plot.
     Experiment does not need the Measurable mixin for any of these.
   - >-
+    The Experiment class is ported from pull request #89, which closed
+    in favor of this module. Its slots are unchanged; its Measurable
+    mixin was dropped, because held settings ride on the process that
+    applied them, as the previous comment says.
+  - >-
     No class for held settings is minted until a dataset needs its
     settings queried rather than read. NMDC's precedent for that day is
     its Configuration classes (MassSpectrometryConfiguration,
@@ -67,6 +73,13 @@ prefixes:
   STATO: http://purl.obolibrary.org/obo/STATO_
   SIO: http://semanticscience.org/resource/SIO_
   MIXS: https://w3id.org/mixs/
+  # biolink:Study and the schema ids were read from the published Biolink
+  # model and schema.org 2026-12-22.
+  biolink: https://w3id.org/biolink/vocab/
+  # PPEO is the OWL rendering of MIAPPE, so ppeo mappings carry MIAPPE
+  # names. Read from the OWL source behind purl.org/ppeo 2026-12-22.
+  ppeo: http://purl.org/ppeo/PPEO.owl#
+  schema: http://schema.org/
 default_prefix: bridge_central_schema
 default_range: string
 
@@ -76,6 +89,61 @@ imports:
   - measurements
 
 classes:
+
+  Experiment:
+    is_a: Thing
+    mixins:
+      - Identified
+    description: >-
+      One designed unit of work: a trial, a survey, or one season of a
+      campaign, at one place and time. An Experiment groups the samples
+      studied, the treatment groups that varied its factors, and the
+      datasets produced.
+    comments:
+      - >-
+        MIAPPE and ISA name this grain Study. It is named Experiment here
+        because the funded-unit class ResearchProject was previously named
+        Study, and nmdc:Study maps there.
+      - >-
+        A TreatmentGroup names its experiment in part_of_experiment, and
+        a Sample names its experiment in associated_experiment.
+      - >-
+        An observational survey is an Experiment whose design varies no
+        factor, so no factor or treatment group rows ever point at it.
+        Most soil microbiome experiments are observational.
+        Experiment-east-river-soil-survey.yaml in tests/data/valid is
+        the worked example.
+      - >-
+        No public registry mints experiment ids, so sources mint their
+        own.
+    exact_mappings:
+      - ppeo:study
+    close_mappings:
+      - biolink:Study
+    related_mappings:
+      - OBI:0000066
+    structured_aliases:
+      - literal_form: study
+        predicate: EXACT_SYNONYM
+        source: ppeo:study
+        comments:
+          - The MIAPPE and ISA name for this grain.
+      - literal_form: trial
+        predicate: NARROW_SYNONYM
+      - literal_form: field season
+        predicate: NARROW_SYNONYM
+      - literal_form: campaign season
+        predicate: NARROW_SYNONYM
+    slots:
+      - id
+      - name
+      - description
+      - part_of_project
+      - design_description
+      - growth_facility
+      - start_date
+      - end_date
+      - associated_datasets
 
   ExperimentalFactor:
     is_a: Thing
@@ -327,13 +395,10 @@ slots:
           - The column name in the relational sketch this module started from.
 
   part_of_experiment:
-    range: uriorcurie
+    range: Experiment
     required: true
     description: The Experiment this record belongs to.
     comments:
-      - >-
-        Range stays uriorcurie until the experiments module in pull
-        request #89 merges, following the cross-module edge pattern there.
       - >-
         Sources that do not collect information at the experiment grain
         have no rows in these tables, rather than rows with the slot
@@ -375,13 +440,68 @@ slots:
         numeric_value, can follow when real data needs it.
 
   associated_experiment:
-    range: uriorcurie
+    range: Experiment
     description: The Experiment this sample belongs to.
     comments:
       - >-
         The membership edge. Every sample in an experiment's scope carries
         it, whether or not the sample was assigned to a treatment group,
         so observational samples connect to their experiment directly.
+
+  part_of_project:
+    range: uriorcurie
+    description: >-
+      The id of the research project or initiative this experiment belongs
+      to.
+    comments:
       - >-
-        Range stays uriorcurie until the experiments module in pull
-        request #89 merges, following the cross-module edge pattern there.
+        Kept uriorcurie rather than ResearchProject so an experiment can
+        name an external project id, such as an NMDC study, without the
+        file holding a ResearchProject row for it.
+    close_mappings:
+      - schema:isPartOf
+
+  design_description:
+    description: >-
+      Free-text description of the experimental design: the factors
+      crossed, the number of replicates, the randomization.
+    comments:
+      - "MIAPPE: description of the experimental design."
+    close_mappings:
+      - ppeo:experimental_design
+
+  growth_facility:
+    description: >-
+      Where the work was done: a field site, a greenhouse, a growth
+      chamber, or a laboratory, with the facility named when it has a
+      name.
+    comments:
+      - "MIAPPE: growth facility."
+    close_mappings:
+      - ppeo:growth_facility
+
+  start_date:
+    description: >-
+      When the experiment started, in ISO 8601 at whatever resolution the
+      source gives: a year (2022), a month (2022-08), or a date
+      (2022-08-09).
+    close_mappings:
+      - schema:startDate
+
+  end_date:
+    description: >-
+      When the experiment ended, in ISO 8601 at whatever resolution the
+      source gives. Leave out while the experiment is running.
+    close_mappings:
+      - schema:endDate
+
+  associated_datasets:
+    range: uriorcurie
+    multivalued: true
+    description: >-
+      Ids of the datasets this experiment produced, such as DOIs or
+      repository accessions.
+    comments:
+      - Becomes a Dataset reference when that class lands (PR #42).
+    close_mappings:
+      - schema:dataset

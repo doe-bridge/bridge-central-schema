@@ -2,3 +2,7 @@
 id: nmdc:bsm-11-kj72y166
 name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
 description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
+# The observational survey in Experiment-east-river-soil-survey.yaml. The
+# NMDC record states the membership through its part_of study,
+# nmdc:sty-11-dcqce727.
+associated_experiment: example:experiment-east-river-2017-soil-survey
