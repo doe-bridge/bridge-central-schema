@@ -89,11 +89,11 @@ mat_process_rows:
 sample_rows:
   - id: example:greenhouse-plant-01
     name: plant 01
-    associated_experiment: example:experiment-greenhouse-trial
+    part_of_experiment: example:experiment-greenhouse-trial
     treatment_group: example:group-fertilizer-and-pesticide
   - id: example:greenhouse-plant-03
     name: plant 03
-    associated_experiment: example:experiment-greenhouse-trial
+    part_of_experiment: example:experiment-greenhouse-trial
     treatment_group: example:group-untreated-control
 measurement_rows:
   - property_label: plant height

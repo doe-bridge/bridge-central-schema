@@ -11,5 +11,5 @@
 id: nmdc:bsm-13-bgefg837
 name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_4_10
 description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
-associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
 treatment_group: example:group-spruce-plus-4-5

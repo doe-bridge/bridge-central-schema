@@ -98,7 +98,7 @@ classes:
       - description
       - derived_from_samples
       - sample_of
-      - associated_experiment
+      - part_of_experiment
       - treatment_group
     see_also:
       - https://doe-bridge.github.io/bridge-central-schema/decisions/sample-is-material/

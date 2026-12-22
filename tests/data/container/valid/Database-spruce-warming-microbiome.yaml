@@ -125,20 +125,20 @@ sample_rows:
   - id: nmdc:bsm-13-w3sk3718
     name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_6_10
     description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
-    associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
     treatment_group: example:group-spruce-plus-0
   # Sample-spruce-june2016wew-4-10.yaml
   - id: nmdc:bsm-13-bgefg837
     name: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest, Minnesota, USA - June2016WEW_4_10
     description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
-    associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
     treatment_group: example:group-spruce-plus-4-5
   # Sample-spruce-aug2016wew-plot4-d2.yaml
   - id: nmdc:bsm-13-4bfysc34
     name: Aug2016WEW_Plot4_D2
     description: Peatland microbial communities from SPRUCE experiment site at the Marcell Experimental Forest in Minnesota
     sample_of: example:spruce-plot-4
-    associated_experiment: example:experiment-spruce-whole-ecosystem-warming
+    part_of_experiment: example:experiment-spruce-whole-ecosystem-warming
     treatment_group: example:group-spruce-plus-4-5-elevated-co2
   # Sample-spruce-nom-methanol-fraction.yaml
   - id: nmdc:procsm-11-brrees57

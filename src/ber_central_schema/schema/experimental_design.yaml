@@ -105,8 +105,9 @@ classes:
         because the funded-unit class ResearchProject was previously named
         Study, and nmdc:Study maps there.
       - >-
-        A TreatmentGroup names its experiment in part_of_experiment, and
-        a Sample names its experiment in associated_experiment.
+        A TreatmentGroup and a Sample both name their experiment in
+        part_of_experiment: required on a TreatmentGroup, optional on a
+        Sample.
       - >-
         An observational survey is an Experiment whose design varies no
         factor, so no factor or treatment group rows ever point at it.
@@ -247,7 +248,7 @@ classes:
       - >-
         An observational experiment has no treatment groups, and its
         samples leave treatment_group empty. Sample membership in the
-        experiment is associated_experiment, so no catch-all group is
+        experiment is the sample's own part_of_experiment, so no catch-all group is
         minted.
       - >-
         A full crossing of two two-level factors is four groups. A design
@@ -289,6 +290,9 @@ classes:
       - name
       - description
       - part_of_experiment
+    slot_usage:
+      part_of_experiment:
+        required: true
     close_mappings:
       - NCIT:C174447
     related_mappings:
@@ -396,9 +400,15 @@ slots:
 
   part_of_experiment:
     range: Experiment
-    required: true
     description: The Experiment this record belongs to.
     comments:
+      - >-
+        One slot for both edges. On a TreatmentGroup it is required,
+        because an arm is one cell of a specific experiment's design. On
+        a Sample it is the membership edge, and optional: every sample in
+        an experiment's scope carries it, whether or not the sample was
+        assigned to a treatment group, so observational samples connect
+        to their experiment directly.
       - >-
         Sources that do not collect information at the experiment grain
         have no rows in these tables, rather than rows with the slot
@@ -413,9 +423,9 @@ slots:
     comments:
       - >-
         Optional on Sample: samples in an observational experiment have
-        none. When a sample has one, the group's part_of_experiment must
-        name the sample's associated_experiment. A container query checks
-        that, because the schema cannot.
+        none. When a sample has one, the group and the sample must name
+        the same experiment in part_of_experiment. A container query
+        checks that, because the schema cannot.
     structured_aliases:
       - literal_form: assigned group
         predicate: EXACT_SYNONYM
@@ -438,15 +448,6 @@ slots:
         One text slot for the mockup. Splitting a parsed number and unit
         from the source text, as Measurement does with raw_value and
         numeric_value, can follow when real data needs it.
-
-  associated_experiment:
-    range: Experiment
-    description: The Experiment this sample belongs to.
-    comments:
-      - >-
-        The membership edge. Every sample in an experiment's scope carries
-        it, whether or not the sample was assigned to a treatment group,
-        so observational samples connect to their experiment directly.
 
   part_of_project:
     range: uriorcurie

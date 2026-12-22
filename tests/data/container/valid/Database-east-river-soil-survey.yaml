@@ -2,7 +2,7 @@
 # records repeat tests/data/valid/Experiment-east-river-soil-survey.yaml
 # and Sample-east-river-soil.yaml, which cite their NMDC sources. There
 # are no factor or treatment group rows: the survey varied nothing, so
-# the sample connects to its experiment through associated_experiment
+# the sample connects to its experiment through part_of_experiment
 # alone.
 experiment_rows:
   - id: example:experiment-east-river-2017-soil-survey
@@ -21,4 +21,4 @@ sample_rows:
   - id: nmdc:bsm-11-kj72y166
     name: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_202
     description: Bulk soil microbial communities from the East River watershed near Crested Butte, Colorado, United States
-    associated_experiment: example:experiment-east-river-2017-soil-survey
+    part_of_experiment: example:experiment-east-river-2017-soil-survey

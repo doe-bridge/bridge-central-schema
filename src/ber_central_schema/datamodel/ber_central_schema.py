@@ -415,7 +415,7 @@ class Sample(Thing):
     description: Optional[str] = None
     derived_from_samples: Optional[Union[Union[str, SampleId], list[Union[str, SampleId]]]] = empty_list()
     sample_of: Optional[Union[str, URIorCURIE]] = None
-    associated_experiment: Optional[Union[str, ExperimentId]] = None
+    part_of_experiment: Optional[Union[str, ExperimentId]] = None
     treatment_group: Optional[Union[str, TreatmentGroupId]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -437,8 +437,8 @@ class Sample(Thing):
         if self.sample_of is not None and not isinstance(self.sample_of, URIorCURIE):
             self.sample_of = URIorCURIE(self.sample_of)
 
-        if self.associated_experiment is not None and not isinstance(self.associated_experiment, ExperimentId):
-            self.associated_experiment = ExperimentId(self.associated_experiment)
+        if self.part_of_experiment is not None and not isinstance(self.part_of_experiment, ExperimentId):
+            self.part_of_experiment = ExperimentId(self.part_of_experiment)
 
         if self.treatment_group is not None and not isinstance(self.treatment_group, TreatmentGroupId):
             self.treatment_group = TreatmentGroupId(self.treatment_group)
@@ -4266,7 +4266,7 @@ slots.factor_term = Slot(uri=BRIDGE_CENTRAL_SCHEMA.factor_term, name="factor_ter
                    model_uri=BRIDGE_CENTRAL_SCHEMA.factor_term, domain=None, range=Optional[Union[str, URIorCURIE]])
 
 slots.part_of_experiment = Slot(uri=BRIDGE_CENTRAL_SCHEMA.part_of_experiment, name="part_of_experiment", curie=BRIDGE_CENTRAL_SCHEMA.curie('part_of_experiment'),
-                   model_uri=BRIDGE_CENTRAL_SCHEMA.part_of_experiment, domain=None, range=Union[str, ExperimentId])
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.part_of_experiment, domain=None, range=Optional[Union[str, ExperimentId]])
 
 slots.treatment_group = Slot(uri=BRIDGE_CENTRAL_SCHEMA.treatment_group, name="treatment_group", curie=BRIDGE_CENTRAL_SCHEMA.curie('treatment_group'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.treatment_group, domain=None, range=Optional[Union[str, TreatmentGroupId]])
@@ -4276,9 +4276,6 @@ slots.factor = Slot(uri=BRIDGE_CENTRAL_SCHEMA.factor, name="factor", curie=BRIDG
 
 slots.factor_value = Slot(uri=BRIDGE_CENTRAL_SCHEMA.factor_value, name="factor_value", curie=BRIDGE_CENTRAL_SCHEMA.curie('factor_value'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.factor_value, domain=None, range=str)
-
-slots.associated_experiment = Slot(uri=BRIDGE_CENTRAL_SCHEMA.associated_experiment, name="associated_experiment", curie=BRIDGE_CENTRAL_SCHEMA.curie('associated_experiment'),
-                   model_uri=BRIDGE_CENTRAL_SCHEMA.associated_experiment, domain=None, range=Optional[Union[str, ExperimentId]])
 
 slots.part_of_project = Slot(uri=BRIDGE_CENTRAL_SCHEMA.part_of_project, name="part_of_project", curie=BRIDGE_CENTRAL_SCHEMA.curie('part_of_project'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.part_of_project, domain=None, range=Optional[Union[str, URIorCURIE]])
@@ -4385,6 +4382,9 @@ slots.DataGenerationProcess_process_categories = Slot(uri=BRIDGE_CENTRAL_SCHEMA.
 
 slots.DataTransformationProcess_process_categories = Slot(uri=BRIDGE_CENTRAL_SCHEMA.process_categories, name="DataTransformationProcess_process_categories", curie=BRIDGE_CENTRAL_SCHEMA.curie('process_categories'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.DataTransformationProcess_process_categories, domain=DataTransformationProcess, range=Optional[Union[Union[str, "DataTransformationEnum"], list[Union[str, "DataTransformationEnum"]]]])
+
+slots.TreatmentGroup_part_of_experiment = Slot(uri=BRIDGE_CENTRAL_SCHEMA.part_of_experiment, name="TreatmentGroup_part_of_experiment", curie=BRIDGE_CENTRAL_SCHEMA.curie('part_of_experiment'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.TreatmentGroup_part_of_experiment, domain=TreatmentGroup, range=Union[str, ExperimentId])
 
 slots.TreatmentGroupFactorValueAssociation_treatment_group = Slot(uri=BRIDGE_CENTRAL_SCHEMA.treatment_group, name="TreatmentGroupFactorValueAssociation_treatment_group", curie=BRIDGE_CENTRAL_SCHEMA.curie('treatment_group'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.TreatmentGroupFactorValueAssociation_treatment_group, domain=TreatmentGroupFactorValueAssociation, range=Union[str, TreatmentGroupId])

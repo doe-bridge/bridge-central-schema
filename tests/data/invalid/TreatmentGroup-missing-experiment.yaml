@@ -1,0 +1,9 @@
+# Invalid: part_of_experiment is required on TreatmentGroup through
+# slot_usage, because an arm is one cell of a specific experiment's
+# design. Derived from
+# TreatmentGroup-greenhouse-fertilizer-and-pesticide.yaml with
+# part_of_experiment removed and nothing else changed, so it fails for
+# exactly one reason.
+id: example:group-fertilizer-and-pesticide
+name: fertilizer + pesticide
+description: Plants receiving both fertilizer and pesticide.

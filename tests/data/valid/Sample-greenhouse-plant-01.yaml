@@ -2,5 +2,5 @@
 # to design this module in the 2026-12-21 discussion of issue #141.
 id: example:greenhouse-plant-01
 name: plant 01
-associated_experiment: example:experiment-greenhouse-trial
+part_of_experiment: example:experiment-greenhouse-trial
 treatment_group: example:group-fertilizer-and-pesticide
