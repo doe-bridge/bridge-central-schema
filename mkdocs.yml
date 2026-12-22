@@ -9,13 +9,22 @@ theme:
     text: Roboto
     code: Roboto Mono
   # Colors follow the BER Data Lakehouse site; the values behind the
-  # "custom" scheme live in docs/stylesheets/extra.css. Dark mode is the
-  # dracula scheme that mkdocs_pymdownx_material_extras swaps in
-  # automatically when the OS prefers dark.
+  # "custom" schemes live in docs/stylesheets/extra.css.
   palette:
-    scheme: default
-    primary: custom
-    accent: custom
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   features:
     - content.tabs.link
     - header.autohide      # maximum screen space during scrolling
@@ -35,15 +44,11 @@ plugins:
   - search
   - mknotebooks:
       execute: false
-  - mermaid2:
-      version: 11.4.1
-  # https://pypi.org/project/mkdocs-pymdownx-material-extras
-  - mkdocs_pymdownx_material_extras:
 
 markdown_extensions:
   - pymdownx.superfences:
-      # https://mkdocs-mermaid2.readthedocs.io/en/latest/superfences
-      # custom code highlighting rules
+      # Material renders these natively, themed to the active palette:
+      # https://squidfunk.github.io/mkdocs-material/reference/diagrams/
       custom_fences:
         - name: mermaid
           # disable code highlighting to display diagrams

@@ -14,9 +14,7 @@
   --bridge-green: #74AA50;
 }
 
-/* The :root > body selectors outweigh the pymdownx-extras stylesheet's
- * `:root>*[data-md-color-scheme=...]` rules, which load after this file. */
-:root > body[data-md-color-scheme="default"] {
+[data-md-color-scheme="default"] {
   --md-primary-fg-color: #007681;
   --md-primary-fg-color--light: #4FB3BF;
   --md-primary-fg-color--dark: #00313C;
@@ -26,23 +24,15 @@
   --md-footer-bg-color--dark: #00222B;
 }
 
-/* Dark mode is the dracula scheme supplied by
- * mkdocs_pymdownx_material_extras (the site's default scheme). Its dark
- * styling (cyan links, tinted admonitions, mermaid theme) is kept; the
- * brand primaries are pinned to the BRIDGE teals and the background
- * ladder is shifted from dracula's blue hue 231 to the lakehouse teal
- * hue 193, keeping the plugin's lightness steps. */
-:root > body[data-md-color-scheme="dracula"] {
+[data-md-color-scheme="slate"] {
+  /* Tint the whole dark scheme toward the lakehouse teal. */
+  --md-hue: 193;
+  --md-default-bg-color: hsl(193, 50%, 12%);
   --md-primary-fg-color: #007681;
   --md-primary-fg-color--light: #4FB3BF;
-  --md-primary-fg-color--dark: #00313C;
-  --md-default-bg-color--ultra-dark: hsl(193, 50%, 7%);
-  --md-default-bg-color--darkest: hsl(193, 50%, 12%);
-  --md-default-bg-color--darker: hsl(193, 45%, 15%);
-  --md-default-bg-color--dark: hsl(193, 40%, 19%);
-  --md-default-bg-color--light: hsla(193, 40%, 24%, 0.7);
-  --md-default-bg-color--lighter: hsla(193, 40%, 24%, 0.3);
-  --md-default-bg-color--lightest: hsla(193, 40%, 24%, 0.12);
+  --md-primary-fg-color--dark: #00222B;
+  --md-accent-fg-color: #EAAA00;
+  --md-typeset-a-color: #6FCBD4;
 }
 
 /* Header picks up the site banner's deep-teal-to-teal sweep. */
