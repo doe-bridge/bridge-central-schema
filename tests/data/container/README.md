@@ -18,7 +18,7 @@ A fact should be stored once, on the record it is about, in the slot meant for i
 
 ## Facts from more than one source
 
-The credit records cite their source in `credit_metadata_source`, with the source's own update time where it gives one. The sample and attribute rows cite theirs in the header comments of their single-record examples. When two sources give different values for the same fact, the schema does not yet say how to record both. Credit for query results (which citation and license apply to a set of returned records) is open in https://github.com/doe-bridge/bridge-central-schema/issues/44 .
+The credit records cite their source in `credit_metadata_sources`, with the source's own update time where it gives one. The sample and attribute rows cite theirs in the header comments of their single-record examples. When two sources give different values for the same fact, the schema does not yet say how to record both. Credit for query results (which citation and license apply to a set of returned records) is open in https://github.com/doe-bridge/bridge-central-schema/issues/44 .
 
 ## When the credit classes change
 

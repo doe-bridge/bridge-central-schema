@@ -18,7 +18,8 @@ SAMPLE_PROCESSING = CONTAINER / "valid" / "Database-sample-processing.yaml"
 
 # Examples whose rows the database refuses for a reason in the example, not in the loader.
 DANGLING_DERIVED_FROM = (
-    "derived_from names a sample that is not in the file, so its Sample_derived_from row "
+    "derived_from_samples names a sample that is not in the file, so its "
+    "Sample_derived_from_samples row "
     "breaks the foreign key to Sample"
 )
 # Examples with rows the database refuses for a reason in the example itself: the reason, and
@@ -27,12 +28,12 @@ REFUSED_FOR_A_REASON_IN_THE_EXAMPLE = {
     "Database-attribute-sample-sheet.yaml": (
         DANGLING_DERIVED_FROM,
         [
-            ("Sample_derived_from", "nmdc:bsm-11-ny2ak907"),
-            ("Sample_derived_from", "nmdc:bsm-11-s1dqva16"),
-            ("Sample_derived_from", "nmdc:bsm-11-w8tdk409"),
+            ("Sample_derived_from_samples", "nmdc:bsm-11-ny2ak907"),
+            ("Sample_derived_from_samples", "nmdc:bsm-11-s1dqva16"),
+            ("Sample_derived_from_samples", "nmdc:bsm-11-w8tdk409"),
         ],
     ),
-    "Database-sample-processing.yaml": (DANGLING_DERIVED_FROM, [("Sample_derived_from", "nmdc:bsm-11-kj72y166")]),
+    "Database-sample-processing.yaml": (DANGLING_DERIVED_FROM, [("Sample_derived_from_samples", "nmdc:bsm-11-kj72y166")]),
     "Database-credit-grow-and-blue-hole.yaml": (
         "two credit records cite the same award DOI, and PermanentID is keyed by the identifier alone",
         [("PermanentID", "doi:10.46936/10.25585/60001289")],
@@ -41,7 +42,7 @@ REFUSED_FOR_A_REASON_IN_THE_EXAMPLE = {
 
 
 def refused_key(refusal):
-    return refusal.table, refusal.row.get("derived_from_id", refusal.row.get("id"))
+    return refusal.table, refusal.row.get("derived_from_samples_id", refusal.row.get("id"))
 
 
 @pytest.fixture(scope="module")

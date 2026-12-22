@@ -3,5 +3,5 @@
 id: doi:10.58052/IEBWE009X
 name: BE201907091COP0010
 description: Section of core collected in-between heated plot 1H and unheated control plot 1C from a deep soil warming experiment, outside the zone affected by experimental warming (over three meters away)
-derived_from:
+derived_from_samples:
   - doi:10.58052/IEBWE009U

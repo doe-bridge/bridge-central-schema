@@ -4,7 +4,7 @@
 # https://api.microbiomedata.org/nmdcschema/ids/nmdc:procsm-11-et8gxg57
 id: nmdc:procsm-11-et8gxg57
 name: SRER_002-M-20190806-COMP
-derived_from:
+derived_from_samples:
   - nmdc:bsm-11-ny2ak907
   - nmdc:bsm-11-s1dqva16
   - nmdc:bsm-11-w8tdk409

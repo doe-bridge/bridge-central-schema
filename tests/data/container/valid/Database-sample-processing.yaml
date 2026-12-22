@@ -7,22 +7,22 @@ sample_rows:
 - id: nmdc:procsm-11-qef5nz09
   name: nmdc:bsm-11-kj72y166_subsample
   description: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
-  derived_from:
+  derived_from_samples:
   - nmdc:bsm-11-kj72y166
 - id: nmdc:procsm-11-agrdnv67
   name: MPLEx metabolite extract
   description: The metabolite fraction extracted from the input sample.
-  derived_from:
+  derived_from_samples:
   - nmdc:procsm-11-qef5nz09
 - id: nmdc:procsm-11-n0zexj90
   name: MPLEx lipid extract
   description: The lipid fraction extracted from the input sample.
-  derived_from:
+  derived_from_samples:
   - nmdc:procsm-11-qef5nz09
 - id: nmdc:procsm-11-36azz213
   name: MPLEx protein extract
   description: The protein fraction extracted from the input sample.
-  derived_from:
+  derived_from_samples:
   - nmdc:procsm-11-qef5nz09
 mat_process_rows:
 - id: nmdc:extrp-11-1gs2gm22
@@ -31,13 +31,13 @@ mat_process_rows:
     Simultaneous metabolite, protein, and lipid extraction from one sample,
     beginning with bead-beating cell lysis.
   protocol_link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5069757/
-  has_input:
+  has_inputs:
   - nmdc:procsm-11-qef5nz09
-  has_output:
+  has_outputs:
   - nmdc:procsm-11-agrdnv67
   - nmdc:procsm-11-n0zexj90
   - nmdc:procsm-11-36azz213
-  process_category:
+  process_categories:
   - extraction
   process_details:
   - key: cell lysis

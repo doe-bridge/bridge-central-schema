@@ -16,8 +16,8 @@ notes:
     contig_rows and feature_rows lists are in database.yaml, which only
     ber_central_schema_container.yaml imports. The name slot is display_name with alias name, because the central schema
     defines its own name; the Feature class is SequenceFeature
-    (https://github.com/doe-bridge/bridge-central-schema/pull/5#issuecomment-6081798384); the EDAM.DATA prefix is EDAM, with data_ in the local part; and note, dbxref, ontology_term and
-    taxonomic_lineage are ordered, with the '.' strand described as not stranded
+    (https://github.com/doe-bridge/bridge-central-schema/pull/5#issuecomment-6081798384); the EDAM.DATA prefix is EDAM, with data_ in the local part; and notes, dbxrefs, ontology_terms and
+    taxonomic_lineage_names are ordered, with the '.' strand described as not stranded
     (https://github.com/turbomam/feature-table-corpus/pull/172, after v0.1.0).
   - 0.1.0-bridge.2 adds SequenceFeature.method and MethodEnum, from
     https://github.com/turbomam/feature-table-corpus/pull/169.
@@ -72,11 +72,11 @@ classes:
     description: A reference sequence, chromosome, scaffold, or contig that features are located on.
     slots:
       - contig_id
-      - member_of
+      - member_of_contig_collections
       - length_bp
       - topology
       - translation_table
-      - taxonomic_lineage
+      - taxonomic_lineage_names
       - lineage_confidence
       - lineage_gene_count
       - lineage_was_generated_by
@@ -102,7 +102,7 @@ classes:
       - collection_id
       - collection_type
       - display_name
-      - taxonomic_lineage
+      - taxonomic_lineage_names
       - was_generated_by
       - source_files
     slot_usage:
@@ -116,7 +116,7 @@ classes:
     notes:
       - Holds gene- and CDS-level calls and the per-database evidence hits (Pfam, COG, KO, EC and
         others) that a functional annotation pipeline reports about a gene, linked to the gene
-        through parent rather than through a second class.
+        through parents rather than through a second class.
     close_mappings:
       # SO:0000110 is "any extent of continuous biological sequence"; a SequenceFeature can also be a
       # joined location or a protein-coordinate hit, so the match is close, not exact.
@@ -135,18 +135,18 @@ classes:
       - score_type
       - strand
       - phase
-      - parent
+      - parents
       - was_generated_by
       - source_files
       - is_selected
       - is_representative
       - product
       - product_sources
-      - taxonomic_lineage
+      - taxonomic_lineage_names
       - display_name
-      - note
-      - dbxref
-      - ontology_term
+      - notes
+      - dbxrefs
+      - ontology_terms
       - translated_sequence
       - location
       - target
@@ -303,8 +303,8 @@ slots:
     title: Contig ID
     identifier: true
     description: Native NMDC or source-system identifier for the contig or scaffold.
-  member_of:
-    slot_uri: bridge_central_schema:member_of
+  member_of_contig_collections:
+    slot_uri: bridge_central_schema:member_of_contig_collections
     title: Member of
     multivalued: true
     range: ContigCollection
@@ -341,16 +341,16 @@ slots:
     description: >-
       Human-readable name, not an identifier and not unique: for a contig collection an organism
       and strain or a bin label; for a feature the GFF3 Name, its display name.
-  note:
-    slot_uri: bridge_central_schema:note
+  notes:
+    slot_uri: bridge_central_schema:notes
     exact_mappings:
       - gff3:Note
     title: Note
     multivalued: true
     list_elements_ordered: true
     description: GFF3 Note values, free-text remarks about the feature, in source order.
-  dbxref:
-    slot_uri: bridge_central_schema:dbxref
+  dbxrefs:
+    slot_uri: bridge_central_schema:dbxrefs
     exact_mappings:
       - gff3:Dbxref
     broad_mappings:
@@ -363,8 +363,8 @@ slots:
       GFF3 Dbxref values, db:id references to records in other databases, in source order. Unlike
       stable_identifiers, a cross-reference can point at a related record rather than at this
       feature itself, such as a GeneID on a CDS.
-  ontology_term:
-    slot_uri: bridge_central_schema:ontology_term
+  ontology_terms:
+    slot_uri: bridge_central_schema:ontology_terms
     exact_mappings:
       - gff3:Ontology_term
     title: Ontology term
@@ -381,8 +381,8 @@ slots:
     notes:
       - Compute directly from the contig's own FASTA record where there is one, not from a
         summary statistics file, so it is exact rather than an average.
-  taxonomic_lineage:
-    slot_uri: bridge_central_schema:taxonomic_lineage
+  taxonomic_lineage_names:
+    slot_uri: bridge_central_schema:taxonomic_lineage_names
     title: Taxonomic lineage
     multivalued: true
     list_elements_ordered: true
@@ -406,18 +406,18 @@ slots:
     range: double
     minimum_value: 0
     maximum_value: 1
-    description: Fraction of the contig's genes with a taxonomic hit whose lineage agrees with taxonomic_lineage.
+    description: Fraction of the contig's genes with a taxonomic hit whose lineage agrees with taxonomic_lineage_names.
     comments:
       - Third column of the scaffold lineage file (prefix_scaffold_lineage.tsv) from the NMDC metagenome annotation workflow, written by create_scaffold_lineage.py from the gene phylogeny file (https://github.com/microbiomedata/mg_annotation/blob/1bfcf898975cd2aa90906a54637d1380471c47c1/functional-annotation.wdl#L195).
       - The script is part of JGI's IMG Annotation Pipeline (https://code.jgi.doe.gov/img/img-pipelines/img-annotation-pipeline/-/blob/5.3.0/bin/functional_annotation/create_scaffold_lineage.py, version 5.3.0, the version NMDC's workflow image installs).
       - In NMDC files the value is per scaffold. Nearly every scaffold in NMDC metagenome assemblies is a single contig.
-      - taxonomic_lineage is the most specific rank at which at least 51% of those genes agree, or at least 3 genes when the contig has 4 to 9.
+      - taxonomic_lineage_names is the most specific rank at which at least 51% of those genes agree, or at least 3 genes when the contig has 4 to 9.
       - Read it with lineage_gene_count. A short contig often has one gene with a hit, and then the value is 1.0.
   lineage_was_generated_by:
     slot_uri: bridge_central_schema:lineage_was_generated_by
     is_a: was_generated_by
     title: Lineage was generated by
-    description: The workflow execution that computed this contig's taxonomic_lineage, lineage_confidence and lineage_gene_count.
+    description: The workflow execution that computed this contig's taxonomic_lineage_names, lineage_confidence and lineage_gene_count.
     comments:
       - Usually an annotation workflow execution, not the assembly that was_generated_by names. Its workflow version fixes the reference database release, e.g. IMG-NR 20240916 for NMDC mg_annotation v1.2.0 (https://github.com/microbiomedata/mg_annotation/blob/v1.2.0/functional-annotation.wdl#L9).
   lineage_gene_count:
@@ -443,7 +443,7 @@ slots:
       - When combining features from more than one file, pair feature_id with something that
         names where the file came from, because two files can reuse a feature_id. A file has no
         identifier slot in this draft, so pair it with the collection_id of the assembly
-        that the feature's contig belongs to, reached through seqid and member_of. That is the IMG
+        that the feature's contig belongs to, reached through seqid and member_of_contig_collections. That is the IMG
         Taxon OID for an IMG metagenome and the assembly workflow execution for NMDC.
         collection_id and feature_id together are not always enough, because separate annotation
         runs or files for the same assembly can reuse a feature_id. In that case also keep the
@@ -484,7 +484,7 @@ slots:
       chrom; interpreted within its assembly context. A contig for contig coordinates; for
       protein coordinates, the CDS whose translation they count residues of.
     notes:
-      - A protein-coordinate feature's parent is the same CDS. LocationPart.seqid stays a Contig.
+      - A protein-coordinate feature's parents slot names the same CDS. LocationPart.seqid stays a Contig.
       - For a hit reported in protein coordinates, seqid names the protein, because GFF3 column 1 is
         the landmark that establishes the coordinate system.
   source:
@@ -520,12 +520,12 @@ slots:
         an HMM such as Pfam, COG, SUPFAM or CATH is protein_hmm_match (SO:0001831). An
         assignment from a sequence search such as a KEGG ortholog from LAST is protein_match
         (SO:0000349). The accession the row matched goes in target_id when the row has target
-        positions, and in dbxref when it does not. An EC number goes in ontology_term.
+        positions, and in dbxrefs when it does not. An EC number goes in ontology_terms.
       - Converters move accessions out of this column because real files put them here.
         Measured 2026-09-11, 7 of 14 real NMDC GFF file types put a bare database accession in
         GFF3 column 3 (Pfam, COG, TIGRFAM, SMART, and others), and NMDC's ko_ec GFF packs two
-        (KO:K00059__EC:1.1.1.100). The converter writes the KO to dbxref and the EC number to
-        ontology_term.
+        (KO:K00059__EC:1.1.1.100). The converter writes the KO to dbxrefs and the EC number to
+        ontology_terms.
       - Range left as a plain string rather than an enum of Sequence Ontology terms, because
         GenBank feature keys arrive here too. Where the Sequence Ontology gives a key as an
         INSDC_feature synonym of one term, the converter writes that term (rep_origin is
@@ -533,7 +533,7 @@ slots:
         misc_feature is an INSDC_feature synonym of five terms, so it stays misc_feature.
       - Confirmed 2026-09-18, a real RFAM/INFERNAL ncRNA hit used the generic term misc_feature
         here and put its Rfam covariance model accession in a lowercase model/accession
-        attribute pair. The Rfam accession goes in dbxref as a CURIE (rfam:RF02005).
+        attribute pair. The Rfam accession goes in dbxrefs as a CURIE (rfam:RF02005).
   method:
     slot_uri: bridge_central_schema:method
     title: Method
@@ -635,8 +635,8 @@ slots:
     notes:
       - Measured 2026-09-11, 366 of 368 real values are 0, so a handler that mishandles 1
         and 2 will still pass almost all real-data testing.
-  parent:
-    slot_uri: bridge_central_schema:parent
+  parents:
+    slot_uri: bridge_central_schema:parents
     exact_mappings:
       - gff3:Parent
     title: Parent
