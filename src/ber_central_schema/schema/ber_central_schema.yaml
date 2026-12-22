@@ -4,10 +4,7 @@ name: ber-central-schema
 title: BRIDGE Central Schema
 description: >-
   The central BRIDGE schema for harmonized cross-BER data access. Defines
-  shared base elements and composes domain modules (currently:
-  core.yaml, measurements.yaml, samples.yaml, attributes.yaml,
-  ber_feature_model.yaml, research_project.yaml, pysical_features.yaml,
-  dataset.yaml, and associations.yaml).
+  shared base elements and composes domain modules.
 license: Apache-2.0
 comments:
   - >-
@@ -28,8 +25,21 @@ prefixes:
   # declares when enum meanings use them (the feature model's ContigCollectionTypeEnum and
   # ScoreTypeEnum).
   MIXS: https://w3id.org/mixs/
-  edam: http://edamontology.org/
+  EDAM: http://edamontology.org/
+  TAXRANK: http://purl.obolibrary.org/obo/TAXRANK_
   schema: http://schema.org/
+  # Declared here (not just in credit_metadata.yaml) as a workaround: pythongen only
+  # scans class_uri/slot_uri/mappings for which prefixes to emit as
+  # CurieNamespace declarations, so prefixes used exclusively inside enum
+  # permissible_value `meaning:` fields (as these are) get referenced in
+  # the generated code but never declared, causing a NameError.
+  EFO: "http://www.ebi.ac.uk/efo/EFO_"
+  CRO: "http://purl.obolibrary.org/obo/CRO_"
+  commonmeta: https://commonmeta.org/
+  ror: 'https://bioregistry.io/ror:'
+  orcid: "https://orcid.org/"
+  bioportal: https://bioportal.bioontology.org/ontologies/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
 default_prefix: bridge_central_schema
 default_range: string
 
@@ -38,8 +48,11 @@ imports:
   - core
   - measurements
   - samples
+  - biological_identity
   - physical_features
   - attributes
+  - phenotypic_measurements
+  - credit_metadata
   - ber_feature_model
   - research_project
   - process

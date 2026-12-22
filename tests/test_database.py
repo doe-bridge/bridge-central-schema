@@ -28,11 +28,25 @@ CONTAINER_DATA = DATA / "container"
 VALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "valid").glob("*.yaml"))
 INVALID_CONTAINER_FILES = sorted((CONTAINER_DATA / "invalid").glob("*.yaml"))
 
-# Each Database list slot and the class of its rows.
+# Each Database list slot and the class whose single-record examples in
+# tests/data/valid its rows must match.
 ROWS_SLOT_CLASS = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
+    "phenotypic_measurement_rows": "PhenotypicMeasurement",
+    "credit_metadata_rows": "CreditMetadata",
+    "person_rows": "Person",
+    "organization_rows": "Organization",
+    "software_agent_rows": "SoftwareAgent",
+    "contributor_role_rows": "ContributorRoles",
+    "software_agent_rows": "SoftwareAgent",
     "attribute_rows": "Attribute",
+    "ncbi_taxon_rows": "NCBITaxon",
+    "taxon_name_rows": "TaxonName",
+    "strain_rows": "Strain",
+    "genotype_rows": "Genotype",
+    "variant_rows": "Variant",
+    "genotype_variant_association_rows": "GenotypeVariantAssociation",
     "contig_collection_rows": "ContigCollection",
     "contig_rows": "Contig",
     "feature_rows": "SequenceFeature",
@@ -51,11 +65,18 @@ ROWS_SLOT_CLASS = {
 ROWS_SLOT_CLASS_WITH_SINGLE_RECORD_EXAMPLES = {
     "sample_rows": "Sample",
     "measurement_rows": "Measurement",
+    "phenotypic_measurement_rows": "PhenotypicMeasurement",
     "attribute_rows": "Attribute",
     "dataset_rows": "Dataset",
     "research_project_rows": "ResearchProject",
     "dataset_research_project_association_rows": "DatasetResearchProjectAssociation",
     "dataset_variable_measured_association_rows": "DatasetVariableMeasuredAssociation",
+    "ncbi_taxon_rows": "NCBITaxon",
+    "taxon_name_rows": "TaxonName",
+    "strain_rows": "Strain",
+    "genotype_rows": "Genotype",
+    "variant_rows": "Variant",
+    "genotype_variant_association_rows": "GenotypeVariantAssociation",
 }
 
 
@@ -131,7 +152,13 @@ def test_database_is_the_only_tree_root_in_the_container(container_view):
 # Identified classes that deliberately have no Database list, each with the
 # reason. Add a class here only when its rows never stand alone in a container
 # example, and remove it when that changes.
-NO_DATABASE_LIST = {}
+# FundingReference and PermanentID stay nested in CreditMetadata until the
+# credit classes are flattened, which
+# https://github.com/doe-bridge/bridge-central-schema/issues/125 waits on.
+NO_DATABASE_LIST = {
+    "FundingReference": "inlined in the funding slot of CreditMetadata until the credit classes are flattened",
+    "PermanentID": "inlined in the related_identifiers slot of CreditMetadata until the credit classes are flattened",
+}
 
 
 def identified_classes_without_a_list(container_view):

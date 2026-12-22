@@ -1,0 +1,19 @@
+# The expected genome size NCBI gives for the species Populus trichocarpa
+# (species_taxid 3694), from
+# https://ftp.ncbi.nlm.nih.gov/genomes/ASSEMBLY_REPORTS/species_genome_size.txt.gz
+# downloaded 2026-12-21 (file dated 2026-12-21). The row reads, under the
+# header species_taxid, min_ungapped_length, max_ungapped_length,
+# expected_ungapped_length, number_of_genomes, method_determined:
+# 3694  325911000  488868000  407389345  4  automatic
+# A taxon-level fact: its feature_of_interest is the NCBITaxon record
+# (NCBITaxon-populus-trichocarpa.yaml), which is Measurable.
+observed_property: bridge_property:genome_size
+feature_of_interest: NCBITaxon:3694
+raw_value: "3694\t325911000\t488868000\t407389345\t4\tautomatic"
+numeric_value: 407389345
+minimum_numeric_value: 325911000
+maximum_numeric_value: 488868000
+unit: "{bp}"
+source_system: NCBI Assembly reports
+source_record_id: "3694"
+source_field: expected_ungapped_length
