@@ -337,6 +337,9 @@ slots:
       database. Each item is one flat association record, which becomes
       one row of the CrossReferenceAssociation table.
     range: CrossReferenceAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
 
   experiment_rows:
     description: >-

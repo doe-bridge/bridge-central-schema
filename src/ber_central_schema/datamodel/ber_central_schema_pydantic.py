@@ -91,6 +91,7 @@ linkml_meta = LinkMLMeta({'comments': ['Root classes and mixins (Thing, Identifi
                  'ber_feature_model',
                  'research_project',
                  'process',
+                 'cross_references',
                  'experimental_design'],
      'license': 'Apache-2.0',
      'name': 'ber-central-schema',
@@ -119,7 +120,9 @@ linkml_meta = LinkMLMeta({'comments': ['Root classes and mixins (Thing, Identifi
                   'ror': {'prefix_prefix': 'ror',
                           'prefix_reference': 'https://bioregistry.io/ror:'},
                   'schema': {'prefix_prefix': 'schema',
-                             'prefix_reference': 'http://schema.org/'}},
+                             'prefix_reference': 'http://schema.org/'},
+                  'skos': {'prefix_prefix': 'skos',
+                           'prefix_reference': 'http://www.w3.org/2004/02/skos/core#'}},
      'see_also': ['https://github.com/doe-bridge/bridge-central-schema',
                   'https://github.com/doe-bridge/lakehouse-registry'],
      'source_file': 'src/ber_central_schema/schema/ber_central_schema.yaml',
@@ -1286,6 +1289,23 @@ class DataTransformationEnum(str, Enum):
     assembly = "assembly"
     taxonomy_analysis = "taxonomy_analysis"
     molecular_formula_assignment = "molecular_formula_assignment"
+
+
+class MappingPredicateEnum(str, Enum):
+    """
+    SKOS match relations, the predicate vocabulary SSSOM uses.
+    """
+    exactMatch = "exactMatch"
+    closeMatch = "closeMatch"
+    broadMatch = "broadMatch"
+    """
+    The object is broader than the subject.
+    """
+    narrowMatch = "narrowMatch"
+    """
+    The object is narrower than the subject.
+    """
+    relatedMatch = "relatedMatch"
 
 
 
@@ -4473,6 +4493,50 @@ class DataTransformationProcess(Process):
          'slot_uri': 'schema:identifier'} })
 
 
+class CrossReferenceAssociation(Thing):
+    """
+    An assertion that a BRIDGE record and a record in another authority identify the same or a related thing: subject_id is the BRIDGE record's CURIE, object_id is the other authority's CURIE, and predicate_id says how close the match is. One row per asserted pair, so a taxon with three GTDB counterparts has three rows.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['An association row with no id, like Measurement: subject_id, '
+                      'predicate_id, object_id and object_source_version together '
+                      'identify an assertion.',
+                      'Rows are versioned claims, not facts on the referenced record: '
+                      'object_source_version pins the release of the other authority '
+                      'the row was asserted against, because authorities such as GTDB '
+                      're-circumscribe taxa between releases.'],
+         'exact_mappings': ['sssom:Mapping'],
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/cross_references',
+         'structured_aliases': [{'description': 'The name SSSOM gives one of these '
+                                                'rows; this class is named for its '
+                                                'role in BRIDGE, so the SSSOM name '
+                                                'rides as an alias.',
+                                 'literal_form': 'mapping',
+                                 'predicate': 'EXACT_SYNONYM'},
+                                {'description': 'The dbxref shorthand (GenBank, OBO, '
+                                                'Chado).',
+                                 'literal_form': 'xref',
+                                 'predicate': 'EXACT_SYNONYM'}]})
+
+    subject_id: str = Field(default=..., description="""The BRIDGE-side record, as the CURIE BRIDGE stores: an NCBITaxon id such as NCBITaxon:22, or any other Identified record's id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrossReferenceAssociation'],
+         'exact_mappings': ['sssom:subject_id'],
+         'examples': [{'value': 'NCBITaxon:22'}]} })
+    predicate_id: MappingPredicateEnum = Field(default=..., description="""How the subject and object correspond.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrossReferenceAssociation'],
+         'exact_mappings': ['sssom:predicate_id']} })
+    object_id: str = Field(default=..., description="""The record in the other authority, as a CURIE. For GTDB the local id is the rank-prefixed taxon name, Bioregistry's gtdb form.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrossReferenceAssociation'],
+         'exact_mappings': ['sssom:object_id'],
+         'examples': [{'value': 'gtdb:g__Shewanella'}]} })
+    object_label: Optional[str] = Field(default=None, description="""The other authority's display name for the object, kept so the row reads without resolving the CURIE.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrossReferenceAssociation'],
+         'exact_mappings': ['sssom:object_label']} })
+    object_source: Optional[str] = Field(default=None, description="""The authority the object id comes from, such as GTDB or LPSN.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrossReferenceAssociation'],
+         'exact_mappings': ['sssom:object_source']} })
+    object_source_version: Optional[str] = Field(default=None, description="""The release of that authority the mapping was asserted against, such as GTDB r226: mappings are release-scoped claims.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrossReferenceAssociation'],
+         'exact_mappings': ['sssom:object_source_version'],
+         'examples': [{'value': 'r226'}]} })
+    mapping_justification: Optional[str] = Field(default=None, description="""How the mapping was established, as a semapv CURIE: semapv:ManualMappingCuration, semapv:LexicalMatching.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrossReferenceAssociation'],
+         'exact_mappings': ['sssom:mapping_justification'],
+         'examples': [{'value': 'semapv:ManualMappingCuration'}]} })
+
+
 # Model rebuild
 # see https://pydantic-docs.helpmanual.io/usage/models/#rebuilding-a-model
 Thing.model_rebuild()
@@ -4517,3 +4581,4 @@ Process.model_rebuild()
 MaterialTransformationProcess.model_rebuild()
 DataGenerationProcess.model_rebuild()
 DataTransformationProcess.model_rebuild()
+CrossReferenceAssociation.model_rebuild()

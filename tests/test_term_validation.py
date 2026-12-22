@@ -76,17 +76,21 @@ def test_cached_label_mismatch_fails(tmp_path):
     )
     assert not ok, "mislabeled term passed validation"
 
-def test_skip_list_is_only_hand_verified_prefixes():
-    # Every prefix here must be one no OAK adapter can serve, with its
-    # hand-verification documented in validate_terms.py's docstring.
-    assert SKIPPED_PREFIXES == {"MIXS", "skos"}
-
 def test_skip_list_is_pinned():
     """The skip list only grows by deliberate review: MIXS (a LinkML
-    schema, not OWL; issue #113) and credit_metadata.yaml's metadata
-    vocabularies, which publish no OWL an OAK adapter can read. Each
-    skipped prefix's terms must be verified by hand (AGENTS.md)."""
-    assert SKIPPED_PREFIXES == {"MIXS", "DataCite", "Crossref", "commonmeta", "schema"}
+    schema, not OWL; issue #113), credit_metadata.yaml's metadata
+    vocabularies, which publish no OWL an OAK adapter can read, and
+    skos, the W3C vocabulary behind cross_references.yaml's mapping
+    predicates. Each skipped prefix's terms must be verified by hand
+    (AGENTS.md)."""
+    assert SKIPPED_PREFIXES == {
+        "MIXS",
+        "DataCite",
+        "Crossref",
+        "commonmeta",
+        "schema",
+        "skos",
+    }
 
 def test_guard_rail_inputs_exist():
     assert DEFAULT_OAK_CONFIG.exists()

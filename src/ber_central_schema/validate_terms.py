@@ -25,7 +25,9 @@ from pathlib import Path
 from linkml_term_validator.models import SeverityLevel, ValidationConfig
 from linkml_term_validator.validator import EnumValidator
 
-SKIPPED_PREFIXES = frozenset({"MIXS", "DataCite", "Crossref", "commonmeta", "schema"})
+SKIPPED_PREFIXES = frozenset(
+    {"MIXS", "DataCite", "Crossref", "commonmeta", "schema", "skos"}
+)
 
 REPO_ROOT = Path(__file__).parents[2]
 DEFAULT_SCHEMA = (
