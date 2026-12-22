@@ -10,5 +10,5 @@ sample_rows:
   - id: nmdc:bsm-11-kj72y166
     name: nmdc:bsm-11-kj72y166_subsample
     description: A portion of soil from nmdc:bsm-11-kj72y166 for extraction
-    derived_from:
+    derived_from_samples:
       - nmdc:bsm-11-kj72y166

@@ -14,7 +14,7 @@ comments:
     docs/decisions/sample-is-material.md.
   - >-
     Being representative is relative to a stated target. A sample records
-    where it came from (derived_from) separately from what it represents
+    where it came from (derived_from_samples) separately from what it represents
     (sample_of). A red blood cell isolate is derived from a blood sample and
     represents the red blood cells of the person, not that person's blood.
     A silt fraction is derived from a scoop of beach mud and represents the
@@ -96,7 +96,7 @@ classes:
     slots:
       - name
       - description
-      - derived_from
+      - derived_from_samples
       - sample_of
       - associated_experiment
       - treatment_group
@@ -111,7 +111,7 @@ classes:
       - odm2sft:specimen
 
 slots:
-  derived_from:
+  derived_from_samples:
     description: >-
       The samples this sample was taken or made from, such as the scoop of
       mud a silt fraction was separated from, or the cores pooled into a

@@ -95,7 +95,9 @@ Core developers should read the material on the [LinkML site](https://linkml.io/
     - The names for classes should be nouns or noun-phrases: Person, GenomeAnnotation, Address, Sample
     - Spell out abbreviations and short forms, except where this goes against convention (e.g. do not spell out DNA)
     - Elements that are imported from outside (e.g. schema.org) need not follow the same naming conventions
-    - Multivalued slots should be named as plurals
+    - Multivalued slots should be named as plurals (enforced by
+      `tests/test_naming_conventions.py`; genuinely irregular plurals go in
+      its `IRREGULAR_PLURALS` set)
 - Document model elements
     - All model elements should have documentation (descriptions) and other textual annotations (e.g. comments, notes)
     - Textual annotations on classes, slots and enumerations should be written with minimal jargon, clear grammar and no misspellings

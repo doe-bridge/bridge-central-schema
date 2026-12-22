@@ -4,5 +4,5 @@
 id: nmdc:procsm-11-n0zexj90
 name: MPLEx lipid extract
 description: The lipid fraction extracted from the input sample.
-derived_from:
+derived_from_samples:
 - nmdc:procsm-11-qef5nz09
