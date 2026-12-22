@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Five colored streams merge into a single harmonized channel; scattered data glyphs carried by the streams come out aligned and evenly spaced on the unified channel, above the bridge-central-schema wordmark">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Five colored streams merge into a single harmonized channel; scattered data glyphs carried by the streams come out aligned and evenly spaced on the unified channel, beneath the words DOE BRIDGE Central Schema">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#00313C"/>
@@ -42,6 +42,7 @@
       <circle cx="1172" cy="174" r="8" fill="#F9F9F9"/>
     </g>
 
-    <text x="1160" y="262" text-anchor="end" font-family="Roboto Mono, Menlo, Consolas, monospace" font-size="26" fill="#F9F9F9" opacity="0.85">bridge-central-schema</text>
+    <text x="1155" y="102" text-anchor="end" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#F9F9F9">DOE BRIDGE</text>
+    <text x="1155" y="134" text-anchor="end" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="21" letter-spacing="6" fill="#EAAA00">CENTRAL SCHEMA</text>
   </g>
 </svg>
