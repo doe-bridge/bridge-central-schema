@@ -63,10 +63,10 @@ mat_process_rows:
       Growing every plant of the trial from sowing to final harvest in
       the greenhouse.
     protocol_link: https://example.org/protocols/greenhouse-growth-sop
-    has_output:
+    has_outputs:
       - example:greenhouse-plant-01
       - example:greenhouse-plant-03
-    process_category:
+    process_categories:
       - cultivation
     process_details:
       - key: air temperature

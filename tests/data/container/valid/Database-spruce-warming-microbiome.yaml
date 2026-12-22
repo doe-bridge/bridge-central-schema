@@ -126,25 +126,25 @@ sample_rows:
   - id: nmdc:procsm-11-brrees57
     name: nmdc:bsm-13-4bfysc34_NOM_methanol
     description: NOM from methanol layer of extraction of nmdc:bsm-13-4bfysc34
-    derived_from:
+    derived_from_samples:
       - nmdc:bsm-13-4bfysc34
   # Sample-spruce-nom-chloroform-fraction.yaml
   - id: nmdc:procsm-11-q6jt8n34
     name: nmdc:bsm-13-4bfysc34_NOM_chloroform
     description: NOM from chloroform layer of extraction of nmdc:bsm-13-4bfysc34
-    derived_from:
+    derived_from_samples:
       - nmdc:bsm-13-4bfysc34
 
 mat_process_rows:
   - id: nmdc:extrp-11-hftyh662
     name: Methanol-chloroform extraction for NOM
     description: Extraction of nmdc:bsm-13-4bfysc34
-    has_input:
+    has_inputs:
       - nmdc:bsm-13-4bfysc34
-    has_output:
+    has_outputs:
       - nmdc:procsm-11-brrees57
       - nmdc:procsm-11-q6jt8n34
-    process_category:
+    process_categories:
       - extraction
     process_details:
       - key: solvent
@@ -160,11 +160,11 @@ data_generation_rows:
   - id: nmdc:omprc-13-4wkf0639
     name: Rachael_21T_04-15A_M_14Mar17_leopard_Infuse
     description: High resolution MS spectra only
-    has_input:
+    has_inputs:
       - nmdc:procsm-11-brrees57
-    has_output:
+    has_outputs:
       - nmdc:dobj-13-xx781m34
-    process_category:
+    process_categories:
       - mass_spectrometry
     process_details:
       - key: instrument used
@@ -180,13 +180,13 @@ data_transformation_rows:
     description: >-
       Processing of raw DI FT-ICR MS data for natural organic matter
       identification
-    has_input:
+    has_inputs:
       - nmdc:dobj-11-vntztj19
       - nmdc:dobj-13-xx781m34
-    has_output:
+    has_outputs:
       - nmdc:dobj-11-4bdd4c40
       - nmdc:dobj-11-r5c51r16
-    process_category:
+    process_categories:
       - molecular_formula_assignment
     process_details:
       - key: workflow

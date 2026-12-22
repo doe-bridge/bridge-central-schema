@@ -8,5 +8,5 @@
 id: nmdc:procsm-11-brrees57
 name: nmdc:bsm-13-4bfysc34_NOM_methanol
 description: NOM from methanol layer of extraction of nmdc:bsm-13-4bfysc34
-derived_from:
+derived_from_samples:
   - nmdc:bsm-13-4bfysc34

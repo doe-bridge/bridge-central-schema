@@ -8,5 +8,5 @@
 id: nmdc:procsm-11-q6jt8n34
 name: nmdc:bsm-13-4bfysc34_NOM_chloroform
 description: NOM from chloroform layer of extraction of nmdc:bsm-13-4bfysc34
-derived_from:
+derived_from_samples:
   - nmdc:bsm-13-4bfysc34
