@@ -1584,20 +1584,21 @@ class Sample(Measurable, Identified, Thing):
          'domain_of': ['Sample'],
          'exact_mappings': ['sosa:isSampleOf'],
          'recommended': True} })
-    part_of_experiment: Optional[str] = Field(default=None, description="""The Experiment this record belongs to.""", json_schema_extra = { "linkml_meta": {'comments': ['One slot for both edges. On a TreatmentGroup it is required, '
-                      "because an arm is one cell of a specific experiment's design. "
-                      'On a Sample it is the membership edge, and optional: every '
-                      "sample in an experiment's scope carries it, whether or not the "
-                      'sample was assigned to a treatment group, so observational '
-                      'samples connect to their experiment directly.',
+    part_of_experiment: Optional[str] = Field(default=None, description="""The Experiment this record belongs to.""", json_schema_extra = { "linkml_meta": {'comments': ['One slot for both edges. On a TreatmentGroup it is recommended: '
+                      "an arm is one cell of a specific experiment's design, stated "
+                      'whenever the source states one. On a Sample it is the '
+                      "membership edge, and optional: every sample in an experiment's "
+                      'scope carries it, whether or not the sample was assigned to a '
+                      'treatment group, so observational samples connect to their '
+                      'experiment directly.',
                       'Sources that do not collect information at the experiment grain '
                       'have no rows in these tables, rather than rows with the slot '
                       'empty.'],
          'domain_of': ['Sample', 'TreatmentGroup']} })
     treatment_group: Optional[str] = Field(default=None, description="""The treatment group a record belongs to. For a TreatmentGroupFactorValueAssociation, the group whose recipe it itemizes. For a Sample, the arm the sample was assigned to.""", json_schema_extra = { "linkml_meta": {'comments': ['Optional on Sample: samples in an observational experiment have '
-                      'none. When a sample has one, the group and the sample must name '
-                      'the same experiment in part_of_experiment. A container query '
-                      'checks that, because the schema cannot.'],
+                      'none. When a sample has one and both the group and the sample '
+                      'state an experiment, they must name the same one. A container '
+                      'query checks that, because the schema cannot.'],
          'domain_of': ['Sample', 'TreatmentGroupFactorValueAssociation'],
          'structured_aliases': [{'literal_form': 'assigned group',
                                  'predicate': 'EXACT_SYNONYM'},
@@ -3776,8 +3777,8 @@ class Experiment(Identified, Thing):
                       'here because the funded-unit class ResearchProject was '
                       'previously named Study, and nmdc:Study maps there.',
                       'A TreatmentGroup and a Sample both name their experiment in '
-                      'part_of_experiment: required on a TreatmentGroup, optional on a '
-                      'Sample.',
+                      'part_of_experiment: recommended on a TreatmentGroup, optional '
+                      'on a Sample.',
                       'An observational survey is an Experiment whose design varies no '
                       'factor, so no factor or treatment group rows ever point at it. '
                       'Most soil microbiome experiments are observational. '
@@ -4026,8 +4027,21 @@ class TreatmentGroup(Identified, Thing):
          'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/experimental_design',
          'mixins': ['Identified'],
          'related_mappings': ['NCIT:C161322', 'SIO:000403'],
-         'slot_usage': {'part_of_experiment': {'name': 'part_of_experiment',
-                                               'required': True}},
+         'slot_usage': {'part_of_experiment': {'comments': ['Recommended rather than '
+                                                            'required: an arm is one '
+                                                            'cell of a specific '
+                                                            "experiment's design, but "
+                                                            'some sources, such as '
+                                                            'ESS-DIVE, collect nothing '
+                                                            'at the experiment grain, '
+                                                            'and a group with honest '
+                                                            'factor values beats no '
+                                                            'group. Issue #156 tracks '
+                                                            'what anchors such a '
+                                                            'group, such as a dataset '
+                                                            'edge.'],
+                                               'name': 'part_of_experiment',
+                                               'recommended': True}},
          'structured_aliases': [{'comments': ['The label of the close mapping '
                                               'NCIT:C174447, in lower case.'],
                                  'literal_form': 'study arm',
@@ -4088,16 +4102,13 @@ class TreatmentGroup(Identified, Thing):
                        'TreatmentGroup',
                        'Process'],
          'slot_uri': 'schema:description'} })
-    part_of_experiment: str = Field(default=..., description="""The Experiment this record belongs to.""", json_schema_extra = { "linkml_meta": {'comments': ['One slot for both edges. On a TreatmentGroup it is required, '
-                      "because an arm is one cell of a specific experiment's design. "
-                      'On a Sample it is the membership edge, and optional: every '
-                      "sample in an experiment's scope carries it, whether or not the "
-                      'sample was assigned to a treatment group, so observational '
-                      'samples connect to their experiment directly.',
-                      'Sources that do not collect information at the experiment grain '
-                      'have no rows in these tables, rather than rows with the slot '
-                      'empty.'],
-         'domain_of': ['Sample', 'TreatmentGroup']} })
+    part_of_experiment: Optional[str] = Field(default=None, description="""The Experiment this record belongs to.""", json_schema_extra = { "linkml_meta": {'comments': ['Recommended rather than required: an arm is one cell of a '
+                      "specific experiment's design, but some sources, such as "
+                      'ESS-DIVE, collect nothing at the experiment grain, and a group '
+                      'with honest factor values beats no group. Issue #156 tracks '
+                      'what anchors such a group, such as a dataset edge.'],
+         'domain_of': ['Sample', 'TreatmentGroup'],
+         'recommended': True} })
 
 
 class TreatmentGroupFactorValueAssociation(Thing):
@@ -4142,9 +4153,9 @@ class TreatmentGroupFactorValueAssociation(Thing):
                                                                          'factor']}}})
 
     treatment_group: str = Field(default=..., description="""The treatment group a record belongs to. For a TreatmentGroupFactorValueAssociation, the group whose recipe it itemizes. For a Sample, the arm the sample was assigned to.""", json_schema_extra = { "linkml_meta": {'comments': ['Optional on Sample: samples in an observational experiment have '
-                      'none. When a sample has one, the group and the sample must name '
-                      'the same experiment in part_of_experiment. A container query '
-                      'checks that, because the schema cannot.'],
+                      'none. When a sample has one and both the group and the sample '
+                      'state an experiment, they must name the same one. A container '
+                      'query checks that, because the schema cannot.'],
          'domain_of': ['Sample', 'TreatmentGroupFactorValueAssociation'],
          'structured_aliases': [{'literal_form': 'assigned group',
                                  'predicate': 'EXACT_SYNONYM'},
