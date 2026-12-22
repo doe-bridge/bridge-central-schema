@@ -4195,6 +4195,16 @@ slots.process_categories = Slot(uri=BRIDGE_CENTRAL_SCHEMA.process_categories, na
 slots.process_details = Slot(uri=BRIDGE_CENTRAL_SCHEMA.process_details, name="process_details", curie=BRIDGE_CENTRAL_SCHEMA.curie('process_details'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.process_details, domain=None, range=Optional[Union[Union[dict, Attribute], list[Union[dict, Attribute]]]])
 
+slots.dataset = Slot(uri=BRIDGE_CENTRAL_SCHEMA.dataset, name="dataset", curie=BRIDGE_CENTRAL_SCHEMA.curie('dataset'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.dataset, domain=None, range=Union[str, DatasetId])
+
+slots.research_project = Slot(uri=BRIDGE_CENTRAL_SCHEMA.research_project, name="research_project", curie=BRIDGE_CENTRAL_SCHEMA.curie('research_project'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.research_project, domain=None, range=Union[str, ResearchProjectId])
+
+slots.variable_measured = Slot(uri=BRIDGE_CENTRAL_SCHEMA.variable_measured, name="variable_measured", curie=BRIDGE_CENTRAL_SCHEMA.curie('variable_measured'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.variable_measured, domain=None, range=Union[str, URIorCURIE],
+                   pattern=re.compile(r'^bridge_property:[a-z0-9_]+$'))
+
 slots.persistent_identifier = Slot(uri=BRIDGE_CENTRAL_SCHEMA.persistent_identifier, name="persistent_identifier", curie=BRIDGE_CENTRAL_SCHEMA.curie('persistent_identifier'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.persistent_identifier, domain=None, range=Optional[Union[str, URIorCURIE]])
 
@@ -4218,16 +4228,6 @@ slots.methods = Slot(uri=BRIDGE_CENTRAL_SCHEMA.methods, name="methods", curie=BR
 
 slots.citation = Slot(uri=DCTERMS.bibliographicCitation, name="citation", curie=DCTERMS.curie('bibliographicCitation'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.citation, domain=None, range=Optional[str])
-
-slots.dataset = Slot(uri=BRIDGE_CENTRAL_SCHEMA.dataset, name="dataset", curie=BRIDGE_CENTRAL_SCHEMA.curie('dataset'),
-                   model_uri=BRIDGE_CENTRAL_SCHEMA.dataset, domain=None, range=Union[str, DatasetId])
-
-slots.research_project = Slot(uri=BRIDGE_CENTRAL_SCHEMA.research_project, name="research_project", curie=BRIDGE_CENTRAL_SCHEMA.curie('research_project'),
-                   model_uri=BRIDGE_CENTRAL_SCHEMA.research_project, domain=None, range=Union[str, ResearchProjectId])
-
-slots.variable_measured = Slot(uri=BRIDGE_CENTRAL_SCHEMA.variable_measured, name="variable_measured", curie=BRIDGE_CENTRAL_SCHEMA.curie('variable_measured'),
-                   model_uri=BRIDGE_CENTRAL_SCHEMA.variable_measured, domain=None, range=Union[str, URIorCURIE],
-                   pattern=re.compile(r'^bridge_property:[a-z0-9_]+$'))
 
 slots.Measurement_observed_property = Slot(uri=BRIDGE_CENTRAL_SCHEMA.observed_property, name="Measurement_observed_property", curie=BRIDGE_CENTRAL_SCHEMA.curie('observed_property'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.Measurement_observed_property, domain=Measurement, range=Optional[Union[str, URIorCURIE]],

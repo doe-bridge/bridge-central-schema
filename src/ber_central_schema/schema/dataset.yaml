@@ -4,7 +4,8 @@ title: BRIDGE Dataset Module
 description: >-
   Metadata for an identifiable collection of related data and metadata.
   A dataset may be unpublished or published, and may relate to multiple
-  research projects.
+  research projects. Includes flat association rows linking datasets to
+  research projects and measured-variable vocabulary terms.
 license: Apache-2.0
 version: 0.5.0
 
@@ -22,6 +23,7 @@ default_range: string
 imports:
   - core
   - measurements
+  - research_project
 
 classes:
 
@@ -96,7 +98,89 @@ classes:
         be supported by credit_metadata. There is an event type 'coverage' for
         event but the Event.date seems to only be able to take a single date.
 
+  DatasetResearchProjectAssociation:
+    description: >-
+      An association between one Dataset and one ResearchProject. A dataset
+      can be associated with multiple projects, and a project can be associated
+      with multiple datasets.
+    comments:
+      - >-
+        This is a pure join class, so it does not inherit Thing or Identified
+        and has no schema-level id. The endpoint pair uniquely identifies the
+        association. SQL generation may add an integer storage key in addition
+        to the pair's uniqueness constraint.
+      - >-
+        The association does not assert that the project produced, funded,
+        owns, or published the dataset. No relationship role is recorded.
+      - >-
+        Standalone record validation checks the shape of the references, not
+        whether their targets exist or the pair is unique across records.
+        Generated SQL declares foreign keys and a uniqueness constraint for
+        relational loaders that enforce them.
+    slots:
+      - dataset
+      - research_project
+    unique_keys:
+      dataset_research_project_pair:
+        unique_key_slots:
+          - dataset
+          - research_project
+
+  DatasetVariableMeasuredAssociation:
+    description: >-
+      An association between one Dataset and one measured variable identified
+      by a BRIDGE property term. A dataset can represent multiple variables,
+      and a variable can be represented in multiple datasets.
+    comments:
+      - >-
+        This is a pure join class with no Thing or Identified inheritance and
+        no schema-level id. The endpoint pair uniquely identifies the row.
+        SQL generation may add an integer storage key.
+      - >-
+        Property identifiers must be defined in terms/bridge_property.tsv.
+        Schema validation checks identifier syntax; repository tests check
+        vocabulary membership for valid examples. Other loaders must check
+        membership separately. There is no property table or property foreign key.
+      - >-
+        Record validation does not check Dataset existence or pair uniqueness
+        across records. Generated SQL declares the Dataset foreign key and
+        pair uniqueness constraint for relational loaders to enforce.
+    slots:
+      - dataset
+      - variable_measured
+    unique_keys:
+      dataset_variable_measured_pair:
+        unique_key_slots:
+          - dataset
+          - variable_measured
+
 slots:
+
+  dataset:
+    description: The Dataset record participating in the association.
+    range: Dataset
+    required: true
+    multivalued: false
+    inlined: false
+
+  research_project:
+    description: The ResearchProject record associated with the dataset.
+    range: ResearchProject
+    required: true
+    multivalued: false
+    inlined: false
+
+  variable_measured:
+    description: >-
+      A measured variable represented in the associated dataset, identified
+      by an ID defined in terms/bridge_property.tsv.
+    range: uriorcurie
+    required: true
+    multivalued: false
+    pattern: "^bridge_property:[a-z0-9_]+$"
+    close_mappings:
+      - schema:variableMeasured
+      - essdive:variableMeasured
 
   persistent_identifier:
     range: uriorcurie

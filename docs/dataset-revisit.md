@@ -177,12 +177,12 @@ ToDo: will address these when credit metadata is merged and added as a slot.
 
 ## Dataset and ResearchProject associations
 
-Association classes and their supporting slots are defined in `associations.yaml`,
-renamed from `dataset_research_project.yaml`. Its module ID ends in
-`/associations`; imports of the old module must be updated. The existing
-DatasetResearchProjectAssociation class URI, endpoint names, and unique key
-are unchanged. The module imports entity definitions rather than defining
-entity classes itself.
+DatasetResearchProjectAssociation and DatasetVariableMeasuredAssociation, along
+with their supporting slots, are defined in `dataset.yaml`. The former
+`associations.yaml` module has been removed; consumers importing `associations`
+must import `dataset` instead. Class and slot URIs, endpoint names, unique keys,
+and record shapes are unchanged. The Dataset module imports ResearchProject
+to resolve the project endpoint.
 
 DatasetResearchProjectAssociation is one flat row per Dataset and ResearchProject
 pair. It has exactly two required, single-valued fields, `dataset` and

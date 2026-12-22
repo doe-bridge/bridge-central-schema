@@ -45,7 +45,6 @@ imports:
   - research_project
   - physical_features
   - dataset
-  - associations
 
 classes:
 

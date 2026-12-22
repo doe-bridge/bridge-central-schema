@@ -91,8 +91,7 @@ linkml_meta = LinkMLMeta({'comments': ['Root classes and mixins (Thing, Identifi
                  'ber_feature_model',
                  'research_project',
                  'process',
-                 'dataset',
-                 'associations'],
+                 'dataset'],
      'license': 'Apache-2.0',
      'name': 'ber-central-schema',
      'prefixes': {'CRO': {'prefix_prefix': 'CRO',
@@ -3973,7 +3972,7 @@ class DatasetResearchProjectAssociation(ConfiguredBaseModel):
                       'unique across records. Generated SQL declares foreign keys and '
                       'a uniqueness constraint for relational loaders that enforce '
                       'them.'],
-         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/associations',
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/dataset',
          'unique_keys': {'dataset_research_project_pair': {'unique_key_name': 'dataset_research_project_pair',
                                                            'unique_key_slots': ['dataset',
                                                                                 'research_project']}}})
@@ -4000,7 +3999,7 @@ class DatasetVariableMeasuredAssociation(ConfiguredBaseModel):
                       'uniqueness across records. Generated SQL declares the Dataset '
                       'foreign key and pair uniqueness constraint for relational '
                       'loaders to enforce.'],
-         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/associations',
+         'from_schema': 'https://w3id.org/ber-data/bridge-central-schema/dataset',
          'unique_keys': {'dataset_variable_measured_pair': {'unique_key_name': 'dataset_variable_measured_pair',
                                                             'unique_key_slots': ['dataset',
                                                                                  'variable_measured']}}})
