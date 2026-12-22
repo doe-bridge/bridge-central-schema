@@ -40,6 +40,61 @@
   background: linear-gradient(90deg, #00313C 0%, #007681 100%);
 }
 
+/* Sponsor and partner-laboratory band above the footer (markup in
+ * overrides/main.html). Kept light in both schemes so the lab logos
+ * keep their original colors, like the BER Data Lakehouse site. */
+.bridge-sponsor {
+  background: #F9F9F9;
+  border-top: 4px solid var(--bridge-gold);
+  color: #1C1C1C;
+  padding: 28px 16px 32px;
+}
+
+.bridge-sponsor__doe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.bridge-sponsor__doe img {
+  height: 64px;
+  width: auto;
+  display: block;
+}
+
+.bridge-sponsor__doe p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.bridge-sponsor__labs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 36px;
+  margin-top: 22px;
+}
+
+.bridge-sponsor__labs img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.bridge-sponsor__labs a {
+  opacity: 0.92;
+}
+
+.bridge-sponsor__labs a:hover {
+  opacity: 1;
+}
+
 /* Landing-page hero image. Material gives figures width: fit-content,
  * so the figure itself must be stretched for the SVG to fill the page. */
 .md-typeset figure.bridge-hero {

@@ -3,6 +3,8 @@ site_name: "BRIDGE Central Schema"
 theme:
   # https://www.mkdocs.org/user-guide/configuration/#theme
   name: material
+  # overrides/main.html adds the DOE sponsor and partner-lab footer band
+  custom_dir: overrides
   logo: assets/images/bridge-logo.svg
   favicon: assets/images/bridge-favicon.svg
   font:
