@@ -1,0 +1,31 @@
+# Source: https://api.ess-dive.lbl.gov/packages/doi%3A10.15485%2F17067910
+# Citation: Ely K; Rogers A (2026): Stomatal response of six Arctic plant species, Utqiagvik (Barrow), Alaska, 2022. Next-Generation Ecosystem Experiments (NGEE) Arctic. Dataset. doi:10.15485/17067910
+# ESS-DIVE Dataset Metadata (which includes the below) are available Creative Commons Public Domain: https://ess-dive.lbl.gov/data-use-and-citation/
+# To Do: add container examples that have full class connections once PhysicalFeature and CreditMetadata are merged.
+# Missing here are spatial_coverage_features, (forthcoming) has_credit_metadata slots. And ResearchProject associations.
+id: https://data.ess-dive.lbl.gov/view/ess-dive-edb05d58b182ca2-20261002T190018892
+name: Stomatal response of six Arctic plant species, Utqiagvik (Barrow), Alaska, 2022
+description: >-
+  Measurements of stomatal responses to changing irradiance in six Arctic
+  broadleaf and graminoid species, collected at the Barrow Environmental
+  Observatory in July 2022. The package includes CSV data and metadata files
+  and complete instrument output.
+persistent_identifier: https://doi.org/10.15485/17067910
+citation: >-
+  Ely K; Rogers A (2026): Stomatal response of six Arctic plant species,
+  Utqiagvik (Barrow), Alaska, 2022. Next-Generation Ecosystem Experiments
+  (NGEE) Arctic. Dataset. doi:10.15485/17067910
+temporal_coverage_start: '2022-07-15'
+temporal_coverage_end: '2022-07-27'
+keywords:
+  - EARTH SCIENCE > BIOSPHERE > ECOLOGICAL DYNAMICS > ECOSYSTEM FUNCTIONS > RESPIRATION RATE
+  - EARTH SCIENCE > BIOSPHERE > ECOLOGICAL DYNAMICS > ECOSYSTEM FUNCTIONS > PHOTOSYNTHESIS
+  - In Situ/Laboratory Instruments > Chemical Meters/Analyzers > LICOR GAS EXCHANGE SYSTEM
+  - ESS-DIVE CSV File Formatting Guidelines Reporting Format
+  - ESS-DIVE File Level Metadata Reporting Format
+  - ESS-DIVE Leaf-Level Gas Exchange Reporting Format
+methods: >-
+  Leaf gas exchange was measured in situ on 82 leaves from six tundra species
+  using four LI-COR 6400XT systems. A slow light-response protocol measured
+  stomatal response at five irradiance levels while controlling carbon dioxide
+  concentration and keeping leaf temperature near ambient conditions.

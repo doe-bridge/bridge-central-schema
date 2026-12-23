@@ -1,0 +1,5 @@
+# Synthetic counter-example with an embedded Dataset instead of its id.
+dataset:
+  id: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+  name: Soil survey draft
+research_project: urn:uuid:b8400b98-57d9-4200-99b2-c169e7d437b4

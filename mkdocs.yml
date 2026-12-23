@@ -1,13 +1,32 @@
 ---
-site_name: "bridge-central-schema"
+site_name: "BRIDGE Central Schema"
 theme:
   # https://www.mkdocs.org/user-guide/configuration/#theme
   name: material
-  icon:
-    logo: material/book-open-page-variant
-  # palette:
-  #  scheme: slate
-  #  primary: cyan
+  # overrides/main.html adds the DOE sponsor and partner-lab footer band
+  custom_dir: overrides
+  logo: assets/images/bridge-logo.svg
+  favicon: assets/images/bridge-favicon.svg
+  font:
+    text: Roboto
+    code: Roboto Mono
+  # Colors follow the BER Data Lakehouse site; the values behind the
+  # "custom" schemes live in docs/stylesheets/extra.css.
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   features:
     - content.tabs.link
     - header.autohide      # maximum screen space during scrolling
@@ -19,22 +38,19 @@ theme:
     - content.code.copy    # enable copy to clipboard
 
 # extra css/js see https://www.mkdocs.org/user-guide/customizing-your-theme/
-extra_css: []
+extra_css:
+  - stylesheets/extra.css
 extra_javascript: []
 
 plugins:
   - search
   - mknotebooks:
       execute: false
-  - mermaid2:
-      version: 11.4.1
-  # https://pypi.org/project/mkdocs-pymdownx-material-extras
-  - mkdocs_pymdownx_material_extras:
 
 markdown_extensions:
   - pymdownx.superfences:
-      # https://mkdocs-mermaid2.readthedocs.io/en/latest/superfences
-      # custom code highlighting rules
+      # Material renders these natively, themed to the active palette:
+      # https://squidfunk.github.io/mkdocs-material/reference/diagrams/
       custom_fences:
         - name: mermaid
           # disable code highlighting to display diagrams
@@ -68,8 +84,8 @@ nav:
 exclude_docs: |
   /templates-linkml/
 
-site_url: https://sierra-moxon.github.io/bridge-central-schema
-repo_url: https://github.com/sierra-moxon/bridge-central-schema
+site_url: https://doe-bridge.github.io/bridge-central-schema
+repo_url: https://github.com/doe-bridge/bridge-central-schema
 
 # Uncomment this block to enable use of Google Analytics.
 # Replace the property value with your own ID.

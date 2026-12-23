@@ -20,7 +20,7 @@ default_range: string
 
 imports:
   - linkml:types
-  - bridge_central_schema
+  - core
 
 classes:
 
@@ -80,6 +80,12 @@ slots:
     description: >-
       External link(s) to products associated with the project,
       such as publications, datasets, or software.
+    comments:
+      - >-
+        Links to Dataset records within BRIDGE are stored separately in
+        DatasetResearchProjectAssociation rows. This slot retains external
+        product links, including dataset identifiers for which no Dataset
+        record is available.
     range: uriorcurie
     multivalued: true
     narrow_mappings:
