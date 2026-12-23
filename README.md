@@ -2,11 +2,13 @@
 
 # bridge-central-schema
 
-This is the project description.
+The central [LinkML](https://linkml.io) schema for BRIDGE, supporting harmonized
+cross-BER data access. It defines shared base elements and composes domain
+modules.
 
 ## Documentation Website
 
-[https://sierra-moxon.github.io/bridge-central-schema](https://sierra-moxon.github.io/bridge-central-schema)
+[https://doe-bridge.github.io/bridge-central-schema](https://doe-bridge.github.io/bridge-central-schema)
 
 ## Repository Structure
 
