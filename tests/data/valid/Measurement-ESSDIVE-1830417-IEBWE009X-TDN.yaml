@@ -1,0 +1,28 @@
+# Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+# Citation: Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ;
+# Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil
+# exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest
+# (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository.
+# Dataset. doi:10.15485/1830417 accessed via
+# https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+# Local source files supplied by dschristianson: soilChemistry.csv and soilChemistry_dd.csv
+# Dataset version PID: ess-dive-c021aed75d34053-20230808T232255271
+# Sample: BE201907091COP0010; IGSN: IEBWE009X; source column: TDN.
+# Source row: 3, counting the column header as row 1 and the units row as row 2.
+# Original source unit: mg/kg_dry_soil
+# Dictionary definition: Concentration of KCl-extractable total soil dissolved nitrogen. Missing
+# data = -9999
+# Method discrepancy: the CSV dictionary specifies KCl; the supplied EML specifies K2SO4.
+# measurement_method follows the CSV dictionary; the disagreement is unresolved.
+
+property_label: Total dissolved nitrogen
+feature_of_interest: doi:10.58052/IEBWE009X
+raw_value: "12.9665998663995"
+numeric_value: 12.9665998663995
+unit: mg/kg
+unit_basis: dry soil mass
+measurement_method: >-
+  Concentration of KCl-extractable total soil dissolved nitrogen.
+source_system: ber_registry:essdive-sample-data
+source_record_id: doi=doi:10.15485/1830417;file_pid=ess-dive-9d92e2beafde496-20211110T033225813;source_row=3;source_column=7
+source_field: soilChemistry.csv;TDN

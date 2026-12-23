@@ -1,0 +1,16 @@
+# Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+# Project directory: https://data.ess-dive.lbl.gov/projects
+# Project resource: https://mule.ess-dive.lbl.gov/api/project/9cc37650-e339-4174-b9ba-a659d6fb244c/
+# EML source file supplied by dschristianson: Kinetic_and_temperature_sensitivity_properties_of.xml
+# EML packageId: ess-dive-c021aed75d34053-20230808T232255271
+# Extracted from dataset/project.
+# Source project id: 9cc37650-e339-4174-b9ba-a659d6fb244c
+# Source project attributes: system="ess-dive", scope="system".
+# The id uses the verified HTTPS project resource URL for the source UUID.
+# The project API reports the HTTP form in its url field; HTTPS resolves to the same record.
+# Project personnel (ResearchProject has no personnel fields):
+# Principal Investigator: Margaret Torn
+# Organization: Lawrence Berkeley National Laboratory
+
+id: https://mule.ess-dive.lbl.gov/api/project/9cc37650-e339-4174-b9ba-a659d6fb244c/
+name: Belowground Biogeochemistry Scientific Focus Area

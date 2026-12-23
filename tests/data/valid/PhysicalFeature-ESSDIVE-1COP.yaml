@@ -1,0 +1,31 @@
+# Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+# Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ; Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository. Dataset. doi:10.15485/1830417 accessed via https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+# Local source file supplied by dschristianson: enzymes_sampleMetadata.csv
+# The nine section records with Parent IGSN IEBWE009U share the coordinates,
+# navigation type, and location description used below. Their parent sample
+# is BE201907091COP (doi:10.58052/IEBWE009U).
+# 1COP is a location identifier chosen by dschristianson for this example;
+# its coordinates come from the associated section records.
+# The id is an opaque string: raw dataset DOI + :: + local name; not a URI.
+# ESS-DIVE will ensure that ids will be unique within the dataset's DOI namespace.
+# Source elevation: 1370 m. Structured elevation is omitted because the
+# source supplies no vertical datum, which the schema requires for elevation.
+# Vertical interval supplied by dschristianson: 0-1 m below ground surface based on information from https://app.geosamples.org/sample/igsn/10.58052/IEBWE009U and the child sample depths.
+# The schema uses negative positions below the reference, so the bottom is -1 m.
+
+id: 10.15485/1830417::1COP
+name: 1COP
+description: >-
+  Sampling location of soil core BE201907091COP in temperate mixed conifer
+  forest, between heated plot 1H and unheated control plot 1C of a deep soil
+  warming experiment, outside the zone affected by experimental warming
+  (over three meters away).
+physical_feature_type: core
+physical_feature_shape: curve
+parent_physical_feature: 10.15485/1830417::blodgett-ef
+latitude: 38.91207
+longitude: -120.6615
+vertical_position_bottom: -1
+vertical_position_top: 0
+vertical_position_reference: ground_surface
+coordinate_measurement_method: GPS

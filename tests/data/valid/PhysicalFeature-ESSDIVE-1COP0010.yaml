@@ -1,0 +1,28 @@
+# Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+# Citation: Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ; Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository. Dataset. doi:10.15485/1830417 accessed via https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+# Depth source supplied by dschristianson: https://app.geosamples.org/sample/igsn/10.58052/IEBWE009X
+# The GeoSamples page was not independently retrieved. The supplied 0-10 cm
+# interval is corroborated by the IEBWE009X record in the local source file
+# enzymes_sampleMetadata.csv, which reports minimum 0 and maximum 0.1 meter.
+# That record also supplies the WGS84 coordinates and GPS navigation type.
+# Sample: BE201907091COP0010; IGSN: IEBWE009X; Parent IGSN: IEBWE009U.
+# This feature represents the spatial interval; the material is the Sample.
+# The schema uses negative positions below ground surface: bottom -0.1 m, top 0 m.
+# The id is an opaque string: raw dataset DOI + :: + local name; not a URI.
+# ESS-DIVE will ensure that ids will be unique within the dataset's DOI namespace.
+
+id: 10.15485/1830417::1COP0010
+name: 1COP0010
+description: >-
+  Sample of interval from ground surface to 10 cm below ground surface at the
+  1COP core location, represented by soil sample BE201907091COP0010
+  (doi:10.58052/IEBWE009X).
+physical_feature_type: sample
+physical_feature_shape: point
+parent_physical_feature: 10.15485/1830417::1COP
+latitude: 38.91207
+longitude: -120.6615
+vertical_position_bottom: -0.1
+vertical_position_top: 0
+vertical_position_reference: ground_surface
+coordinate_measurement_method: GPS

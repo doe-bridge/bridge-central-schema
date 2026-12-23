@@ -3,4 +3,6 @@
 id: doi:10.58052/IEBWE009U
 name: BE201907091COP
 description: Collected in-between heated plot 1H and unheated control plot 1C from a deep soil warming experiment, outside the zone affected by experimental warming (over three meters away)
-sample_of: ess-dive-c021aed75d34053-20230808T232255271/1COPA
+# Opaque example identifier: raw dataset DOI + :: + local name; not a URI.
+# ESS-DIVE will ensure that ids will be unique within the dataset's DOI namespace.
+sample_of: 10.15485/1830417::1COP
