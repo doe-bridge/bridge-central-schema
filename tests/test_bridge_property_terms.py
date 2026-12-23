@@ -1,6 +1,6 @@
 """Every bridge_property: ID used in examples or mappings must be defined in the term list.
 
-Both observed_property on measurements and factor_property on experimental factors draw from it."""
+Measurements, experimental factors, and dataset variables draw from it."""
 
 import csv
 from pathlib import Path
@@ -48,12 +48,20 @@ def test_example_ids_are_defined():
 
 
 @pytest.mark.parametrize("in_container", [False, True])
-def test_membership_check_detects_well_formed_undefined_property(in_container):
+@pytest.mark.parametrize(
+    "property_slot, rows_slot",
+    [
+        ("observed_property", "measurement_rows"),
+        ("factor_property", "experimental_factor_rows"),
+        ("variable_measured", "dataset_variable_measured_association_rows"),
+    ],
+)
+def test_membership_check_detects_well_formed_undefined_property(in_container, property_slot, rows_slot):
     """A valid CURIE shape alone must not pass the example vocabulary check."""
     unknown = "bridge_property:undefined_test_property"
-    document = {"dataset": "urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9", "variable_measured": unknown}
+    document = {property_slot: unknown}
     if in_container:
-        document = {"dataset_variable_measured_association_rows": [document]}
+        document = {rows_slot: [document]}
     assert property_ids(document) - defined_ids() == {unknown}
 
 
