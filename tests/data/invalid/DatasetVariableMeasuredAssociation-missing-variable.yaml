@@ -1,0 +1,3 @@
+# Synthetic counter-example derived from DatasetVariableMeasuredAssociation-001.yaml:
+# the required measured-variable reference is missing.
+dataset: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9

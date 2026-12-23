@@ -1,0 +1,7 @@
+# Synthetic example retained for test_valid_container_rows_are_existing_examples.
+# That test requires every association row in
+# tests/data/container/valid/Database-dataset-research-project.yaml
+# to have a matching standalone example. Keep this file even though
+# example 001 already covers the same record-validation rules.
+dataset: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+research_project: urn:uuid:70ad6f28-95e9-44e6-a37e-ce9d2148ad55

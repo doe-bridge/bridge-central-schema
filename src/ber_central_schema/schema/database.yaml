@@ -44,6 +44,7 @@ imports:
   - process
   - research_project
   - physical_features
+  - dataset
   - experimental_design
 
 classes:
@@ -107,6 +108,9 @@ classes:
       - experimental_factor_rows
       - treatment_group_rows
       - treatment_group_factor_value_association_rows
+      - dataset_rows
+      - dataset_research_project_association_rows
+      - dataset_variable_measured_association_rows
 
 slots:
 
@@ -365,6 +369,34 @@ slots:
       Each item is one flat TreatmentGroupFactorValueAssociation record, which becomes
       one row of the TreatmentGroupFactorValueAssociation table.
     range: TreatmentGroupFactorValueAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  dataset_rows:
+    description: >-
+      The Dataset records in this file or mock database. Each item becomes
+      one row of the Dataset table.
+    range: Dataset
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  dataset_research_project_association_rows:
+    description: >-
+      The DatasetResearchProjectAssociation records in this file or mock
+      database. Each item becomes one flat row linking a dataset to a project.
+    range: DatasetResearchProjectAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  dataset_variable_measured_association_rows:
+    description: >-
+      The DatasetVariableMeasuredAssociation records in this file or mock
+      database. Each item becomes one flat row linking a dataset to a BRIDGE
+      property term.
+    range: DatasetVariableMeasuredAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true

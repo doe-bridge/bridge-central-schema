@@ -1,0 +1,6 @@
+# Synthetic counter-example derived from DatasetVariableMeasuredAssociation-001.yaml:
+# Dataset must be referenced by ID rather than embedded as an object.
+dataset:
+  id: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+  name: Soil survey draft
+variable_measured: bridge_property:soil_organic_carbon_content
