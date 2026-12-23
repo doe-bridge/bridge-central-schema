@@ -505,7 +505,7 @@
 
 
 <h1 id="sample-sheets-from-attribute-rows">Sample sheets from Attribute rows</h1>
-<p>A free-standing <code>Attribute</code> row says one thing about one record: <code>feature_of_interest</code> names the record, and <code>key</code> and <code>value</code> say what is known about it. Scientists expect a sample sheet instead, with one row per sample and one column per attribute. <code>ber_central_schema.attribute_pivot_view</code> (in <code>src/ber_central_schema/attribute_pivot_view.py</code>) writes a SQL view that pivots a study's Attribute rows into that shape. The proposal is in <a href="https://github.com/doe-bridge/bridge-central-schema/issues/80">https://github.com/doe-bridge/bridge-central-schema/issues/80</a> .</p>
+<p>A free-standing <code>Attribute</code> row says one thing about one record: <code>feature_of_interest</code> names the record, and <code>key</code> and <code>value</code> say what is known about it. Scientists expect a sample sheet instead, with one row per sample and one column per attribute. <code>bridge_central_schema.attribute_pivot_view</code> (in <code>src/bridge_central_schema/attribute_pivot_view.py</code>) writes a SQL view that pivots a study's Attribute rows into that shape. The proposal is in <a href="https://github.com/doe-bridge/bridge-central-schema/issues/80">https://github.com/doe-bridge/bridge-central-schema/issues/80</a> .</p>
 <p>The view has:</p>
 <ul>
 <li>one row per <code>feature_of_interest</code>, in a column named <code>sample_id</code></li>
@@ -516,12 +516,12 @@
 <p>Units are not in the number columns, because <code>Attribute</code> has no unit slot. The unit stays in <code>value</code>.</p>
 <h2 id="generate-the-sql">Generate the SQL</h2>
 <p>The rows file is a YAML or JSON list of Attribute rows for one study, or a <code>Database</code> document whose <code>attribute_rows</code> hold them. <code>tests/data/container/valid/Database-attribute-sample-sheet.yaml</code> is a small example, validated with the other container examples.</p>
-<div class="highlight"><pre><span></span><code>uv run python -m ber_central_schema.attribute_pivot_view tests/data/container/valid/Database-attribute-sample-sheet.yaml \
+<div class="highlight"><pre><span></span><code>uv run python -m bridge_central_schema.attribute_pivot_view tests/data/container/valid/Database-attribute-sample-sheet.yaml \
     --view memory.default.sample_sheet --table memory.default.attribute -o sample_sheet.sql
 </code></pre></div>
 <p><code>--dialect duckdb</code> writes the DuckDB form, which differs only in how repeated values are joined. <code>tests/test_attribute_pivot_view.py</code> creates that form in an in-memory DuckDB.</p>
 <p>To get rows for a real study, the script can read one NMDC study's biosamples from the public NMDC API (read only):</p>
-<div class="highlight"><pre><span></span><code>uv run python -m ber_central_schema.attribute_pivot_view --nmdc-study nmdc:sty-11-dcqce727 --write-rows east-river-rows.yaml
+<div class="highlight"><pre><span></span><code>uv run python -m bridge_central_schema.attribute_pivot_view --nmdc-study nmdc:sty-11-dcqce727 --write-rows east-river-rows.yaml
 </code></pre></div>
 <h2 id="run-it-against-trino-by-hand">Run it against Trino by hand</h2>
 <p>These steps use a throwaway local Trino with its built-in memory catalog. On a shared Trino, use your own catalog and schema in <code>--view</code> and <code>--table</code>, and load the rows with whatever loader that deployment uses.</p>

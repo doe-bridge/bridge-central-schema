@@ -454,7 +454,7 @@
 
 
 <h1 id="load-container-examples-into-duckdb">Load container examples into DuckDB</h1>
-<p><code>ber_central_schema.load_container_duckdb</code> (in <code>src/ber_central_schema/load_container_duckdb.py</code>) loads one container example, a YAML <code>Database</code> document from <code>tests/data/container/valid/</code>, into DuckDB. The tables are the ones <code>gen-sqltables</code> makes from <code>src/ber_central_schema/schema/ber_central_schema_container.yaml</code>, with the sqltable options in <code>config.yaml</code>. No table is named in the code: the loader walks the schema to decide which table each record and value goes to.</p>
+<p><code>bridge_central_schema.load_container_duckdb</code> (in <code>src/bridge_central_schema/load_container_duckdb.py</code>) loads one container example, a YAML <code>Database</code> document from <code>tests/data/container/valid/</code>, into DuckDB. The tables are the ones <code>gen-sqltables</code> makes from <code>src/bridge_central_schema/schema/bridge_central_schema_container.yaml</code>, with the sqltable options in <code>config.yaml</code>. No table is named in the code: the loader walks the schema to decide which table each record and value goes to.</p>
 <h2 id="run-it">Run it</h2>
 <p>Each recipe takes example names, the file names in <code>tests/data/container/valid/</code> without <code>.yaml</code>. With no names it takes every example.</p>
 <table>
@@ -485,7 +485,7 @@
 </table>
 <p>A query file goes with the example of the same name. No example on main has one yet. The DuckDB files stay after a run, so their tables can be queried with duckdb in Python. <code>examples/output/</code> is ignored by git.</p>
 <h2 id="refused-rows">Refused rows</h2>
-<p>Primary and foreign keys are kept, so DuckDB refuses a row that breaks one. The loader reports every refused row with the database's error. <code>uv run python -m ber_central_schema.load_container_duckdb build</code> exits with status 1 when a row was refused, unless <code>--allow-refused</code> is given. <code>just build-example-duckdb</code> gives it, so the other examples are still built and queried.</p>
+<p>Primary and foreign keys are kept, so DuckDB refuses a row that breaks one. The loader reports every refused row with the database's error. <code>uv run python -m bridge_central_schema.load_container_duckdb build</code> exits with status 1 when a row was refused, unless <code>--allow-refused</code> is given. <code>just build-example-duckdb</code> gives it, so the other examples are still built and queried.</p>
 <p>Two current examples have refused rows, because a <code>derived_from_samples</code> value names a sample that is not in the file, so the row for that link breaks the foreign key to <code>Sample</code>:</p>
 <ul>
 <li><code>Database-attribute-sample-sheet.yaml</code></li>

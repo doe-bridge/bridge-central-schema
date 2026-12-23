@@ -542,7 +542,7 @@
 
 
 <h1 id="bridge-measurements-hackathon-2026-09-30-synthesis-and-first-pass-module">BRIDGE Measurements hackathon, 2026-09-30: synthesis and first-pass module</h1>
-<p>At the 2026-09-30 BRIDGE Data Modeling - Measurement Metadata Hackathon, the group agreed to build a straw-person schema from the transcript, the brainstorm drawing and the draft module, then see whether each source can map up to it. This page is that synthesis. The schema is <code>src/ber_central_schema/schema/measurements.yaml</code> version 0.5.0 (see "What changed in 0.5.0" and "What changed in 0.4.0"). The full list of what was raised, with where each item went, is <a href="../measurements-hackathon/raised-items/">measurements-hackathon/raised-items.md</a>.</p>
+<p>At the 2026-09-30 BRIDGE Data Modeling - Measurement Metadata Hackathon, the group agreed to build a straw-person schema from the transcript, the brainstorm drawing and the draft module, then see whether each source can map up to it. This page is that synthesis. The schema is <code>src/bridge_central_schema/schema/measurements.yaml</code> version 0.5.0 (see "What changed in 0.5.0" and "What changed in 0.4.0"). The full list of what was raised, with where each item went, is <a href="../measurements-hackathon/raised-items/">measurements-hackathon/raised-items.md</a>.</p>
 <p>Inputs:</p>
 <ul>
 <li>Hackathon Notes, main tab and Report Out tab: <a href="https://docs.google.com/document/d/1_MTh8PRRG5cn2DV-b8wr9u8bu_EmChAHREfhUX4Ks9I">https://docs.google.com/document/d/1_MTh8PRRG5cn2DV-b8wr9u8bu_EmChAHREfhUX4Ks9I</a></li>
@@ -577,7 +577,7 @@
 <li><a href="https://www.w3.org/TR/vocab-ssn/#SOSAFeatureOfInterest">https://www.w3.org/TR/vocab-ssn/#SOSAFeatureOfInterest</a></li>
 <li>Observed property: the property that was measured, in <code>observed_property</code>, as a <code>bridge_property:</code> term. The name follows SOSA's <code>sosa:observedProperty</code>; a measured property is the same thing.</li>
 <li><a href="https://www.w3.org/TR/vocab-ssn/#SOSAobservedProperty">https://www.w3.org/TR/vocab-ssn/#SOSAobservedProperty</a></li>
-<li>Term: one entry in <code>src/ber_central_schema/terms/bridge_property.tsv</code>, with an ID, a label and a definition. The ID does not change once merged; the label and definition can be edited.</li>
+<li>Term: one entry in <code>src/bridge_central_schema/terms/bridge_property.tsv</code>, with an ID, a label and a definition. The ID does not change once merged; the label and definition can be edited.</li>
 </ul>
 <h2 id="the-first-pass-model">The first-pass model</h2>
 <p>One class, <code>Measurement</code>. Every slot except the property is optional, but a measurement must name its property and carry at least one value or a reason it has none.</p>
@@ -714,7 +714,7 @@
     q1 -- "says there is no value" --&gt; m["raw_value + missing_value_reason"]
     q1 -- "no" --&gt; f["raw_value + quality_flag: needs_review"]</code></pre>
 <h2 id="how-a-measurement-names-its-property">How a measurement names its property</h2>
-<p>Every measurement names its observed property with a <code>bridge_property:</code> term ID, or with free text in <code>property_label</code> when no term exists yet. Each term has an ID, a label and a definition in <code>src/ber_central_schema/terms/bridge_property.tsv</code>. Mappings to BERVO, MIxS, METPO and other vocabularies live in <code>src/ber_central_schema/mappings/observed_property.sssom.tsv</code>, not on each measurement. New terms are added by pull request, and a term's ID does not change once merged. When BERVO lacks a term, it is requested from BERVO (for example <a href="https://github.com/bioepic-data/bervo/issues/207">https://github.com/bioepic-data/bervo/issues/207</a>).</p>
+<p>Every measurement names its observed property with a <code>bridge_property:</code> term ID, or with free text in <code>property_label</code> when no term exists yet. Each term has an ID, a label and a definition in <code>src/bridge_central_schema/terms/bridge_property.tsv</code>. Mappings to BERVO, MIxS, METPO and other vocabularies live in <code>src/bridge_central_schema/mappings/observed_property.sssom.tsv</code>, not on each measurement. New terms are added by pull request, and a term's ID does not change once merged. When BERVO lacks a term, it is requested from BERVO (for example <a href="https://github.com/bioepic-data/bervo/issues/207">https://github.com/bioepic-data/bervo/issues/207</a>).</p>
 <pre class="mermaid"><code>flowchart LR
     p["Property of a source value"] --&gt; i{"BRIDGE property ID exists?"}
     i -- yes --&gt; bp["observed_property: bridge_property:..."]
