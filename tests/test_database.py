@@ -55,6 +55,7 @@ ROWS_SLOT_CLASS = {
     "data_transformation_rows": "DataTransformationProcess",
     "research_project_rows": "ResearchProject",
     "physical_feature_rows": "PhysicalFeature",
+    "cross_reference_association_rows": "CrossReferenceAssociation",
     "experiment_rows": "Experiment",
     "experimental_factor_rows": "ExperimentalFactor",
     "treatment_group_rows": "TreatmentGroup",

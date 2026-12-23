@@ -26,6 +26,7 @@ prefixes:
   # ScoreTypeEnum).
   MIXS: https://w3id.org/mixs/
   EDAM: http://edamontology.org/
+  skos: http://www.w3.org/2004/02/skos/core#
   TAXRANK: http://purl.obolibrary.org/obo/TAXRANK_
   schema: http://schema.org/
   # Declared here (not just in credit_metadata.yaml) as a workaround: pythongen only
@@ -56,5 +57,6 @@ imports:
   - ber_feature_model
   - research_project
   - process
+  - cross_references
   - dataset
   - experimental_design

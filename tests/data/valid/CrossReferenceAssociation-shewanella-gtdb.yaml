@@ -1,0 +1,15 @@
+# The genus Shewanella in NCBI Taxonomy (NCBITaxon:22, scientific name
+# checked against the 2026-12-21 taxdump names.dmp) and in GTDB
+# (gtdb:g__Shewanella, Bioregistry's gtdb CURIE form: the local id is
+# the rank-prefixed taxon name). Asserted as closeMatch, not exactMatch:
+# GTDB re-circumscribes genera against genome phylogeny per release,
+# which is why the predicate and object_source_version are part of the
+# row. No id, like Measurement: (subject_id, predicate_id, object_id,
+# object_source_version) identify the assertion.
+subject_id: NCBITaxon:22
+predicate_id: closeMatch
+object_id: gtdb:g__Shewanella
+object_label: g__Shewanella
+object_source: GTDB
+object_source_version: r226
+mapping_justification: semapv:ManualMappingCuration

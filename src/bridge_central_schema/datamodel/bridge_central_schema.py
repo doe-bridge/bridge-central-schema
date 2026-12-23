@@ -106,7 +106,9 @@ RDFS = CurieNamespace('rdfs', 'http://www.w3.org/2000/01/rdf-schema#')
 ROR = CurieNamespace('ror', 'https://bioregistry.io/ror:')
 SCHEMA = CurieNamespace('schema', 'http://schema.org/')
 SIO = CurieNamespace('sio', 'http://semanticscience.org/resource/SIO_')
+SKOS = CurieNamespace('skos', 'http://www.w3.org/2004/02/skos/core#')
 SOSA = CurieNamespace('sosa', 'http://www.w3.org/ns/sosa/')
+SSSOM = CurieNamespace('sssom', 'https://w3id.org/sssom/')
 XSD = CurieNamespace('xsd', 'http://www.w3.org/2001/XMLSchema#')
 DEFAULT_ = BRIDGE_CENTRAL_SCHEMA
 
@@ -2039,6 +2041,59 @@ class DataTransformationProcess(Process):
 
 
 @dataclass(repr=False)
+class CrossReferenceAssociation(Thing):
+    """
+    An assertion that a BRIDGE record and a record in another authority identify the same or a related thing:
+    subject_id is the BRIDGE record's CURIE, object_id is the other authority's CURIE, and predicate_id says how close
+    the match is. One row per asserted pair, so a taxon with three GTDB counterparts has three rows.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA["CrossReferenceAssociation"]
+    class_class_curie: ClassVar[str] = "bridge_central_schema:CrossReferenceAssociation"
+    class_name: ClassVar[str] = "CrossReferenceAssociation"
+    class_model_uri: ClassVar[URIRef] = BRIDGE_CENTRAL_SCHEMA.CrossReferenceAssociation
+
+    subject_id: Union[str, URIorCURIE] = None
+    predicate_id: Union[str, "MappingPredicateEnum"] = None
+    object_id: Union[str, URIorCURIE] = None
+    object_label: Optional[str] = None
+    object_source: Optional[str] = None
+    object_source_version: Optional[str] = None
+    mapping_justification: Optional[Union[str, URIorCURIE]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.subject_id):
+            self.MissingRequiredField("subject_id")
+        if not isinstance(self.subject_id, URIorCURIE):
+            self.subject_id = URIorCURIE(self.subject_id)
+
+        if self._is_empty(self.predicate_id):
+            self.MissingRequiredField("predicate_id")
+        if not isinstance(self.predicate_id, MappingPredicateEnum):
+            self.predicate_id = MappingPredicateEnum(self.predicate_id)
+
+        if self._is_empty(self.object_id):
+            self.MissingRequiredField("object_id")
+        if not isinstance(self.object_id, URIorCURIE):
+            self.object_id = URIorCURIE(self.object_id)
+
+        if self.object_label is not None and not isinstance(self.object_label, str):
+            self.object_label = str(self.object_label)
+
+        if self.object_source is not None and not isinstance(self.object_source, str):
+            self.object_source = str(self.object_source)
+
+        if self.object_source_version is not None and not isinstance(self.object_source_version, str):
+            self.object_source_version = str(self.object_source_version)
+
+        if self.mapping_justification is not None and not isinstance(self.mapping_justification, URIorCURIE):
+            self.mapping_justification = URIorCURIE(self.mapping_justification)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class Dataset(Thing):
     """
     An identifiable collection of related data and metadata that can be shared or cited, whether or not it has been
@@ -3824,6 +3879,33 @@ class DataTransformationEnum(EnumDefinitionImpl):
         description="A set of labels for common processes that involve the transformation of data.",
     )
 
+class MappingPredicateEnum(EnumDefinitionImpl):
+    """
+    SKOS match relations, the predicate vocabulary SSSOM uses.
+    """
+    exactMatch = PermissibleValue(
+        text="exactMatch",
+        meaning=SKOS["exactMatch"])
+    closeMatch = PermissibleValue(
+        text="closeMatch",
+        meaning=SKOS["closeMatch"])
+    broadMatch = PermissibleValue(
+        text="broadMatch",
+        description="The object is broader than the subject.",
+        meaning=SKOS["broadMatch"])
+    narrowMatch = PermissibleValue(
+        text="narrowMatch",
+        description="The object is narrower than the subject.",
+        meaning=SKOS["narrowMatch"])
+    relatedMatch = PermissibleValue(
+        text="relatedMatch",
+        meaning=SKOS["relatedMatch"])
+
+    _defn = EnumDefinition(
+        name="MappingPredicateEnum",
+        description="SKOS match relations, the predicate vocabulary SSSOM uses.",
+    )
+
 # Slots
 class slots:
     pass
@@ -4382,6 +4464,27 @@ slots.process_categories = Slot(uri=BRIDGE_CENTRAL_SCHEMA.process_categories, na
 
 slots.process_details = Slot(uri=BRIDGE_CENTRAL_SCHEMA.process_details, name="process_details", curie=BRIDGE_CENTRAL_SCHEMA.curie('process_details'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.process_details, domain=None, range=Optional[Union[Union[dict, Attribute], list[Union[dict, Attribute]]]])
+
+slots.subject_id = Slot(uri=BRIDGE_CENTRAL_SCHEMA.subject_id, name="subject_id", curie=BRIDGE_CENTRAL_SCHEMA.curie('subject_id'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.subject_id, domain=None, range=Union[str, URIorCURIE])
+
+slots.predicate_id = Slot(uri=BRIDGE_CENTRAL_SCHEMA.predicate_id, name="predicate_id", curie=BRIDGE_CENTRAL_SCHEMA.curie('predicate_id'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.predicate_id, domain=None, range=Union[str, "MappingPredicateEnum"])
+
+slots.object_id = Slot(uri=BRIDGE_CENTRAL_SCHEMA.object_id, name="object_id", curie=BRIDGE_CENTRAL_SCHEMA.curie('object_id'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.object_id, domain=None, range=Union[str, URIorCURIE])
+
+slots.object_label = Slot(uri=BRIDGE_CENTRAL_SCHEMA.object_label, name="object_label", curie=BRIDGE_CENTRAL_SCHEMA.curie('object_label'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.object_label, domain=None, range=Optional[str])
+
+slots.object_source = Slot(uri=BRIDGE_CENTRAL_SCHEMA.object_source, name="object_source", curie=BRIDGE_CENTRAL_SCHEMA.curie('object_source'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.object_source, domain=None, range=Optional[str])
+
+slots.object_source_version = Slot(uri=BRIDGE_CENTRAL_SCHEMA.object_source_version, name="object_source_version", curie=BRIDGE_CENTRAL_SCHEMA.curie('object_source_version'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.object_source_version, domain=None, range=Optional[str])
+
+slots.mapping_justification = Slot(uri=BRIDGE_CENTRAL_SCHEMA.mapping_justification, name="mapping_justification", curie=BRIDGE_CENTRAL_SCHEMA.curie('mapping_justification'),
+                   model_uri=BRIDGE_CENTRAL_SCHEMA.mapping_justification, domain=None, range=Optional[Union[str, URIorCURIE]])
 
 slots.dataset = Slot(uri=BRIDGE_CENTRAL_SCHEMA.dataset, name="dataset", curie=BRIDGE_CENTRAL_SCHEMA.curie('dataset'),
                    model_uri=BRIDGE_CENTRAL_SCHEMA.dataset, domain=None, range=Union[str, DatasetId])

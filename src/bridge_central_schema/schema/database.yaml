@@ -104,6 +104,7 @@ classes:
       - data_transformation_rows
       - research_project_rows
       - physical_feature_rows
+      - cross_reference_association_rows
       - experiment_rows
       - experimental_factor_rows
       - treatment_group_rows
@@ -330,6 +331,16 @@ slots:
       The PhysicalFeature records in this file or mock database. Each item is one
       flat PhysicalFeature record, which becomes one row of the PhysicalFeature table.
     range: PhysicalFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  cross_reference_association_rows:
+    description: >-
+      The CrossReferenceAssociation records in this file or mock
+      database. Each item is one flat association record, which becomes
+      one row of the CrossReferenceAssociation table.
+    range: CrossReferenceAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true

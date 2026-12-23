@@ -1,0 +1,167 @@
+---
+id: https://w3id.org/ber-data/bridge-central-schema/cross_references
+name: cross_references
+title: BRIDGE Cross-Reference Module
+description: >-
+  Cross-references between BRIDGE records and records in other
+  authorities: CrossReferenceAssociation, one asserted correspondence
+  between a BRIDGE-side CURIE and an alternate authority's CURIE.
+license: Apache-2.0
+comments:
+  - >-
+    Correspondence to another authority is a row of its own, not a
+    column on the referenced record, because it is many-to-many and
+    scoped to a release of the other authority. NCBI-to-GTDB taxon
+    correspondence is the motivating case (#138): GTDB splits and
+    merges NCBI taxa per release, so "the GTDB id" of a taxon is not a
+    single value, and NCBITaxon carries no alternative-ids slot.
+  - >-
+    Slots are SSSOM's own column names (subject_id, predicate_id,
+    object_id, mapping_justification), so mapping sets round-trip as
+    SSSOM TSVs. The class holds only the columns BRIDGE queries; a
+    full SSSOM artifact can carry the rest (confidence, author,
+    mapping_date).
+see_also:
+  - https://mapping-commons.github.io/sssom/Mapping/
+  - https://www.w3.org/TR/skos-reference/#mapping
+  - https://github.com/doe-bridge/bridge-central-schema/issues/138
+
+prefixes:
+  bridge_central_schema: https://w3id.org/ber-data/bridge-central-schema/
+  linkml: https://w3id.org/linkml/
+  sssom: https://w3id.org/sssom/
+  skos: http://www.w3.org/2004/02/skos/core#
+  semapv: https://w3id.org/semapv/vocab/
+  # Id authority for the GTDB examples. Bioregistry's gtdb prefix: the
+  # local id is the rank-prefixed taxon name, such as g__Shewanella,
+  # because GTDB mints no numeric ids.
+  gtdb: https://gtdb.ecogenomic.org/tree?r=
+default_prefix: bridge_central_schema
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+
+classes:
+
+  CrossReferenceAssociation:
+    is_a: Thing
+    description: >-
+      An assertion that a BRIDGE record and a record in another
+      authority identify the same or a related thing: subject_id is
+      the BRIDGE record's CURIE, object_id is the other authority's
+      CURIE, and predicate_id says how close the match is. One row per
+      asserted pair, so a taxon with three GTDB counterparts has three
+      rows.
+    comments:
+      - >-
+        An association row with no id, like Measurement: subject_id,
+        predicate_id, object_id and object_source_version together
+        identify an assertion.
+      - >-
+        Rows are versioned claims, not facts on the referenced record:
+        object_source_version pins the release of the other authority
+        the row was asserted against, because authorities such as GTDB
+        re-circumscribe taxa between releases.
+    structured_aliases:
+      - literal_form: mapping
+        predicate: EXACT_SYNONYM
+        description: >-
+          The name SSSOM gives one of these rows; this class is named
+          for its role in BRIDGE, so the SSSOM name rides as an alias.
+      - literal_form: xref
+        predicate: EXACT_SYNONYM
+        description: The dbxref shorthand (GenBank, OBO, Chado).
+    exact_mappings:
+      - sssom:Mapping
+    slots:
+      - subject_id
+      - predicate_id
+      - object_id
+      - object_label
+      - object_source
+      - object_source_version
+      - mapping_justification
+
+slots:
+
+  subject_id:
+    description: >-
+      The BRIDGE-side record, as the CURIE BRIDGE stores: an NCBITaxon
+      id such as NCBITaxon:22, or any other Identified record's id.
+    range: uriorcurie
+    required: true
+    exact_mappings:
+      - sssom:subject_id
+    examples:
+      - value: NCBITaxon:22
+
+  predicate_id:
+    description: How the subject and object correspond.
+    range: MappingPredicateEnum
+    required: true
+    exact_mappings:
+      - sssom:predicate_id
+
+  object_id:
+    description: >-
+      The record in the other authority, as a CURIE. For GTDB the local
+      id is the rank-prefixed taxon name, Bioregistry's gtdb form.
+    range: uriorcurie
+    required: true
+    exact_mappings:
+      - sssom:object_id
+    examples:
+      - value: gtdb:g__Shewanella
+
+  object_label:
+    description: >-
+      The other authority's display name for the object, kept so the
+      row reads without resolving the CURIE.
+    exact_mappings:
+      - sssom:object_label
+
+  object_source:
+    description: >-
+      The authority the object id comes from, such as GTDB or LPSN.
+    exact_mappings:
+      - sssom:object_source
+
+  object_source_version:
+    description: >-
+      The release of that authority the mapping was asserted against,
+      such as GTDB r226: mappings are release-scoped claims.
+    exact_mappings:
+      - sssom:object_source_version
+    examples:
+      - value: r226
+
+  mapping_justification:
+    description: >-
+      How the mapping was established, as a semapv CURIE:
+      semapv:ManualMappingCuration, semapv:LexicalMatching.
+    range: uriorcurie
+    exact_mappings:
+      - sssom:mapping_justification
+    examples:
+      - value: semapv:ManualMappingCuration
+
+enums:
+
+  MappingPredicateEnum:
+    description: >-
+      SKOS match relations, the predicate vocabulary SSSOM uses.
+    permissible_values:
+      exactMatch:
+        meaning: skos:exactMatch
+      closeMatch:
+        meaning: skos:closeMatch
+      broadMatch:
+        meaning: skos:broadMatch
+        description: The object is broader than the subject.
+      narrowMatch:
+        meaning: skos:narrowMatch
+        description: The object is narrower than the subject.
+      relatedMatch:
+        meaning: skos:relatedMatch
