@@ -25,6 +25,7 @@ imports:
 - ber_feature_model
 - research_project
 - process
+- dataset
 - experimental_design
 - ber_central_schema
 license: Apache-2.0
@@ -2214,6 +2215,7 @@ slots:
     - License
     - ResearchProject
     - Process
+    - Dataset
     - Experiment
     - ExperimentalFactor
     - TreatmentGroup
@@ -2238,6 +2240,7 @@ slots:
     - PermanentID
     - ResearchProject
     - Process
+    - Dataset
     - Experiment
     - ExperimentalFactor
     - TreatmentGroup
@@ -5142,6 +5145,10 @@ slots:
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/associated_products
     description: External link(s) to products associated with the project, such as
       publications, datasets, or software.
+    comments:
+    - Links to Dataset records within BRIDGE are stored separately in DatasetResearchProjectAssociation
+      rows. This slot retains external product links, including dataset identifiers
+      for which no Dataset record is available.
     from_schema: https://w3id.org/ber-data/bridge-central-schema/research_project
     narrow_mappings:
     - nmdc:alternative_identifiers
@@ -5224,6 +5231,164 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  dataset:
+    name: dataset
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/dataset
+    description: The Dataset record participating in the association.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    slot_uri: bridge_central_schema:dataset
+    owner: DatasetVariableMeasuredAssociation
+    domain_of:
+    - DatasetResearchProjectAssociation
+    - DatasetVariableMeasuredAssociation
+    range: Dataset
+    required: true
+    multivalued: false
+    inlined: false
+  research_project:
+    name: research_project
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/research_project
+    description: The ResearchProject record associated with the dataset.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    slot_uri: bridge_central_schema:research_project
+    owner: DatasetResearchProjectAssociation
+    domain_of:
+    - DatasetResearchProjectAssociation
+    range: ResearchProject
+    required: true
+    multivalued: false
+    inlined: false
+  variable_measured:
+    name: variable_measured
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variable_measured
+    description: A measured variable represented in the associated dataset, identified
+      by an ID defined in terms/bridge_property.tsv.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    close_mappings:
+    - schema:variableMeasured
+    - essdive:variableMeasured
+    slot_uri: bridge_central_schema:variable_measured
+    owner: DatasetVariableMeasuredAssociation
+    domain_of:
+    - DatasetVariableMeasuredAssociation
+    range: uriorcurie
+    required: true
+    multivalued: false
+    pattern: ^bridge_property:[a-z0-9_]+$
+  persistent_identifier:
+    name: persistent_identifier
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/persistent_identifier
+    description: A persistent identifier for the published dataset, such as a DOI
+      URL. Distinct from the BRIDGE record id.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    close_mappings:
+    - schema:identifier
+    - essdive:id
+    slot_uri: bridge_central_schema:persistent_identifier
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: uriorcurie
+  temporal_coverage_start:
+    name: temporal_coverage_start
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/temporal_coverage_start
+    description: Earliest time represented by the data, at the source's precision.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    close_mappings:
+    - essdive:startDate
+    related_mappings:
+    - schema:startDate
+    slot_uri: bridge_central_schema:temporal_coverage_start
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: PartialDateTime
+  temporal_coverage_end:
+    name: temporal_coverage_end
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/temporal_coverage_end
+    description: Latest time represented by the data, at the source's precision.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    close_mappings:
+    - essdive:endDate
+    related_mappings:
+    - schema:endDate
+    slot_uri: bridge_central_schema:temporal_coverage_end
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: PartialDateTime
+  spatial_coverage_features:
+    name: spatial_coverage_features
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/spatial_coverage_features
+    description: Physical locations covered by the dataset.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    mappings:
+    - schema:spatialCoverage
+    close_mappings:
+    - essdive:spatialCoverage
+    slot_uri: schema:spatialCoverage
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: uriorcurie
+    multivalued: true
+    minimum_cardinality: 1
+  keywords:
+    name: keywords
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/keywords
+    description: Terms that support discovery of the dataset.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    mappings:
+    - schema:keywords
+    close_mappings:
+    - essdive:keywords
+    slot_uri: schema:keywords
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    multivalued: true
+  variable_measured_labels:
+    name: variable_measured_labels
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/variable_measured_labels
+    description: Names of measured variables as free text, when no BRIDGE property
+      identifier exists. Use DatasetVariableMeasuredAssociation rows whenever an identifier
+      exists.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    close_mappings:
+    - essdive:variableMeasured
+    slot_uri: bridge_central_schema:variable_measured_labels
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    multivalued: true
+  methods:
+    name: methods
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/methods
+    description: A high-level summary of methods used to collect, process, or analyze
+      the data included in the dataset.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    close_mappings:
+    - schema:measurementTechnique
+    - essdive:measurementTechnique
+    slot_uri: bridge_central_schema:methods
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+  citation:
+    name: citation
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/citation
+    description: A formatted citation for this dataset itself.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    mappings:
+    - dcterms:bibliographicCitation
+    slot_uri: dcterms:bibliographicCitation
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
   factor_property:
     name: factor_property
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/factor_property
@@ -6098,6 +6263,49 @@ slots:
     usage_slot_name: process_categories
     range: DataTransformationEnum
     multivalued: true
+  Dataset_name:
+    name: Dataset_name
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/name
+    description: A human-readable title for the dataset.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    aliases:
+    - label
+    - title
+    mappings:
+    - schema:name
+    close_mappings:
+    - essdive:name
+    is_a: name
+    domain: Dataset
+    slot_uri: schema:name
+    alias: name
+    owner: Dataset
+    domain_of:
+    - Dataset
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  Dataset_description:
+    name: Dataset_description
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/description
+    description: A human-readable description of a Thing.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/core
+    mappings:
+    - schema:description
+    close_mappings:
+    - essdive:description
+    is_a: description
+    domain: Dataset
+    slot_uri: schema:description
+    alias: description
+    owner: Dataset
+    domain_of:
+    - Dataset
+    is_usage_slot: true
+    usage_slot_name: description
+    range: string
+    recommended: true
   TreatmentGroup_part_of_experiment:
     name: TreatmentGroup_part_of_experiment
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/part_of_experiment
@@ -7713,6 +7921,128 @@ classes:
         name: process_categories
         range: DataTransformationEnum
     class_uri: bridge_central_schema:DataTransformationProcess
+  Dataset:
+    name: Dataset
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/Dataset
+    description: An identifiable collection of related data and metadata that can
+      be shared or cited, whether or not it has been published.
+    todos:
+    - Add a has_credit_metadata slot (range CreditMetadata) once the credit metadata
+      modelling on study-umbrella-modelling is merged in.
+    - Make the spatial_coverage_features slot have a range of PhysicalFeature once
+      the physical feature modeling on physical-feature-location is merged in.
+    - Evaluate whether the dataset-level methods summary should remain here, be represented
+      by CreditMetadata resource_descriptions with type methods, or be complemented
+      by structured process provenance.
+    - Evaluate whether temporal_coverage_start and temporal_coverage_end can be supported
+      by credit_metadata. There is an event type 'coverage' for event but the Event.date
+      seems to only be able to take a single date.
+    comments:
+    - The inherited id identifies the BRIDGE dataset record. A published dataset's
+      persistent identifier is separate because it need not identify the BRIDGE record.
+    - The ESS-DIVE mapping denotes a similar dataset metadata profile, not identical
+      validation requirements. ESS-DIVE's required deposit fields are not enforced
+      here; this class requires an id and a dataset name.
+    - Attribution, funding, licenses, publication dates, related works, and landing
+      and access URLs are deferred to shared credit metadata. Until that model is
+      integrated, Dataset has no slots for those values.
+    - The dataset's own persistent identifier and formatted citation remain here because
+      the credit metadata draft has no dedicated equivalents. Temporal coverage remains
+      here independently of credit lifecycle dates.
+    - Associations with ResearchProject records are stored separately in DatasetResearchProjectAssociation
+      rows, one per dataset and project pair.
+    - Identified measured variables are stored separately in DatasetVariableMeasuredAssociation
+      rows, one per dataset and property pair. variable_measured_labels retains unmatched
+      free-text names.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    exact_mappings:
+    - schema:Dataset
+    close_mappings:
+    - essdive:Dataset
+    is_a: Thing
+    mixins:
+    - Identified
+    slots:
+    - Dataset_name
+    - Dataset_description
+    - persistent_identifier
+    - temporal_coverage_start
+    - temporal_coverage_end
+    - spatial_coverage_features
+    - keywords
+    - variable_measured_labels
+    - methods
+    - citation
+    - id
+    slot_usage:
+      name:
+        name: name
+        description: A human-readable title for the dataset.
+        close_mappings:
+        - essdive:name
+        required: true
+      description:
+        name: description
+        close_mappings:
+        - essdive:description
+        recommended: true
+    class_uri: schema:Dataset
+  DatasetResearchProjectAssociation:
+    name: DatasetResearchProjectAssociation
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/DatasetResearchProjectAssociation
+    description: An association between one Dataset and one ResearchProject. A dataset
+      can be associated with multiple projects, and a project can be associated with
+      multiple datasets.
+    comments:
+    - This is a pure join class, so it does not inherit Thing or Identified and has
+      no schema-level id. The endpoint pair uniquely identifies the association. SQL
+      generation may add an integer storage key in addition to the pair's uniqueness
+      constraint.
+    - The association does not assert that the project produced, funded, owns, or
+      published the dataset. No relationship role is recorded.
+    - Standalone record validation checks the shape of the references, not whether
+      their targets exist or the pair is unique across records. Generated SQL declares
+      foreign keys and a uniqueness constraint for relational loaders that enforce
+      them.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    slots:
+    - dataset
+    - research_project
+    class_uri: bridge_central_schema:DatasetResearchProjectAssociation
+    unique_keys:
+      dataset_research_project_pair:
+        unique_key_name: dataset_research_project_pair
+        unique_key_slots:
+        - dataset
+        - research_project
+  DatasetVariableMeasuredAssociation:
+    name: DatasetVariableMeasuredAssociation
+    definition_uri: https://w3id.org/ber-data/bridge-central-schema/DatasetVariableMeasuredAssociation
+    description: An association between one Dataset and one measured variable identified
+      by a BRIDGE property term. A dataset can represent multiple variables, and a
+      variable can be represented in multiple datasets.
+    comments:
+    - This is a pure join class with no Thing or Identified inheritance and no schema-level
+      id. The endpoint pair uniquely identifies the row. SQL generation may add an
+      integer storage key.
+    - Property identifiers must be defined in terms/bridge_property.tsv. Schema validation
+      checks identifier syntax; repository tests check vocabulary membership for valid
+      examples. Other loaders must check membership separately. There is no property
+      table or property foreign key.
+    - Record validation does not check Dataset existence or pair uniqueness across
+      records. Generated SQL declares the Dataset foreign key and pair uniqueness
+      constraint for relational loaders to enforce.
+    from_schema: https://w3id.org/ber-data/bridge-central-schema/dataset
+    slots:
+    - dataset
+    - variable_measured
+    class_uri: bridge_central_schema:DatasetVariableMeasuredAssociation
+    unique_keys:
+      dataset_variable_measured_pair:
+        unique_key_name: dataset_variable_measured_pair
+        unique_key_slots:
+        - dataset
+        - variable_measured
   Experiment:
     name: Experiment
     definition_uri: https://w3id.org/ber-data/bridge-central-schema/Experiment
@@ -7959,6 +8289,6 @@ classes:
         - factor
 metamodel_version: 1.12.0
 source_file: ber_central_schema.yaml
-source_file_date: '2026-12-22T20:31:11'
-source_file_size: 2257
+source_file_date: '2026-12-23T01:13:17'
+source_file_size: 2269
 

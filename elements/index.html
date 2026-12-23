@@ -611,6 +611,14 @@
 <td>Credit (citation) metadata for a creditable resource, such as a ResearchProje...</td>
 </tr>
 <tr>
+<td><a href="DatasetResearchProjectAssociation/">DatasetResearchProjectAssociation</a></td>
+<td>An association between one Dataset and one ResearchProject</td>
+</tr>
+<tr>
+<td><a href="DatasetVariableMeasuredAssociation/">DatasetVariableMeasuredAssociation</a></td>
+<td>An association between one Dataset and one measured variable identified by a ...</td>
+</tr>
+<tr>
 <td><a href="DataSource/">DataSource</a></td>
 <td>Source of any kind of data</td>
 </tr>
@@ -677,6 +685,10 @@
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SoftwareAgent/">SoftwareAgent</a></td>
 <td>A computer program which acts on behalf of a user or another program</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Dataset/">Dataset</a></td>
+<td>An identifiable collection of related data and metadata that can be shared or...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Experiment/">Experiment</a></td>
@@ -830,6 +842,10 @@
 <td>The chromosome, scaffold or contig the variant is on, as the reference assemb...</td>
 </tr>
 <tr>
+<td><a href="citation/">citation</a></td>
+<td>A formatted citation for this dataset itself</td>
+</tr>
+<tr>
 <td><a href="classified_as/">classified_as</a></td>
 <td>The taxon this strain belongs to: the classification that does not change whe...</td>
 </tr>
@@ -888,6 +904,10 @@
 <tr>
 <td><a href="crosses_origin/">crosses_origin</a></td>
 <td>True only when traversal crosses the origin of a known-length circular refere...</td>
+</tr>
+<tr>
+<td><a href="dataset/">dataset</a></td>
+<td>The Dataset record participating in the association</td>
 </tr>
 <tr>
 <td><a href="date/">date</a></td>
@@ -1062,6 +1082,10 @@
 <td>Source-reported attribute name, unnormalized</td>
 </tr>
 <tr>
+<td><a href="keywords/">keywords</a></td>
+<td>Terms that support discovery of the dataset</td>
+</tr>
+<tr>
 <td><a href="language/">language</a></td>
 <td>The primary language of the resource or title, using the appropriate IETF BCP...</td>
 </tr>
@@ -1154,6 +1178,10 @@
 <td>The annotation method or reference database whose search produced this featur...</td>
 </tr>
 <tr>
+<td><a href="methods/">methods</a></td>
+<td>A high-level summary of methods used to collect, process, or analyze the data...</td>
+</tr>
+<tr>
 <td><a href="minimum_numeric_value/">minimum_numeric_value</a></td>
 <td>The lower end of a range, or the lower bound of a one-sided value</td>
 </tr>
@@ -1234,6 +1262,10 @@
 <td>Parts in biological traversal order, including strand orientation</td>
 </tr>
 <tr>
+<td><a href="persistent_identifier/">persistent_identifier</a></td>
+<td>A persistent identifier for the published dataset, such as a DOI URL</td>
+</tr>
+<tr>
 <td><a href="phase/">phase</a></td>
 <td>GFF3 column 8</td>
 </tr>
@@ -1308,6 +1340,10 @@
 <tr>
 <td><a href="relationship_type_information/">relationship_type_information</a></td>
 <td>Free text further describing the relationship, e</td>
+</tr>
+<tr>
+<td><a href="research_project/">research_project</a></td>
+<td>The ResearchProject record associated with the dataset</td>
 </tr>
 <tr>
 <td><a href="resource_descriptions/">resource_descriptions</a></td>
@@ -1386,6 +1422,10 @@
 <td>URL from whence data was retrieved</td>
 </tr>
 <tr>
+<td><a href="spatial_coverage_features/">spatial_coverage_features</a></td>
+<td>Physical locations covered by the dataset</td>
+</tr>
+<tr>
 <td><a href="stable_identifiers/">stable_identifiers</a></td>
 <td>Identifiers an authority assigns to this feature and keeps across releases, a...</td>
 </tr>
@@ -1444,6 +1484,14 @@
 <tr>
 <td><a href="taxonomic_lineage_names/">taxonomic_lineage_names</a></td>
 <td>Ranked lineage path, domain to strain, one string per rank</td>
+</tr>
+<tr>
+<td><a href="temporal_coverage_end/">temporal_coverage_end</a></td>
+<td>Latest time represented by the data, at the source's precision</td>
+</tr>
+<tr>
+<td><a href="temporal_coverage_start/">temporal_coverage_start</a></td>
+<td>Earliest time represented by the data, at the source's precision</td>
 </tr>
 <tr>
 <td><a href="title/">title</a></td>
@@ -1508,6 +1556,14 @@
 <tr>
 <td><a href="value_role/">value_role</a></td>
 <td>Whether the value was measured, set as an experimental condition, or assigned...</td>
+</tr>
+<tr>
+<td><a href="variable_measured/">variable_measured</a></td>
+<td>A measured variable represented in the associated dataset, identified by an I...</td>
+</tr>
+<tr>
+<td><a href="variable_measured_labels/">variable_measured_labels</a></td>
+<td>Names of measured variables as free text, when no BRIDGE property identifier ...</td>
 </tr>
 <tr>
 <td><a href="variant/">variant</a></td>

@@ -431,6 +431,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -561,6 +572,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>Links to Dataset records within BRIDGE are stored separately in DatasetResearchProjectAssociation rows. This slot retains external product links, including dataset identifiers for which no Dataset record is available.</li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -594,6 +609,10 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">associated_products</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">External link(s) to products associated with the project, such as publications,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">datasets, or software.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Links to Dataset records within BRIDGE are stored separately in DatasetResearchProjectAssociation</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rows. This slot retains external product links, including dataset identifiers for</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">which no Dataset record is available.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/ber-data/bridge-central-schema</span>
 <span class="nt">narrow_mappings</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmdc:alternative_identifiers</span>
