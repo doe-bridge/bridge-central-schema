@@ -6,24 +6,24 @@
 
 # Regenerate docs/measurements-hackathon/raised-items.md from raised_items.yaml
 raised-items:
-  uv run python -m ber_central_schema.render_raised_items
+  uv run python -m bridge_central_schema.render_raised_items
 
 # Validate enum meanings against their source ontologies (see AGENTS.md).
 [group('model development')]
 validate-terms:
-  uv run python -m ber_central_schema.validate_terms
+  uv run python -m bridge_central_schema.validate_terms
 
 # Write a pivot view over free-standing Attribute rows: just attribute-pivot ROWS.yaml VIEW [extra options]
 attribute-pivot rows view *args:
-  uv run python -m ber_central_schema.attribute_pivot_view {{rows}} --view {{view}} {{args}}
+  uv run python -m bridge_central_schema.attribute_pivot_view {{rows}} --view {{view}} {{args}}
 
 # Build examples/output/duckdb/EXAMPLE.duckdb from tests/data/container/valid/EXAMPLE.yaml, for every valid container example or the ones named: just build-example-duckdb [EXAMPLE ...]
 build-example-duckdb *examples:
-  uv run python -m ber_central_schema.load_container_duckdb build --allow-refused {{examples}}
+  uv run python -m bridge_central_schema.load_container_duckdb build --allow-refused {{examples}}
 
 # Build the DuckDB files, then run tests/data/container/queries/EXAMPLE.sql against each and write the results to examples/output/query-results/EXAMPLE/, for every example with a query file or the ones named: just query-example-duckdb [EXAMPLE ...]
 query-example-duckdb *examples: (build-example-duckdb examples)
-  uv run python -m ber_central_schema.load_container_duckdb query {{examples}}
+  uv run python -m bridge_central_schema.load_container_duckdb query {{examples}}
 
 # Remove the DuckDB files in examples/output/duckdb/ and nothing else
 clean-example-duckdb:

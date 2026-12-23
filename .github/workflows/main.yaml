@@ -77,4 +77,4 @@ jobs:
         run: uv sync --group dev
 
       - name: Validate ontology terms (see AGENTS.md)
-        run: uv run python -m ber_central_schema.validate_terms
+        run: uv run python -m bridge_central_schema.validate_terms

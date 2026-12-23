@@ -1,4 +1,4 @@
-# Examples of using ber-central-schema
+# Examples of using bridge-central-schema
 
 This folder contains examples using the datamodel.
 

@@ -1,6 +1,6 @@
 # BRIDGE Measurements hackathon, 2026-09-30: synthesis and first-pass module
 
-At the 2026-09-30 BRIDGE Data Modeling - Measurement Metadata Hackathon, the group agreed to build a straw-person schema from the transcript, the brainstorm drawing and the draft module, then see whether each source can map up to it. This page is that synthesis. The schema is `src/ber_central_schema/schema/measurements.yaml` version 0.5.0 (see "What changed in 0.5.0" and "What changed in 0.4.0"). The full list of what was raised, with where each item went, is [measurements-hackathon/raised-items.md](measurements-hackathon/raised-items.md).
+At the 2026-09-30 BRIDGE Data Modeling - Measurement Metadata Hackathon, the group agreed to build a straw-person schema from the transcript, the brainstorm drawing and the draft module, then see whether each source can map up to it. This page is that synthesis. The schema is `src/bridge_central_schema/schema/measurements.yaml` version 0.5.0 (see "What changed in 0.5.0" and "What changed in 0.4.0"). The full list of what was raised, with where each item went, is [measurements-hackathon/raised-items.md](measurements-hackathon/raised-items.md).
 
 Inputs:
 
@@ -38,7 +38,7 @@ This page, the schema and review replies use these terms with these meanings.
   - https://www.w3.org/TR/vocab-ssn/#SOSAFeatureOfInterest
 - Observed property: the property that was measured, in `observed_property`, as a `bridge_property:` term. The name follows SOSA's `sosa:observedProperty`; a measured property is the same thing.
   - https://www.w3.org/TR/vocab-ssn/#SOSAobservedProperty
-- Term: one entry in `src/ber_central_schema/terms/bridge_property.tsv`, with an ID, a label and a definition. The ID does not change once merged; the label and definition can be edited.
+- Term: one entry in `src/bridge_central_schema/terms/bridge_property.tsv`, with an ID, a label and a definition. The ID does not change once merged; the label and definition can be edited.
 
 ## The first-pass model
 
@@ -160,7 +160,7 @@ flowchart TD
 
 ## How a measurement names its property
 
-Every measurement names its observed property with a `bridge_property:` term ID, or with free text in `property_label` when no term exists yet. Each term has an ID, a label and a definition in `src/ber_central_schema/terms/bridge_property.tsv`. Mappings to BERVO, MIxS, METPO and other vocabularies live in `src/ber_central_schema/mappings/observed_property.sssom.tsv`, not on each measurement. New terms are added by pull request, and a term's ID does not change once merged. When BERVO lacks a term, it is requested from BERVO (for example https://github.com/bioepic-data/bervo/issues/207).
+Every measurement names its observed property with a `bridge_property:` term ID, or with free text in `property_label` when no term exists yet. Each term has an ID, a label and a definition in `src/bridge_central_schema/terms/bridge_property.tsv`. Mappings to BERVO, MIxS, METPO and other vocabularies live in `src/bridge_central_schema/mappings/observed_property.sssom.tsv`, not on each measurement. New terms are added by pull request, and a term's ID does not change once merged. When BERVO lacks a term, it is requested from BERVO (for example https://github.com/bioepic-data/bervo/issues/207).
 
 ```mermaid
 flowchart LR

@@ -5,7 +5,7 @@ import glob
 import pytest
 from pathlib import Path
 
-import ber_central_schema.datamodel.ber_central_schema
+import bridge_central_schema.datamodel.bridge_central_schema
 from linkml_runtime.loaders import yaml_loader
 
 DATA_DIR_VALID = Path(__file__).parent / "data" / "valid"
@@ -20,7 +20,7 @@ def test_valid_data_files(filepath):
     """Test loading of all valid data files."""
     target_class_name = Path(filepath).stem.split("-")[0]
     tgt_class = getattr(
-        ber_central_schema.datamodel.ber_central_schema,
+        bridge_central_schema.datamodel.bridge_central_schema,
         target_class_name,
     )
     obj = yaml_loader.load(filepath, target_class=tgt_class)

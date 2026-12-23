@@ -1,0 +1,4 @@
+# Synthetic counter-example derived from DatasetVariableMeasuredAssociation-001.yaml:
+# only identifiers in the bridge_property namespace are accepted.
+dataset: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+variable_measured: other_property:soil_organic_carbon_content

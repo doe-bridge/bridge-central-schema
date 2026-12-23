@@ -1,0 +1,12 @@
+# Synthetic example; all values are made up.
+id: urn:uuid:79f08d26-8ddc-460a-b7ad-ff8f9e9fa2b9
+name: Soil survey draft
+description: Unpublished observations from a soil survey.
+temporal_coverage_start: '2025-04'
+temporal_coverage_end: '2025-10'
+spatial_coverage_features:
+  - urn:uuid:7a93b612-524d-4bb8-8e4e-63198a7a0fdd
+keywords:
+  - soil
+variable_measured_labels:
+  - soil moisture
