@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "bridge-central-schema"
-description = "This is the project description."
+description = "The central BRIDGE LinkML schema for harmonized cross-BER data access: shared base elements composing domain modules."
 authors = [
   {name = "BRIDGE Schema Team", email = "bridge@lbl.gov"},
 ]
@@ -18,6 +18,12 @@ dependencies = [
   "linkml-runtime>=1.12.1",
   "pyyaml>=6.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/doe-bridge/bridge-central-schema"
+Documentation = "https://doe-bridge.github.io/bridge-central-schema"
+Repository = "https://github.com/doe-bridge/bridge-central-schema"
+Issues = "https://github.com/doe-bridge/bridge-central-schema/issues"
 
 [dependency-groups]
 dev = [
