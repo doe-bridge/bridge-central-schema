@@ -1,9 +1,5 @@
 # BRIDGE Central Schema
 
-<figure class="bridge-hero" markdown>
-![Five colored streams of data merge into a single harmonized channel, their scattered data glyphs coming out aligned on the unified stream](assets/images/bridge-hero.svg)
-</figure>
-
 The BRIDGE Central Schema is the shared [LinkML](https://linkml.io) data
 model for **BRIDGE** — the Biological and enviRonmental Infrastructure for
 Data manaGement and Exploration — the data-hub layer of the U.S. Department

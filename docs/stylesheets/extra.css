@@ -94,17 +94,3 @@
 .bridge-sponsor__labs a:hover {
   opacity: 1;
 }
-
-/* Landing-page hero image. Material gives figures width: fit-content,
- * so the figure itself must be stretched for the SVG to fill the page. */
-.md-typeset figure.bridge-hero {
-  width: 100%;
-  margin: 1em 0;
-}
-
-.bridge-hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0.4rem;
-}
