@@ -1,4 +1,4 @@
-"""Tests for the validate-terms gate (ber_central_schema.validate_terms).
+"""Tests for the validate-terms gate (bridge_central_schema.validate_terms).
 
 All tests use tiny throwaway schemas and avoid prefixes with live adapters,
 so they never need the network.
@@ -6,7 +6,7 @@ so they never need the network.
 
 from pathlib import Path
 
-from ber_central_schema.validate_terms import (
+from bridge_central_schema.validate_terms import (
     DEFAULT_OAK_CONFIG,
     DEFAULT_SCHEMA,
     SKIPPED_PREFIXES,

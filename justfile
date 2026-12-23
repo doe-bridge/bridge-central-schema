@@ -240,7 +240,7 @@ _test-examples: _ensure_examples_output
     --counter-example-input-directory tests/data/container/invalid \
     --input-directory tests/data/container/valid \
     --output-directory examples/output/container \
-    --schema {{source_schema_dir}}/ber_central_schema_container.yaml > examples/output/container/README.md
+    --schema {{source_schema_dir}}/bridge_central_schema_container.yaml > examples/output/container/README.md
 
 # Add the merged model to docs/schema.
 _gen-yaml:

@@ -1,6 +1,6 @@
 # Load container examples into DuckDB
 
-`ber_central_schema.load_container_duckdb` (in `src/ber_central_schema/load_container_duckdb.py`) loads one container example, a YAML `Database` document from `tests/data/container/valid/`, into DuckDB. The tables are the ones `gen-sqltables` makes from `src/ber_central_schema/schema/ber_central_schema_container.yaml`, with the sqltable options in `config.yaml`. No table is named in the code: the loader walks the schema to decide which table each record and value goes to.
+`bridge_central_schema.load_container_duckdb` (in `src/bridge_central_schema/load_container_duckdb.py`) loads one container example, a YAML `Database` document from `tests/data/container/valid/`, into DuckDB. The tables are the ones `gen-sqltables` makes from `src/bridge_central_schema/schema/bridge_central_schema_container.yaml`, with the sqltable options in `config.yaml`. No table is named in the code: the loader walks the schema to decide which table each record and value goes to.
 
 ## Run it
 
@@ -17,7 +17,7 @@ A query file goes with the example of the same name. No example on main has one 
 
 ## Refused rows
 
-Primary and foreign keys are kept, so DuckDB refuses a row that breaks one. The loader reports every refused row with the database's error. `uv run python -m ber_central_schema.load_container_duckdb build` exits with status 1 when a row was refused, unless `--allow-refused` is given. `just build-example-duckdb` gives it, so the other examples are still built and queried.
+Primary and foreign keys are kept, so DuckDB refuses a row that breaks one. The loader reports every refused row with the database's error. `uv run python -m bridge_central_schema.load_container_duckdb build` exits with status 1 when a row was refused, unless `--allow-refused` is given. `just build-example-duckdb` gives it, so the other examples are still built and queried.
 
 Two current examples have refused rows, because a `derived_from_samples` value names a sample that is not in the file, so the row for that link breaks the foreign key to `Sample`:
 

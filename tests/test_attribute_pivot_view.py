@@ -1,4 +1,4 @@
-"""Checks the pivot view that ber_central_schema.attribute_pivot_view writes over free-standing
+"""Checks the pivot view that bridge_central_schema.attribute_pivot_view writes over free-standing
 Attribute rows, by creating it in an in-memory DuckDB. No network.
 
 The rows are the attribute_rows of tests/data/container/valid/Database-attribute-sample-sheet.yaml,
@@ -12,7 +12,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from ber_central_schema import attribute_pivot_view as pivot
+from bridge_central_schema import attribute_pivot_view as pivot
 
 ROOT = Path(__file__).resolve().parent.parent
 ROWS = ROOT / "tests" / "data" / "container" / "valid" / "Database-attribute-sample-sheet.yaml"

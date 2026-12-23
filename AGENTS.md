@@ -27,8 +27,8 @@ Validation means two checks for each id:
 How to do it:
 
 - Run `just validate-terms`. This runs linkml-term-validator (via
-  `src/ber_central_schema/validate_terms.py`) over the full schema
-  (`ber_central_schema_container.yaml`, whose import closure covers every
+  `src/bridge_central_schema/validate_terms.py`) over the full schema
+  (`bridge_central_schema_container.yaml`, whose import closure covers every
   module) and must pass. CI runs the same check on every PR.
 - The tool checks only enum `meaning` fields. Mappings and bare URIs must be
   verified separately against the source ontology (OAK/semantic-sql, OLS, or

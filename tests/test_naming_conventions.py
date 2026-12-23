@@ -12,9 +12,9 @@ from linkml_runtime import SchemaView
 CONTAINER_SCHEMA = (
     Path(__file__).resolve().parent.parent
     / "src"
-    / "ber_central_schema"
+    / "bridge_central_schema"
     / "schema"
-    / "ber_central_schema_container.yaml"
+    / "bridge_central_schema_container.yaml"
 )
 
 # Words that are plural (or denote a collection) without ending in "s".

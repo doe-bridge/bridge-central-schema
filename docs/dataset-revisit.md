@@ -246,7 +246,7 @@ variable_measured: bridge_property:soil_organic_carbon_content
 
 `dataset` references a Dataset record's ID without embedding the record.
 `variable_measured` is a URI/CURIE matching `^bridge_property:[a-z0-9_]+$`
-and must name a term in `src/ber_central_schema/terms/bridge_property.tsv`.
+and must name a term in `src/bridge_central_schema/terms/bridge_property.tsv`.
 The association has no Thing or Identified inheritance and no schema-level ID.
 The `dataset_variable_measured_pair` unique key covers both endpoints. Multiple
 variables can describe a dataset, and the same variable can describe multiple

@@ -1,5 +1,5 @@
 # Synthetic example; the dataset-property link is made up. The property is from
-# src/ber_central_schema/terms/bridge_property.tsv.
+# src/bridge_central_schema/terms/bridge_property.tsv.
 # Retained for test_valid_container_rows_are_existing_examples: every association
 # row in tests/data/container/valid/Database-dataset-research-project.yaml needs
 # a matching standalone example, even when its validation rules are repeated.

@@ -3,7 +3,7 @@ requires = ["hatchling", "uv-dynamic-versioning"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ber_central_schema"
+name = "bridge-central-schema"
 description = "This is the project description."
 authors = [
   {name = "BRIDGE Schema Team", email = "bridge@lbl.gov"},
@@ -48,7 +48,7 @@ testpaths = ["tests"]
 # https://docs.astral.sh/ruff/configuration/
 [tool.ruff]
 exclude = [
-    "src/ber_central_schema/_version.py",
+    "src/bridge_central_schema/_version.py",
 ]
 # Set oldest supported Python version
 target-version = "py311"
@@ -60,8 +60,8 @@ skip = [
   "pyproject.toml",
   "uv.lock",
   "project/*",
-  "src/ber_central_schema/datamodel/ber_central_schema_pydantic.py",
-  "src/ber_central_schema/datamodel/ber_central_schema.py",
+  "src/bridge_central_schema/datamodel/bridge_central_schema_pydantic.py",
+  "src/bridge_central_schema/datamodel/bridge_central_schema.py",
 ]
 
 # Reminder: words have to be lowercased for the ignore-words-list
@@ -78,6 +78,6 @@ extend-exclude = [
   "uv.lock",
   "pyproject.toml",
   "project/*",
-  "src/ber_central_schema/datamodel/ber_central_schema_pydantic.py",
-  "src/ber_central_schema/datamodel/ber_central_schema.py",
+  "src/bridge_central_schema/datamodel/bridge_central_schema_pydantic.py",
+  "src/bridge_central_schema/datamodel/bridge_central_schema.py",
 ]

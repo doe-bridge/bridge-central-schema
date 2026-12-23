@@ -299,7 +299,7 @@ wheels = [
 ]
 
 [[package]]
-name = "ber-central-schema"
+name = "bridge-central-schema"
 source = { editable = "." }
 dependencies = [
     { name = "linkml-runtime" },

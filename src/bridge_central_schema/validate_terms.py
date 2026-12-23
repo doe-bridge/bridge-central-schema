@@ -26,7 +26,7 @@ SKIPPED_PREFIXES = frozenset({"MIXS", "DataCite", "Crossref", "commonmeta", "sch
 
 REPO_ROOT = Path(__file__).parents[2]
 DEFAULT_SCHEMA = (
-    REPO_ROOT / "src/ber_central_schema/schema/ber_central_schema_container.yaml"
+    REPO_ROOT / "src/bridge_central_schema/schema/bridge_central_schema_container.yaml"
 )
 DEFAULT_OAK_CONFIG = REPO_ROOT / "oak_config.yaml"
 DEFAULT_CACHE_DIR = REPO_ROOT / ".linkml-term-validator-cache"

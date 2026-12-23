@@ -94,7 +94,7 @@ linkml_meta = LinkMLMeta({'comments': ['Root classes and mixins (Thing, Identifi
                  'dataset',
                  'experimental_design'],
      'license': 'Apache-2.0',
-     'name': 'ber-central-schema',
+     'name': 'bridge-central-schema',
      'prefixes': {'CRO': {'prefix_prefix': 'CRO',
                           'prefix_reference': 'http://purl.obolibrary.org/obo/CRO_'},
                   'EDAM': {'prefix_prefix': 'EDAM',
@@ -123,7 +123,7 @@ linkml_meta = LinkMLMeta({'comments': ['Root classes and mixins (Thing, Identifi
                              'prefix_reference': 'http://schema.org/'}},
      'see_also': ['https://github.com/doe-bridge/bridge-central-schema',
                   'https://github.com/doe-bridge/lakehouse-registry'],
-     'source_file': 'src/ber_central_schema/schema/ber_central_schema.yaml',
+     'source_file': 'src/bridge_central_schema/schema/bridge_central_schema.yaml',
      'title': 'BRIDGE Central Schema'} )
 
 class ComparatorEnum(str, Enum):

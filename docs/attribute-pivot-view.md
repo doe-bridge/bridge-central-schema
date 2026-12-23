@@ -1,6 +1,6 @@
 # Sample sheets from Attribute rows
 
-A free-standing `Attribute` row says one thing about one record: `feature_of_interest` names the record, and `key` and `value` say what is known about it. Scientists expect a sample sheet instead, with one row per sample and one column per attribute. `ber_central_schema.attribute_pivot_view` (in `src/ber_central_schema/attribute_pivot_view.py`) writes a SQL view that pivots a study's Attribute rows into that shape. The proposal is in https://github.com/doe-bridge/bridge-central-schema/issues/80 .
+A free-standing `Attribute` row says one thing about one record: `feature_of_interest` names the record, and `key` and `value` say what is known about it. Scientists expect a sample sheet instead, with one row per sample and one column per attribute. `bridge_central_schema.attribute_pivot_view` (in `src/bridge_central_schema/attribute_pivot_view.py`) writes a SQL view that pivots a study's Attribute rows into that shape. The proposal is in https://github.com/doe-bridge/bridge-central-schema/issues/80 .
 
 The view has:
 
@@ -16,7 +16,7 @@ Units are not in the number columns, because `Attribute` has no unit slot. The u
 The rows file is a YAML or JSON list of Attribute rows for one study, or a `Database` document whose `attribute_rows` hold them. `tests/data/container/valid/Database-attribute-sample-sheet.yaml` is a small example, validated with the other container examples.
 
 ```
-uv run python -m ber_central_schema.attribute_pivot_view tests/data/container/valid/Database-attribute-sample-sheet.yaml \
+uv run python -m bridge_central_schema.attribute_pivot_view tests/data/container/valid/Database-attribute-sample-sheet.yaml \
     --view memory.default.sample_sheet --table memory.default.attribute -o sample_sheet.sql
 ```
 
@@ -25,7 +25,7 @@ uv run python -m ber_central_schema.attribute_pivot_view tests/data/container/va
 To get rows for a real study, the script can read one NMDC study's biosamples from the public NMDC API (read only):
 
 ```
-uv run python -m ber_central_schema.attribute_pivot_view --nmdc-study nmdc:sty-11-dcqce727 --write-rows east-river-rows.yaml
+uv run python -m bridge_central_schema.attribute_pivot_view --nmdc-study nmdc:sty-11-dcqce727 --write-rows east-river-rows.yaml
 ```
 
 ## Run it against Trino by hand

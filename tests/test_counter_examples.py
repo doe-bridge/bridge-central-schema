@@ -13,7 +13,7 @@ from linkml.validator import validate_file
 from linkml_runtime.utils.schemaview import SchemaView
 
 ROOT = Path(__file__).parent.parent
-SCHEMA = ROOT / "src" / "ber_central_schema" / "schema" / "ber_central_schema.yaml"
+SCHEMA = ROOT / "src" / "bridge_central_schema" / "schema" / "bridge_central_schema.yaml"
 INVALID_FILES = sorted((Path(__file__).parent / "data" / "invalid").glob("*.yaml"))
 
 

@@ -6,10 +6,10 @@
 
 # Note:
 # - just works fine with quoted variables of dot-env files like this one
-LINKML_SCHEMA_NAME="ber_central_schema"
+LINKML_SCHEMA_NAME="bridge_central_schema"
 LINKML_SCHEMA_AUTHOR="BRIDGE Schema Team <bridge@lbl.gov>"
 LINKML_SCHEMA_DESCRIPTION="This is the project description."
-LINKML_SCHEMA_SOURCE_DIR="src/ber_central_schema/schema"
+LINKML_SCHEMA_SOURCE_DIR="src/bridge_central_schema/schema"
 
 ###### linkml generator variables, used by justfile
 

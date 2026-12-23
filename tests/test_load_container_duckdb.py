@@ -1,4 +1,4 @@
-"""Checks ber_central_schema.load_container_duckdb, which loads a container example into the
+"""Checks bridge_central_schema.load_container_duckdb, which loads a container example into the
 tables gen-sqltables makes from the container schema, in an in-memory DuckDB. No network.
 """
 
@@ -8,8 +8,8 @@ import duckdb
 import pytest
 import yaml
 
-from ber_central_schema import attribute_pivot_view as pivot
-from ber_central_schema import load_container_duckdb as loader
+from bridge_central_schema import attribute_pivot_view as pivot
+from bridge_central_schema import load_container_duckdb as loader
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTAINER = ROOT / "tests" / "data" / "container"

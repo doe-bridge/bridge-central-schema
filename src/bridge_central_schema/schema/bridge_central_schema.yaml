@@ -1,6 +1,6 @@
 ---
 id: https://w3id.org/ber-data/bridge-central-schema
-name: ber-central-schema
+name: bridge-central-schema
 title: BRIDGE Central Schema
 description: >-
   The central BRIDGE schema for harmonized cross-BER data access. Defines

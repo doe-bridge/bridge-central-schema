@@ -14,7 +14,7 @@ notes:
     from v0.1.0 in the following ways, all kept here. This module has no Dataset class. Whole
     files of contigs and features are Database documents, whose contig_collection_rows,
     contig_rows and feature_rows lists are in database.yaml, which only
-    ber_central_schema_container.yaml imports. The name slot is display_name with alias name, because the central schema
+    bridge_central_schema_container.yaml imports. The name slot is display_name with alias name, because the central schema
     defines its own name; the Feature class is SequenceFeature
     (https://github.com/doe-bridge/bridge-central-schema/pull/5#issuecomment-6081798384); the EDAM.DATA prefix is EDAM, with data_ in the local part; and notes, dbxrefs, ontology_terms and
     taxonomic_lineage_names are ordered, with the '.' strand described as not stranded

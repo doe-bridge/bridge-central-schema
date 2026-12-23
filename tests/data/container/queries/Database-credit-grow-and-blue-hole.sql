@@ -1,5 +1,5 @@
 -- Queries over tests/data/container/valid/Database-credit-grow-and-blue-hole.yaml,
--- loaded into the tables gen-sqltables makes from ber_central_schema_container.yaml.
+-- loaded into the tables gen-sqltables makes from bridge_central_schema_container.yaml.
 -- Written for DuckDB. Table and column names are the ones gen-sqltables writes.
 
 -- 1. Who is credited on each record, and in which roles.

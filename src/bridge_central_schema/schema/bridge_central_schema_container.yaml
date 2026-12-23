@@ -1,13 +1,13 @@
 ---
 id: https://w3id.org/ber-data/bridge-central-schema/container
-name: ber-central-schema-container
+name: bridge-central-schema-container
 title: BRIDGE Central Schema with a mock Database container
 description: >-
   The BRIDGE central schema plus a Database class that holds one list of
   records per table, for whole-file examples, tests and loading mock data
   before a real database exists. Nothing generated for deployment (SQL
   tables, Trino, documentation) uses this file. The main schema,
-  ber_central_schema.yaml, does not import it.
+  bridge_central_schema.yaml, does not import it.
 license: Apache-2.0
 comments:
   - >-
@@ -42,5 +42,5 @@ default_range: string
 
 imports:
   - linkml:types
-  - ber_central_schema
+  - bridge_central_schema
   - database

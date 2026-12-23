@@ -1,1 +1,1 @@
-"""Tests for ber-central-schema."""
+"""Tests for bridge-central-schema."""
