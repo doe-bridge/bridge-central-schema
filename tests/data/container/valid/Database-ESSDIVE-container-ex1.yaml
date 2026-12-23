@@ -1,4 +1,7 @@
-# ESS-DIVE Sample Example. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+# ESS-DIVE Container Example. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
+# Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+# DatasetVariableMeasuredAssociation rows can be added later;
+# microbial biomass carbon and depth associations are deferred.
 # Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ; Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository. Dataset. doi:10.15485/1830417 accessed via https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-21
 
 sample_rows:
@@ -7,7 +10,10 @@ sample_rows:
   - id: doi:10.58052/IEBWE009U
     name: BE201907091COP
     description: Collected in-between heated plot 1H and unheated control plot 1C from a deep soil warming experiment, outside the zone affected by experimental warming (over three meters away)
-    sample_of: ess-dive-c021aed75d34053-20230808T232255271/1COPA
+    # Opaque example identifier: raw dataset DOI + :: + local name; not a URI.
+    # Local names must be unique within the dataset's DOI namespace.
+    # Support for opaque strings in the current uriorcurie range is deferred.
+    sample_of: 10.15485/1830417::1COP
 
 # Child IGSN, section of soil core. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
   - id: doi:10.58052/IEBWE009X
@@ -15,6 +21,7 @@ sample_rows:
     description: Section of core collected in-between heated plot 1H and unheated control plot 1C from a deep soil warming experiment, outside the zone affected by experimental warming (over three meters away)
     derived_from_samples:
       - doi:10.58052/IEBWE009U
+    sample_of: 10.15485/1830417::1COP0010
 
 attribute_rows:
 
@@ -92,19 +99,6 @@ attribute_rows:
   - feature_of_interest: doi:10.58052/IEBWE009X
     key: collection_datetime
     value: "2019-07-09"
-# SESAR reports 0-10 cm below surface for https://doi.org/10.58052/IEBWE009X; converted to metres below.
-# Child sample - depth min. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-  - feature_of_interest: doi:10.58052/IEBWE009X
-    key: core_depth_min
-    value: "0.0"
-# Child sample - depth max. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-  - feature_of_interest: doi:10.58052/IEBWE009X
-    key: core_depth_max
-    value: "0.1"
-# Child sample - depth unit. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
-  - feature_of_interest: doi:10.58052/IEBWE009X
-    key: core_depth_unit
-    value: M
 # Child sample - collector name. Based on Eloy Alves et al., 2021 (doi:10.15485/1830417).
   - feature_of_interest: doi:10.58052/IEBWE009X
     key: collector_name
@@ -129,3 +123,595 @@ attribute_rows:
   - feature_of_interest: doi:10.58052/IEBWE009X
     key: current_archive_contact
     value: Eoin L. Brodie; elbrodie@lbl.gov
+
+physical_feature_rows:
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ; Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository. Dataset. doi:10.15485/1830417 accessed via https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # EML source file supplied by dschristianson: Kinetic_and_temperature_sensitivity_properties_of.xml
+  # EML packageId: ess-dive-c021aed75d34053-20230808T232255271
+  # Extracted from dataset/coverage/geographicCoverage.
+  # blodgett-ef is an identifier chosen for this example, not a location id
+  # supplied by the EML. It matches the Dataset spatial_coverage_features entry.
+  # The id is an opaque string: raw dataset DOI + :: + local name; not a URI.
+  # Local names must be unique within the dataset's DOI namespace.
+  # Support for opaque strings in the current uriorcurie range is deferred.
+  # North/south bounds and east/west bounds are identical in the EML.
+  # These coordinates represent the reported site position, not its extent.
+
+  - id: 10.15485/1830417::blodgett-ef
+    name: University of California Blodgett Experimental Forest
+    description: |-
+      Samples were collected at the University of California Blodgett Experimental Forest, Sierra
+      Nevada, CA, where a long-term warming experiment of the soil profile down to one-meter depth is
+      ongoing since 2014 (see Hicks Pries et al., 2017 and Soong et al., 2021). Soil samples used to
+      generate the present data were collected approximately in-between heated (4°C above ambient
+      temperature) and unheated control plots of the warming experiment, at a location unaffected by
+      the heaters. The site has been described in detail by Hicks Pries et al. (2018). Briefly,
+      Blodgett forest is located in a Mediterranean climate with mean annual precipitation of 1,660 mm
+      and a mean annual air temperature of 12.5°C. The soil was classified as Alfisol of granitic
+      origin, and has a developed O horizon. The site is a mixed coniferous forest with ponderosa pine
+      (Pinus ponderosa), sugar pine (Pinus lambertiana), incense cedar (Calodefrus decurrens), white
+      fir (Abies concolor) and douglas fir (Pseudotsuga menziesii) as dominant tree species. The mean
+      annual soil temperature ranges between 11.5 and 10.4°C at 5 and 100 cm depths, respectively,
+      although soil temperatures vary annually between 0-29°C, 1-19°C and 2-16°C at 5, 30 and 100 cm
+      depth, respectively.
+    physical_feature_type: site
+    latitude: 38.912
+    longitude: -120.66
+    location_information_source: >-
+      EML geographic coverage for ESS-DIVE dataset doi:10.15485/1830417.
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ; Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository. Dataset. doi:10.15485/1830417 accessed via https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # Local source file supplied by dschristianson: enzymes_sampleMetadata.csv
+  # The nine section records with Parent IGSN IEBWE009U share the coordinates,
+  # navigation type, and location description used below. Their parent sample
+  # is BE201907091COP (doi:10.58052/IEBWE009U).
+  # 1COP is a location identifier chosen by dschristianson for this example;
+  # its coordinates come from the associated section records.
+  # The id is an opaque string: raw dataset DOI + :: + local name; not a URI.
+  # ESS-DIVE will ensure that ids will be unique within the dataset's DOI namespace.
+  # Source elevation: 1370 m. Structured elevation is omitted because the
+  # source supplies no vertical datum, which the schema requires for elevation.
+  # Vertical interval supplied by dschristianson: 0-1 m below ground surface based on information from https://app.geosamples.org/sample/igsn/10.58052/IEBWE009U and the child sample depths.
+  # The schema uses negative positions below the reference, so the bottom is -1 m.
+
+  - id: 10.15485/1830417::1COP
+    name: 1COP
+    description: >-
+      Sampling location of soil core BE201907091COP in temperate mixed conifer
+      forest, between heated plot 1H and unheated control plot 1C of a deep soil
+      warming experiment, outside the zone affected by experimental warming
+      (over three meters away).
+    physical_feature_type: core
+    physical_feature_shape: curve
+    parent_physical_feature: 10.15485/1830417::blodgett-ef
+    latitude: 38.91207
+    longitude: -120.6615
+    vertical_position_bottom: -1
+    vertical_position_top: 0
+    vertical_position_reference: ground_surface
+    coordinate_measurement_method: GPS
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Citation: Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ; Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository. Dataset. doi:10.15485/1830417 accessed via https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # Depth source supplied by dschristianson: https://app.geosamples.org/sample/igsn/10.58052/IEBWE009X
+  # The GeoSamples page was not independently retrieved. The supplied 0-10 cm
+  # interval is corroborated by the IEBWE009X record in the local source file
+  # enzymes_sampleMetadata.csv, which reports minimum 0 and maximum 0.1 meter.
+  # That record also supplies the WGS84 coordinates and GPS navigation type.
+  # Sample: BE201907091COP0010; IGSN: IEBWE009X; Parent IGSN: IEBWE009U.
+  # This feature represents the spatial interval; the material is the Sample.
+  # The schema uses negative positions below ground surface: bottom -0.1 m, top 0 m.
+  # The id is an opaque string: raw dataset DOI + :: + local name; not a URI.
+  # ESS-DIVE will ensure that ids will be unique within the dataset's DOI namespace.
+
+  - id: 10.15485/1830417::1COP0010
+    name: 1COP0010
+    description: >-
+      Sample of interval from ground surface to 10 cm below ground surface at the
+      1COP core location, represented by soil sample BE201907091COP0010
+      (doi:10.58052/IEBWE009X).
+    physical_feature_type: sample
+    physical_feature_shape: point
+    parent_physical_feature: 10.15485/1830417::1COP
+    latitude: 38.91207
+    longitude: -120.6615
+    vertical_position_bottom: -0.1
+    vertical_position_top: 0
+    vertical_position_reference: ground_surface
+    coordinate_measurement_method: GPS
+
+dataset_rows:
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ; Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository. Dataset. doi:10.15485/1830417 accessed via https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # Metadata extracted from EML supplied by dschristianson.
+  # EML source file: Kinetic_and_temperature_sensitivity_properties_of.xml
+  # EML packageId: ess-dive-c021aed75d34053-20230808T232255271
+
+  - id: ess-dive-c021aed75d34053-20230808T232255271
+    name: >-
+      Kinetic and temperature sensitivity properties of soil exoenzymes through
+      the soil profile down to one-meter depth at a temperate coniferous forest
+      (Blodgett, CA)
+    persistent_identifier: https://doi.org/10.15485/1830417
+    citation: >-
+      Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ;
+      Whitney B ; Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity
+      properties of soil exoenzymes through the soil profile down to one-meter
+      depth at a temperate coniferous forest (Blodgett, CA). Belowground
+      Biogeochemistry Scientific Focus Area, ESS-DIVE repository. Dataset.
+      doi:10.15485/1830417 accessed via
+      https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+
+    description: |-
+      This dataset contains data on kinetic and temperature sensitivity parameters of the exoenzymes
+      β-glucosidase (BG), leucine/leucyl aminopeptidase (LAP) and acid phosphatase (AP) across a soil
+      profile down to 90 cm depth at Blodgett forest, CA, USA. These data were generated to determine
+      if kinetic and thermal properties of microbial exoenzymes involved in organic matter
+      decomposition varied with soil depth, following variation in soil properties and microbial
+      communities, as part of the study: Alves et al. (2021). Kinetic Properties of Microbial
+      Exoenzymes Vary with Soil Depth but Have Similar Temperature Sensitivities Through the Soil
+      Profile. Frontiers in Microbiology 12:3618. https://doi.org/10.3389/fmicb.2021.735282. This
+      research was performed within the framework of the TES Belowground Biogeochemistry SFA project,
+      in particular association with a long-term field warming experiment of the whole soil profile at
+      Blodgett forest. Samples for this work were collected from locations representative of the field
+      experimental plots.
+
+      Potential enzyme activity rates were measured using laboratory fluorometric assays with soils
+      collected at 0-10, 10-20, 30-40, 50-60, 60-70 and 80-90 cm deep in biological triplicates (i.e.,
+      three soil cores collected at different representative locations). Assays with each soil were
+      conducted over a gradient of eight substrate concentrations per enzyme, and incubated at 4, 10,
+      16, 25, 35 or 50°C. Enzyme Michaelis-Menten kinetics were modeled over the eight substrate
+      concentrations at each temperature, and the temperature sensitivity of the kinetic parameters
+      was modeled over the six temperatures using linear Arrhenius/Q10 and non-linear Macromolecular
+      Rate Theory (MMRT) models.
+
+      The dataset includes the fully processed enzyme activity rate data used to model
+      Michaelis-Menten kinetics, calculated kinetic and temperature sensitivity parameters, and basic
+      soil and microbial biomass chemistry for each sample. All data is provided for each individual
+      biological replicate, and kinetic and temperature sensitivity parameters are also provided as
+      means of the biological replicates. The dataset also includes all raw measurement data and code
+      used to parse, combine and perform the analyses described by Alves et al. (2021). For file
+      descriptions, see the file-level metadata files: “enzymes_dataProcessed_flmd.xlsx” (processed
+      data); “enzymes_dataRaw_flmd.xlsx” (compressed raw data and metadata); and
+      “enzymes_code_flmd.xlsx” (compressed code). The experimental design, list of parameters
+      measured, soil and microbial biomass chemistry data, and means of biological replicates for
+      kinetic and temperature sensitivity parameters are also provided as human-readable tables in
+      file “enzymeTraits_design_results_tables.xlsx”.
+
+    temporal_coverage_start: "2019-07-09"
+    temporal_coverage_end: "2019-08-09"
+
+    spatial_coverage_features:
+      # Opaque example identifier: raw dataset DOI + :: + local name; not a URI.
+      # Local names must be unique within the dataset's DOI namespace.
+      # Support for opaque strings in the current uriorcurie range is deferred.
+      - "10.15485/1830417::blodgett-ef"
+
+    keywords:
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > SUBSOILS"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ORGANIC MATTER"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > MICROBIAL TRAITS"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > EXTRACELLULAR ENZYMES"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME KINETICS"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME TEMPERATURE SENSITIVITY"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME Q10"
+      - "MACROMOLECULAR RATE THEORY"
+      - "ARRHENIUS"
+      - "MICHAELIS-MENTEN"
+      - "ESS-DIVE Sample ID and Metadata Reporting Format"
+      - "ESS-DIVE CSV File Formatting Guidelines Reporting Format"
+      - "ESS-DIVE File Level Metadata Reporting Format"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS"
+
+    variable_measured_labels:
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > MICROBIAL BIOMASS NITROGEN"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME ACTIVITY RATE"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME MAXIMUM VELOCITY VMAX"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME HALF-SATURATION CONSTANT KM"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME CATALYTIC EFFICIENCY"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME TEMPERATURE COEFFICIENT Q10"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME POINT OF MAXIMUM TEMPERATURE SENSITIVITY TSMAX"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME TEMPERATURE OPTIMUM TOPT"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME CHANGE IN HEAT CAPACITY ΔCp‡"
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > ENZYME ACTIVATION ENERGY EA"
+      # The following three labels are exact hierarchy matches in GCMD Science Keywords
+      # v25.5, revision 2026-12-22; concept labels and definitions checked in live records.
+      # GCMD: https://gcmd.earthdata.nasa.gov/kms/concept/bbe2ea34-8842-4a9f-9b0b-95dd3c71857f
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > SOIL MOISTURE/WATER CONTENT"
+      # GCMD: https://gcmd.earthdata.nasa.gov/kms/concept/a7ae5843-479c-4055-b8fc-ba651e485750
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > CARBON"
+      # GCMD: https://gcmd.earthdata.nasa.gov/kms/concept/e1179e7f-59e5-465a-9879-6bda6985744e
+      - "EARTH SCIENCE > LAND SURFACE > SOILS > NITROGEN"
+
+    # Deferred DatasetVariableMeasuredAssociation examples for identified variables:
+    # EARTH SCIENCE > LAND SURFACE > SOILS > MICROBIAL BIOMASS CARBON -> bridge_property:microbial_biomass_carbon
+    # EARTH SCIENCE > LAND SURFACE > SOILS > SOIL DEPTH -> bridge_property:depth
+
+    # EML methods/methodStep 1-6, including parent and child sample inventories.
+    methods: |-
+      All steps adapted from: Alves et al. (2021). Kinetic Properties of Microbial Exoenzymes Vary
+      with Soil Depth but Have Similar Temperature Sensitivities Through the Soil Profile. Front.
+      Microbiol. 12:3618. https://doi.org/10.3389/fmicb.2021.735282
+
+      Sample Collection
+
+      Three soil cores were collected using a 4.78 cm diameter soil corer with a 10 kg hand-held
+      slide-hammer. The surface litter layer of the O horizon was removed prior to sampling, and
+      mineral soil samples were recovered sequentially in 10 cm increments down to 90 cm depth.
+      Samples were kept cold during transportation to the laboratory, were they were sieved to 2 mm
+      and stored at 4°C. Samples were analyzed within approximately a week of collection.
+
+      Exoenzyme Activity Assays
+
+      Extracellular hydrolytic enzyme activities were determined fluorometrically according to
+      standard assays (German et al., 2011) in soils collected at six depth intervals: 0-10, 10-20,
+      30-40, 50-60, 60-70 and 80-90 cm deep. We used the methylumbelliferone (MUF)-linked substrates
+      MUF-β-D-glucopyranoside and MUF-phosphate for determination of β-glucosidase (BG) and acid
+      phosphatase (AP) activities, respectively. Leucine aminopeptidase (LAP) activity was determined
+      using the substrate L-leucine-7-amido-4methylcoumarin (AMC). Assays were performed for each of
+      the six soil depths from each of three replicate soil cores, by combining 200 µL of soil
+      homogenate with 50 µL of fluorogenic substrate solution in each microplate well. Soil
+      homogenates were prepared with 1 g of fresh soil in 100 mL 50 mM acetate buffer with pH 5.5, by
+      mixing with a regular blender. The same buffer was used to prepare all substrate solutions, soil
+      homogenates, serial dilutions of standards in the absence or presence of soil homogenate
+      (quenching controls), blank quenching controls without standards, and blank controls in the
+      absence or presence of each of the eight substrate concentrations. Standards in the presence or
+      absence of soil homogenates (quenched standards) were prepared over six 1:10 serial dilutions,
+      from 0.625 to 20 µM for MUF, and 0.3125 to 10 µM for AMC. MUF and AMC standards without soil
+      homogenates, blank controls with only substrates, and blank quenching controls with soil
+      homogenates, but no MUF or AMC standards, were performed in duplicate. Each enzyme was assayed
+      individually over a range of eight substrate concentrations, as follows: 10, 30, 60, 100, 150,
+      250, 450 and 800 µM for BG; 10, 20, 40, 70, 110, 190, 350 and 600 µM for LAP; and 10, 40, 80,
+      130, 200, 350, 700 and 1200 µM for AP. Parallel assays for each sample, enzyme and substrate
+      concentration were performed in black microplates individually covered with lids to avoid
+      evaporation, and incubated in the dark at 4, 10, 16, 25, 35 or 50°C. Fluorescence was recorded
+      (excitation: 365 nm, and emission: 450 nm) after approximately 1, 4 and 24 h to determine the
+      optimal incubation time. Four analytical replicates were measured per sample for each
+      combination of enzyme, substrate concentration and temperature. A set of standards, and blank,
+      substrate and quenching controls was incubated together with each batch of assays at each
+      temperature, to correct fluorescence measurements for temperature-specific effects in the
+      assays. Incubation temperatures were selected in order to capture the unimodal response
+      predicted by MMRT with Topt values well above native temperatures, as observed by previous
+      studies of exoenzymes from temperate environments (Alster et al., 2016), while including the
+      temperature range and approximate seasonal averages at our experimental site.
+
+      Microbial Biomass C and Dissolved C and N Pools
+
+      Microbial biomass C (MBC), dissolved organic C (DOC) and total dissolved N (TDN) were determined
+      at every 10 cm depth interval between 0-90 cm depth. MBC was estimated using the
+      chloroform-fumigation extraction method (Brookes et al., 1985). Five-gram soil samples were
+      fumigated in 50 mL closed vials containing a jumbo cotton ball soaked with ethanol-free
+      chloroform over, but not touching, the soil, for 7 days, with chloroform replenished on day 4.
+      Fumigated and a non-fumigated soil samples were extracted with 25 mL of 0.5 M K2SO4 on an
+      orbital shaker table for 60 min, then gravity filtered through pre-leached #42 Whatman filter
+      paper, and frozen until further analysis. DOC and TDN in fumigated and non-fumigated samples
+      were quantified using a Lotix Combustion TOC/TN Analyzer (Teledyne Tekmar, Mason, Ohio, USA). No
+      correction factor (kEC) was applied to account for incomplete microbial biomass lysis during the
+      fumigation.
+
+      Data Analyses
+
+      All data manipulations and analyses were performed in R versions 3.6.1-4.0.4 (R Core Team,
+      2020). Net fluorescence in the enzyme assays, including quenching corrections, were calculated
+      following German et al. (2011). Negative values due to analytical error were excluded from the
+      dataset (0.8%); analytical outliers were further identified based on the Interquartile Range
+      method, and a maximum of one value was excluded out of the four analytical replicates per
+      sample. In total, these procedures excluded 1917 out of 26784 data-points (7.2%). Enzyme maximal
+      velocity (Vmax) and Michaelis constants (Km) were computed by fitting a 2-parameter
+      Michaelis-Menten (MM) model over all analytical replicates of each of eight substrate
+      concentrations using the drm function in the drc package (Ritz et al., 2015), with a data-driven
+      self-starter function specific to the model. Following preliminary analyses, and when necessary,
+      we excluded data points corresponding to one of the eight individual substrate concentrations
+      for which all analytical replicates consistently did not fit the distribution of the remaining
+      data (i.e., due to inhibition at high concentrations or technical errors during assay
+      preparation). In order to alleviate variance heterogeneity of analytical replicates between
+      substrate concentrations, we applied a Box-Cox transformation to all models using the boxcox
+      function in the drc package (Ritz et al., 2015). Comparison between the parameters Vmax and Km
+      estimated based on transformed and non-transformed models showed that Box-Cox transformation
+      improved the fit of models with substantial analytical variance, but had a marginal or no effect
+      on parameters estimated by models with initial good fit. Individual models yielding
+      nonsignificant Vmax or Km estimates (p > 0.05) after Box-Cox transformation were considered to
+      have bad fit and were thus excluded from further analyses (excluded 11 out of 324 models). To
+      determine the optimal assay incubation time at each temperature, we compared MM models fit to
+      data collected after each of three sequential incubation periods (1, 4 and 24 h). We selected
+      the minimum incubation period necessary to reach the highest Vmax value, under the assumptions
+      that lower Vmax values reflected either insufficient incubation time for reactions to reach
+      saturation, decrease in activity, or loss of fluorescence due to prolonged incubation after
+      saturation had been reached. The same incubation period was consistently selected for each batch
+      of assays performed at the same temperature. Vmax was expressed per mass of dry soil as Vmax/ds
+      (nmol g-1 h-1) and per unit of microbial biomass C (MBC) as Vmax/MBC (nmol µg MBC-1 h-1). The
+      apparent catalytic efficiency (CEds) was calculated as:
+
+      Vmax/ds/Km
+
+      and the biomass-specific catalytic efficiency (CEMBC) as:
+
+      Vmax/MBC/Km
+
+      Q10 coefficients were calculated over the full experimental temperature range (six temperatures
+      from 4 to 50°C) and over a realistic field range (five temperatures from 4 to 35°C) following
+      the approach by Allison et al. (2018). Briefly, the degree of change in Vmax, Km or CE per °C
+      was inferred based on linear regressions between the natural logarithm of each parameter and
+      temperature, and converted to Q10 values based on the relationship:
+
+      Q10=exp⁡(10×slope)
+
+      The Arrhenius activation energy (Ea) was calculated based on the slope of the linear regression
+      between ln(Vmax) and 1/T, and the relationship:
+
+      -Ea=slope×R
+
+      where T is the temperature in kelvin and R is the universal gas constant. Linear regression
+      models were calculated using the lm function in the stats package native to R (R Core Team,
+      2020). The change in heat capacity (ΔCp‡), temperature optimum (Topt) and point of maximum
+      temperature sensitivity (TSmax) were calculated by fitting ln(Vmax) over the six incubation
+      temperatures between 4-50°C using the Macromolecular Rate Theory (MMRT) model, according to the
+      equations and definitions described by Alster et al. (2020). The reference temperature T0 was
+      set to 315 K to best match the measured data, following the recommendations by Alster et al.
+      (2020).
+
+      This section provides a list of source material physical samples used in the dataset,
+      specifically parent sediment core samples. More information describing the samples is provided
+      in sample landing pages (links below) and the enzymes_sampleMetadata.xls dataset file.
+
+      Sample Name  IGSN PID  IGSN URL
+      BE201907091COP  IGSN:10.58052/IEBWE009U  https://doi.org/10.58052/IEBWE009U
+      BE201907092COP  IGSN:10.58052/IEBWE009V  https://doi.org/10.58052/IEBWE009V
+      BE201907093COP  IGSN:10.58052/IEBWE009W  https://doi.org/10.58052/IEBWE009W
+
+      This section provides a list of source material physical samples used in the dataset,
+      specifically child sediment core samples. More information describing the samples is provided in
+      sample landing pages (links below) and the enzymes_sampleMetadata.xls dataset file.
+
+      Sample Name  IGSN PID  IGSN URL
+      BE201907091COP0010  IGSN:10.58052/IEBWE009X  https://doi.org/10.58052/IEBWE009X
+      BE201907091COP1020  IGSN:10.58052/IEBWE009Y  https://doi.org/10.58052/IEBWE009Y
+      BE201907091COP2030  IGSN:10.58052/IEBWE009Z  https://doi.org/10.58052/IEBWE009Z
+      BE201907091COP3040  IGSN:10.58052/IEBWE00A0  https://doi.org/10.58052/IEBWE00A0
+      BE201907091COP4050  IGSN:10.58052/IEBWE00A1  https://doi.org/10.58052/IEBWE00A1
+      BE201907091COP5060  IGSN:10.58052/IEBWE00A2  https://doi.org/10.58052/IEBWE00A2
+      BE201907091COP6070  IGSN:10.58052/IEBWE00A3  https://doi.org/10.58052/IEBWE00A3
+      BE201907091COP7080  IGSN:10.58052/IEBWE00A4  https://doi.org/10.58052/IEBWE00A4
+      BE201907091COP8090  IGSN:10.58052/IEBWE00A5  https://doi.org/10.58052/IEBWE00A5
+      BE201907092COP0010  IGSN:10.58052/IEBWE00A6  https://doi.org/10.58052/IEBWE00A6
+      BE201907092COP1020  IGSN:10.58052/IEBWE00A7  https://doi.org/10.58052/IEBWE00A7
+      BE201907092COP2030  IGSN:10.58052/IEBWE00A8  https://doi.org/10.58052/IEBWE00A8
+      BE201907092COP3040  IGSN:10.58052/IEBWE00A9  https://doi.org/10.58052/IEBWE00A9
+      BE201907092COP4050  IGSN:10.58052/IEBWE00AA  https://doi.org/10.58052/IEBWE00AA
+      BE201907092COP5060  IGSN:10.58052/IEBWE00AB  https://doi.org/10.58052/IEBWE00AB
+      BE201907092COP6070  IGSN:10.58052/IEBWE00AC  https://doi.org/10.58052/IEBWE00AC
+      BE201907092COP7080  IGSN:10.58052/IEBWE00AD  https://doi.org/10.58052/IEBWE00AD
+      BE201907092COP8090  IGSN:10.58052/IEBWE00AE  https://doi.org/10.58052/IEBWE00AE
+      BE201907093COP0010  IGSN:10.58052/IEBWE00AF  https://doi.org/10.58052/IEBWE00AF
+      BE201907093COP1020  IGSN:10.58052/IEBWE00AG  https://doi.org/10.58052/IEBWE00AG
+      BE201907093COP2030  IGSN:10.58052/IEBWE00AH  https://doi.org/10.58052/IEBWE00AH
+      BE201907093COP3040  IGSN:10.58052/IEBWE00AI  https://doi.org/10.58052/IEBWE00AI
+      BE201907093COP4050  IGSN:10.58052/IEBWE00AJ  https://doi.org/10.58052/IEBWE00AJ
+      BE201907093COP5060  IGSN:10.58052/IEBWE00AK  https://doi.org/10.58052/IEBWE00AK
+      BE201907093COP6070  IGSN:10.58052/IEBWE00AL  https://doi.org/10.58052/IEBWE00AL
+      BE201907093COP7080  IGSN:10.58052/IEBWE00AM  https://doi.org/10.58052/IEBWE00AM
+      BE201907093COP8090  IGSN:10.58052/IEBWE00AN  https://doi.org/10.58052/IEBWE00AN
+
+research_project_rows:
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Project directory: https://data.ess-dive.lbl.gov/projects
+  # Project resource: https://mule.ess-dive.lbl.gov/api/project/9cc37650-e339-4174-b9ba-a659d6fb244c/
+  # EML source file supplied by dschristianson: Kinetic_and_temperature_sensitivity_properties_of.xml
+  # EML packageId: ess-dive-c021aed75d34053-20230808T232255271
+  # Extracted from dataset/project.
+  # Source project id: 9cc37650-e339-4174-b9ba-a659d6fb244c
+  # Source project attributes: system="ess-dive", scope="system".
+  # The id uses the verified HTTPS project resource URL for the source UUID.
+  # The project API reports the HTTP form in its url field; HTTPS resolves to the same record.
+  # Project personnel (ResearchProject has no personnel fields):
+  # Principal Investigator: Margaret Torn
+  # Organization: Lawrence Berkeley National Laboratory
+
+  - id: https://mule.ess-dive.lbl.gov/api/project/9cc37650-e339-4174-b9ba-a659d6fb244c/
+    name: Belowground Biogeochemistry Scientific Focus Area
+
+dataset_research_project_association_rows:
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # EML source file supplied by dschristianson: Kinetic_and_temperature_sensitivity_properties_of.xml
+  # The EML dataset/project section associates this dataset with the project
+  # Belowground Biogeochemistry Scientific Focus Area, whose source UUID is
+  # 9cc37650-e339-4174-b9ba-a659d6fb244c.
+  # Endpoint records: tests/data/valid/Dataset-ESSDIVE-1830417.yaml and
+  # tests/data/valid/ResearchProject-ESSDIVE-belowground-biogeochemistry.yaml.
+
+  - dataset: ess-dive-c021aed75d34053-20230808T232255271
+    research_project: https://mule.ess-dive.lbl.gov/api/project/9cc37650-e339-4174-b9ba-a659d6fb244c/
+
+measurement_rows:
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Citation: Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ;
+  # Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil
+  # exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest
+  # (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository.
+  # Dataset. doi:10.15485/1830417 accessed via
+  # https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # Local source files supplied by dschristianson: soilChemistry.csv and soilChemistry_dd.csv
+  # Dataset version PID: ess-dive-c021aed75d34053-20230808T232255271
+  # Sample: BE201907091COP0010; IGSN: IEBWE009X; source column: GWC.
+  # Source row: 3, counting the column header as row 1 and the units row as row 2.
+  # Original source unit: g_H2O/g_dry_soil
+  # Dictionary definition: Mass of water per mass of soil. Missing data = -9999
+
+  - property_label: Gravimetric water content
+    feature_of_interest: doi:10.58052/IEBWE009X
+    raw_value: "0.18"
+    numeric_value: 0.18
+    unit: g/g
+    unit_basis: water mass per dry soil mass
+    source_system: ber_registry:essdive-sample-data
+    source_record_id: doi=doi:10.15485/1830417;file_pid=ess-dive-9d92e2beafde496-20211110T033225813;source_row=3;source_column=5
+    source_field: soilChemistry.csv;GWC
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Citation: Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ;
+  # Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil
+  # exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest
+  # (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository.
+  # Dataset. doi:10.15485/1830417 accessed via
+  # https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # Local source files supplied by dschristianson: soilChemistry.csv and soilChemistry_dd.csv
+  # Dataset version PID: ess-dive-c021aed75d34053-20230808T232255271
+  # Sample: BE201907091COP0010; IGSN: IEBWE009X; source column: DOC.
+  # Source row: 3, counting the column header as row 1 and the units row as row 2.
+  # Original source unit: mg/kg_dry_soil
+  # Dictionary definition: Concentration of KCl-extractable soil dissolved organic carbon. Missing
+  # data = -9999
+  # Method discrepancy: the CSV dictionary specifies KCl; the supplied EML specifies K2SO4.
+  # measurement_method follows the CSV dictionary; the disagreement is unresolved.
+
+  - property_label: Dissolved organic carbon
+    feature_of_interest: doi:10.58052/IEBWE009X
+    raw_value: "184.212424849699"
+    numeric_value: 184.212424849699
+    unit: mg/kg
+    unit_basis: dry soil mass
+    measurement_method: >-
+      Concentration of KCl-extractable soil dissolved organic carbon.
+    source_system: ber_registry:essdive-sample-data
+    source_record_id: doi=doi:10.15485/1830417;file_pid=ess-dive-9d92e2beafde496-20211110T033225813;source_row=3;source_column=6
+    source_field: soilChemistry.csv;DOC
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Citation: Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ;
+  # Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil
+  # exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest
+  # (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository.
+  # Dataset. doi:10.15485/1830417 accessed via
+  # https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # Local source files supplied by dschristianson: soilChemistry.csv and soilChemistry_dd.csv
+  # Dataset version PID: ess-dive-c021aed75d34053-20230808T232255271
+  # Sample: BE201907091COP0010; IGSN: IEBWE009X; source column: TDN.
+  # Source row: 3, counting the column header as row 1 and the units row as row 2.
+  # Original source unit: mg/kg_dry_soil
+  # Dictionary definition: Concentration of KCl-extractable total soil dissolved nitrogen. Missing
+  # data = -9999
+  # Method discrepancy: the CSV dictionary specifies KCl; the supplied EML specifies K2SO4.
+  # measurement_method follows the CSV dictionary; the disagreement is unresolved.
+
+  - property_label: Total dissolved nitrogen
+    feature_of_interest: doi:10.58052/IEBWE009X
+    raw_value: "12.9665998663995"
+    numeric_value: 12.9665998663995
+    unit: mg/kg
+    unit_basis: dry soil mass
+    measurement_method: >-
+      Concentration of KCl-extractable total soil dissolved nitrogen.
+    source_system: ber_registry:essdive-sample-data
+    source_record_id: doi=doi:10.15485/1830417;file_pid=ess-dive-9d92e2beafde496-20211110T033225813;source_row=3;source_column=7
+    source_field: soilChemistry.csv;TDN
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Citation: Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ;
+  # Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil
+  # exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest
+  # (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository.
+  # Dataset. doi:10.15485/1830417 accessed via
+  # https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # Local source files supplied by dschristianson: soilChemistry.csv and soilChemistry_dd.csv
+  # Dataset version PID: ess-dive-c021aed75d34053-20230808T232255271
+  # Sample: BE201907091COP0010; IGSN: IEBWE009X; source column: MBC.
+  # Source row: 3, counting the column header as row 1 and the units row as row 2.
+  # Original source unit: mg/kg_dry_soil
+  # Dictionary definition: Concentration of KCl-extractable microbial biomass carbon after
+  # chloroform fumigation of soil. Missing data = -9999
+  # Method discrepancy: the CSV dictionary specifies KCl; the supplied EML specifies K2SO4.
+  # measurement_method follows the CSV dictionary; the disagreement is unresolved.
+
+  - observed_property: bridge_property:microbial_biomass_carbon
+    feature_of_interest: doi:10.58052/IEBWE009X
+    raw_value: "376.248631255911"
+    numeric_value: 376.248631255911
+    unit: mg/kg
+    unit_basis: dry soil mass
+    measurement_method: >-
+      Concentration of KCl-extractable microbial biomass carbon after chloroform fumigation of soil.
+    source_system: ber_registry:essdive-sample-data
+    source_record_id: doi=doi:10.15485/1830417;file_pid=ess-dive-9d92e2beafde496-20211110T033225813;source_row=3;source_column=8
+    source_field: soilChemistry.csv;MBC
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Citation: Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ;
+  # Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil
+  # exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest
+  # (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository.
+  # Dataset. doi:10.15485/1830417 accessed via
+  # https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # Local source files supplied by dschristianson: soilChemistry.csv and soilChemistry_dd.csv
+  # Dataset version PID: ess-dive-c021aed75d34053-20230808T232255271
+  # Sample: BE201907091COP0010; IGSN: IEBWE009X; source column: MBN.
+  # Source row: 3, counting the column header as row 1 and the units row as row 2.
+  # Original source unit: mg/kg_dry_soil
+  # Dictionary definition: Concentration of KCl-extractable microbial biomass nitrogen after
+  # chloroform fumigation of soil. Missing data = -9999
+  # Method discrepancy: the CSV dictionary specifies KCl; the supplied EML specifies K2SO4.
+  # measurement_method follows the CSV dictionary; the disagreement is unresolved.
+
+  - property_label: Microbial biomass nitrogen
+    feature_of_interest: doi:10.58052/IEBWE009X
+    raw_value: "24.7505618497722"
+    numeric_value: 24.7505618497722
+    unit: mg/kg
+    unit_basis: dry soil mass
+    measurement_method: >-
+      Concentration of KCl-extractable microbial biomass nitrogen after chloroform fumigation of
+      soil.
+    source_system: ber_registry:essdive-sample-data
+    source_record_id: doi=doi:10.15485/1830417;file_pid=ess-dive-9d92e2beafde496-20211110T033225813;source_row=3;source_column=9
+    source_field: soilChemistry.csv;MBN
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Citation: Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ;
+  # Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil
+  # exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest
+  # (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository.
+  # Dataset. doi:10.15485/1830417 accessed via
+  # https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # Local source files supplied by dschristianson: soilChemistry.csv and soilChemistry_dd.csv
+  # Dataset version PID: ess-dive-c021aed75d34053-20230808T232255271
+  # Sample: BE201907091COP0010; IGSN: IEBWE009X; source column: DOC_TDN_ratio.
+  # Source row: 3, counting the column header as row 1 and the units row as row 2.
+  # Original source unit: N/A
+  # Dictionary definition: Dissolved organic carbon to total dissolved nitrgen ratio. Missing data
+  # = -9999
+
+  - property_label: DOC to TDN ratio
+    feature_of_interest: doi:10.58052/IEBWE009X
+    raw_value: "14.2066869300912"
+    numeric_value: 14.2066869300912
+    source_system: ber_registry:essdive-sample-data
+    source_record_id: doi=doi:10.15485/1830417;file_pid=ess-dive-9d92e2beafde496-20211110T033225813;source_row=3;source_column=10
+    source_field: soilChemistry.csv;DOC_TDN_ratio
+
+  # Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+  # Citation: Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ;
+  # Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil
+  # exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest
+  # (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository.
+  # Dataset. doi:10.15485/1830417 accessed via
+  # https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+  # Local source files supplied by dschristianson: soilChemistry.csv and soilChemistry_dd.csv
+  # Dataset version PID: ess-dive-c021aed75d34053-20230808T232255271
+  # Sample: BE201907091COP0010; IGSN: IEBWE009X; source column: MBC_MBN_ratio.
+  # Source row: 3, counting the column header as row 1 and the units row as row 2.
+  # Original source unit: N/A
+  # Dictionary definition: Microbial biomass carbon to nitrogen ratio. Missing data = -9999
+
+  - property_label: MBC to MBN ratio
+    feature_of_interest: doi:10.58052/IEBWE009X
+    raw_value: "15.2016198072439"
+    numeric_value: 15.2016198072439
+    source_system: ber_registry:essdive-sample-data
+    source_record_id: doi=doi:10.15485/1830417;file_pid=ess-dive-9d92e2beafde496-20211110T033225813;source_row=3;source_column=11
+    source_field: soilChemistry.csv;MBC_MBN_ratio

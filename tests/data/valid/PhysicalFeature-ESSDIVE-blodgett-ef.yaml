@@ -1,0 +1,35 @@
+# Source: https://data.ess-dive.lbl.gov/view/doi:10.15485/1830417
+# Alves R J E ; Callejas I A ; Marschmann G L ; Mooshammer M ; Singh H W ; Whitney B ; Torn M S ; Brodie E L (2021): Kinetic and temperature sensitivity properties of soil exoenzymes through the soil profile down to one-meter depth at a temperate coniferous forest (Blodgett, CA). Belowground Biogeochemistry Scientific Focus Area, ESS-DIVE repository. Dataset. doi:10.15485/1830417 accessed via https://data.ess-dive.lbl.gov/datasets/doi:10.15485/1830417 on 2026-12-22
+# EML source file supplied by dschristianson: Kinetic_and_temperature_sensitivity_properties_of.xml
+# EML packageId: ess-dive-c021aed75d34053-20230808T232255271
+# Extracted from dataset/coverage/geographicCoverage.
+# blodgett-ef is an identifier chosen for this example, not a location id
+# supplied by the EML. It matches the Dataset spatial_coverage_features entry.
+# The id is an opaque string: raw dataset DOI + :: + local name; not a URI.
+# Local names must be unique within the dataset's DOI namespace.
+# Support for opaque strings in the current uriorcurie range is deferred.
+# North/south bounds and east/west bounds are identical in the EML.
+# These coordinates represent the reported site position, not its extent.
+
+id: 10.15485/1830417::blodgett-ef
+name: University of California Blodgett Experimental Forest
+description: |-
+  Samples were collected at the University of California Blodgett Experimental Forest, Sierra
+  Nevada, CA, where a long-term warming experiment of the soil profile down to one-meter depth is
+  ongoing since 2014 (see Hicks Pries et al., 2017 and Soong et al., 2021). Soil samples used to
+  generate the present data were collected approximately in-between heated (4°C above ambient
+  temperature) and unheated control plots of the warming experiment, at a location unaffected by
+  the heaters. The site has been described in detail by Hicks Pries et al. (2018). Briefly,
+  Blodgett forest is located in a Mediterranean climate with mean annual precipitation of 1,660 mm
+  and a mean annual air temperature of 12.5°C. The soil was classified as Alfisol of granitic
+  origin, and has a developed O horizon. The site is a mixed coniferous forest with ponderosa pine
+  (Pinus ponderosa), sugar pine (Pinus lambertiana), incense cedar (Calodefrus decurrens), white
+  fir (Abies concolor) and douglas fir (Pseudotsuga menziesii) as dominant tree species. The mean
+  annual soil temperature ranges between 11.5 and 10.4°C at 5 and 100 cm depths, respectively,
+  although soil temperatures vary annually between 0-29°C, 1-19°C and 2-16°C at 5, 30 and 100 cm
+  depth, respectively.
+physical_feature_type: site
+latitude: 38.912
+longitude: -120.66
+location_information_source: >-
+  EML geographic coverage for ESS-DIVE dataset doi:10.15485/1830417.
