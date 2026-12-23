@@ -56,4 +56,5 @@ imports:
   - ber_feature_model
   - research_project
   - process
+  - dataset
   - experimental_design
