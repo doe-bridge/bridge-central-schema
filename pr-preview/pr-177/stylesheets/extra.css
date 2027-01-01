@@ -1,0 +1,96 @@
+/* BRIDGE Central Schema theme.
+ *
+ * Palette taken from the BER Data Lakehouse site
+ * (https://sites.google.com/lbl.gov/berdatalakehouse/): teal #007681 on
+ * near-white #F9F9F9, deep teal #00313C, with gold #EAAA00, coral
+ * #E8927C and green #74AA50 accents. The gold used for interactive text
+ * is darkened to keep WCAG AA contrast on light backgrounds. */
+
+:root {
+  --bridge-teal: #007681;
+  --bridge-deep-teal: #00313C;
+  --bridge-gold: #EAAA00;
+  --bridge-coral: #E8927C;
+  --bridge-green: #74AA50;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #007681;
+  --md-primary-fg-color--light: #4FB3BF;
+  --md-primary-fg-color--dark: #00313C;
+  --md-accent-fg-color: #8F6A00;
+  --md-typeset-a-color: #00676F;
+  --md-footer-bg-color: #00313C;
+  --md-footer-bg-color--dark: #00222B;
+}
+
+[data-md-color-scheme="slate"] {
+  /* Tint the whole dark scheme toward the lakehouse teal. */
+  --md-hue: 193;
+  --md-default-bg-color: hsl(193, 50%, 12%);
+  --md-primary-fg-color: #007681;
+  --md-primary-fg-color--light: #4FB3BF;
+  --md-primary-fg-color--dark: #00222B;
+  --md-accent-fg-color: #EAAA00;
+  --md-typeset-a-color: #6FCBD4;
+}
+
+/* Header picks up the site banner's deep-teal-to-teal sweep. */
+.md-header {
+  background: linear-gradient(90deg, #00313C 0%, #007681 100%);
+}
+
+/* Sponsor and partner-laboratory band above the footer (markup in
+ * overrides/main.html). Kept light in both schemes so the lab logos
+ * keep their original colors, like the BER Data Lakehouse site. */
+.bridge-sponsor {
+  background: #F9F9F9;
+  border-top: 4px solid var(--bridge-gold);
+  color: #1C1C1C;
+  padding: 28px 16px 32px;
+}
+
+.bridge-sponsor__doe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.bridge-sponsor__doe img {
+  height: 64px;
+  width: auto;
+  display: block;
+}
+
+.bridge-sponsor__doe p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.bridge-sponsor__labs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 36px;
+  margin-top: 22px;
+}
+
+.bridge-sponsor__labs img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.bridge-sponsor__labs a {
+  opacity: 0.92;
+}
+
+.bridge-sponsor__labs a:hover {
+  opacity: 1;
+}
